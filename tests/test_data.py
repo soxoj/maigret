@@ -500,3 +500,29 @@ def test_dota2_unexpected_200_page_is_not_claimed(default_db):
         _dota2_status(default_db, body, 200, "qtXQfA-uQ7RDI.Wt7")
         == MaigretCheckStatus.AVAILABLE
     )
+
+
+def _phpbb_search_status(default_db, body):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["forum.alconar.ru"]
+    url = site.url.format(urlMain=site.url_main, urlSubpath=site.url_subpath, username="alex")
+    info = {"username": "alex", "parsing_enabled": False, "url_user": url, "url_probe": url}
+    return process_site_result((body, 200, None), Mock(), Mock(), info, site)["status"].status
+
+
+def test_phpbb_search_flood_page_is_unknown(default_db):
+    assert default_db.sites_dict["forum.alconar.ru"].engine == "phpBB/Search"
+    for text in (
+        "Sorry but you cannot use search at this time. Please try again in 12 seconds.",
+        "Вы не можете произвести поиск сразу после предыдущего. Попробуйте через 20 секунд.",
+    ):
+        body = f'<div class="inner"><h2>Information</h2><p>{text}</p></div>'
+        assert _phpbb_search_status(default_db, body) == MaigretCheckStatus.UNKNOWN
+
+
+def test_phpbb_search_results_still_claimed(default_db):
+    body = '<div class="postprofile"><a class="username-coloured">alex</a></div>'
+    assert _phpbb_search_status(default_db, body) == MaigretCheckStatus.CLAIMED

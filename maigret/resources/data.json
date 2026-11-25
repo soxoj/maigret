@@ -135229,7 +135229,15 @@
                     " username-coloured"
                 ],
                 "checkType": "message",
-                "url": "{urlMain}{urlSubpath}/search.php?author={username}"
+                "url": "{urlMain}{urlSubpath}/search.php?author={username}",
+                "errors": {
+                    "Sorry but you cannot use search at this time.": "Search flood control",
+                    "Вы не можете произвести поиск сразу после предыдущего.": "Search flood control",
+                    "К сожалению, использование поиска в настоящий момент невозможно.": "Search flood control",
+                    "Die Suche steht dir momentan leider nicht zur Verfügung.": "Search flood control",
+                    "Sorry, je kunt het zoeksysteem momenteel niet gebruiken.": "Search flood control",
+                    "对不起您现在不能使用搜索": "Search flood control"
+                }
             },
             "presenseStrs": [
                 "./memberlist.php?mode=viewprofile"
