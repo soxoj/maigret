@@ -31,7 +31,6 @@ class Submitter:
 
     SEPARATORS = "\"'\n"
 
-    RATIO = 0.6
     TOP_FEATURES = 5
     URL_RE = re.compile(r"https?://(www\.)?")
 
@@ -595,9 +594,8 @@ class Submitter:
 
         print('Detecting site engine, please wait...')
         sites: List[MaigretSite] = []
-        text = None
         try:
-            sites, text = await self.detect_known_engine(
+            sites, _ = await self.detect_known_engine(
                 url_exists,
                 url_exists,
                 session=None,
@@ -775,12 +773,5 @@ class Submitter:
         # update the site
         final_site = old_site if old_site else stripped_site
         self.db.update_site(final_site)
-
-        # save the db in file
-        if self.args.db_file != self.settings.sites_db_path:
-            print(
-                f"{Fore.GREEN}[+] Maigret DB is saved to {self.args.db}.{Style.RESET_ALL}"
-            )
-            self.db.save_to_file(self.args.db)
 
         return True

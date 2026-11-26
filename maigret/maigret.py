@@ -7,9 +7,8 @@ import logging
 import os
 import sys
 import platform
-import re
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
 from maigret.utils import extract_usernames, read_input_file
 
@@ -57,7 +56,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree, is_plausible_username
+from .utils import get_dict_ascii_tree
 from .settings import Settings
 from .permutator import Permute
 
@@ -96,19 +95,19 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
     return results
 
 
-def extract_ids_from_results(results: Dict[str, SiteResult], db: MaigretDatabase) -> dict:
-    ids_results = {}
-    for website_name in results:
-        dictionary = results[website_name]
-        new_usernames = dictionary.get('ids_usernames')
-        if new_usernames:
-            for u, utype in new_usernames.items():
-                ids_results[u] = utype
-
+def _iter_result_ids(
+    results: Dict[str, SiteResult], db: MaigretDatabase
+) -> Iterator[Tuple[str, str]]:
+    """Yield typed targets without collapsing equal values from different sites."""
+    for dictionary in results.values():
+        yield from (dictionary.get('ids_usernames') or {}).items()
         for url in dictionary.get('ids_links', []):
-            ids_results.update(db.extract_ids_from_url(url))
+            yield from db.extract_ids_from_url(url).items()
 
-    return ids_results
+
+def extract_ids_from_results(results: Dict[str, SiteResult], db: MaigretDatabase) -> dict:
+    # Keep the public mapping API; CLI traversal uses the lossless pairs above.
+    return dict(_iter_result_ids(results, db))
 
 
 def setup_arguments_parser(settings: Settings):
@@ -411,9 +410,10 @@ def setup_arguments_parser(settings: Settings):
         metavar='PORT',
         type=int,
         nargs='?',  # Optional PORT value
-        const=5000,  # Default PORT if `--web` is provided without a value
+        const=settings.web_interface_port,  # PORT when `--web` is given without a value
         default=None,  # Explicitly set default to None
-        help="Launch the web interface on the specified port (default: 5000 if no PORT is provided).",
+        help="Launch the web interface on the specified port "
+        "(default: web_interface_port from settings, 5000 out of the box).",
     )
     output_group = parser.add_argument_group(
         'Output options', 'Options to change verbosity and view of the console output'
@@ -593,6 +593,25 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
         return False
 
 
+def format_run_flags(args) -> List[str]:
+    """Render the active search filters as CLI-style flags for report headers.
+
+    ``args.tags`` is normalized to a list early in main(), so interpolating it
+    directly would put a Python list repr (``--tags ['a', 'b']``) into
+    user-facing markdown and AI reports. Join it back to the comma-separated
+    form the flag itself accepts.
+    """
+    flags = []
+    if args.tags:
+        tags = ','.join(args.tags) if isinstance(args.tags, list) else str(args.tags)
+        flags.append(f"--tags {tags}")
+    if args.site_list:
+        flags.append(f"--site {','.join(args.site_list)}")
+    if args.all_sites:
+        flags.append("--all-sites")
+    return flags
+
+
 async def main():
     # Logging
     log_level = logging.ERROR
@@ -614,6 +633,8 @@ async def main():
 
     arg_parser = setup_arguments_parser(settings)
     args = arg_parser.parse_args()
+    if args.connections <= 0:
+        arg_parser.error("--max-connections must be greater than zero")
 
     input_entries: List[Tuple[str, Optional[str]]] = []
     if args.input_file:
@@ -656,11 +677,14 @@ async def main():
         original_usernames = " ".join(usernames.keys())
         usernames = Permute(usernames).gather(method='strict')
 
+    # Target identity includes the type: the same value can name unrelated IDs.
+    targets = dict.fromkeys(usernames.items())
+
     # Added after permutation on purpose: a file can hold thousands of names and
     # ids of several types, and permuting those makes no sense.
     for value, id_type in input_entries:
         if value not in args.ignore_ids_list:
-            usernames[value] = id_type or args.id_type
+            targets[(value, id_type or args.id_type)] = None
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
@@ -674,7 +698,7 @@ async def main():
         extracted_ids = extract_ids_from_page(
             args.parse_url, logger, timeout=args.timeout
         )
-        usernames.update(extracted_ids)
+        targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
         args.tags = list(set(str(args.tags).split(',')))
@@ -690,6 +714,7 @@ async def main():
         force_update(
             meta_url=settings.db_update_meta_url,
             color=not args.no_color,
+            proxy=args.proxy,
         )
 
     try:
@@ -699,6 +724,7 @@ async def main():
             meta_url=settings.db_update_meta_url,
             check_interval_hours=settings.autoupdate_check_interval_hours,
             color=not args.no_color,
+            proxy=args.proxy,
         )
     except FileNotFoundError as e:
         logger.error(str(e))
@@ -727,7 +753,7 @@ async def main():
 
     # Create object with all information about sites we are aware of.
     try:
-        db = MaigretDatabase().load_from_path(db_file)
+        db = MaigretDatabase().load_from_path(db_file, proxy=args.proxy)
         query_notify.success(f'Using sites database: {db_file} ({len(db.sites)} sites)')
     except Exception as e:
         logger.warning(f"Failed to load database from {db_file}: {e}")
@@ -783,6 +809,7 @@ async def main():
             max_connections=args.connections,
             tor_proxy=args.tor_proxy,
             i2p_proxy=args.i2p_proxy,
+            cookies=args.cookie_file,
             auto_disable=args.auto_disable,
             diagnose=args.diagnose,
             no_progressbar=args.no_progressbar,
@@ -845,16 +872,15 @@ async def main():
 
         app.config["MAIGRET_DB_FILE"] = db_file
 
-        port = (
-            args.web if args.web else 5000
-        )  # args.web is either the specified port or 5000 by default
+        # args.web is either the specified port or web_interface_port from settings
+        port = args.web if args.web else settings.web_interface_port
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
         app.run(host=host, port=port)
         return
 
-    if usernames == {}:
+    if not targets:
         # magic params to exit after init
         query_notify.warning('No usernames to check, exiting.')
         sys.exit(0)
@@ -876,17 +902,20 @@ async def main():
             )
             sys.exit(1)
 
-    if not site_data:
+    target_site_count = len(
+        {name for t in {t for _, t in targets} for name in get_top_sites_for_id(t)}
+    )
+    if not target_site_count:
         query_notify.warning('No sites to check, exiting!')
         sys.exit(2)
 
     if args.ai:
         query_notify.warning(
-            f'Starting AI-assisted search on top {len(site_data)} sites from the Maigret database...'
+            f'Starting AI-assisted search on top {target_site_count} sites from the Maigret database...'
         )
     else:
         query_notify.warning(
-            f'Starting a search on top {len(site_data)} sites from the Maigret database...'
+            f'Starting a search on top {target_site_count} sites from the Maigret database...'
         )
         if not args.all_sites:
             query_notify.warning(
@@ -926,9 +955,9 @@ async def main():
 
     _signal.signal(_signal.SIGINT, _on_sigint)
 
-    while usernames:
-        username, id_type = list(usernames.items())[0]
-        del usernames[username]
+    while targets:
+        username, id_type = next(iter(targets))
+        del targets[(username, id_type)]
 
         # First Ctrl+C is caught below and sets `interrupted`. Stop pulling
         # new targets from the queue so we fall through to report generation
@@ -936,10 +965,11 @@ async def main():
         if interrupted:
             break
 
-        if username.lower() in already_checked:
+        target_key = (username.lower(), id_type)
+        if target_key in already_checked:
             continue
 
-        already_checked.add(username.lower())
+        already_checked.add(target_key)
 
         if username in args.ignore_ids_list:
             query_notify.warning(
@@ -1002,7 +1032,7 @@ async def main():
             _current_search_task[0] = None
             results = partial_results
             partial_count = len(partial_results)
-            remaining = len(usernames) + 1
+            remaining = len(targets) + 1
             general_results.append((username, id_type, results))
             total_so_far = sum(len(d) for _, _, d in general_results)
             query_notify.warning(
@@ -1031,9 +1061,9 @@ async def main():
         general_results.append((username, id_type, results))
 
         if recursive_search_enabled:
-            extracted_ids = extract_ids_from_results(results, db)
-            query_notify.warning(f'Extracted IDs: {extracted_ids}')
-            usernames.update(extracted_ids)
+            extracted_targets = list(_iter_result_ids(results, db))
+            query_notify.warning(f'Extracted IDs: {dict(extracted_targets)}')
+            targets.update(dict.fromkeys(extracted_targets))
 
         # reporting for a one username
         if args.xmind:
@@ -1107,13 +1137,7 @@ async def main():
         if args.md:
             username = username.replace('/', '_')
             filename = report_filepath_tpl.format(username=username, postfix='.md')
-            run_flags = []
-            if args.tags:
-                run_flags.append(f"--tags {args.tags}")
-            if args.site_list:
-                run_flags.append(f"--site {','.join(args.site_list)}")
-            if args.all_sites:
-                run_flags.append("--all-sites")
+            run_flags = format_run_flags(args)
             run_info = {
                 "sites_count": sum(len(d) for _, _, d in general_results),
                 "flags": " ".join(run_flags) if run_flags else None,
@@ -1149,13 +1173,7 @@ async def main():
 
             api_key = resolve_api_key(settings)
 
-            run_flags = []
-            if args.tags:
-                run_flags.append(f"--tags {args.tags}")
-            if args.site_list:
-                run_flags.append(f"--site {','.join(args.site_list)}")
-            if args.all_sites:
-                run_flags.append("--all-sites")
+            run_flags = format_run_flags(args)
             run_info = {
                 "sites_count": sum(len(d) for _, _, d in general_results),
                 "flags": " ".join(run_flags) if run_flags else None,

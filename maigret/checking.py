@@ -7,6 +7,7 @@ import random
 import re
 import ssl
 import sys
+from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, List, Optional, Tuple
 from unittest.mock import Mock
 from urllib.parse import quote, urlparse
@@ -59,7 +60,7 @@ def _is_dns_error(exc: Exception) -> bool:
     return any(m in text for m in _DNS_ERROR_MARKERS)
 
 
-# The two HTTP transports disagree about what a SOCKS5 proxy URL means.
+# The HTTP transports disagree about what a SOCKS5 proxy URL means.
 #
 #   python_socks (via aiohttp_socks, used by SimpleAiohttpChecker)
 #     accepts exactly socks5/socks4/http and raises
@@ -73,6 +74,9 @@ def _is_dns_error(exc: Exception) -> bool:
 #     client and passes an address to the proxy, socks5h:// passes the
 #     hostname and lets the proxy resolve it.
 #
+#   requests (via PySocks, used by the database auto-update in db_updater)
+#     draws the same distinction as libcurl.
+#
 # So a single `--proxy socks5://...` resolves most of the database at the
 # proxy but the tls_fingerprint sites locally: their hostnames leak to the
 # local resolver, and geo-balanced hosts get resolved for the wrong network.
@@ -84,10 +88,12 @@ def _is_dns_error(exc: Exception) -> bool:
 # so rewriting socks4 would change behavior instead of aligning it.
 PYTHON_SOCKS_TRANSPORT = 'python_socks'
 LIBCURL_TRANSPORT = 'libcurl'
+REQUESTS_TRANSPORT = 'requests'
 
 _PROXY_SCHEME_ALIASES = {
     PYTHON_SOCKS_TRANSPORT: {'socks5h': 'socks5'},
     LIBCURL_TRANSPORT: {'socks5': 'socks5h'},
+    REQUESTS_TRANSPORT: {'socks5': 'socks5h'},
 }
 
 
@@ -347,6 +353,12 @@ class SimpleAiohttpChecker(CheckerBase):
             connector=connector,
             trust_env=True,
             cookie_jar=self.cookie_jar if self.cookie_jar else None,
+            # aiohttp caps a single header at 8190 bytes and raises a 400 for
+            # anything longer, which reads as "Unexpected error" and hides the
+            # site. Content-Security-Policy grew past that on real sites
+            # (polymarket.com sends 8215 bytes), so give headers room.
+            max_line_size=65536,
+            max_field_size=65536,
         ) as session:
             html_text, status_code, error = await self._make_request(
                 session,
@@ -391,8 +403,20 @@ class AiodnsDomainResolver(CheckerBase):
             res = await self.resolver.query(self.url, 'A')
             text = str(res[0].host)
             status = 200
-        except aiodns.error.DNSError:
-            pass
+        except aiodns.error.DNSError as e:
+            # Only an absent or locally invalid name is negative evidence. Other
+            # resolver failures must remain unknown so a temporary outage can be
+            # retried. c-ares rejects names it cannot send (a space, an email
+            # typed as a username, a trailing dot, a label over 63 characters)
+            # with ARES_EBADNAME, which no retry will change.
+            code = e.args[0] if e.args else None
+            if code not in (
+                aiodns.error.ARES_ENOTFOUND,
+                aiodns.error.ARES_ENODATA,
+                aiodns.error.ARES_EBADNAME,
+            ):
+                status = 0
+                error = CheckError("DNS query failed", str(e))
         except Exception as e:
             self.logger.error(e, exc_info=True)
             error = CheckError('DNS resolve error', str(e))
@@ -410,6 +434,7 @@ class CurlCffiChecker(CheckerBase):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.browser_emulate = kwargs.get('browser_emulate', 'chrome')
+        self.cookie_jar: Optional[MozillaCookieJar] = kwargs.get('cookie_jar')
         self.proxy = normalize_proxy_scheme(kwargs.get('proxy'), LIBCURL_TRANSPORT)
 
     def prepare(self, url, headers=None, allow_redirects=True, timeout=0, method='get', payload=None, encoding=None):
@@ -426,7 +451,11 @@ class CurlCffiChecker(CheckerBase):
         pass
 
     async def check(self) -> Tuple[Optional[str], int, Optional[CheckError]]:
-        session_kwargs = {}
+        session_kwargs: Dict[str, Any] = {}
+        if self.cookie_jar is not None:
+            # Let libcurl enforce domain/path/secure rules, including redirects.
+            # A flat Cookie header would bypass those restrictions.
+            session_kwargs['cookies'] = self.cookie_jar
         if self.proxy:
             session_kwargs['proxies'] = {'http': self.proxy, 'https': self.proxy}
 
@@ -747,6 +776,23 @@ def debug_response_logging(url, html_text, status_code, check_error):
             f.write(f"code: {status}\nresponse: {str(html_text)}\n")
 
 
+def _marker_in(marker, html_text, username):
+    """Substring match of a presence/absence marker against the page.
+
+    A marker may contain {username}, filled in with a plain replace (not
+    str.format: markers often hold literal JSON braces). That lets an entry
+    require the exact name, e.g. '"value":"{username}"' against an
+    autocomplete endpoint that matches by prefix. Such markers compare
+    case-insensitively, because sites return the account's canonical
+    spelling ("jori") whatever case was searched ("Jori"). Markers without
+    the placeholder keep exact matching.
+    """
+    if username and "{username}" in marker:
+        filled = marker.replace("{username}", username)
+        return filled.lower() in html_text.lower()
+    return marker in html_text
+
+
 def process_site_result(
     response, query_notify, logger, results_info: SiteResult, site: MaigretSite
 ):
@@ -819,7 +865,7 @@ def process_site_result(
             site.stats["presense_flag"] = None
         else:
             for presense_flag in presense_flags:
-                if presense_flag in html_text:
+                if _marker_in(presense_flag, html_text, username):
                     is_presense_detected = True
                     site.stats["presense_flag"] = presense_flag
                     logger.debug(presense_flag)
@@ -868,7 +914,10 @@ def process_site_result(
     elif check_type == "message":
         # Checks if the error message is in the HTML
         is_absence_detected = any(
-            [(absence_flag in html_text) for absence_flag in site.absence_strs]
+            [
+                _marker_in(absence_flag, html_text, username)
+                for absence_flag in site.absence_strs
+            ]
         )
         if not is_absence_detected and is_presense_detected:
             result = build_result(MaigretCheckStatus.CLAIMED)
@@ -918,6 +967,17 @@ def process_site_result(
     return results_info
 
 
+def format_payload(value: Any, username: str) -> Any:
+    """Substitute {username} in request payload strings, including nested ones."""
+    if isinstance(value, str):
+        return value.format(username=username)
+    if isinstance(value, dict):
+        return {k: format_payload(v, username) for k, v in value.items()}
+    if isinstance(value, list):
+        return [format_payload(v, username) for v in value]
+    return value
+
+
 def make_site_result(
     site: MaigretSite, username: str, options: Dict[str, Any], logger, *args, **kwargs
 ) -> SiteResult:
@@ -946,7 +1006,7 @@ def make_site_result(
     if "url" not in site.__dict__:
         logger.error("No URL for site %s", site.name)
 
-    if kwargs.get('retry') and hasattr(site, "mirrors"):
+    if kwargs.get('retry') and site.mirrors:
         site.url_main = random.choice(site.mirrors)
         logger.info(f"Use {site.url_main} as a main url of site {site}")
 
@@ -979,6 +1039,7 @@ def make_site_result(
         checker = CurlCffiChecker(
             logger=logger,
             browser_emulate='chrome',
+            cookie_jar=options.get('curl_cookie_jar'),
             proxy=options.get('proxy'),
         )
     else:
@@ -1066,12 +1127,7 @@ def make_site_result(
 
         payload = None
         if site.request_payload:
-            payload = {}
-            for k, v in site.request_payload.items():
-                if isinstance(v, str):
-                    payload[k] = v.format(username=username)
-                else:
-                    payload[k] = v
+            payload = format_payload(site.request_payload, username)
 
         if site.check_type == "response_url":
             # Site forwards request to a different URL if username not
@@ -1167,21 +1223,31 @@ async def check_site_for_username(
         response, query_notify, logger, default_result, site
     )
 
-    if (
-        options.get('enrich')
-        and response_result.get('status')
-        and response_result['status'].status == MaigretCheckStatus.CLAIMED
-    ):
-        await run_url_mutations(
-            checker=checker,
-            site=site,
-            results_info=response_result,
-            options=options,
-            logger=logger,
-            query_notify=query_notify,
-        )
+    # The executor may stop waiting during optional enrichment. Keep its
+    # fallback in sync with the primary result so a confirmed profile is not
+    # replaced by UNKNOWN merely because a secondary request is slow.
+    result_container = kwargs.get('result_container', response_result)
+    result_container.update(response_result)
+    response_result = result_container
 
-    query_notify.update(response_result['status'], site.similar_search)
+    try:
+        if (
+            options.get('enrich')
+            and response_result.get('status')
+            and response_result['status'].status == MaigretCheckStatus.CLAIMED
+        ):
+            await run_url_mutations(
+                checker=checker,
+                site=site,
+                results_info=response_result,
+                options=options,
+                logger=logger,
+                query_notify=query_notify,
+            )
+    finally:
+        # Include completed enrichment data on success, and still report the
+        # established primary result if enrichment is cancelled at the deadline.
+        query_notify.update(response_result['status'], site.similar_search)
 
     return site.name, response_result
 
@@ -1277,9 +1343,14 @@ async def maigret(
     query_notify.start(username, id_type)
 
     cookie_jar = None
+    curl_cookie_jar = None
     if cookies:
         logger.debug(f"Using cookies jar file {cookies}")
         cookie_jar = import_aiohttp_cookies(cookies)
+        # curl_cffi accepts a stdlib jar, not aiohttp's CookieJar. Keep the
+        # original scope attributes and let its native cookie engine filter.
+        curl_cookie_jar = MozillaCookieJar(cookies)
+        curl_cookie_jar.load(ignore_discard=True, ignore_expires=True)
 
     def clearweb_checker():
         return SimpleAiohttpChecker(
@@ -1320,6 +1391,7 @@ async def maigret(
     # make options objects for all the requests
     options: Dict[str, Any] = {}
     options["cookies"] = cookie_jar
+    options["curl_cookie_jar"] = curl_cookie_jar
     options["checkers"] = {
         '': clearweb_checker,
         'tor': tor_checker,
@@ -1367,6 +1439,7 @@ async def maigret(
                 [site, username, options, logger, query_notify],
                 {
                     'default': (sitename, default_result),
+                    'result_container': default_result,
                     'retry': retries - attempts + 1,
                     'keywords': keywords,
                 },
@@ -1490,6 +1563,7 @@ async def site_self_check(
         logger.info(f"Checking {site.name}...")
 
         results_cache = {}
+        successful_checks = 0
 
         for username, status in check_data:
             async with semaphore:
@@ -1530,7 +1604,9 @@ async def site_self_check(
 
             site_status = result.status
 
-            if site_status != status:
+            if site_status == status:
+                successful_checks += 1
+            else:
                 if site_status == MaigretCheckStatus.UNKNOWN:
                     msgs = site.absence_strs
                     etype = site.check_type
@@ -1562,6 +1638,11 @@ async def site_self_check(
                     if auto_disable:
                         changes["disabled"] = True
 
+        # Ignoring transient errors must not turn missing evidence into a
+        # successful validation of a previously disabled entry.
+        if skip_errors and site.disabled and successful_checks != len(check_data):
+            changes["disabled"] = True
+
         logger.info(f"Site {site.name} checking is finished")
 
         # Generate recommendations based on issues
@@ -1577,6 +1658,26 @@ async def site_self_check(
                     changes["recommendations"].append(
                         f"Consider checkType: status_code (HTTP {claimed_http} vs {unclaimed_http})"
                     )
+                elif (
+                    claimed_http == unclaimed_http
+                    and site.check_type == "status_code"
+                    and unclaimed_result["status"].status == MaigretCheckStatus.CLAIMED
+                ):
+                    # Same code for both names and the fake one came back
+                    # found: a status_code check that answers yes to everyone.
+                    # A shared 5xx or 403 is an error, not this.
+                    engine_check = (site.engine_obj.site.get("checkType")
+                                    if site.engine_obj else None)
+                    if engine_check and engine_check != "status_code":
+                        changes["recommendations"].append(
+                            f"Drop checkType from this entry so the {site.engine_obj.name} "
+                            f"engine's {engine_check} check applies (both names got HTTP {claimed_http}), then self-check again"
+                        )
+                    else:
+                        changes["recommendations"].append(
+                            f"status_code cannot tell these names apart (both got HTTP {claimed_http}), "
+                            f"check the page text instead (checkType: message), then self-check again"
+                        )
 
         # Print diagnosis if requested
         if diagnose and changes["issues"]:
@@ -1632,6 +1733,7 @@ async def self_check(
     proxy=None,
     tor_proxy=None,
     i2p_proxy=None,
+    cookies=None,
     auto_disable=False,
     diagnose=False,
     no_progressbar=False,
@@ -1661,11 +1763,13 @@ async def self_check(
         [site for site in all_sites.values() if "unchecked" in site.tags]
     )
     disabled_old_count = disabled_count(all_sites.values())
+    disabled_old_flags = {name: site.disabled for name, site in all_sites.items()}
 
     for _, site in all_sites.items():
         check_coro = site_self_check(
             site, logger, sem, db, silent, proxy, tor_proxy, i2p_proxy,
-            skip_errors=True, auto_disable=auto_disable, diagnose=diagnose,
+            skip_errors=True, cookies=cookies, auto_disable=auto_disable,
+            diagnose=diagnose,
             cloudflare_bypass=cloudflare_bypass,
             dns_resolver=dns_resolver,
         )
@@ -1721,7 +1825,10 @@ async def self_check(
     if unchecked_new_count != unchecked_old_count:
         print(f"Unchecked sites verified: {unchecked_old_count - unchecked_new_count}")
 
-    needs_update = total_disabled != 0 or unchecked_new_count != unchecked_old_count
+    disabled_changed = any(
+        site.disabled != disabled_old_flags[name] for name, site in all_sites.items()
+    )
+    needs_update = disabled_changed or unchecked_new_count != unchecked_old_count
 
     return {
         'needs_update': needs_update,
