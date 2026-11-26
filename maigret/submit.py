@@ -2,7 +2,6 @@ import asyncio
 import json
 import re
 import os
-import sys
 import logging
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
@@ -22,6 +21,15 @@ from .checking import (
     PYTHON_SOCKS_TRANSPORT,
 )
 from .utils import get_match_ratio, generate_random_username
+
+# Same default as the --dns-resolver flag. Every submit-mode request reads the
+# setting through dns_resolver_from_args, so the flag is honored on all platforms.
+DEFAULT_DNS_RESOLVER = "async"
+
+
+def dns_resolver_from_args(args) -> str:
+    """Return the --dns-resolver choice, or the flag's default when args lack it."""
+    return getattr(args, "dns_resolver", None) or DEFAULT_DNS_RESOLVER
 
 
 class Submitter:
@@ -55,10 +63,7 @@ class Submitter:
 
         from aiohttp import ThreadedResolver
         resolver = (
-            ThreadedResolver()
-            if getattr(self.args, "dns_resolver", "async") == "threaded"
-            or sys.platform == "win32"
-            else None
+            ThreadedResolver() if dns_resolver_from_args(self.args) == "threaded" else None
         )
         ssl_context = __import__('ssl').create_default_context()
         ssl_context.check_hostname = False
@@ -95,7 +100,7 @@ class Submitter:
             # Don't skip errors in submit mode - we need check both false positives/true negatives
             skip_errors=False,
             cloudflare_bypass=getattr(self, 'cloudflare_bypass', None),
-            dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
+            dns_resolver=dns_resolver_from_args(self.args),
         )
         return changes
 
@@ -184,7 +189,7 @@ class Submitter:
         logger=None,
         proxy=None,
         cookie_file=None,
-        dns_resolver='threaded' if sys.platform == 'win32' else 'async',
+        dns_resolver=DEFAULT_DNS_RESOLVER,
         timeout=30,
     ) -> Tuple[Optional[str], Optional[int]]:
         headers = headers or cls.HEADERS
@@ -247,9 +252,7 @@ class Submitter:
 
         cookie_file = cookie_filename or getattr(self.args, "cookie_file", None)
         proxy = getattr(self.args, "proxy", None)
-        dns_resolver = getattr(
-            self.args, "dns_resolver", "threaded" if sys.platform == "win32" else "async"
-        )
+        dns_resolver = dns_resolver_from_args(self.args)
 
         try:
             req_session = session or self.session
