@@ -26356,12 +26356,11 @@
                 "forum",
                 "ru"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "alexaRank": 765281,
-            "urlMain": "https://forumprosport.ru/",
+            "urlMain": "https://forumprosport.ru",
             "usernameClaimed": "green",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "crafta.ua": {
             "tags": [
@@ -26570,12 +26569,11 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "allgaz": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "urlMain": "https://forum.allgaz.ru",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -30147,13 +30145,12 @@
             "disabled": true
         },
         "Forum29": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
-            "engine": "vBulletin",
-            "urlMain": "http://forum29.net",
+            "engine": "XenForo",
+            "urlMain": "https://forum29.net",
             "usernameClaimed": "KISS",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
