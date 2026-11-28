@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-28. Maigret currently supports 13322 sites.
+The file was updated on 2026-11-28. Maigret currently supports 13329 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-11-28. Maigret currently supports 13322 sites.
 
 ### Coverage
 
-- **Enabled sites:** 12537/13322 = 94.11%
-- **Check types:** message 8305 (66.24%), status_code 4156 (33.15%), response_url 76 (0.61%)
-- **Countries:** 77 tagged, 8595 sites (64.52%) have no country tag
+- **Enabled sites:** 12543/13329 = 94.1%
+- **Check types:** message 8306 (66.22%), status_code 4161 (33.17%), response_url 76 (0.61%)
+- **Countries:** 77 tagged, 8600 sites (64.52%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 5293/12537 = 42.22% (status code checks, plus message checks missing a string)
-- **Status code checks:** 4156/12537 = 33.15% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1137/12537 = 9.07% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/12537 = 1.97% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 5296/12543 = 42.22% (status code checks, plus message checks missing a string)
+- **Status code checks:** 4161/12543 = 33.17% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1135/12543 = 9.05% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/12543 = 1.95% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,8 +38,8 @@ The file was updated on 2026-11-28. Maigret currently supports 13322 sites.
 
 ### Top 15 countries
 
-- (1618)	`ru`
-- (615)	`de`
+- (1619)	`ru`
+- (616)	`de`
 - (343)	`fr`
 - (220)	`nl`
 - (174)	`pl`
@@ -67,11 +67,11 @@ The file was updated on 2026-11-28. Maigret currently supports 13322 sites.
 - (506)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (417)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
-- (407)	`/user/{username}`
+- (411)	`/user/{username}`
 - (245)	`/profile/{username}`
 - (192)	`/@{username}`
-- (188)	`/u/{username}`
-- (172)	`/users/{username}`
+- (189)	`/u/{username}`
+- (173)	`/users/{username}`
 - (172)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
 - (168)	`/index.php?title=User:{username}`
 - (157)	`{urlMain}{urlSubpath}/member.php?username={username} (vBulletin)`
@@ -120,7 +120,7 @@ The file was updated on 2026-11-28. Maigret currently supports 13322 sites.
 - (1363)	`coding`
 - (1155)	`wiki`
 - (983)	`social`
-- (837)	`gaming`
+- (840)	`gaming`
 - (444)	`hobby`
 - (387)	`education`
 - (307)	`business`
@@ -132,7 +132,7 @@ The file was updated on 2026-11-28. Maigret currently supports 13322 sites.
 - (170)	`sport`
 - (167)	`news`
 - (157)	`video`
-- (155)	`art`
+- (157)	`art`
 - (153)	`crypto`
 
 
@@ -13463,3 +13463,10 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://zexal.top) [zexal.top (https://zexal.top)](https://zexal.top)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://zipzapzeus.dyndns.org) [zipzapzeus.dyndns.org (https://zipzapzeus.dyndns.org)](https://zipzapzeus.dyndns.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://zv-forum.de) [zv-forum.de (https://zv-forum.de)](https://zv-forum.de)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.modland.net) [ModLand (https://www.modland.net)](https://www.modland.net)*: top 100M, gaming*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://wallpapercave.com) [WallpaperCave (https://wallpapercave.com)](https://wallpapercave.com)*: top 100M, art, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://serienstream.to) [SerienStream (https://serienstream.to)](https://serienstream.to)*: top 100M, de, movies, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://aryion.com) [Aryion (https://aryion.com)](https://aryion.com)*: top 100M, art, erotic*
+1. ![](https://www.google.com/s2/favicons?domain=https://amd.online) [AniMedia (https://amd.online)](https://amd.online)*: top 100M, anime, ru, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://pokefarm.com) [PokeFarm (https://pokefarm.com)](https://pokefarm.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.gta5-mods.com) [GTA5-Mods (https://www.gta5-mods.com)](https://www.gta5-mods.com)*: top 100M, gaming*
