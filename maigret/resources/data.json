@@ -151134,6 +151134,207 @@
             "tags": [
                 "gaming"
             ]
+        },
+        "fireside.fm": {
+            "urlMain": "https://fireside.fm",
+            "usernameClaimed": "aveexplores",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.fireside.fm/",
+            "checkType": "status_code"
+        },
+        "blogia.com": {
+            "tags": [
+                "blog",
+                "es"
+            ],
+            "urlMain": "https://blogia.com",
+            "usernameClaimed": "beceene",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.blogia.com/",
+            "checkType": "status_code"
+        },
+        "estranky.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://estranky.cz",
+            "usernameClaimed": "ok1hws",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.estranky.cz/",
+            "checkType": "status_code"
+        },
+        "hotglue.me": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://hotglue.me",
+            "usernameClaimed": "aquieagora",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.hotglue.me/",
+            "checkType": "status_code"
+        },
+        "hpage.com": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://hpage.com",
+            "usernameClaimed": "asv-nienhagen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.hpage.com/",
+            "checkType": "status_code"
+        },
+        "violet.vn": {
+            "tags": [
+                "education",
+                "vn"
+            ],
+            "urlMain": "https://violet.vn",
+            "usernameClaimed": "kimtrivluong2",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.violet.vn/",
+            "checkType": "status_code"
+        },
+        "bearblog.dev": {
+            "tags": [
+                "blog"
+            ],
+            "urlMain": "https://bearblog.dev",
+            "usernameClaimed": "alk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.bearblog.dev/",
+            "checkType": "status_code"
+        },
+        "beehiiv.com": {
+            "tags": [
+                "blog",
+                "writing"
+            ],
+            "urlMain": "https://beehiiv.com",
+            "usernameClaimed": "aachman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.beehiiv.com/",
+            "checkType": "status_code"
+        },
+        "bigcartel.com": {
+            "tags": [
+                "shopping"
+            ],
+            "urlMain": "https://bigcartel.com",
+            "usernameClaimed": "a389recordings",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.bigcartel.com/",
+            "checkType": "status_code"
+        },
+        "clientsecure.me": {
+            "tags": [
+                "medicine"
+            ],
+            "urlMain": "https://clientsecure.me",
+            "usernameClaimed": "ashleigh-hedin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.clientsecure.me/",
+            "checkType": "status_code"
+        },
+        "codeberg.page": {
+            "tags": [
+                "coding"
+            ],
+            "urlMain": "https://codeberg.page",
+            "usernameClaimed": "al2f",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.codeberg.page/",
+            "checkType": "status_code"
+        },
+        "fanbox.cc": {
+            "tags": [
+                "art",
+                "jp"
+            ],
+            "urlMain": "https://fanbox.cc",
+            "usernameClaimed": "cuticle-nyan-co",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.fanbox.cc/",
+            "checkType": "status_code"
+        },
+        "hearnow.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://hearnow.com",
+            "usernameClaimed": "abelcapella",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.hearnow.com/",
+            "checkType": "status_code"
+        },
+        "journoportfolio.com": {
+            "tags": [
+                "news",
+                "writing"
+            ],
+            "urlMain": "https://journoportfolio.com",
+            "usernameClaimed": "aliciaokeefe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.journoportfolio.com/",
+            "checkType": "status_code"
+        },
+        "livedoor.blog": {
+            "tags": [
+                "blog",
+                "jp"
+            ],
+            "urlMain": "https://livedoor.blog",
+            "usernameClaimed": "aizomekeira",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.livedoor.blog/",
+            "checkType": "status_code"
+        },
+        "newsblur.com": {
+            "tags": [
+                "news"
+            ],
+            "urlMain": "https://newsblur.com",
+            "usernameClaimed": "aaronwe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.newsblur.com/",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":",
+                "class=\"NB-user-avatar\""
+            ]
+        },
+        "stampinup.net": {
+            "tags": [
+                "hobby"
+            ],
+            "urlMain": "https://stampinup.net",
+            "usernameClaimed": "alana",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.stampinup.net/",
+            "checkType": "status_code"
+        },
+        "taplink.ws": {
+            "tags": [
+                "links",
+                "ru"
+            ],
+            "urlMain": "https://taplink.ws",
+            "usernameClaimed": "adm-ivanteevka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.taplink.ws/",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ]
+        },
+        "zenfolio.com": {
+            "tags": [
+                "photo"
+            ],
+            "urlMain": "https://zenfolio.com",
+            "usernameClaimed": "crossvillechronicle",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://{username}.zenfolio.com/",
+            "checkType": "status_code"
         }
     },
     "engines": {
