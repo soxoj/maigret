@@ -324,9 +324,18 @@ def build_reports(general_results, usernames, session_key):
 
     individual_reports = []
     found_count = 0
+    used_filenames = set()
     for username, id_type, results in general_results:
         safe_username = sanitize_username_for_path(username)
-        report_base = os.path.join(session_folder, f"report_{safe_username}")
+        # Sanitization is not injective. Keep every result downloadable, even
+        # on case-insensitive filesystems, rather than overwriting earlier files.
+        filename_stem = safe_username
+        suffix = 2
+        while filename_stem.casefold() in used_filenames:
+            filename_stem = f"{safe_username}_{suffix}"
+            suffix += 1
+        used_filenames.add(filename_stem.casefold())
+        report_base = os.path.join(session_folder, f"report_{filename_stem}")
 
         csv_path = f"{report_base}.csv"
         json_path = f"{report_base}.json"
@@ -342,7 +351,13 @@ def build_reports(general_results, usernames, session_key):
         maigret.report.save_json_report(
             json_path, username, results, report_type='ndjson'
         )
-        maigret.report.save_pdf_report(pdf_path, context)
+        pdf_error = None
+        try:
+            maigret.report.save_pdf_report(pdf_path, context)
+        except maigret.report.PdfSupportUnavailable as exc:
+            # PDF is optional; keep the other completed reports usable.
+            logging.warning("PDF report unavailable for %s: %s", username, exc)
+            pdf_error = str(exc)
         maigret.report.save_html_report(html_path, context)
 
         claimed_profiles = []
@@ -368,16 +383,19 @@ def build_reports(general_results, usernames, session_key):
             {
                 'username': username,
                 'csv_file': os.path.join(
-                    f"search_{session_key}", f"report_{safe_username}.csv"
+                    f"search_{session_key}", f"report_{filename_stem}.csv"
                 ),
                 'json_file': os.path.join(
-                    f"search_{session_key}", f"report_{safe_username}.json"
+                    f"search_{session_key}", f"report_{filename_stem}.json"
                 ),
-                'pdf_file': os.path.join(
-                    f"search_{session_key}", f"report_{safe_username}.pdf"
+                'pdf_file': (
+                    os.path.join(f"search_{session_key}", f"report_{filename_stem}.pdf")
+                    if pdf_error is None
+                    else None
                 ),
+                'pdf_error': pdf_error,
                 'html_file': os.path.join(
-                    f"search_{session_key}", f"report_{safe_username}.html"
+                    f"search_{session_key}", f"report_{filename_stem}.html"
                 ),
                 'claimed_profiles': claimed_profiles,
             }
@@ -500,7 +518,10 @@ def run_stream_job(job_id, usernames, options):
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:
             logging.error(f"Error building reports for live scan {job_id}: {str(e)}")
+    job['done_event'] = done_event
     job['queue'].put(done_event)
+    if job.get('stream_disconnected'):
+        live_jobs.pop(job_id, None)
 
 
 def start_live_job(usernames, options):
@@ -530,17 +551,39 @@ def scan_start():
 def scan_stream(job_id):
     job = live_jobs.get(job_id)
     if not job:
+        result = job_results.get(job_id)
+        if result and result.get('status') == 'completed':
+            # The worker may have finished while the browser was disconnected.
+            event = {
+                'type': 'done',
+                'redirect': f"/results/{result['session_folder']}",
+            }
+            return Response(
+                f"data: {json.dumps(event)}\n\n", mimetype='text/event-stream'
+            )
         return "Unknown job", 404
 
     def gen():
+        job['stream_disconnected'] = False
         try:
             while True:
-                event = job['queue'].get()
+                try:
+                    event = job['queue'].get(timeout=1)
+                except queue.Empty:
+                    # An older connection may have consumed the terminal event
+                    # just before noticing that its browser went away.
+                    event = job.get('done_event')
+                    if event is None:
+                        continue
                 yield f"data: {json.dumps(event)}\n\n"
                 if event.get('type') == 'done':
                     break
         finally:
-            live_jobs.pop(job_id, None)
+            # A disconnected browser must not orphan a still-running scan.
+            # The worker retires detached jobs once its terminal event is queued.
+            job['stream_disconnected'] = True
+            if job.get('done_event'):
+                live_jobs.pop(job_id, None)
 
     return Response(gen(), mimetype='text/event-stream')
 
@@ -639,8 +682,8 @@ def search():
         flash('At least one username is required', 'danger')
         return redirect(url_for('index'))
 
-    # Create timestamp for this search session
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    # Use a unique key even when searches start in the same clock tick.
+    timestamp = uuid.uuid4().hex
 
     options = parse_search_options(request.form)
     logging.info(
