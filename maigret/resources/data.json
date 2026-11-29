@@ -14597,7 +14597,6 @@
             ]
         },
         "Nkj": {
-            "disabled": true,
             "tags": [
                 "ru",
                 "science"
@@ -14606,7 +14605,7 @@
             "alexaRank": 17883,
             "urlMain": "https://www.nkj.ru/",
             "url": "https://www.nkj.ru/forum/user/{username}/",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "igromania": {
@@ -16618,14 +16617,13 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "goha": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
             "engine": "vBulletin",
             "urlMain": "https://forums.goha.ru",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Antiquers": {
@@ -26368,12 +26366,11 @@
                 "forum",
                 "ru"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "alexaRank": 765281,
-            "urlMain": "https://forumprosport.ru/",
+            "urlMain": "https://forumprosport.ru",
             "usernameClaimed": "green",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "crafta.ua": {
             "tags": [
@@ -26582,12 +26579,11 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "allgaz": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "urlMain": "https://forum.allgaz.ru",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -30159,13 +30155,12 @@
             "disabled": true
         },
         "Forum29": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
-            "engine": "vBulletin",
-            "urlMain": "http://forum29.net",
+            "engine": "XenForo",
+            "urlMain": "https://forum29.net",
             "usernameClaimed": "KISS",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -30910,7 +30905,8 @@
             "urlMain": "https://itfy.org",
             "url": "https://itfy.org/members/?username={username}",
             "usernameClaimed": "god",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Jbzd": {
             "checkType": "message",
@@ -41098,9 +41094,9 @@
         },
         "webflow.com": {
             "checkType": "status_code",
-            "usernameClaimed": "admin",
+            "usernameClaimed": "webflow",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://webflow.com/{username}",
+            "url": "https://webflow.com/@{username}",
             "tags": [
                 "apps",
                 "business",
@@ -45985,14 +45981,13 @@
             "engine": "Mastodon"
         },
         "pari.cafe": {
-            "disabled": true,
             "tags": [
                 "anime",
                 "social",
                 "tw"
             ],
             "urlMain": "https://pari.cafe",
-            "usernameClaimed": "hamaura",
+            "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://pari.cafe/@{username}",
             "checkType": "message",
@@ -79904,7 +79899,8 @@
             "urlMain": "https://gitea.bvbej.com",
             "usernameClaimed": "alisonmcaliste",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "gitea.aistudy666.com": {
             "tags": [
@@ -99329,10 +99325,9 @@
                 "forum"
             ],
             "urlMain": "https://forum.borisfx.com",
-            "usernameClaimed": "Ana",
+            "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Discourse",
-            "disabled": true
+            "engine": "Discourse"
         },
         "forum.cz.forgeofempires.com": {
             "tags": [
@@ -122490,7 +122485,8 @@
             "urlMain": "https://wondercafe2.ca",
             "usernameClaimed": "Jaebius",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "wiki.famvin.org": {
             "urlSubpath": "/en",
@@ -151189,7 +151185,15 @@
                     " username-coloured"
                 ],
                 "checkType": "message",
-                "url": "{urlMain}{urlSubpath}/search.php?author={username}"
+                "url": "{urlMain}{urlSubpath}/search.php?author={username}",
+                "errors": {
+                    "Sorry but you cannot use search at this time.": "Search flood control",
+                    "Вы не можете произвести поиск сразу после предыдущего.": "Search flood control",
+                    "К сожалению, использование поиска в настоящий момент невозможно.": "Search flood control",
+                    "Die Suche steht dir momentan leider nicht zur Verfügung.": "Search flood control",
+                    "Sorry, je kunt het zoeksysteem momenteel niet gebruiken.": "Search flood control",
+                    "对不起您现在不能使用搜索": "Search flood control"
+                }
             },
             "presenseStrs": [
                 "./memberlist.php?mode=viewprofile"
