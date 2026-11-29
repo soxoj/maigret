@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-28. Maigret currently supports 13988 sites.
+The file was updated on 2026-11-29. Maigret currently supports 14083 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-11-28. Maigret currently supports 13988 sites.
 
 ### Coverage
 
-- **Enabled sites:** 13200/13988 = 94.37%
-- **Check types:** message 8967 (67.93%), status_code 4157 (31.49%), response_url 76 (0.58%)
-- **Countries:** 77 tagged, 9261 sites (66.21%) have no country tag
+- **Enabled sites:** 13295/14083 = 94.4%
+- **Check types:** message 9062 (68.16%), status_code 4157 (31.27%), response_url 76 (0.57%)
+- **Countries:** 77 tagged, 9356 sites (66.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 5432/13200 = 41.15% (status code checks, plus message checks missing a string)
-- **Status code checks:** 4157/13200 = 31.49% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1275/13200 = 9.66% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/13200 = 1.87% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 5499/13295 = 41.36% (status code checks, plus message checks missing a string)
+- **Status code checks:** 4157/13295 = 31.27% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1342/13295 = 10.09% (presence or absence strings, not both)
+- **Message checks without presence markers:** 247/13295 = 1.86% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 2616
+- **Sites with probing:** 2683
 - **Sites with activation:** OnlyFans, ProtonMail, Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 247 (tls_fingerprint 106, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -63,20 +63,20 @@ The file was updated on 2026-11-28. Maigret currently supports 13988 sites.
 - (1215)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (569)	`{urlMain}/u/{username} (Flarum)`
-- (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
+- (555)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (524)	`{urlMain}/{username} (Gitea)`
 - (506)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (417)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (407)	`/user/{username}`
 - (245)	`/profile/{username}`
+- (206)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (192)	`/@{username}`
 - (188)	`/u/{username}`
 - (172)	`/users/{username}`
 - (172)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
 - (168)	`/index.php?title=User:{username}`
 - (157)	`{urlMain}{urlSubpath}/member.php?username={username} (vBulletin)`
-- (143)	`{urlMain}/u/{username} (Lemmy)`
 
 
 ### Sites by engine
@@ -87,14 +87,14 @@ The file was updated on 2026-11-28. Maigret currently supports 13988 sites.
 - `phpBB/Search`: 1203/1215 (99.0%)
 - `uCoz`: 632/709 (89.1%)
 - `Flarum`: 568/569 (99.8%)
-- `Discuz`: 524/527 (99.4%)
+- `Discuz`: 552/555 (99.5%)
 - `Gitea`: 516/524 (98.5%)
 - `GitLab`: 497/499 (99.6%)
 - `MediaWikiJson`: 417/417 (100.0%)
+- `MyBB`: 206/206 (100.0%)
 - `MediaWikiJson/w`: 172/172 (100.0%)
 - `vBulletin`: 62/157 (39.5%)
 - `Lemmy`: 142/143 (99.3%)
-- `MyBB`: 139/139 (100.0%)
 - `MediaWiki`: 93/94 (98.9%)
 - `Invision`: 84/86 (97.7%)
 - `SMF`: 82/84 (97.6%)
@@ -116,7 +116,7 @@ The file was updated on 2026-11-28. Maigret currently supports 13988 sites.
 
 ### Top 20 tags
 
-- (9071)	`forum`
+- (9166)	`forum`
 - (5857)	`discussion`
 - (1722)	`tech`
 - (1363)	`coding`
@@ -14131,3 +14131,98 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://ysxy.myubbs.com) [ysxy.myubbs.com (http://ysxy.myubbs.com)](http://ysxy.myubbs.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://zstz0523.com) [zstz0523.com (https://zstz0523.com)](https://zstz0523.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://zxyrbveswcstn0720.icu) [zxyrbveswcstn0720.icu (https://zxyrbveswcstn0720.icu)](https://zxyrbveswcstn0720.icu)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://4thib.co.uk) [4thib.co.uk (https://4thib.co.uk)](https://4thib.co.uk)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://51-acg.com) [51-acg.com (https://51-acg.com)](https://51-acg.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.520cc.show) [520cc.show (https://www.520cc.show)](https://www.520cc.show)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://allcp.net) [allcp.net (https://allcp.net)](https://allcp.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://bmodels.co) [bmodels.co (https://bmodels.co)](https://bmodels.co)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.yamibo.com) [bbs.yamibo.com (https://bbs.yamibo.com)](https://bbs.yamibo.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.audionet.com.tw) [audionet.com.tw (https://www.audionet.com.tw)](https://www.audionet.com.tw)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.coinduleu.org) [coinduleu.org (https://www.coinduleu.org)](https://www.coinduleu.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://desixxxforum.com) [desixxxforum.com (https://desixxxforum.com)](https://desixxxforum.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://erogasm.net) [erogasm.net (https://erogasm.net)](https://erogasm.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.educationobserver.com) [educationobserver.com/forum (https://www.educationobserver.com)](https://www.educationobserver.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.androidbg.com) [forum.androidbg.com (https://forum.androidbg.com)](https://forum.androidbg.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum-sicherheitspolitik.org) [forum-sicherheitspolitik.org (https://forum-sicherheitspolitik.org)](https://forum-sicherheitspolitik.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum-hifi.fr) [forum-hifi.fr (https://forum-hifi.fr)](https://forum-hifi.fr)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://fforum.cc) [fforum.cc (https://fforum.cc)](https://fforum.cc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum-zur-letzten-instanz.de) [forum-zur-letzten-instanz.de (https://forum-zur-letzten-instanz.de)](https://forum-zur-letzten-instanz.de)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://foro.refugioazul.cl) [foro.refugioazul.cl (https://foro.refugioazul.cl)](https://foro.refugioazul.cl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://genarchivist.net) [genarchivist.net (https://genarchivist.net)](https://genarchivist.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://gaoloumi.cc) [gaoloumi.cc (https://gaoloumi.cc)](https://gaoloumi.cc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.game735.com) [game735.com (https://www.game735.com)](https://www.game735.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://gilineage.com) [gilineage.com (https://gilineage.com)](https://gilineage.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://feixueacg.org) [feixueacg.org (https://feixueacg.org)](https://feixueacg.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=http://hkpic.net) [hkpic.net (http://hkpic.net)](http://hkpic.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://ikstar.com) [ikstar.com (https://ikstar.com)](https://ikstar.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://jjjbbty.top) [jjjbbty.top (https://jjjbbty.top)](https://jjjbbty.top)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://javpcn.com) [javpcn.com (https://javpcn.com)](https://javpcn.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://jiaoyi.vip) [jiaoyi.vip (https://jiaoyi.vip)](https://jiaoyi.vip)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://kittyvip.cz) [kittyvip.cz (https://kittyvip.cz)](https://kittyvip.cz)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://khb.vc) [khb.vc (https://khb.vc)](https://khb.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://jiaoyi.cool) [jiaoyi.cool (https://jiaoyi.cool)](https://jiaoyi.cool)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://leoforeia.gr) [leoforeia.gr/forum (https://leoforeia.gr)](https://leoforeia.gr)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://megamu.net) [megamu.net/forum (https://megamu.net)](https://megamu.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://nedds24.pl) [nedds24.pl (https://nedds24.pl)](https://nedds24.pl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.kulasang.net) [kulasang.net (https://www.kulasang.net)](https://www.kulasang.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://onlycutex.cc) [onlycutex.cc (https://onlycutex.cc)](https://onlycutex.cc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://pixelgirls.cc) [pixelgirls.cc (https://pixelgirls.cc)](https://pixelgirls.cc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://roleplayth.com) [roleplayth.com (https://roleplayth.com)](https://roleplayth.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://selfieclub.vc) [selfieclub.vc (https://selfieclub.vc)](https://selfieclub.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://klpbbs.com) [klpbbs.com (https://klpbbs.com)](https://klpbbs.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://stmen.men) [stmen.men (https://stmen.men)](https://stmen.men)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://suzycam.vc) [suzycam.vc (https://suzycam.vc)](https://suzycam.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://teddyboard.vc) [teddyboard.vc (https://teddyboard.vc)](https://teddyboard.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://tiraskeyfi.com) [tiraskeyfi.com (https://tiraskeyfi.com)](https://tiraskeyfi.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://wbaunofficial.org.uk) [wbaunofficial.org.uk (https://wbaunofficial.org.uk)](https://wbaunofficial.org.uk)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=http://xn--zbs8ze0a3a.gamesplay.fans) [xn--zbs8ze0a3a.gamesplay.fans (http://xn--zbs8ze0a3a.gamesplay.fans)](http://xn--zbs8ze0a3a.gamesplay.fans)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://wuwuji.tw) [wuwuji.tw/forum (https://wuwuji.tw)](https://wuwuji.tw)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.colg.cn) [bbs.colg.cn (https://bbs.colg.cn)](https://bbs.colg.cn)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://artemida.webd.pl) [artemida.webd.pl (https://artemida.webd.pl)](https://artemida.webd.pl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.xineurope.com) [bbs.xineurope.com (https://bbs.xineurope.com)](https://bbs.xineurope.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.52av.one) [52av.one (https://www.52av.one)](https://www.52av.one)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://azcms.vc) [azcms.vc (https://azcms.vc)](https://azcms.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://amorecams.vc) [amorecams.vc (https://amorecams.vc)](https://amorecams.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://cracked.st) [cracked.st (https://cracked.st)](https://cracked.st)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.stboy.net) [bbs.stboy.net (https://bbs.stboy.net)](https://bbs.stboy.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://camzstarz.vc) [camzstarz.vc (https://camzstarz.vc)](https://camzstarz.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forums.melaudia.net) [forums.melaudia.net (https://forums.melaudia.net)](https://forums.melaudia.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.truebluearmy.com) [forum.truebluearmy.com (https://forum.truebluearmy.com)](https://forum.truebluearmy.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.jellyfin.org) [forum.jellyfin.org (https://forum.jellyfin.org)](https://forum.jellyfin.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://foro.pesretro.net) [foro.pesretro.net (https://foro.pesretro.net)](https://foro.pesretro.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.ulasimplatformu.com) [forum.ulasimplatformu.com (https://forum.ulasimplatformu.com)](https://forum.ulasimplatformu.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.pigoo.com) [bbs.pigoo.com (https://bbs.pigoo.com)](https://bbs.pigoo.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://helpdeskweb.nl) [helpdeskweb.nl/forum (https://helpdeskweb.nl)](https://helpdeskweb.nl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://funcam.vc) [funcam.vc (https://funcam.vc)](https://funcam.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://hollandaligurbetciler.nl) [hollandaligurbetciler.nl (https://hollandaligurbetciler.nl)](https://hollandaligurbetciler.nl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://girlshubs.ga) [girlshubs.ga (https://girlshubs.ga)](https://girlshubs.ga)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://gfriendd.vc) [gfriendd.vc (https://gfriendd.vc)](https://gfriendd.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://jbg.al) [jbg.al (https://jbg.al)](https://jbg.al)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://icczz.gr) [icczz.gr (https://icczz.gr)](https://icczz.gr)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://ligfietsers.nl) [ligfietsers.nl (https://ligfietsers.nl)](https://ligfietsers.nl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://jbzzss.vc) [jbzzss.vc (https://jbzzss.vc)](https://jbzzss.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://kittycute.al) [kittycute.al (https://kittycute.al)](https://kittycute.al)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://locam.vc) [locam.vc (https://locam.vc)](https://locam.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://nima4k.org) [nima4k.org/forum (https://nima4k.org)](https://nima4k.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.platbodemforum.nl) [platbodemforum.nl (https://www.platbodemforum.nl)](https://www.platbodemforum.nl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://podsvojostreho.net) [podsvojostreho.net/forum (https://podsvojostreho.net)](https://podsvojostreho.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://ppp5789.com) [ppp5789.com (https://ppp5789.com)](https://ppp5789.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://rickspace.vc) [rickspace.vc (https://rickspace.vc)](https://rickspace.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.scenic-forum.pl) [scenic-forum.pl (https://www.scenic-forum.pl)](https://www.scenic-forum.pl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://shinobigaiden.net) [shinobigaiden.net (https://shinobigaiden.net)](https://shinobigaiden.net)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://simulationhockey.com) [simulationhockey.com (https://simulationhockey.com)](https://simulationhockey.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://seeuu.cc) [seeuu.cc (https://seeuu.cc)](https://seeuu.cc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://qundixiu3.com) [qundixiu3.com (https://qundixiu3.com)](https://qundixiu3.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://selfiecamss.al) [selfiecamss.al (https://selfiecamss.al)](https://selfiecamss.al)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://strefa-omsi.pl) [strefa-omsi.pl (https://strefa-omsi.pl)](https://strefa-omsi.pl)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://sogclub.com) [sogclub.com (https://sogclub.com)](https://sogclub.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://teddygirls.al) [teddygirls.al (https://teddygirls.al)](https://teddygirls.al)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://starcams.pw) [starcams.pw (https://starcams.pw)](https://starcams.pw)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://tonbandforum.de) [tonbandforum.de (https://tonbandforum.de)](https://tonbandforum.de)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.tofasteam.com) [tofasteam.com (https://www.tofasteam.com)](https://www.tofasteam.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://vipunlocks.com) [vipunlocks.com (https://vipunlocks.com)](https://vipunlocks.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://voynich.ninja) [voynich.ninja (https://voynich.ninja)](https://voynich.ninja)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://vivariumrpg.com) [vivariumrpg.com (https://vivariumrpg.com)](https://vivariumrpg.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://vpercms.vc) [vpercms.vc (https://vpercms.vc)](https://vpercms.vc)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://xossipy.com) [xossipy.com (https://xossipy.com)](https://xossipy.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://wowcam.vc) [wowcam.vc (https://wowcam.vc)](https://wowcam.vc)*: top 100M, forum*
