@@ -1221,9 +1221,8 @@ def run():
         print('Maigret is interrupted.')
         sys.exit(1)
     except Exception as e:
-        # A traceback is the right answer for a developer and the wrong one for
-        # everybody else: most crash reports we get are screenshots of it from
-        # people who followed a YouTube tutorial. Keep the trace behind -d.
+        # A traceback helps a developer and confuses most other users,
+        # so keep it behind -d.
         if {'-d', '-vvv', '--debug'} & set(sys.argv):
             raise
         print(f'\nMaigret {__version__} crashed: {type(e).__name__}: {e}')
