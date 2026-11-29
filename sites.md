@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-28. Maigret currently supports 13329 sites.
+The file was updated on 2026-11-29. Maigret currently supports 13329 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-11-28. Maigret currently supports 13329 sites.
 
 ### Coverage
 
-- **Enabled sites:** 12543/13329 = 94.1%
-- **Check types:** message 8306 (66.22%), status_code 4161 (33.17%), response_url 76 (0.61%)
+- **Enabled sites:** 12542/13329 = 94.1%
+- **Check types:** message 8305 (66.22%), status_code 4161 (33.18%), response_url 76 (0.61%)
 - **Countries:** 77 tagged, 8600 sites (64.52%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 5296/12543 = 42.22% (status code checks, plus message checks missing a string)
-- **Status code checks:** 4161/12543 = 33.17% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1135/12543 = 9.05% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/12543 = 1.95% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 5295/12542 = 42.22% (status code checks, plus message checks missing a string)
+- **Status code checks:** 4161/12542 = 33.18% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1134/12542 = 9.04% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/12542 = 1.95% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -64,12 +64,12 @@ The file was updated on 2026-11-28. Maigret currently supports 13329 sites.
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (569)	`{urlMain}/u/{username} (Flarum)`
 - (524)	`{urlMain}/{username} (Gitea)`
-- (506)	`/{username}`
+- (505)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (417)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (411)	`/user/{username}`
 - (245)	`/profile/{username}`
-- (192)	`/@{username}`
+- (193)	`/@{username}`
 - (189)	`/u/{username}`
 - (173)	`/users/{username}`
 - (172)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
@@ -2367,7 +2367,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=) [IonicFramework ()]()*: top 100M, apps, coding, forum*
 1. ![](https://www.google.com/s2/favicons?domain=http://ispdn.ru) [Ispdn (http://ispdn.ru)](http://ispdn.ru)*: top 100M, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://itforums.ru) [Itforums (https://itforums.ru)](https://itforums.ru)*: top 100M, forum, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://itfy.org) [Itfy (https://itfy.org)](https://itfy.org)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://itfy.org) [Itfy (https://itfy.org)](https://itfy.org)*: top 100M, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Jbzd ()]()*: top 100M, discussion, pl*
 1. ![](https://www.google.com/s2/favicons?domain=) [Jeja.pl ()]()*: top 100M, forum, pl*
 1. ![](https://www.google.com/s2/favicons?domain=) [Jellyfin Weblate ()]()*: top 100M, apps, coding*
