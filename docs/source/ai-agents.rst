@@ -32,13 +32,9 @@ Things that are easy to get wrong
   is one ``[+] Site: URL`` line, followed by indented lines with the data
   extracted from the profile, so the output can be read while the scan is
   still running. A run that is interrupted keeps what was printed but leaves
-  an empty output folder. A full ``-a`` scan of 12 500 sites took 4 min 15 s with
-  the default 100 connections (``-n``), which is about two seconds per
-  site per connection, and the time grows with the database. A second
-  machine gave the same two seconds on a link half as fast (400 against
-  800 Mbit/s) with three times the latency, so on a fast link the bandwidth
-  is not what limits the scan; slower links were not measured. Raise the
-  command timeout of your shell tool or run the scan in the background.
+  an empty output folder. A full ``-a`` scan takes several minutes, and the
+  time grows with the database. Raise the command timeout of your shell tool
+  or run the scan in the background.
 - **Check the version first.** ``maigret --version`` should print 0.6 or
   newer. An old install earlier in ``PATH`` checks a fraction of the sites;
   if ``pip install -U maigret`` does not change the version, call the new

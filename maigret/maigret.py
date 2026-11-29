@@ -124,7 +124,7 @@ AGENTS_HELP = (
     "  [?] results are similar-name guesses, not confirmed accounts.\n"
     "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
     "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
-    "  A full -a scan takes about 5 minutes (12 500 sites, 100 connections).\n"
+    "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
     f"  More: {AGENTS_DOCS_URL}"
 )
 
