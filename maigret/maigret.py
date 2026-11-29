@@ -1244,6 +1244,15 @@ def run():
     except KeyboardInterrupt:
         print('Maigret is interrupted.')
         sys.exit(1)
+    except Exception as e:
+        # A traceback helps a developer and confuses most other users,
+        # so keep it behind -d.
+        if {'-d', '-vvv', '--debug'} & set(sys.argv):
+            raise
+        print(f'\nMaigret {__version__} crashed: {type(e).__name__}: {e}')
+        print('Run the same command with -d to get the full traceback,')
+        print('and please report it: https://github.com/soxoj/maigret/issues/new')
+        sys.exit(1)
 
 
 if __name__ == "__main__":
