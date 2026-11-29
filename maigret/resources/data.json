@@ -14597,7 +14597,6 @@
             ]
         },
         "Nkj": {
-            "disabled": true,
             "tags": [
                 "ru",
                 "science"
@@ -14606,7 +14605,7 @@
             "alexaRank": 17883,
             "urlMain": "https://www.nkj.ru/",
             "url": "https://www.nkj.ru/forum/user/{username}/",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "igromania": {
@@ -16618,14 +16617,13 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "goha": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
             "engine": "vBulletin",
             "urlMain": "https://forums.goha.ru",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Antiquers": {
@@ -30906,7 +30904,8 @@
             "urlMain": "https://itfy.org",
             "url": "https://itfy.org/members/?username={username}",
             "usernameClaimed": "god",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Jbzd": {
             "checkType": "message",
@@ -41094,9 +41093,9 @@
         },
         "webflow.com": {
             "checkType": "status_code",
-            "usernameClaimed": "admin",
+            "usernameClaimed": "webflow",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://webflow.com/{username}",
+            "url": "https://webflow.com/@{username}",
             "tags": [
                 "apps",
                 "business",
@@ -45981,14 +45980,13 @@
             "engine": "Mastodon"
         },
         "pari.cafe": {
-            "disabled": true,
             "tags": [
                 "anime",
                 "social",
                 "tw"
             ],
             "urlMain": "https://pari.cafe",
-            "usernameClaimed": "hamaura",
+            "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://pari.cafe/@{username}",
             "checkType": "message",
@@ -99322,10 +99320,9 @@
                 "forum"
             ],
             "urlMain": "https://forum.borisfx.com",
-            "usernameClaimed": "Ana",
+            "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Discourse",
-            "disabled": true
+            "engine": "Discourse"
         },
         "forum.cz.forgeofempires.com": {
             "tags": [
