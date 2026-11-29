@@ -53,8 +53,19 @@ def web_app(tmp_path):
 
 
 @pytest.fixture
-def client(web_app):
+def raw_client(web_app):
+    """A client with no CSRF token, like a page on another site would be."""
     return web_app.app.test_client()
+
+
+@pytest.fixture
+def client(web_app):
+    """A client that already holds a session token and sends it on every request."""
+    c = web_app.app.test_client()
+    with c.session_transaction() as sess:
+        sess['csrf_token'] = 'test-token'
+    c.environ_base['HTTP_X_CSRF_TOKEN'] = 'test-token'
+    return c
 
 
 def test_index_renders(client):
@@ -926,3 +937,57 @@ def test_report_context_only_contains_own_username(client, web_app, monkeypatch)
             usernames_in_call,
         )
     assert {'alice', 'bob'} == {names[0] for names in calls}
+
+
+CSRF_POST_ROUTES = [
+    ('/settings', {'proxy': 'http://attacker.example:8080', 'timeout': '30'}),
+    ('/search', {'usernames': 'soxoj'}),
+    ('/live', {'usernames': 'soxoj'}),
+    ('/api/scan', {'usernames': 'soxoj'}),
+    ('/api/scan/nope/stop', {}),
+]
+
+
+@pytest.mark.parametrize('path,data', CSRF_POST_ROUTES)
+def test_post_without_csrf_token_is_rejected(raw_client, web_app, path, data):
+    resp = raw_client.post(path, data=data)
+    assert resp.status_code == 400
+    assert not os.path.exists(web_app.app.config['SETTINGS_FILE'])
+    assert not web_app.background_jobs and not web_app.job_results
+
+
+def test_cross_site_settings_post_leaves_proxy_alone(raw_client, web_app):
+    # The page on another site has no session cookie token, and a stale or
+    # guessed token from a real session must not work either.
+    raw_client.get('/')
+    resp = raw_client.post(
+        '/settings',
+        data={'proxy': 'http://attacker.example:8080', 'timeout': '30', 'csrf_token': 'guess'},
+        headers={'Origin': 'http://evil.example'},
+    )
+    assert resp.status_code == 400
+    assert not os.path.exists(web_app.app.config['SETTINGS_FILE'])
+
+
+def test_post_with_form_token_from_rendered_page_works(raw_client, web_app):
+    page = raw_client.get('/').get_data(as_text=True)
+    marker = 'name="csrf_token" value="'
+    token = page.split(marker, 1)[1].split('"', 1)[0]
+    assert token
+    resp = raw_client.post('/settings', data={'proxy': 'http://127.0.0.1:8118', 'timeout': '30', 'csrf_token': token})
+    assert resp.status_code in (200, 302)
+    with open(web_app.app.config['SETTINGS_FILE']) as f:
+        assert json.load(f)['proxy'] == 'http://127.0.0.1:8118'
+
+
+def test_stop_scan_accepts_token_header(raw_client):
+    page = raw_client.get('/').get_data(as_text=True)
+    token = page.split('name="csrf_token" value="', 1)[1].split('"', 1)[0]
+    resp = raw_client.post('/api/scan/nope/stop', headers={'X-CSRF-Token': token})
+    assert resp.status_code == 404
+
+
+def test_live_page_sends_token_header_on_stop(client, web_app, monkeypatch):
+    monkeypatch.setitem(web_app.live_jobs, 'job1', {'queue': None})
+    page = client.get('/live/job1').get_data(as_text=True)
+    assert "'X-CSRF-Token': \"test-token\"" in page
