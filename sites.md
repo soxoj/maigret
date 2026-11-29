@@ -18,16 +18,16 @@ The file was updated on 2026-11-29. Maigret currently supports 16606 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15745/16606 = 94.82%
-- **Check types:** message 9708 (61.66%), status_code 5961 (37.86%), response_url 76 (0.48%)
+- **Enabled sites:** 15743/16606 = 94.8%
+- **Check types:** message 9707 (61.66%), status_code 5960 (37.86%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7335/15745 = 46.59% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5961/15745 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1374/15745 = 8.73% (presence or absence strings, not both)
-- **Message checks without presence markers:** 252/15745 = 1.6% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7334/15743 = 46.59% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5960/15743 = 37.86% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1374/15743 = 8.73% (presence or absence strings, not both)
+- **Message checks without presence markers:** 252/15743 = 1.6% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -85,7 +85,7 @@ The file was updated on 2026-11-29. Maigret currently supports 16606 sites.
 - `XenForo`: 1405/1502 (93.5%)
 - `phpBB/Search`: 1333/1354 (98.4%)
 - `DiscourseJson`: 1238/1252 (98.9%)
-- `Gitea`: 729/740 (98.5%)
+- `Gitea`: 728/740 (98.4%)
 - `uCoz`: 632/709 (89.1%)
 - `Flarum`: 582/583 (99.8%)
 - `MediaWikiJson`: 557/565 (98.6%)
@@ -96,7 +96,7 @@ The file was updated on 2026-11-29. Maigret currently supports 16606 sites.
 - `Mastodon`: 365/368 (99.2%)
 - `bbPress`: 246/252 (97.6%)
 - `DLE`: 242/246 (98.4%)
-- `SMF`: 228/235 (97.0%)
+- `SMF`: 227/235 (96.6%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `Invision`: 176/183 (96.2%)
 - `vBulletin`: 70/161 (43.5%)
@@ -13774,7 +13774,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.avforums.co.za) [avforums.co.za (https://www.avforums.co.za)](https://www.avforums.co.za)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://radiotech.kz) [radiotech.kz (https://radiotech.kz)](https://radiotech.kz)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://bootstrapwp.com) [bootstrapwp.com (https://bootstrapwp.com)](https://bootstrapwp.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.gopbriefingroom.com) [gopbriefingroom.com (https://www.gopbriefingroom.com)](https://www.gopbriefingroom.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.gopbriefingroom.com) [gopbriefingroom.com (https://www.gopbriefingroom.com)](https://www.gopbriefingroom.com)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://websitebuilderkb.com) [websitebuilderkb.com/w (https://websitebuilderkb.com)](https://websitebuilderkb.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://photoshop-forum.com) [photoshop-forum.com (https://photoshop-forum.com)](https://photoshop-forum.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://printplanet.com) [printplanet.com (https://printplanet.com)](https://printplanet.com)*: top 100M, forum*
@@ -16519,7 +16519,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.h2951093.stratoserver.net) [git.h2951093.stratoserver.net (https://git.h2951093.stratoserver.net)](https://git.h2951093.stratoserver.net)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.hdlbot.cn) [git.hdlbot.cn (https://git.hdlbot.cn)](https://git.hdlbot.cn)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.heng04.online) [git.heng04.online (https://git.heng04.online)](https://git.heng04.online)*: top 100M, coding*
-1. ![](https://www.google.com/s2/favicons?domain=https://git.hinnen.us) [git.hinnen.us (https://git.hinnen.us)](https://git.hinnen.us)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://git.hinnen.us) [git.hinnen.us (https://git.hinnen.us)](https://git.hinnen.us)*: top 100M, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://git.hitopt-zncl-304.cn) [git.hitopt-zncl-304.cn (https://git.hitopt-zncl-304.cn)](https://git.hitopt-zncl-304.cn)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.hustly.host) [git.hustly.host (https://git.hustly.host)](https://git.hustly.host)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.hztecha.com) [git.hztecha.com (https://git.hztecha.com)](https://git.hztecha.com)*: top 100M, coding*
