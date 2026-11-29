@@ -324,6 +324,16 @@ maigret --web 5000
 
 Open http://127.0.0.1:5000, enter a username, and view results.
 
+### Scripts and AI agents
+
+**For a program or an AI agent, ask for a machine-readable report and read the file, not the terminal:**
+
+```bash
+maigret user -J ndjson -fo ./out --no-color --no-progressbar
+```
+
+The username is positional (there is no `--username`), the default scan covers the top 500 sites, and `--print-errors` tells a blocked check from a real miss. To test a result for a false positive, search the same site for a name that cannot exist: `maigret qzxvw93kfpl2 --site SiteName`. Details: [running Maigret from a script or an AI agent](https://maigret.readthedocs.io/en/latest/ai-agents.html).
+
 ### Python library
 
 **Maigret can be embedded in your own Python projects.** The CLI is a thin wrapper around an async function you can call directly — build custom pipelines, feed results into your own tooling, or run it inside a larger OSINT workflow.
