@@ -24270,7 +24270,8 @@
             ],
             "alexaRank": 441982,
             "usernameClaimed": "slanselap",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "similarSearch": true
         },
         "Kuharka": {
             "tags": [
@@ -43153,7 +43154,8 @@
             "urlMain": "https://greasyfork.org",
             "url": "https://greasyfork.org/en/users?q={username}",
             "usernameClaimed": "jcunews",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "similarSearch": true
         },
         "Faceit": {
             "tags": [
@@ -151391,7 +151393,8 @@
                     ">“No search results for"
                 ],
                 "urlMain": "https://www.op.gg/",
-                "alexaRank": 331
+                "alexaRank": 331,
+                "similarSearch": true
             }
         },
         "Vanilla": {
