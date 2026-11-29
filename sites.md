@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-28. Maigret currently supports 12823 sites.
+The file was updated on 2026-11-29. Maigret currently supports 12834 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-11-28. Maigret currently supports 12823 sites.
 
 ### Coverage
 
-- **Enabled sites:** 12005/12823 = 93.62%
-- **Check types:** message 7610 (63.39%), status_code 4319 (35.98%), response_url 76 (0.63%)
-- **Countries:** 77 tagged, 8161 sites (63.64%) have no country tag
+- **Enabled sites:** 12016/12834 = 93.63%
+- **Check types:** message 7612 (63.35%), status_code 4328 (36.02%), response_url 76 (0.63%)
+- **Countries:** 77 tagged, 8161 sites (63.59%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 5466/12005 = 45.53% (status code checks, plus message checks missing a string)
-- **Status code checks:** 4319/12005 = 35.98% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1147/12005 = 9.55% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/12005 = 2.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 5475/12016 = 45.56% (status code checks, plus message checks missing a string)
+- **Status code checks:** 4328/12016 = 36.02% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1147/12016 = 9.55% (presence or absence strings, not both)
+- **Message checks without presence markers:** 247/12016 = 2.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -42,7 +42,7 @@ The file was updated on 2026-11-28. Maigret currently supports 12823 sites.
 - (615)	`de`
 - (343)	`fr`
 - (174)	`pl`
-- (155)	`nl`
+- (166)	`nl`
 - (152)	`ua`
 - (139)	`cn`
 - (137)	`gb`
@@ -69,7 +69,7 @@ The file was updated on 2026-11-28. Maigret currently supports 12823 sites.
 - (393)	`/user/{username}`
 - (328)	`{urlMain}/u/{username} (Flarum)`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
-- (242)	`/profile/{username}`
+- (245)	`/profile/{username}`
 - (211)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
 - (192)	`/@{username}`
 - (181)	`/u/{username}`
@@ -118,11 +118,11 @@ The file was updated on 2026-11-28. Maigret currently supports 12823 sites.
 - (5858)	`discussion`
 - (1710)	`tech`
 - (1352)	`wiki`
-- (1305)	`coding`
-- (1145)	`social`
+- (1306)	`coding`
+- (1146)	`social`
 - (804)	`gaming`
 - (428)	`hobby`
-- (387)	`education`
+- (388)	`education`
 - (304)	`business`
 - (224)	`music`
 - (200)	`blog`
@@ -12964,3 +12964,14 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://pinktent.com) [pinktent.com/forums (https://pinktent.com)](https://pinktent.com)*: top 100M, forum, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://adfam.org.uk) [adfam.org.uk/forums (https://adfam.org.uk)](https://adfam.org.uk)*: top 100M, forum, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.encontroscasuais.net) [encontroscasuais.net (https://www.encontroscasuais.net)](https://www.encontroscasuais.net)*: top 100M, dating, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.cambabes.nl) [cambabes.nl (https://www.cambabes.nl)](https://www.cambabes.nl)*: top 100M, nl, webcam*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.topconsulenten.nl) [topconsulenten.nl (https://www.topconsulenten.nl)](https://www.topconsulenten.nl)*: top 100M, esoteric, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://xmatch.nl) [xmatch.nl (https://xmatch.nl)](https://xmatch.nl)*: top 100M, dating, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://regioflirt.nl) [regioflirt.nl (https://regioflirt.nl)](https://regioflirt.nl)*: top 100M, dating, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.fronteers.nl) [fronteers.nl (https://www.fronteers.nl)](https://www.fronteers.nl)*: top 100M, coding, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://chattijd.nl) [chattijd.nl (https://chattijd.nl)](https://chattijd.nl)*: top 100M, dating, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.webcamsex1.nl) [webcamsex1.nl (https://www.webcamsex1.nl)](https://www.webcamsex1.nl)*: top 100M, nl, webcam*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.porno.nl) [porno.nl (https://www.porno.nl)](https://www.porno.nl)*: top 100M, nl, webcam*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.webcambordeel.nl) [webcambordeel.nl (https://www.webcambordeel.nl)](https://www.webcambordeel.nl)*: top 100M, nl, webcam*
+1. ![](https://www.google.com/s2/favicons?domain=https://zondervirus.nl) [zondervirus.nl (https://zondervirus.nl)](https://zondervirus.nl)*: top 100M, nl, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://bierista.nl) [bierista.nl (https://bierista.nl)](https://bierista.nl)*: top 100M, education, nl*

@@ -146613,6 +146613,139 @@
                 "dating",
                 "social"
             ]
+        },
+        "cambabes.nl": {
+            "url": "https://www.cambabes.nl/nl/profiel/{username}/",
+            "urlMain": "https://www.cambabes.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "RightChoice",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "nl",
+                "webcam"
+            ]
+        },
+        "topconsulenten.nl": {
+            "url": "https://www.topconsulenten.nl/profiel/{username}",
+            "urlMain": "https://www.topconsulenten.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "marion",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "esoteric",
+                "nl"
+            ]
+        },
+        "xmatch.nl": {
+            "url": "https://xmatch.nl/profielen/{username}",
+            "urlMain": "https://xmatch.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "linamaas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "dating",
+                "nl"
+            ]
+        },
+        "regioflirt.nl": {
+            "url": "https://regioflirt.nl/profielen/{username}",
+            "urlMain": "https://regioflirt.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "petraheer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "dating",
+                "nl"
+            ]
+        },
+        "fronteers.nl": {
+            "url": "https://www.fronteers.nl/nl/leden/{username}/",
+            "urlMain": "https://www.fronteers.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "anneke-sinnema",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "coding",
+                "nl"
+            ]
+        },
+        "chattijd.nl": {
+            "url": "https://chattijd.nl/profiel/{username}",
+            "urlMain": "https://chattijd.nl",
+            "checkType": "message",
+            "presenseStrs": [
+                "Profiel: "
+            ],
+            "absenceStrs": [
+                "Profielen zoeken"
+            ],
+            "usernameClaimed": "Anisha",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "dating",
+                "nl"
+            ]
+        },
+        "webcamsex1.nl": {
+            "url": "https://www.webcamsex1.nl/profile/{username}",
+            "urlMain": "https://www.webcamsex1.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "katy-sweet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "nl",
+                "webcam"
+            ]
+        },
+        "porno.nl": {
+            "url": "https://www.porno.nl/profile/{username}",
+            "urlMain": "https://www.porno.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "katy-sweet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "nl",
+                "webcam"
+            ]
+        },
+        "webcambordeel.nl": {
+            "url": "https://www.webcambordeel.nl/profile/{username}",
+            "urlMain": "https://www.webcambordeel.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "katy-sweet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "nl",
+                "webcam"
+            ]
+        },
+        "zondervirus.nl": {
+            "url": "https://zondervirus.nl/lid/{username}",
+            "urlMain": "https://zondervirus.nl",
+            "checkType": "status_code",
+            "usernameClaimed": "esther-brouwer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "nl",
+                "social"
+            ]
+        },
+        "bierista.nl": {
+            "url": "https://bierista.nl/profiles/{username}",
+            "urlMain": "https://bierista.nl",
+            "checkType": "message",
+            "presenseStrs": [
+                " - Bierista</title>"
+            ],
+            "absenceStrs": [
+                "bieropleiding van NL"
+            ],
+            "usernameClaimed": "finja.oldenhage",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "nl"
+            ]
         }
     },
     "engines": {
