@@ -246,6 +246,37 @@ def test_strip_engine_data_keeps_site_override():
     assert 'checkType' not in stripped.json
 
 
+def test_saving_keeps_false_that_overrides_engine(tmp_path):
+    """A false that turns off an engine's true must survive a save and reload."""
+    db = MaigretDatabase()
+    db.load_from_json(
+        {
+            'engines': {'ExampleEngine': {'site': {'ignore403': True}}},
+            'sites': {
+                'Example': {
+                    'engine': 'ExampleEngine',
+                    'urlMain': 'https://example.com',
+                    'ignore403': False,
+                },
+            },
+        }
+    )
+    db.save_to_file(str(tmp_path / 'data.json'))
+
+    saved = json.loads((tmp_path / 'data.json').read_text())['sites']['Example']
+    assert saved['ignore403'] is False
+
+    reloaded = MaigretDatabase().load_from_path(str(tmp_path / 'data.json'))
+    assert reloaded.sites[0].ignore403 is False
+
+
+def test_saving_drops_redundant_false():
+    """A false equal to the class default changes nothing, so it is not written."""
+    site = MaigretSite('Example', {'urlMain': 'https://example.com', 'disabled': False})
+
+    assert 'disabled' not in site.json
+
+
 def test_constructor_defaults_do_not_count_as_site_overrides(caplog):
     """Only what the entry stated counts - not what __init__ filled in.
 

@@ -274,14 +274,19 @@ class MaigretSite:
 
     @property
     def json(self):
+        engine_site = self.engine_obj.site if self.engine_obj else {}
         result = {}
         for k, v in self.__dict__.items():
             # convert to camelCase
             field = CaseConverter.snake_to_camel(k)
             # strip empty elements
-            if v in (False, "", [], {}, None, sys.maxsize, "username"):
+            if v in ("", [], {}, None, sys.maxsize, "username"):
                 continue
             if field in self.NOT_SERIALIZABLE_FIELDS:
+                continue
+            # A false or zero is only noise when the site would get the same
+            # value without it; "ignore403": false on a XenForo site is not.
+            if not v and v == engine_site.get(field, getattr(MaigretSite, k, None)):
                 continue
             result[field] = v
 
