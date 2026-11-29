@@ -2371,3 +2371,58 @@ def test_nested_request_payload_reaches_checker_with_username():
     assert checker.payloads_seen == [
         {"pointer": {"type": "URL", "value": "http://localhost:8989/alice"}}
     ]
+
+
+# ---- certificate verification on the proxy and curl_cffi paths ----
+
+
+@pytest.mark.asyncio
+async def test_curl_cffi_does_not_verify_certificates(fake_curl_cffi):
+    """libcurl verifies by default, so an expired or self-signed site came back
+    Unknown on every tls_fingerprint entry. verify=False keeps the impersonated
+    handshake and only skips validation."""
+    from maigret.checking import CurlCffiChecker
+
+    checker = CurlCffiChecker(logger=Mock(), browser_emulate='chrome')
+    checker.prepare(url='https://self-signed.badssl.com/', headers={})
+    await checker.check()
+
+    assert fake_curl_cffi.last_kwargs['verify'] is False
+    assert fake_curl_cffi.last_kwargs['impersonate'] == 'chrome'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('dns_resolver', [None, 'threaded'])
+async def test_aiohttp_proxy_connector_gets_the_unverified_ssl_context(monkeypatch, dns_resolver):
+    """ProxyConnector.from_url fell back to default verification because the
+    SSL context only went to TCPConnector. It must get the same context, a real
+    one with CERT_NONE and not ssl=False (which changes the handshake)."""
+    import ssl
+    import aiohttp_socks
+    from maigret.checking import SimpleAiohttpChecker
+
+    seen = {}
+
+    class _Stop(Exception):
+        pass
+
+    def fake_from_url(url, **kwargs):
+        seen['url'] = url
+        seen['kwargs'] = kwargs
+        raise _Stop
+
+    monkeypatch.setattr(aiohttp_socks.ProxyConnector, 'from_url', staticmethod(fake_from_url))
+
+    kwargs = {'logger': Mock(), 'proxy': 'http://127.0.0.1:8118'}
+    if dns_resolver:
+        kwargs['dns_resolver'] = dns_resolver
+    checker = SimpleAiohttpChecker(**kwargs)
+    checker.prepare(url='https://expired.badssl.com/', headers={})
+    with pytest.raises(_Stop):
+        await checker.check()
+
+    ctx = seen['kwargs']['ssl']
+    assert isinstance(ctx, ssl.SSLContext)
+    assert ctx.verify_mode == ssl.CERT_NONE
+    assert ctx.check_hostname is False
+    assert ('resolver' in seen['kwargs']) == bool(dns_resolver)
