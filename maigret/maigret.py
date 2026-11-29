@@ -37,7 +37,12 @@ from .checking import (
     build_cloudflare_bypass_config,
 )
 from . import errors
-from .notify import QueryNotifyPrint, print_donate_banner, print_intro_banner
+from .notify import (
+    AGENTS_DOCS_URL,
+    QueryNotifyPrint,
+    print_donate_banner,
+    print_intro_banner,
+)
 from .report import (
     save_csv_report,
     save_xmind_report,
@@ -111,6 +116,19 @@ def extract_ids_from_results(results: Dict[str, SiteResult], db: MaigretDatabase
     return dict(_iter_result_ids(results, db))
 
 
+AGENTS_HELP = (
+    "For scripts and AI agents:\n"
+    "  maigret USERNAME -J ndjson -fo ./out --no-color --no-progressbar\n"
+    "  USERNAME is positional, there is no --username flag.\n"
+    "  --print-errors tells a blocked or failed check from a real miss.\n"
+    "  [?] results are similar-name guesses, not confirmed accounts.\n"
+    "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
+    "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
+    "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
+    f"  More: {AGENTS_DOCS_URL}"
+)
+
+
 def setup_arguments_parser(settings: Settings):
     from aiohttp import __version__ as aiohttp_version
     from requests import __version__ as requests_version
@@ -126,11 +144,17 @@ def setup_arguments_parser(settings: Settings):
         ]
     )
 
-    parser = ArgumentParser(
+    class Parser(ArgumentParser):
+        def error(self, message):
+            # most callers that get here guessed a flag without reading --help
+            super().error(f"{message}\n\n{AGENTS_HELP}")
+
+    parser = Parser(
         formatter_class=RawDescriptionHelpFormatter,
         description=f"Maigret v{__version__}\n"
         "Documentation: https://maigret.readthedocs.io/\n"
         "All settings are also configurable through files, see docs.",
+        epilog=AGENTS_HELP,
     )
     parser.add_argument(
         "username",
@@ -1219,6 +1243,15 @@ def run():
             loop.run_until_complete(main())
     except KeyboardInterrupt:
         print('Maigret is interrupted.')
+        sys.exit(1)
+    except Exception as e:
+        # A traceback helps a developer and confuses most other users,
+        # so keep it behind -d.
+        if {'-d', '-vvv', '--debug'} & set(sys.argv):
+            raise
+        print(f'\nMaigret {__version__} crashed: {type(e).__name__}: {e}')
+        print('Run the same command with -d to get the full traceback,')
+        print('and please report it: https://github.com/soxoj/maigret/issues/new')
         sys.exit(1)
 
 
