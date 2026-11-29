@@ -3976,7 +3976,7 @@
             "usernameClaimed": "chatgpt",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "presenseStrs": [
-                "AtomGit | GitCode"
+                "Open source code hosting and collaboration - AtomGit"
             ],
             "alexaRank": 29165
         },
@@ -4005,7 +4005,8 @@
             "presenseStrs": [
                 "\"userAvatar\""
             ],
-            "alexaRank": 19184
+            "alexaRank": 19184,
+            "disabled": true
         },
         "Bangumi": {
             "tags": [
@@ -29906,7 +29907,10 @@
                 "networking",
                 "social"
             ],
-            "alexaRank": 5339
+            "alexaRank": 5339,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Fotka": {
             "checkType": "message",
@@ -31752,7 +31756,8 @@
             "url": "https://account.proton.me/api/users/available?Name={username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 1614
+            "alexaRank": 1614,
+            "disabled": true
         },
         "Microchip": {
             "disabled": true,
@@ -45724,7 +45729,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://cyclowiki.org/wiki/User:{username}",
             "checkType": "status_code",
-            "alexaRank": 28076
+            "alexaRank": 28076,
+            "disabled": true
         },
         "es.vikidia.org": {
             "tags": [
@@ -46536,7 +46542,10 @@
             "usernameClaimed": "vhkingsink",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "alexaRank": 24839
+            "alexaRank": 24839,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "kolektiva.social": {
             "tags": [
@@ -49101,7 +49110,7 @@
                 "wiki"
             ],
             "urlMain": "https://imslp.org",
-            "usernameClaimed": "Hfredrich416hk",
+            "usernameClaimed": "Sergey",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "MediaWikiJson",
             "alexaRank": 6444
@@ -50726,7 +50735,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://backloggd.com/u/{username}/",
             "checkType": "status_code",
-            "alexaRank": 29506
+            "alexaRank": 29506,
+            "disabled": true
         },
         "desmotivaciones.es": {
             "tags": [
@@ -69979,7 +69989,8 @@
                 "class=\"menuTopProfile\"",
                 "class=\"userpass\""
             ],
-            "alexaRank": 20018
+            "alexaRank": 20018,
+            "disabled": true
         },
         "gizchina.com": {
             "tags": [
