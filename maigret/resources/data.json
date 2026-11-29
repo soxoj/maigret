@@ -30909,7 +30909,8 @@
             "urlMain": "https://itfy.org",
             "url": "https://itfy.org/members/?username={username}",
             "usernameClaimed": "god",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Jbzd": {
             "checkType": "message",
@@ -41097,9 +41098,9 @@
         },
         "webflow.com": {
             "checkType": "status_code",
-            "usernameClaimed": "admin",
+            "usernameClaimed": "webflow",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://webflow.com/{username}",
+            "url": "https://webflow.com/@{username}",
             "tags": [
                 "apps",
                 "business",
