@@ -1317,6 +1317,37 @@ def test_md_format_value_url():
     assert _md_format_value('http://x.y') == '[http://x.y](http://x.y)'
 
 
+def test_md_format_value_keeps_untrusted_value_on_one_line():
+    assert _md_format_value('a\n\n# Heading') == 'a # Heading'
+    out = _md_format_value('https://x.y/a\n# H')
+    assert '\n' not in out
+    assert out == '[https://x.y/a # H](https://x.y/a%20#%20H)'
+
+
+def test_md_format_value_link_destination_cannot_end_early():
+    out = _md_format_value('https://a.com/x) [Click](https://evil.example/p')
+    # one link: text escaped, destination has no raw ")" "(" "[" "]" or space
+    dest = out[out.rindex('](') + 2:-1]
+    assert out.startswith('[') and out.endswith(')')
+    assert not any(c in dest for c in ' ()[]<>')
+    assert '\\[Click\\]' in out
+    assert _md_format_value('https://a.com/x]y') == '[https://a.com/x\\]y](https://a.com/x%5Dy)'
+
+
+def test_md_format_value_benign_parentheses_link_still_links():
+    assert _md_format_value('https://en.wikipedia.org/wiki/Foo_(bar)') == (
+        '[https://en.wikipedia.org/wiki/Foo_(bar)]'
+        '(https://en.wikipedia.org/wiki/Foo_%28bar%29)'
+    )
+
+
+def test_md_format_value_escapes_markup_in_text_and_lists():
+    assert _md_format_value(['a', '[b](c)']) == 'a, \\[b\\](c)'
+    assert _md_format_value('![i](https://e.x/i.png)') == '!\\[i\\](https://e.x/i.png)'
+    assert _md_format_value('`code` \\ x') == '\\`code\\` \\\\ x'
+    assert _md_format_value('<https://e.x>') == '\\<https://e.x>'
+
+
 def test_md_format_value_plain():
     assert _md_format_value('hello') == 'hello'
     assert _md_format_value(42) == '42'
