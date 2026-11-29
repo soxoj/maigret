@@ -75,15 +75,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt">
-    <img src="https://github.com/user-attachments/assets/6d92bda0-c953-49b5-ab7e-73b0e67f17e2" width="350" alt="Thordata">
-  </a>
+  <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>您的标志放在这里</b></a>
 </p>
 
 <p>
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt"><b>ThorData</b></a> 提供住宅代理和网页数据 API，适用于 OSINT 研究、用户名检索和搜索侦察。<br>
-  覆盖 <b>190+ 个国家</b> 的 <b>1 亿+ 住宅 IP</b>，减少请求失败、403 错误和地区限制。可使用 SERP API 获取结构化搜索结果，或使用 Web Scraper API 采集公开网页数据。<br>
-  <b>特别优惠</b>：免费 3 天试用，使用优惠码 <b>SOXOJ10</b> 享 9 折优惠。
+  <b>此广告位虚位以待。</b>Maigret 的用户包括 OSINT 研究人员、记者和调查人员。如果您的产品面向他们，可以出现在这里：<a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship">maigret@soxoj.com</a>
 </p>
 
 ## 目录

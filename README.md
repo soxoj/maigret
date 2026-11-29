@@ -75,16 +75,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt">
-    <img src="https://github.com/user-attachments/assets/6d92bda0-c953-49b5-ab7e-73b0e67f17e2" width="350" alt="Thordata">
-  </a>
+  <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>Your logo here</b></a>
 </p>
 
 <p>
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt"><b>ThorData</b></a> provides residential proxies and web data APIs for OSINT research, username lookup, and search reconnaissance.
-Access <b>100M+ residential IPs</b> across <b>190+ countries</b> to reduce failed requests, 403 errors, and location-based restrictions. Use SERP API for structured search results or Web Scraper API to collect public web data.
-<br>
-<b>Special Offer:</b> Get a free 3-day trial and <b>10% OFF</b> with code <b>SOXOJ10</b>.
+  <b>This spot is open.</b> Maigret is used by OSINT researchers, journalists and investigators. If your product is made for them, it could be here: <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship">maigret@soxoj.com</a>
 </p>
 
 ## Contents
