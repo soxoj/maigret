@@ -26326,7 +26326,8 @@
             ],
             "checkType": "response_url",
             "errors": {
-                "<title>А не робот ли Вы?</title>": "Bot protection (DDoS-Guard)"
+                "<title>А не робот ли Вы?</title>": "Bot protection (DDoS-Guard)",
+                "document.cookie='beget=begetok'": "Hosting cookie check (Beget)"
             },
             "alexaRank": 693923,
             "urlMain": "https://qna.center",
@@ -54482,7 +54483,8 @@
             "urlMain": "https://community.transloadit.com",
             "usernameClaimed": "Merlijn",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "community.ultralytics.com": {
             "tags": [
@@ -61504,7 +61506,8 @@
             "usernameClaimed": "giatzo",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://ninjabet.nodebb.com/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "ninjabetbrazil.nodebb.com": {
             "tags": [
@@ -61515,7 +61518,8 @@
             "usernameClaimed": "carlos",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://ninjabetbrazil.nodebb.com/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "plugable.discoursehosting.net": {
             "tags": [
@@ -111251,7 +111255,8 @@
             "usernameClaimed": "Achille",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forum.infotdgeova.it/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "forum.infohac.com": {
             "tags": [
@@ -140129,7 +140134,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.gpo-consult.fr": {
             "engine": "Gitea",
@@ -140138,7 +140144,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.intech-app-server.yomel.com.ar": {
             "engine": "Gitea",
