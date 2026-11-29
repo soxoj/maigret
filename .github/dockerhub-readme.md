@@ -22,11 +22,19 @@ Search for a username:
 docker run --rm soxoj/maigret USERNAME
 ```
 
-Save an HTML report to `./reports` on your machine:
+Save HTML and PDF reports to `./reports` on your machine:
 
 ```bash
-docker run --rm -v "$PWD/reports:/app/reports" soxoj/maigret USERNAME --html
+docker run --rm -v "$PWD/reports:/app/reports" soxoj/maigret USERNAME --html --pdf
 ```
+
+The reports belong to root. To save them as your own user, add `--user` and give that user a home folder:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/reports:/app/reports" soxoj/maigret USERNAME --html
+```
+
+Without `-e HOME=/tmp` Maigret stops with `PermissionError: '/.maigret'`.
 
 Some useful options:
 
