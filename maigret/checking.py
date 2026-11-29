@@ -287,7 +287,11 @@ class SimpleAiohttpChecker(CheckerBase):
                         continue
                     response_content = await response.content.read()
                     charset = self.encoding or response.charset or "utf-8"
-                    decoded_content = response_content.decode(charset, "ignore")
+                    try:
+                        decoded_content = response_content.decode(charset, "ignore")
+                    except LookupError:
+                        # a bogus charset label in Content-Type must not hide the page
+                        decoded_content = response_content.decode("utf-8", "ignore")
 
                     error = CheckError("Connection lost") if status_code == 0 else None
                     logger.debug(decoded_content)

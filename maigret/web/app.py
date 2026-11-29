@@ -6,6 +6,7 @@ from flask import (
     Response,
     flash,
     redirect,
+    session,
     url_for,
 )
 from werkzeug.exceptions import NotFound
@@ -14,6 +15,7 @@ import os
 import asyncio
 import json
 import queue
+import secrets
 import uuid
 from urllib.parse import urlparse
 from datetime import datetime
@@ -193,9 +195,28 @@ def parse_settings_form(form):
     }
 
 
+def get_csrf_token():
+    token = session.get('csrf_token')
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session['csrf_token'] = token
+    return token
+
+
+@app.before_request
+def check_csrf_token():
+    if request.method != 'POST':
+        return None
+    expected = session.get('csrf_token')
+    sent = request.form.get('csrf_token') or request.headers.get('X-CSRF-Token')
+    if not expected or not sent or not secrets.compare_digest(expected, sent):
+        return {'error': 'Missing or invalid CSRF token'}, 400
+    return None
+
+
 @app.context_processor
 def inject_settings():
-    return {'web_settings': load_settings()}
+    return {'web_settings': load_settings(), 'csrf_token': get_csrf_token()}
 
 
 def setup_logger(log_level, name):

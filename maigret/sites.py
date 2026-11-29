@@ -229,6 +229,13 @@ class MaigretSite:
             )
 
     def detect_username(self, url: str) -> Optional[str]:
+        # A username regexp that allows '?' or '#' (``^[^\.]+$`` and the like)
+        # would swallow a link's query or fragment into the username, so cut
+        # them off first, unless the site's own URL template uses that part.
+        if "#" not in self.url:
+            url = url.split("#", 1)[0]
+        if "?" not in self.url:
+            url = url.split("?", 1)[0]
         if self.url_regexp:
             match_groups = self.url_regexp.match(url)
             if match_groups:
