@@ -79895,7 +79895,8 @@
             "urlMain": "https://gitea.bvbej.com",
             "usernameClaimed": "alisonmcaliste",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "gitea.aistudy666.com": {
             "tags": [
@@ -122479,7 +122480,8 @@
             "urlMain": "https://wondercafe2.ca",
             "usernameClaimed": "Jaebius",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "wiki.famvin.org": {
             "urlSubpath": "/en",
