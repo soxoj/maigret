@@ -592,7 +592,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
         lines.append("**Information extracted from accounts:**\n")
         for field, values in all_fields.items():
             title = CaseConverter.snake_to_title(field)
-            lines.append(f"- {title}: {'; '.join(values)}")
+            lines.append(f"- {title}: {'; '.join(_md_format_value(v) for v in values)}")
         lines.append("")
 
     if countries:
@@ -606,7 +606,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     if first_seen:
         lines.append(f"**First seen:** {first_seen}")
     if last_seen:
-        lines.append(f"**Last seen:** {last_seen}")
+        lines.append(f"**Last seen:** {_md_format_value(last_seen)}")
     if first_seen or last_seen:
         lines.append("")
 

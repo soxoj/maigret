@@ -21,6 +21,7 @@ from maigret.report import (
     sort_report_by_data_points,
     _md_format_value,
     generate_csv_report,
+    generate_markdown_report,
     generate_txt_report,
     save_csv_report,
     save_txt_report,
@@ -1454,6 +1455,25 @@ def test_save_markdown_report():
     assert 'alice, alicea' in content
     # external url formatted as markdown link
     assert '[https://example.com/profile](https://example.com/profile)' in content
+
+
+def test_markdown_summary_escapes_untrusted_profile_values():
+    context = _markdown_context_with_rich_ids()
+    ids_data = context['results'][0][2]['Github']['ids_data']
+    ids_data['fullname'] = 'Alice [x](https://evil.example)'
+    ids_data['location'] = 'Berlin\n## Injected heading'
+    ids_data['bio'] = 'line one\n\n# Fake section\n`code`'
+    ids_data['last_online'] = '2024-01-02\n- injected'
+
+    out = generate_markdown_report(context)
+    summary = out[out.index('## Summary'):out.index('## Accounts found')]
+
+    assert '- Fullname: Alice \\[x\\](https://evil.example)' in summary
+    assert '- Location: Berlin ## Injected heading' in summary
+    assert '- Bio: line one # Fake section \\`code\\`' in summary
+    assert '**Last seen:** 2024-01-02 - injected' in summary
+    for line in summary.splitlines():
+        assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
 def test_save_markdown_report_minimal_context():
