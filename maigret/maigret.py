@@ -7,6 +7,7 @@ import logging
 import os
 import sys
 import platform
+import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
@@ -36,7 +37,12 @@ from .checking import (
     build_cloudflare_bypass_config,
 )
 from . import errors
-from .notify import QueryNotifyPrint, print_donate_banner, print_intro_banner
+from .notify import (
+    AGENTS_DOCS_URL,
+    QueryNotifyPrint,
+    print_donate_banner,
+    print_intro_banner,
+)
 from .report import (
     save_csv_report,
     save_xmind_report,
@@ -110,6 +116,19 @@ def extract_ids_from_results(results: Dict[str, SiteResult], db: MaigretDatabase
     return dict(_iter_result_ids(results, db))
 
 
+AGENTS_HELP = (
+    "For scripts and AI agents:\n"
+    "  maigret USERNAME -J ndjson -fo ./out --no-color --no-progressbar\n"
+    "  USERNAME is positional, there is no --username flag.\n"
+    "  --print-errors tells a blocked or failed check from a real miss.\n"
+    "  [?] results are similar-name guesses, not confirmed accounts.\n"
+    "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
+    "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
+    "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
+    f"  More: {AGENTS_DOCS_URL}"
+)
+
+
 def setup_arguments_parser(settings: Settings):
     from aiohttp import __version__ as aiohttp_version
     from requests import __version__ as requests_version
@@ -125,11 +144,17 @@ def setup_arguments_parser(settings: Settings):
         ]
     )
 
-    parser = ArgumentParser(
+    class Parser(ArgumentParser):
+        def error(self, message):
+            # most callers that get here guessed a flag without reading --help
+            super().error(f"{message}\n\n{AGENTS_HELP}")
+
+    parser = Parser(
         formatter_class=RawDescriptionHelpFormatter,
         description=f"Maigret v{__version__}\n"
         "Documentation: https://maigret.readthedocs.io/\n"
         "All settings are also configurable through files, see docs.",
+        epilog=AGENTS_HELP,
     )
     parser.add_argument(
         "username",
@@ -633,6 +658,8 @@ async def main():
 
     arg_parser = setup_arguments_parser(settings)
     args = arg_parser.parse_args()
+    if args.retries < 0:
+        arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
 
@@ -642,6 +669,9 @@ async def main():
             input_entries = read_input_file(args.input_file, SUPPORTED_IDS)
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
+
+    if args.cookie_file and not os.path.isfile(args.cookie_file):
+        arg_parser.error(f"can't read cookie file: {args.cookie_file}")
 
     # Resolve Cloudflare webgate config (CLI flag OR settings.cloudflare_bypass.enabled)
     cf_bypass_config = build_cloudflare_bypass_config(
@@ -695,9 +725,12 @@ async def main():
 
 
     if args.parse_url:
-        extracted_ids = extract_ids_from_page(
-            args.parse_url, logger, timeout=args.timeout
-        )
+        try:
+            extracted_ids = extract_ids_from_page(
+                args.parse_url, logger, timeout=args.timeout
+            )
+        except requests.exceptions.RequestException as error:
+            arg_parser.error(f"can't parse page {args.parse_url}: {error}")
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
@@ -864,7 +897,12 @@ async def main():
         sys.exit(2)
 
     # Define one report filename template
-    report_filepath_tpl = path.join(report_dir, 'report_{username}{postfix}')
+    # The template goes through str.format below, so braces in the folder name
+    # (for example from -fo or the current directory) must be escaped.
+    report_filepath_tpl = (
+        path.join(report_dir, 'report_').replace('{', '{{').replace('}', '}}')
+        + '{username}{postfix}'
+    )
 
     # Web interface
     if args.web is not None:
@@ -1205,6 +1243,15 @@ def run():
             loop.run_until_complete(main())
     except KeyboardInterrupt:
         print('Maigret is interrupted.')
+        sys.exit(1)
+    except Exception as e:
+        # A traceback helps a developer and confuses most other users,
+        # so keep it behind -d.
+        if {'-d', '-vvv', '--debug'} & set(sys.argv):
+            raise
+        print(f'\nMaigret {__version__} crashed: {type(e).__name__}: {e}')
+        print('Run the same command with -d to get the full traceback,')
+        print('and please report it: https://github.com/soxoj/maigret/issues/new')
         sys.exit(1)
 
 
