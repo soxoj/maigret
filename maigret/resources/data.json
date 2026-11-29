@@ -26331,7 +26331,10 @@
             "urlMain": "https://qna.center",
             "url": "https://qna.center/user/{username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "Cookie": "beget=begetok"
+            }
         },
         "Damochka": {
             "disabled": true,
