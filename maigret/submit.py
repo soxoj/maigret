@@ -580,13 +580,16 @@ class Submitter:
             self.logger.debug(json.dumps(chosen_site.json))
             return False
         else:
-            if (
+            answer = (
                 input(
                     f"{Fore.GREEN}[?] Site {chosen_site.name} successfully checked. Do you want to save it in the Maigret DB? [Yn] {Style.RESET_ALL}"
                 )
                 .lower()
-                .strip("y")
-            ):
+                .strip()
+            )
+            # Default is yes; decline on anything that is not an explicit
+            # affirmative, since saving writes the database file.
+            if answer not in ('', 'y', 'yes'):
                 return False
 
         if self.args.verbose:
