@@ -119,3 +119,36 @@ async def test_cli_proxy_error_redacts_credentials(tmp_path, monkeypatch, capsys
     assert secret not in combined
     assert "user:" not in combined
     assert "***:***@example.com:1080" in captured.err
+
+
+@pytest.mark.asyncio
+async def test_cli_redacts_credentials_in_using_the_proxy_line(
+    tmp_path, monkeypatch, capsys
+):
+    """A valid --proxy with userinfo must still hide the password in the print."""
+    from maigret import db_updater
+    from maigret import maigret as cli
+
+    secret = "s3cret-proxy-pass"
+    proxy = f"http://user:{secret}@127.0.0.1:8080"
+
+    def stop_after_proxy_print(*args, **kwargs):
+        raise SystemExit(0)
+
+    monkeypatch.setattr(db_updater, "resolve_db_path", stop_after_proxy_print)
+    monkeypatch.setattr(logging.getLogger("maigret"), "level", logging.NOTSET)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        ["maigret", "alice", "--proxy", proxy, "--site", "GitHub", "--no-color"],
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        await cli.main()
+
+    assert exc.value.code == 0
+    captured = capsys.readouterr()
+    combined = captured.out + captured.err
+    assert "Using the proxy: http://***:***@127.0.0.1:8080" in captured.out
+    assert secret not in combined
+    assert "user:" not in combined
