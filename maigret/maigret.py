@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree
+from .utils import get_dict_ascii_tree, redact_proxy_url, validate_proxy_url
 from .settings import Settings
 from .permutator import Permute
 
@@ -662,6 +662,10 @@ async def main():
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
+    if args.proxy:
+        proxy_error = validate_proxy_url(args.proxy)
+        if proxy_error:
+            arg_parser.error(proxy_error)
 
     input_entries: List[Tuple[str, Optional[str]]] = []
     if args.input_file:
@@ -721,7 +725,7 @@ async def main():
 
     # Make prompts
     if args.proxy is not None:
-        print("Using the proxy: " + args.proxy)
+        print("Using the proxy: " + redact_proxy_url(args.proxy))
 
 
     if args.parse_url:
