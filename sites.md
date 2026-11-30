@@ -123,7 +123,7 @@ The file was updated on 2026-11-30. Maigret currently supports 16628 sites.
 - (9873)	`forum`
 - (5858)	`discussion`
 - (1725)	`tech`
-- (1719)	`social`
+- (1720)	`social`
 - (1580)	`coding`
 - (1352)	`wiki`
 - (844)	`gaming`
@@ -16763,7 +16763,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://credible.nl) [credible.nl (https://credible.nl)](https://credible.nl)*: top 100M, forum, nl, religion*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.spoorforum.nl) [spoorforum.nl (https://www.spoorforum.nl)](https://www.spoorforum.nl)*: top 100M, forum, hobby, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://subaruclub.nl) [subaruclub.nl (https://subaruclub.nl)](https://subaruclub.nl)*: top 100M, auto, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.shespot.nl) [shespot.nl (https://www.shespot.nl)](https://www.shespot.nl)*: top 100M, forum, lgbt, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.shespot.nl) [shespot.nl (https://www.shespot.nl)](https://www.shespot.nl)*: top 100M, forum, nl, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://gamingforum.nl) [gamingforum.nl (https://gamingforum.nl)](https://gamingforum.nl)*: top 100M, forum, gaming, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fiets.nl) [fiets.nl (https://www.fiets.nl)](https://www.fiets.nl)*: top 100M, forum, nl, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.festileaks.com) [forum.festileaks.com (https://forum.festileaks.com)](https://forum.festileaks.com)*: top 100M, forum, music, nl*

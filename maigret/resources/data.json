@@ -182343,8 +182343,8 @@
             "urlSubpath": "/forum",
             "tags": [
                 "forum",
-                "lgbt",
-                "nl"
+                "nl",
+                "social"
             ],
             "engine": "phpBB/Search",
             "urlMain": "https://www.shespot.nl",
