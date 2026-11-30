@@ -6,11 +6,12 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import socket
 import tempfile
 import zipfile
 from datetime import datetime
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
@@ -680,6 +681,35 @@ def generate_report_template(is_pdf: bool):
     return template, css_content
 
 
+COUNTRY_FIELDS = ("country", "country_code", "locale")
+
+
+def _country_tag(pycountry, value) -> Optional[str]:
+    """Lowercase ISO 3166 alpha-2 code for an extracted country-like value.
+
+    Accepts a country name, a two-letter code or a locale such as "en_US" or
+    "pt-BR" (the region part is used). Returns None when nothing matches.
+    """
+    if isinstance(value, (list, tuple)):
+        value = value[0] if value else None
+    if not isinstance(value, str) or not value.strip():
+        return None
+    value = value.strip()
+
+    try:
+        locale_match = re.fullmatch(r"[a-zA-Z]{2,3}[_-]([a-zA-Z]{2})", value)
+        if locale_match:
+            value = locale_match.group(1)
+        if is_country_tag(value):
+            country = pycountry.countries.get(alpha_2=value)
+        else:
+            country = pycountry.countries.search_fuzzy(value)[0]
+        return country.alpha_2.lower() if country else None
+    except Exception as e:
+        logging.debug("Pycountry exception: %s", str(e), exc_info=True)
+        return None
+
+
 def generate_report_context(username_results: list):
     brief_text = []
     usernames = {}
@@ -740,20 +770,10 @@ def generate_report_context(username_results: list):
                         supposed_data[field] = []
                     supposed_data[field].append(v)
                     # suppose country
-                    if k in ["country", "locale"]:
-                        try:
-                            if is_country_tag(v):
-                                country = pycountry.countries.get(alpha_2=v)
-                                tag = country.alpha_2.lower()  # type: ignore[union-attr]
-                            else:
-                                tag = pycountry.countries.search_fuzzy(v)[
-                                    0
-                                ].alpha_2.lower()  # type: ignore[attr-defined]
+                    if k in COUNTRY_FIELDS:
+                        tag = _country_tag(pycountry, v)
+                        if tag:
                             tags[tag] = tags.get(tag, 0) + 1
-                        except Exception as e:
-                            logging.debug(
-                                "Pycountry exception: %s", str(e), exc_info=True
-                            )
 
             new_usernames = dictionary.get("ids_usernames")
             if new_usernames:
