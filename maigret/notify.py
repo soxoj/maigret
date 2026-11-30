@@ -272,6 +272,7 @@ class QueryNotifyPrint:
 
 
 PATREON_URL = "https://www.patreon.com/soxoj"
+AGENTS_DOCS_URL = "https://maigret.readthedocs.io/en/latest/ai-agents.html"
 
 
 def _git_head(repo_path: str) -> str:
@@ -399,5 +400,9 @@ def _format_donate_banner(use_color: bool) -> str:
 def print_donate_banner(no_color: bool = False, silent: bool = False) -> None:
     """Print a colored donation banner. Skipped only in silent (--ai) mode."""
     if silent:
+        return
+    if not sys.stdout.isatty():
+        # piped output is read by a script or an AI agent, not by a donor
+        print(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
         return
     _print_encodable(_format_donate_banner(use_color=not no_color))

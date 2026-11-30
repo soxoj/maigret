@@ -825,3 +825,40 @@ def test_get_db_stats_reports_enabled_share():
 
     stats = db.get_db_stats()
     assert '1/2 = 50.0%' in stats
+
+
+@pytest.mark.parametrize(
+    "regex_check, profile",
+    [
+        (r"^[^\.]+$", "https://example.com/alice?ref=share"),
+        (r"^[^\.]+$", "https://example.com/alice#posts"),
+        (r"^[^\.]+$", "https://example.com/alice/?ref=share"),
+        (r"^\S+$", "https://example.com/alice?ref=share#posts"),
+    ],
+)
+def test_detect_username_ignores_query_and_fragment_with_permissive_regex(
+    regex_check, profile
+):
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/{username}",
+            "regexCheck": regex_check,
+        },
+    )
+
+    assert site.detect_username(profile) == "alice"
+
+
+def test_detect_username_keeps_query_when_the_template_uses_it():
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/profile.php?u={username}",
+            "regexCheck": r"^[^\.]+$",
+        },
+    )
+
+    assert site.detect_username("https://example.com/profile.php?u=alice") == "alice"
