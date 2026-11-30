@@ -88,3 +88,55 @@ async def test_cli_reports_unreadable_custom_db_and_exits(tmp_path, monkeypatch,
     assert "Falling back to bundled database" not in combined
     assert "Custom database could not be loaded" in combined
     assert str(bad_db) in combined
+
+
+@pytest.mark.asyncio
+async def test_cli_falls_back_when_autoupdate_cache_has_broken_schema(
+    tmp_path, monkeypatch, capsys
+):
+    """A cached DB that parses as JSON but fails schema must not be treated as --db."""
+    from maigret import db_updater
+    from maigret import maigret as cli
+
+    cache = tmp_path / "cached-data.json"
+    # Valid JSON with a sites key (so _best_local would accept it), but the
+    # entry is not a site object, so load_from_json raises.
+    cache.write_text(
+        '{"sites": {"Broken": "not-a-site-object"}, "engines": {}, "tags": []}',
+        encoding="utf-8",
+    )
+
+    def resolve_to_cache(*args, **kwargs):
+        return str(cache)
+
+    called = {}
+
+    async def fake_search(*args, **kwargs):
+        called["ran"] = True
+        return {}
+
+    monkeypatch.setattr(db_updater, "resolve_db_path", resolve_to_cache)
+    monkeypatch.setattr(cli, "maigret", fake_search)
+    monkeypatch.setattr(logging.getLogger("maigret"), "level", logging.NOTSET)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "maigret",
+            "alice",
+            "--site",
+            "GitHub",
+            "--no-color",
+            "--no-autoupdate",
+            "--no-progressbar",
+        ],
+    )
+
+    await cli.main()
+
+    captured = capsys.readouterr()
+    combined = captured.out + captured.err
+    assert "Custom database could not be loaded" not in combined
+    assert "Falling back to bundled database" in combined
+    assert "Using sites database:" in combined
+    assert called.get("ran") is True
