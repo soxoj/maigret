@@ -345,3 +345,11 @@ def test_read_input_file_stdin(monkeypatch):
     monkeypatch.setattr("sys.stdin", io.StringIO("john\n# skip\nvk_id:1\n"))
 
     assert read_input_file("-", SUPPORTED_IDS) == [("john", None), ("1", "vk_id")]
+
+
+def test_read_input_file_does_not_warn_on_empty_value_for_known_id_type(tmp_path, capsys):
+    names = tmp_path / "ids.txt"
+    names.write_text("vk_id:\n", encoding="utf-8")
+
+    assert read_input_file(str(names), SUPPORTED_IDS) == [("vk_id:", None)]
+    assert capsys.readouterr().err == ""
