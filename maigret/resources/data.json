@@ -45940,6 +45940,7 @@
             "checkType": "status_code"
         },
         "pixelexit.com": {
+            "disabled": true,
             "tags": [
                 "design",
                 "discussion",
