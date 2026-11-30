@@ -789,17 +789,11 @@ async def main():
         db = MaigretDatabase().load_from_path(db_file, proxy=args.proxy)
         query_notify.success(f'Using sites database: {db_file} ({len(db.sites)} sites)')
     except Exception as e:
-        logger.warning(f"Failed to load database from {db_file}: {e}")
         if db_file != BUNDLED_DB_PATH:
-            query_notify.warning(
-                f'Falling back to bundled database: {BUNDLED_DB_PATH}'
+            arg_parser.error(
+                f"Custom database could not be loaded: {db_file}: {e}"
             )
-            db = MaigretDatabase().load_from_path(BUNDLED_DB_PATH)
-            query_notify.success(
-                f'Using sites database: {BUNDLED_DB_PATH} ({len(db.sites)} sites)'
-            )
-        else:
-            raise
+        raise
 
     activation_baseline = load_activation_cache(db, logger)
 
