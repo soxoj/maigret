@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
+The file was updated on 2026-11-30. Maigret currently supports 16628 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15739/16607 = 94.77%
-- **Check types:** message 9705 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11866 sites (71.45%) have no country tag
+- **Enabled sites:** 15760/16628 = 94.78%
+- **Check types:** message 9724 (61.7%), status_code 5960 (37.82%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11876 sites (71.42%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7330/15739 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5958/15739 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15739 = 8.72% (presence or absence strings, not both)
-- **Message checks without presence markers:** 252/15739 = 1.6% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7335/15760 = 46.54% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5960/15760 = 37.82% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1375/15760 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 253/15760 = 1.61% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 3985
+- **Sites with probing:** 3988
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -41,7 +41,7 @@ The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
 - (1619)	`ru`
 - (616)	`de`
 - (343)	`fr`
-- (232)	`nl`
+- (243)	`nl`
 - (174)	`pl`
 - (152)	`ua`
 - (139)	`cn`
@@ -57,13 +57,13 @@ The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
 
 ### Top 20 profile URLs
 
-- (2161)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1503)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
-- (1354)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
+- (2166)	`{urlMain}/u/{username}/summary (Discourse)`
+- (1505)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1360)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
 - (740)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (583)	`{urlMain}/u/{username} (Flarum)`
+- (585)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (505)	`/{username}`
@@ -81,13 +81,13 @@ The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
 
 ### Sites by engine
 
-- `Discourse`: 2146/2161 (99.3%)
-- `XenForo`: 1406/1503 (93.5%)
-- `phpBB/Search`: 1333/1354 (98.4%)
+- `Discourse`: 2151/2166 (99.3%)
+- `XenForo`: 1408/1505 (93.6%)
+- `phpBB/Search`: 1339/1360 (98.5%)
 - `DiscourseJson`: 1238/1252 (98.9%)
 - `Gitea`: 728/740 (98.4%)
 - `uCoz`: 632/709 (89.1%)
-- `Flarum`: 582/583 (99.8%)
+- `Flarum`: 584/585 (99.8%)
 - `MediaWikiJson`: 557/565 (98.6%)
 - `Discuz`: 524/527 (99.4%)
 - `GitLab`: 497/499 (99.6%)
@@ -98,14 +98,14 @@ The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
 - `DLE`: 242/246 (98.4%)
 - `SMF`: 227/235 (96.6%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
-- `Invision`: 176/183 (96.2%)
+- `Invision`: 178/185 (96.2%)
 - `vBulletin`: 70/161 (43.5%)
 - `Lemmy`: 143/144 (99.3%)
 - `MyBB`: 139/139 (100.0%)
 - `MediaWiki`: 93/94 (98.9%)
 - `NodeBB`: 75/76 (98.7%)
 - `BuddyPress`: 73/75 (97.3%)
-- `phpBB`: 67/73 (91.8%)
+- `phpBB`: 68/74 (91.9%)
 - `MediaWikiJson/wiki`: 29/30 (96.7%)
 - `engine404`: 18/23 (78.3%)
 - `Chevereto`: 20/21 (95.2%)
@@ -120,24 +120,24 @@ The file was updated on 2026-11-30. Maigret currently supports 16607 sites.
 
 ### Top 20 tags
 
-- (9855)	`forum`
+- (9873)	`forum`
 - (5858)	`discussion`
-- (1722)	`tech`
+- (1725)	`tech`
 - (1719)	`social`
 - (1580)	`coding`
 - (1352)	`wiki`
-- (841)	`gaming`
-- (559)	`video`
-- (444)	`hobby`
+- (844)	`gaming`
+- (560)	`video`
+- (445)	`hobby`
 - (389)	`education`
 - (307)	`business`
 - (304)	`NO_TAGS` (non-standard)
-- (230)	`music`
+- (232)	`music`
 - (200)	`blog`
-- (191)	`auto`
+- (194)	`auto`
 - (175)	`apps`
+- (173)	`sport`
 - (172)	`science`
-- (170)	`sport`
 - (167)	`news`
 - (157)	`art`
 
@@ -16754,3 +16754,24 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.zhixunai.top) [zhixunai.top (https://www.zhixunai.top)](https://www.zhixunai.top)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.motor-forum.nl) [motor-forum.nl (https://www.motor-forum.nl)](https://www.motor-forum.nl)*: top 100M, forum, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.chefadora.com) [Chefadora (https://www.chefadora.com)](https://www.chefadora.com)*: top 100M, cooking*
+1. ![](https://www.google.com/s2/favicons?domain=https://hiaanime.buzz) [HiAnime (hiaanime.buzz) (https://hiaanime.buzz)](https://hiaanime.buzz)*: top 100M, anime, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.redgifs.com) [RedGIFs (https://www.redgifs.com)](https://www.redgifs.com)*: top 100M, porn, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://netforum.nl) [netforum.nl (https://netforum.nl)](https://netforum.nl)*: top 100M, forum, nl, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vwforum.nl) [vwforum.nl (https://www.vwforum.nl)](https://www.vwforum.nl)*: top 100M, auto, forum, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.skodaforum.nl) [skodaforum.nl (https://www.skodaforum.nl)](https://www.skodaforum.nl)*: top 100M, auto, forum, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://credible.nl) [credible.nl (https://credible.nl)](https://credible.nl)*: top 100M, forum, nl, religion*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.spoorforum.nl) [spoorforum.nl (https://www.spoorforum.nl)](https://www.spoorforum.nl)*: top 100M, forum, hobby, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://subaruclub.nl) [subaruclub.nl (https://subaruclub.nl)](https://subaruclub.nl)*: top 100M, auto, forum, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.shespot.nl) [shespot.nl (https://www.shespot.nl)](https://www.shespot.nl)*: top 100M, forum, lgbt, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://gamingforum.nl) [gamingforum.nl (https://gamingforum.nl)](https://gamingforum.nl)*: top 100M, forum, gaming, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.fiets.nl) [fiets.nl (https://www.fiets.nl)](https://www.fiets.nl)*: top 100M, forum, nl, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.festileaks.com) [forum.festileaks.com (https://forum.festileaks.com)](https://forum.festileaks.com)*: top 100M, forum, music, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ajaxtotaal.nl) [ajaxtotaal.nl (https://www.ajaxtotaal.nl)](https://www.ajaxtotaal.nl)*: top 100M, forum, nl, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.opensubtitles.com) [forum.opensubtitles.com (https://forum.opensubtitles.com)](https://forum.opensubtitles.com)*: top 100M, forum, movies*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.justinguitar.com) [community.justinguitar.com (https://community.justinguitar.com)](https://community.justinguitar.com)*: top 100M, forum, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.exitlag.com) [forum.exitlag.com (https://forum.exitlag.com)](https://forum.exitlag.com)*: top 100M, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://forums.windowslatest.com) [forums.windowslatest.com (https://forums.windowslatest.com)](https://forums.windowslatest.com)*: top 100M, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.rotatrix.com) [forum.rotatrix.com (https://forum.rotatrix.com)](https://forum.rotatrix.com)*: top 100M, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://board.runalyze.com) [board.runalyze.com (https://board.runalyze.com)](https://board.runalyze.com)*: top 100M, forum, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.lastepochtools.com/forum) [lastepochtools.com/forum (https://www.lastepochtools.com/forum)](https://www.lastepochtools.com/forum)*: top 100M, forum, gaming*
