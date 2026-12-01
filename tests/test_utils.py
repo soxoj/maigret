@@ -347,6 +347,14 @@ def test_read_input_file_stdin(monkeypatch):
     assert read_input_file("-", SUPPORTED_IDS) == [("john", None), ("1", "vk_id")]
 
 
+def test_read_input_file_does_not_warn_on_empty_value_for_known_id_type(tmp_path, capsys):
+    names = tmp_path / "ids.txt"
+    names.write_text("vk_id:\n", encoding="utf-8")
+
+    assert read_input_file(str(names), SUPPORTED_IDS) == [("vk_id:", None)]
+    assert capsys.readouterr().err == ""
+
+
 def test_url_regexp_prefix_style_username_regexp():
     """regexCheck is applied with re.search, so '^[^0-9]' only constrains the first
     character. Detecting a username from a link must not cut it down to that one."""
