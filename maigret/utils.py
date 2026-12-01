@@ -58,6 +58,21 @@ def read_input_file(
     return entries
 
 
+USERNAME_WILDCARD = "{?}"
+USERNAME_WILDCARD_SEPARATORS = ("_", "-", ".")
+
+
+def expand_username_wildcard(username: str) -> List[str]:
+    """Replace every ``{?}`` in a username with each of ``_``, ``-`` and ``.``.
+
+    ``john{?}doe`` gives ``john_doe``, ``john-doe`` and ``john.doe``. A username
+    without the marker is returned as the only item.
+    """
+    if USERNAME_WILDCARD not in username:
+        return [username]
+    return [username.replace(USERNAME_WILDCARD, s) for s in USERNAME_WILDCARD_SEPARATORS]
+
+
 DEFAULT_USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
 ]

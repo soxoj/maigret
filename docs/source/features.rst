@@ -145,6 +145,22 @@ Thanks to `@balestek <https://github.com/balestek>`_ for the idea and implementa
     [*] Checking username hopedream on:
     ...
 
+Username wildcard
+-----------------
+
+Write ``{?}`` in a username where you are not sure which separator it uses.
+Maigret replaces it with ``_``, ``-`` and ``.`` and searches all three, the same
+way Sherlock does:
+
+.. code-block:: console
+
+    $ python3 -m maigret "john{?}doe"
+
+This searches ``john_doe``, ``john-doe`` and ``john.doe``. Every ``{?}`` in one
+username takes the same separator. It works for usernames given on the command
+line and for ``username`` entries in an ``--input-file``, and is ignored for
+other ``--id-type`` values.
+
 Reports 
 -------
 
