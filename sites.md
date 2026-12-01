@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16638 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16651 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16638 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15769/16638 = 94.78%
-- **Check types:** message 9711 (61.58%), status_code 5982 (37.94%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11888 sites (71.45%) have no country tag
+- **Enabled sites:** 15782/16651 = 94.78%
+- **Check types:** message 9711 (61.53%), status_code 5995 (37.99%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11898 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7353/15769 = 46.63% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5982/15769 = 37.94% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15769 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15769 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7366/15782 = 46.67% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5995/15782 = 37.99% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15782 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15782 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16638 sites.
 
 ### Top 15 countries
 
-- (1619)	`ru`
+- (1620)	`ru`
 - (618)	`de`
 - (344)	`fr`
 - (231)	`nl`
@@ -50,7 +50,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16638 sites.
 - (118)	`us`
 - (100)	`it`
 - (92)	`tr`
-- (88)	`es`
+- (89)	`es`
 - (70)	`ca`
 - (62)	`jp`
 
@@ -66,13 +66,13 @@ The file was updated on 2026-12-01. Maigret currently supports 16638 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (511)	`/{username}`
+- (520)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
-- (413)	`/user/{username}`
+- (415)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (376)	`{urlMain}/@{username} (Mastodon)`
-- (256)	`/profile/{username}`
+- (257)	`/profile/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
 - (246)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (235)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
@@ -122,15 +122,15 @@ The file was updated on 2026-12-01. Maigret currently supports 16638 sites.
 
 - (9855)	`forum`
 - (5858)	`discussion`
-- (1737)	`social`
-- (1726)	`tech`
+- (1742)	`social`
+- (1727)	`tech`
 - (1585)	`coding`
 - (1352)	`wiki`
-- (851)	`gaming`
+- (853)	`gaming`
 - (560)	`video`
 - (446)	`hobby`
 - (390)	`education`
-- (308)	`business`
+- (309)	`business`
 - (304)	`NO_TAGS` (non-standard)
 - (231)	`music`
 - (201)	`blog`
@@ -16785,3 +16785,16 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://poweredbygay.social) [poweredbygay.social (https://poweredbygay.social)](https://poweredbygay.social)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://vkl.world) [vkl.world (https://vkl.world)](https://vkl.world)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://social.bund.de) [social.bund.de (https://social.bund.de)](https://social.bund.de)*: top 100M, de, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://ask.bimpos.com) [Bimpos (https://ask.bimpos.com)](https://ask.bimpos.com)*: top 100M, q&a, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://bio.site) [Bio Site (https://bio.site)](https://bio.site)*: top 100M, links, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://cafecito.app) [Cafecito (https://cafecito.app)](https://cafecito.app)*: top 100M, finance, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.dibiz.com) [DIBIZ (https://www.dibiz.com)](https://www.dibiz.com)*: top 100M, business*
+1. ![](https://www.google.com/s2/favicons?domain=https://donatello.to) [Donatello (https://donatello.to)](https://donatello.to)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://habtium.es) [Habtium (https://habtium.es)](https://habtium.es)*: top 100M, es, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://hoo.be) [hoo.be (https://hoo.be)](https://hoo.be)*: top 100M, links, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://pokec.azet.sk) [Pokec (https://pokec.azet.sk)](https://pokec.azet.sk)*: top 100M, sk, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://pravda.me) [Pravda.me (https://pravda.me)](https://pravda.me)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://solo.to) [solo.to (https://solo.to)](https://solo.to)*: top 100M, links, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://warmerise.com) [Warmerise (https://warmerise.com)](https://warmerise.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://topwar.ru) [Topwar (https://topwar.ru)](https://topwar.ru)*: top 100M, military, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://planoly.store) [Planoly (https://planoly.store)](https://planoly.store)*: top 100M, shopping*
