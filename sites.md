@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16619 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16651 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16619 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15750/16619 = 94.77%
-- **Check types:** message 9703 (61.61%), status_code 5971 (37.91%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11876 sites (71.46%) have no country tag
+- **Enabled sites:** 15782/16651 = 94.78%
+- **Check types:** message 9711 (61.53%), status_code 5995 (37.99%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11898 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7342/15750 = 46.62% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5971/15750 = 37.91% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15750 = 8.7% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15750 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7366/15782 = 46.67% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5995/15782 = 37.99% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15782 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15782 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 3985
+- **Sites with probing:** 4008
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -39,20 +39,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16619 sites.
 ### Top 15 countries
 
 - (1620)	`ru`
-- (616)	`de`
-- (343)	`fr`
+- (618)	`de`
+- (344)	`fr`
 - (231)	`nl`
 - (174)	`pl`
 - (152)	`ua`
 - (139)	`cn`
 - (137)	`gb`
 - (137)	`global`
-- (117)	`us`
-- (99)	`it`
+- (118)	`us`
+- (100)	`it`
 - (92)	`tr`
-- (87)	`es`
+- (89)	`es`
 - (70)	`ca`
-- (61)	`jp`
+- (62)	`jp`
 
 
 ### Top 20 profile URLs
@@ -66,14 +66,14 @@ The file was updated on 2026-12-01. Maigret currently supports 16619 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (514)	`/{username}`
+- (520)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
-- (414)	`/user/{username}`
+- (415)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
-- (368)	`{urlMain}/@{username} (Mastodon)`
+- (376)	`{urlMain}/@{username} (Mastodon)`
+- (257)	`/profile/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
-- (249)	`/profile/{username}`
 - (246)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (235)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (211)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
@@ -93,7 +93,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16619 sites.
 - `GitLab`: 497/499 (99.6%)
 - `PeerTube`: 402/402 (100.0%)
 - `Misskey`: 382/382 (100.0%)
-- `Mastodon`: 365/368 (99.2%)
+- `Mastodon`: 373/376 (99.2%)
 - `bbPress`: 246/252 (97.6%)
 - `DLE`: 242/246 (98.4%)
 - `SMF`: 227/235 (96.6%)
@@ -120,26 +120,26 @@ The file was updated on 2026-12-01. Maigret currently supports 16619 sites.
 
 ### Top 20 tags
 
-- (9854)	`forum`
+- (9855)	`forum`
 - (5858)	`discussion`
-- (1724)	`social`
-- (1723)	`tech`
-- (1580)	`coding`
+- (1742)	`social`
+- (1727)	`tech`
+- (1585)	`coding`
 - (1352)	`wiki`
-- (843)	`gaming`
-- (559)	`video`
-- (444)	`hobby`
-- (389)	`education`
-- (308)	`business`
+- (853)	`gaming`
+- (560)	`video`
+- (446)	`hobby`
+- (390)	`education`
+- (309)	`business`
 - (304)	`NO_TAGS` (non-standard)
-- (230)	`music`
-- (200)	`blog`
+- (231)	`music`
+- (201)	`blog`
 - (191)	`auto`
 - (175)	`apps`
 - (172)	`science`
 - (170)	`sport`
 - (167)	`news`
-- (157)	`art`
+- (158)	`art`
 
 
 
@@ -16753,6 +16753,38 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://youvejustlostthega.me) [youvejustlostthega.me (https://youvejustlostthega.me)](https://youvejustlostthega.me)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.zhixunai.top) [zhixunai.top (https://www.zhixunai.top)](https://www.zhixunai.top)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://modrinth.com) [Modrinth (https://modrinth.com)](https://modrinth.com)*: top 100M, coding, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://wokwi.com) [Wokwi (https://wokwi.com)](https://wokwi.com)*: top 100M, coding, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://exercism.org) [Exercism (https://exercism.org)](https://exercism.org)*: top 100M, coding, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://spacehey.com) [SpaceHey (https://spacehey.com)](https://spacehey.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.hackthebox.com) [HackTheBox Forum (https://forum.hackthebox.com)](https://forum.hackthebox.com)*: top 100M, forum, hacking*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.aparat.com) [Aparat (https://www.aparat.com)](https://www.aparat.com)*: top 100M, ir, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.artbreeder.com) [Artbreeder (https://www.artbreeder.com)](https://www.artbreeder.com)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.chocolatey.org) [Chocolatey (https://community.chocolatey.org)](https://community.chocolatey.org)*: top 100M, coding, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://coda.io) [Coda (https://coda.io)](https://coda.io)*: top 100M, business, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://neocities.org) [Neocities (https://neocities.org)](https://neocities.org)*: top 100M, blog, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://zenn.dev) [Zenn (https://zenn.dev)](https://zenn.dev)*: top 100M, coding, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://gamejolt.com) [Game Jolt (https://gamejolt.com)](https://gamejolt.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.pillowfort.social) [Pillowfort (https://www.pillowfort.social)](https://www.pillowfort.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://stats.fm) [stats.fm (https://stats.fm)](https://stats.fm)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://yeswehack.com) [YesWeHack (https://yeswehack.com)](https://yeswehack.com)*: top 100M, hacking, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.etoro.com) [eToro (https://www.etoro.com)](https://www.etoro.com)*: top 100M, finance, trading*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.com) [Habbo.com (https://www.habbo.com)](https://www.habbo.com)*: top 100M, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.de) [Habbo.de (https://www.habbo.de)](https://www.habbo.de)*: top 100M, de, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.es) [Habbo.es (https://www.habbo.es)](https://www.habbo.es)*: top 100M, es, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.fi) [Habbo.fi (https://www.habbo.fi)](https://www.habbo.fi)*: top 100M, fi, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.fr) [Habbo.fr (https://www.habbo.fr)](https://www.habbo.fr)*: top 100M, fr, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.it) [Habbo.it (https://www.habbo.it)](https://www.habbo.it)*: top 100M, gaming, it, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://origins.habbo.com) [Origins.Habbo.com (https://origins.habbo.com)](https://origins.habbo.com)*: top 100M, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://origins.habbo.es) [Origins.Habbo.es (https://origins.habbo.es)](https://origins.habbo.es)*: top 100M, es, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://expressional.social) [expressional.social (https://expressional.social)](https://expressional.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://hometech.social) [hometech.social (https://hometech.social)](https://hometech.social)*: top 100M, social, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://libretooth.gr) [libretooth.gr (https://libretooth.gr)](https://libretooth.gr)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://masto.nyc) [masto.nyc (https://masto.nyc)](https://masto.nyc)*: top 100M, social, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://nitecrew.rip) [nitecrew.rip (https://nitecrew.rip)](https://nitecrew.rip)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://poweredbygay.social) [poweredbygay.social (https://poweredbygay.social)](https://poweredbygay.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://vkl.world) [vkl.world (https://vkl.world)](https://vkl.world)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://social.bund.de) [social.bund.de (https://social.bund.de)](https://social.bund.de)*: top 100M, de, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://ask.bimpos.com) [Bimpos (https://ask.bimpos.com)](https://ask.bimpos.com)*: top 100M, q&a, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://bio.site) [Bio Site (https://bio.site)](https://bio.site)*: top 100M, links, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://cafecito.app) [Cafecito (https://cafecito.app)](https://cafecito.app)*: top 100M, finance, freelance*
