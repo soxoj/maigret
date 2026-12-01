@@ -19,15 +19,15 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 ### Coverage
 
 - **Enabled sites:** 15737/16606 = 94.77%
-- **Check types:** message 9704 (61.66%), status_code 5957 (37.85%), response_url 76 (0.48%)
+- **Check types:** message 9703 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
 
 ### Check strength
 
 - **Weak-signal checks:** 7329/15737 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5957/15737 = 37.85% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15737 = 8.72% (presence or absence strings, not both)
-- **Message checks without presence markers:** 252/15737 = 1.6% (subset of the line above, absence strings are the only signal)
+- **Status code checks:** 5958/15737 = 37.86% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15737 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15737 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -68,7 +68,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (505)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
-- (411)	`/user/{username}`
+- (412)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (368)	`{urlMain}/@{username} (Mastodon)`
