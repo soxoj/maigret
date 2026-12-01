@@ -50,6 +50,7 @@
     "json_report_type": "",
     "txt_report": false,
     "csv_report": false,
+    "xlsx_report": false,
     "xmind_report": false,
     "graph_report": false,
     "neo4j_report": false,

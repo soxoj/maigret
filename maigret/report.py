@@ -74,6 +74,19 @@ def save_csv_report(filename: str, username: str, results: dict):
         generate_csv_report(username, results, f)
 
 
+def save_xlsx_report(filename: str, username: str, results: dict):
+    try:
+        from openpyxl import Workbook  # type: ignore[import-untyped]
+    except ImportError as e:
+        raise XlsxSupportUnavailable(XLSX_EXTRA_HINT) from e
+
+    workbook = Workbook()
+    worksheet = workbook.active
+    worksheet.title = 'sheet1'
+    generate_xlsx_report(username, results, worksheet)
+    workbook.save(filename)
+
+
 def save_txt_report(filename: str, username: str, results: dict):
     with open(filename, "w", encoding="utf-8") as f:
         generate_txt_report(username, results, f)
@@ -94,6 +107,16 @@ PDF_EXTRA_HINT = (
 
 class PdfSupportUnavailable(RuntimeError):
     """The optional PDF dependencies could not be imported."""
+
+
+XLSX_EXTRA_HINT = (
+    "XLSX reports require the optional 'xlsx' extra. "
+    "Install it with: pip install 'maigret[xlsx]'"
+)
+
+
+class XlsxSupportUnavailable(RuntimeError):
+    """The optional XLSX dependency could not be imported."""
 
 
 # 1x1 transparent PNG substituted for any report image URL that isn't a safe
@@ -865,6 +888,37 @@ def generate_csv_report(username: str, results: dict, csvfile):
         if result_status:
             status = str(result_status.status)
         writer.writerow(
+            [
+                username,
+                site,
+                results[site].get("url_main", ""),
+                results[site].get("url_user", ""),
+                status,
+                results[site].get("http_status", 0),
+                error_reason,
+            ]
+        )
+
+
+def generate_xlsx_report(username: str, results: dict, worksheet):
+    worksheet.append(
+        [
+            "username",
+            "name",
+            "url_main",
+            "url_user",
+            "exists",
+            "http_status",
+            "error_reason",
+        ]
+    )
+    for site in results:
+        status = 'Unknown'
+        result_status = results[site].get("status")
+        error_reason = _get_result_error_reason(result_status)
+        if result_status:
+            status = str(result_status.status)
+        worksheet.append(
             [
                 username,
                 site,

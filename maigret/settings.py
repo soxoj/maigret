@@ -42,6 +42,7 @@ class Settings:
     json_report_type: str
     txt_report: bool
     csv_report: bool
+    xlsx_report: bool
     xmind_report: bool
     pdf_report: bool
     html_report: bool

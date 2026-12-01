@@ -253,7 +253,7 @@ docker build --target web -t maigret-web . # Web UI image
 
 Build errors? See the [troubleshooting guide](https://maigret.readthedocs.io/en/latest/installation.html#troubleshooting).
 
-PDF reports (`--pdf`) are an optional extra — install with `pip install 'maigret[pdf]'`. They need system-level graphics libraries on Linux/macOS; see the [PDF reports section](https://maigret.readthedocs.io/en/latest/installation.html#optional-pdf-reports-maigret-pdf) for per-OS install steps.
+PDF reports (`--pdf`) are an optional extra — install with `pip install 'maigret[pdf]'`. They need system-level graphics libraries on Linux/macOS; see the [PDF reports section](https://maigret.readthedocs.io/en/latest/installation.html#optional-pdf-reports-maigret-pdf) for per-OS install steps. XLSX reports (`--xlsx`) are an optional extra too — install with `pip install 'maigret[xlsx]'`.
 
 ## Usage
 
@@ -268,6 +268,7 @@ maigret user --xmind # legacy XML with a manifest for XMind 2022+ readers
 # machine-readable exports
 maigret user --json ndjson   # newline-delimited JSON (also: --json simple)
 maigret user --csv
+maigret user --xlsx          # optional extra: pip install 'maigret[xlsx]'
 maigret user --txt
 maigret user --graph         # interactive D3 graph (HTML)
 maigret user --neo4j         # Neo4j Cypher script (graph database)

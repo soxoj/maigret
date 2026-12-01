@@ -60,6 +60,7 @@ soupsieve = [
 alive_progress = "^3.2.0"
 typing-extensions = "^4.14.1"
 xhtml2pdf = {version = "^0.2.11", optional = true}
+openpyxl = {version = ">=3.1,<4", optional = true}
 XMind = "^1.2.0"
 yarl = "^1.20.1"
 networkx = "^2.6.3"
@@ -79,6 +80,8 @@ curl-cffi = ">=0.14,<1.0"
 # them, and python-bidi v0.5+ is a Rust binding that can need cargo on
 # niche platforms.
 pdf = ["xhtml2pdf", "arabic-reshaper", "python-bidi"]
+# Install XLSX report support with: pip install 'maigret[xlsx]'
+xlsx = ["openpyxl"]
 
 
 [tool.poetry.group.dev.dependencies]
@@ -92,6 +95,7 @@ pytest-httpserver = "^1.0.0"
 pytest-rerunfailures = ">=15.1,<17.0"
 reportlab = ">=4.4.3,<6.0.0"
 xhtml2pdf = "^0.2.11"
+openpyxl = ">=3.1,<4"
 arabic-reshaper = "^3.0.0"
 python-bidi = "^0.6.3"
 mypy = ">=1.14.1,<3.0.0"

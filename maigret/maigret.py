@@ -45,6 +45,7 @@ from .notify import (
 )
 from .report import (
     save_csv_report,
+    save_xlsx_report,
     save_xmind_report,
     save_html_report,
     save_pdf_report,
@@ -515,6 +516,13 @@ def setup_arguments_parser(settings: Settings):
         dest="csv",
         default=settings.csv_report,
         help="Create a CSV report (one report per username).",
+    )
+    report_group.add_argument(
+        "--xlsx",
+        action="store_true",
+        dest="xlsx",
+        default=settings.xlsx_report,
+        help="Create an XLSX report (one report per username).",
     )
     report_group.add_argument(
         "-H",
@@ -1117,6 +1125,12 @@ async def main():
             filename = report_filepath_tpl.format(username=username, postfix='.csv')
             save_csv_report(filename, username, results)
             query_notify.warning(f'CSV report for {username} saved in {filename}')
+
+        if args.xlsx:
+            username = username.replace('/', '_')
+            filename = report_filepath_tpl.format(username=username, postfix='.xlsx')
+            save_xlsx_report(filename, username, results)
+            query_notify.warning(f'XLSX report for {username} saved in {filename}')
 
         if args.txt:
             username = username.replace('/', '_')

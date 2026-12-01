@@ -23,8 +23,10 @@ from maigret.report import (
     generate_csv_report,
     generate_markdown_report,
     generate_txt_report,
+    generate_xlsx_report,
     save_csv_report,
     save_txt_report,
+    save_xlsx_report,
     save_json_report,
     save_markdown_report,
     save_xmind_report,
@@ -1361,6 +1363,139 @@ def test_save_csv_report():
         content = f.read()
     assert 'username,name,url_main' in content
     assert 'test,GitHub' in content
+
+
+def test_generate_xlsx_report():
+    from openpyxl import Workbook
+
+    worksheet = Workbook().active
+    generate_xlsx_report('test', EXAMPLE_RESULTS, worksheet)
+
+    assert list(worksheet.values) == [
+        (
+            'username',
+            'name',
+            'url_main',
+            'url_user',
+            'exists',
+            'http_status',
+            'error_reason',
+        ),
+        (
+            'test',
+            'GitHub',
+            'https://www.github.com/',
+            'https://www.github.com/test',
+            'Claimed',
+            200,
+            '',
+        ),
+    ]
+
+
+def test_generate_xlsx_report_broken():
+    from openpyxl import Workbook
+
+    worksheet = Workbook().active
+    generate_xlsx_report('test', BROKEN_RESULTS, worksheet)
+
+    assert list(worksheet.values)[1] == (
+        'test',
+        'GitHub',
+        'https://www.github.com/',
+        'https://www.github.com/test',
+        'Unknown',
+        200,
+        'Unknown',
+    )
+
+
+def test_generate_xlsx_report_error_reason():
+    from openpyxl import Workbook
+
+    worksheet = Workbook().active
+    generate_xlsx_report('test', ERROR_RESULTS, worksheet)
+
+    assert list(worksheet.values)[1] == (
+        'test',
+        'GitHub',
+        'https://www.github.com/',
+        'https://www.github.com/test',
+        'Unknown',
+        0,
+        'Request timeout error: slow server',
+    )
+
+
+def test_save_xlsx_report(tmp_path):
+    from openpyxl import load_workbook
+
+    target = tmp_path / 'report_test.xlsx'
+    save_xlsx_report(str(target), 'test', EXAMPLE_RESULTS)
+
+    rows = list(load_workbook(target).active.values)
+    assert rows[0][:3] == ('username', 'name', 'url_main')
+    assert rows[1][:2] == ('test', 'GitHub')
+    assert rows[1][3] == 'https://www.github.com/test'
+
+
+def test_save_xlsx_report_raises_helpful_error_without_openpyxl(
+    monkeypatch, tmp_path
+):
+    # Setting the entry to None makes a subsequent `import` raise ImportError —
+    # this simulates the optional 'xlsx' extra not being installed without
+    # actually uninstalling openpyxl from the test environment.
+    monkeypatch.setitem(sys.modules, 'openpyxl', None)
+
+    target = tmp_path / 'report.xlsx'
+
+    with pytest.raises(RuntimeError) as excinfo:
+        save_xlsx_report(str(target), 'test', EXAMPLE_RESULTS)
+
+    msg = str(excinfo.value)
+    assert 'maigret[xlsx]' in msg
+    assert 'pip install' in msg
+    assert not target.exists()
+
+
+def test_openpyxl_is_not_module_level_dependency():
+    # Guard against a regression where someone hoists `import openpyxl` to the
+    # top of maigret/report.py — that would force every Maigret user to
+    # install the optional extra.
+    import maigret.report as report_module
+
+    module_globals = vars(report_module)
+    assert 'openpyxl' not in module_globals
+    assert 'Workbook' not in module_globals
+
+
+def test_import_maigret_without_xlsx_extras():
+    # End-to-end check: spawn a fresh interpreter with openpyxl blocked before
+    # any maigret module is loaded, and confirm the package, the report
+    # module, and save_xlsx_report itself all import cleanly. Mirrors what a
+    # user who ran `pip install maigret` (without [xlsx]) would experience.
+    code = textwrap.dedent(
+        """
+        import sys
+        sys.modules['openpyxl'] = None
+
+        import maigret
+        import maigret.report
+        from maigret.report import save_xlsx_report
+
+        assert callable(save_xlsx_report)
+        print("OK")
+        """
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, (
+        f"stdout={result.stdout!r} stderr={result.stderr!r}"
+    )
+    assert "OK" in result.stdout
 
 
 def test_save_txt_report():
