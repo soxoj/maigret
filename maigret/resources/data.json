@@ -182761,6 +182761,102 @@
             "url": "https://planoly.store/{username}",
             "usernameClaimed": "divinemystique",
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Brickset": {
+            "tags": [
+                "hobby",
+                "shopping"
+            ],
+            "checkType": "message",
+            "urlMain": "https://brickset.com",
+            "url": "https://brickset.com/profile/{username}",
+            "presenseStrs": [
+                "Member since:</dt>"
+            ],
+            "usernameClaimed": "lowlead",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Blogmarks": {
+            "tags": [
+                "bookmarks",
+                "links"
+            ],
+            "checkType": "message",
+            "urlMain": "http://blogmarks.net",
+            "url": "http://blogmarks.net/user/{username}",
+            "presenseStrs": [
+                "Public marks from"
+            ],
+            "usernameClaimed": "test",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dot.cards": {
+            "tags": [
+                "business",
+                "links"
+            ],
+            "checkType": "message",
+            "urlMain": "https://dot.cards",
+            "url": "https://dot.cards/{username}",
+            "presenseStrs": [
+                "\"user_id\":\""
+            ],
+            "usernameClaimed": "dakmusic",
+            "absenceStrs": [
+                "\"status\":\"username_not_found"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Poe": {
+            "tags": [
+                "llm",
+                "tech"
+            ],
+            "checkType": "message",
+            "urlMain": "https://poe.com",
+            "url": "https://poe.com/profile/{username}",
+            "presenseStrs": [
+                "\"__isNode\":\"PoeUser\""
+            ],
+            "usernameClaimed": "spdustin",
+            "absenceStrs": [
+                "\"user\":null"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ruVoIP.net": {
+            "tags": [
+                "ru",
+                "tech"
+            ],
+            "checkType": "message",
+            "urlMain": "https://ruvoip.net",
+            "url": "https://ruvoip.net/members/{username}/",
+            "presenseStrs": [
+                "id=\"user-xprofile\""
+            ],
+            "usernameClaimed": "dominique",
+            "absenceStrs": [
+                "Error 404 - Not Found"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Actors Access": {
+            "tags": [
+                "career",
+                "professional"
+            ],
+            "checkType": "message",
+            "urlMain": "https://resumes.actorsaccess.com",
+            "url": "https://resumes.actorsaccess.com/{username}",
+            "presenseStrs": [
+                "- Resume | Actors Access</title>"
+            ],
+            "usernameClaimed": "veronicashelby",
+            "absenceStrs": [
+                "File was not found on this SERVER"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {
