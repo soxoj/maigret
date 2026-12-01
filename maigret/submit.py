@@ -254,7 +254,7 @@ class Submitter:
         def filter_tokens(token: str, html_response: str) -> bool:
             is_in_html = token in html_response
             is_long_str = len(token) >= 50
-            is_number = re.match(r'^\d\.?\d+$', token) or re.match(r':^\d+$', token)
+            is_number = re.match(r'^\d\.?\d+$', token) or re.match(r'^:\d+$', token)
             is_whitelisted_number = token in ['200', '404', '403']
 
             return not (
