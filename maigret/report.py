@@ -619,11 +619,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
                 continue
 
             lines.append(f"### {site_name}\n")
-            lines.append(f"- **URL:** [{v.get('url_user', '')}]({v.get('url_user', '')})")
+            lines.append(f"- **URL:** {_md_format_value(v.get('url_user', ''))}")
 
             tags = v.get("status") and v["status"].tags or []
             if tags:
-                lines.append(f"- **Tags:** {', '.join(tags)}")
+                lines.append(f"- **Tags:** {_md_format_value(list(tags))}")
                 lines.append("")
 
             ids_data = v.get("ids_data", {})
