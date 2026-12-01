@@ -305,12 +305,18 @@ async def search_multiple_usernames(usernames, options):
         usernames = [u for u in variants if u not in usernames] + usernames
 
     results = []
+    first_error = None
     for username in usernames:
         try:
             search_results = await maigret_search(username.strip(), options)
             results.append((username.strip(), 'username', search_results))
         except Exception as e:
             logging.error(f"Error searching username {username}: {str(e)}")
+            if first_error is None:
+                first_error = e
+    if first_error is not None and not results:
+        # Every search failed: report the failure instead of an empty, "completed" result page.
+        raise first_error
     return results
 
 
@@ -331,9 +337,7 @@ def build_reports(general_results, usernames, session_key):
     both flows land on the same results.html (report buttons + profile list).
     """
     os.makedirs(app.config["REPORTS_FOLDER"], exist_ok=True)
-    session_folder = os.path.join(
-        app.config["REPORTS_FOLDER"], f"search_{session_key}"
-    )
+    session_folder = os.path.join(app.config["REPORTS_FOLDER"], f"search_{session_key}")
     os.makedirs(session_folder, exist_ok=True)
 
     graph_path = os.path.join(session_folder, "combined_graph.html")
@@ -460,7 +464,11 @@ def process_search_task(usernames, options, timestamp):
 
 def parse_usernames(form):
     usernames_input = form.get('usernames', '').strip()
-    return [u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()]
+    usernames = [
+        u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()
+    ]
+    # the same name twice would be searched twice and listed twice in the results
+    return list(dict.fromkeys(usernames))
 
 
 def parse_search_options(form):
