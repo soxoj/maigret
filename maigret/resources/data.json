@@ -182211,6 +182211,81 @@
             "tags": [
                 "social"
             ]
+        },
+        "expressional.social": {
+            "engine": "Mastodon",
+            "urlMain": "https://expressional.social",
+            "usernameClaimed": "jippi",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "hometech.social": {
+            "engine": "Mastodon",
+            "urlMain": "https://hometech.social",
+            "usernameClaimed": "one4ll",
+            "tags": [
+                "social",
+                "tech"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "libretooth.gr": {
+            "engine": "Mastodon",
+            "urlMain": "https://libretooth.gr",
+            "usernameClaimed": "infolibre",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "masto.nyc": {
+            "engine": "Mastodon",
+            "urlMain": "https://masto.nyc",
+            "usernameClaimed": "seano",
+            "tags": [
+                "social",
+                "us"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nitecrew.rip": {
+            "engine": "Mastodon",
+            "urlMain": "https://nitecrew.rip",
+            "usernameClaimed": "Myxx",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "poweredbygay.social": {
+            "engine": "Mastodon",
+            "urlMain": "https://poweredbygay.social",
+            "usernameClaimed": "aggiepm",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "vkl.world": {
+            "engine": "Mastodon",
+            "urlMain": "https://vkl.world",
+            "usernameClaimed": "king",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "social.bund.de": {
+            "engine": "Mastodon",
+            "urlMain": "https://social.bund.de",
+            "usernameClaimed": "bfdi",
+            "tags": [
+                "de",
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {
