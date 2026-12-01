@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16657 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16657 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15788/16657 = 94.78%
-- **Check types:** message 9717 (61.55%), status_code 5995 (37.97%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11903 sites (71.46%) have no country tag
+- **Enabled sites:** 15799/16668 = 94.79%
+- **Check types:** message 9719 (61.52%), status_code 6004 (38.0%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7368/15788 = 46.67% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5995/15788 = 37.97% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1373/15788 = 8.7% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15788 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7377/15799 = 46.69% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6004/15799 = 38.0% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1373/15799 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15799 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4008
+- **Sites with probing:** 4014
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -66,7 +66,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16657 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (522)	`/{username}`
+- (526)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (416)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
@@ -122,15 +122,15 @@ The file was updated on 2026-12-01. Maigret currently supports 16657 sites.
 
 - (9855)	`forum`
 - (5858)	`discussion`
-- (1742)	`social`
+- (1745)	`social`
 - (1729)	`tech`
-- (1585)	`coding`
+- (1586)	`coding`
 - (1352)	`wiki`
-- (853)	`gaming`
+- (854)	`gaming`
 - (560)	`video`
 - (447)	`hobby`
-- (390)	`education`
-- (310)	`business`
+- (391)	`education`
+- (311)	`business`
 - (304)	`NO_TAGS` (non-standard)
 - (231)	`music`
 - (201)	`blog`
@@ -16804,3 +16804,14 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://poe.com) [Poe (https://poe.com)](https://poe.com)*: top 100M, llm, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://ruvoip.net) [ruVoIP.net (https://ruvoip.net)](https://ruvoip.net)*: top 100M, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://resumes.actorsaccess.com) [Actors Access (https://resumes.actorsaccess.com)](https://resumes.actorsaccess.com)*: top 100M, career, professional*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.lemon8-app.com) [Lemon8 (https://www.lemon8-app.com)](https://www.lemon8-app.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vibilagare.se) [Vibilagare (https://www.vibilagare.se)](https://www.vibilagare.se)*: top 100M, dating, se*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.dateinasia.com) [DateInAsia (https://www.dateinasia.com)](https://www.dateinasia.com)*: top 100M, dating*
+1. ![](https://www.google.com/s2/favicons?domain=https://uefconnect.uef.fi) [UEFConnect (https://uefconnect.uef.fi)](https://uefconnect.uef.fi)*: top 100M, education, fi*
+1. ![](https://www.google.com/s2/favicons?domain=https://uwumarket.us) [Uwumarket (https://uwumarket.us)](https://uwumarket.us)*: top 100M, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.commudle.com) [Commudle (https://www.commudle.com)](https://www.commudle.com)*: top 100M, coding, networking*
+1. ![](https://www.google.com/s2/favicons?domain=https://donatty.com) [Donatty (https://donatty.com)](https://donatty.com)*: top 100M, finance, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://komi.io) [Komi (https://komi.io)](https://komi.io)*: top 100M, business, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.tipeeestream.com) [TipeeeStream (https://www.tipeeestream.com)](https://www.tipeeestream.com)*: top 100M, finance, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://streamelements.com) [StreamElements (https://streamelements.com)](https://streamelements.com)*: top 100M, finance, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://web.zepeto.me) [Zepeto (https://web.zepeto.me)](https://web.zepeto.me)*: top 100M, gaming, social*
