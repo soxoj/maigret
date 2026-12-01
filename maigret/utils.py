@@ -113,10 +113,12 @@ class URLMatcher:
     def make_profile_url_regexp(self, url: str, username_regexp: str = ""):
         url_main_part = self.extract_main_part(url)
         prepared_username_regexp = (username_regexp or ".+?").lstrip('^').rstrip('$')
-        if username_regexp.startswith('^') and not username_regexp.endswith('$'):
-            # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
-            # not start with a digit", and the rest of the username is free.
+        # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
+        # not start with a digit", and the rest of the username is free.
+        if username_regexp and not username_regexp.endswith('$'):
             prepared_username_regexp += r"[^/?#]*"
+        if username_regexp and not username_regexp.startswith('^'):
+            prepared_username_regexp = r"[^/?#]*" + prepared_username_regexp
 
         url_regexp = f"({prepared_username_regexp})".join(
             re.escape(part) for part in url_main_part.split("{username}")
