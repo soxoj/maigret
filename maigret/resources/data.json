@@ -107014,7 +107014,13 @@
             "usernameClaimed": "asheesh-advani",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.genglobal.org/user/{username}",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"user-details\""
+            ],
+            "absenceStrs": [
+                "was not found on this server"
+            ],
             "alexaRank": 63378
         },
         "gigagit.eu": {
