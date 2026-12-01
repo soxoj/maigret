@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15737/16606 = 94.77%
-- **Check types:** message 9703 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
+- **Enabled sites:** 15735/16606 = 94.75%
+- **Check types:** message 9701 (61.65%), status_code 5958 (37.86%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7329/15737 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5958/15737 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15737 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15737 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7329/15735 = 46.58% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5958/15735 = 37.86% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15735 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15735 = 1.6% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -439,7 +439,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.librarything.com/) [LibraryThing (https://www.librarything.com/)](https://www.librarything.com/)*: top 5K, books, reading, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fodors.com) [Fodors (https://www.fodors.com)](https://www.fodors.com)*: top 5K, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://99designs.com) [Designs99 (https://99designs.com)](https://99designs.com)*: top 5K, business, design, freelance, photo*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.pscp.tv) [Periscope (https://www.pscp.tv)](https://www.pscp.tv)*: top 5K, social, streaming, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.pscp.tv) [Periscope (https://www.pscp.tv)](https://www.pscp.tv)*: top 5K, social, streaming, video*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://freesound.org/) [Freesound (https://freesound.org/)](https://freesound.org/)*: top 5K, archive, music, sharing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.metal-archives.com) [Metal-archives (https://www.metal-archives.com)](https://www.metal-archives.com)*: top 5K, archive, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://figshare.com/) [figshare (https://figshare.com/)](https://figshare.com/)*: top 5K, education, research*
@@ -4311,7 +4311,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wblitz.net) [wblitz.net (https://wblitz.net)](https://wblitz.net)*: top 100M, business, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://unc.ua) [unc.ua (https://unc.ua)](https://unc.ua)*: top 100M, hobby, ua*
 1. ![](https://www.google.com/s2/favicons?domain=http://nevrotic.net) [nevrotic.net (http://nevrotic.net)](http://nevrotic.net)*: top 100M, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://pikabu.monster) [pikabu.monster (https://pikabu.monster)](https://pikabu.monster)*: top 100M, ru, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://pikabu.monster) [pikabu.monster (https://pikabu.monster)](https://pikabu.monster)*: top 100M, ru, sharing*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://smihub.com) [SmiHub (https://smihub.com)](https://smihub.com)*: top 100M, apps, photo, social, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://do100verno.info) [do100verno.info (https://do100verno.info)](https://do100verno.info)*: top 100M, blog, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.kinokopilka.pro) [www.kinokopilka.pro (https://www.kinokopilka.pro)](https://www.kinokopilka.pro)*: top 100M, il, movies*
