@@ -1078,8 +1078,8 @@
             "presenseStrs": [
                 "<html>"
             ],
-            "url": "http://{username}.weebly.com/",
-            "urlMain": "http://weebly.com",
+            "url": "https://{username}.weebly.com/",
+            "urlMain": "https://weebly.com",
             "usernameClaimed": "designguild",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "checkType": "message",
@@ -3915,8 +3915,8 @@
                 "Wikidot user since"
             ],
             "alexaRank": 1183,
-            "urlMain": "http://www.wikidot.com/",
-            "url": "http://www.wikidot.com/user:info/{username}",
+            "urlMain": "https://www.wikidot.com/",
+            "url": "https://www.wikidot.com/user:info/{username}",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -4921,8 +4921,8 @@
                 ]
             },
             "alexaRank": 1911,
-            "urlMain": "http://wikimapia.org",
-            "url": "http://wikimapia.org/user/tools/users_rating/?username={username}",
+            "urlMain": "https://wikimapia.org",
+            "url": "https://wikimapia.org/user/tools/users_rating/?username={username}",
             "caseSentitive": true,
             "usernameClaimed": "Voronoff",
             "usernameUnclaimed": "noonewouldeverusethis77777"
@@ -9798,8 +9798,8 @@
                 "Member since"
             ],
             "alexaRank": 6201,
-            "urlMain": "http://ccmixter.org/",
-            "url": "http://ccmixter.org/people/{username}/profile",
+            "urlMain": "https://ccmixter.org/",
+            "url": "https://ccmixter.org/people/{username}/profile",
             "usernameClaimed": "red",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -15077,8 +15077,8 @@
             ],
             "checkType": "status_code",
             "alexaRank": 21254,
-            "urlMain": "http://promodj.com/",
-            "url": "http://promodj.com/{username}",
+            "urlMain": "https://promodj.com/",
+            "url": "https://promodj.com/{username}",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis"
         },
@@ -20976,8 +20976,8 @@
             "presenseStrs": [
                 "user-area"
             ],
-            "url": "http://{username}.contactin.bio/",
-            "urlMain": "http://username.contactin.bio",
+            "url": "https://{username}.contactin.bio/",
+            "urlMain": "https://username.contactin.bio",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "checkType": "message",
@@ -22655,8 +22655,8 @@
             ],
             "checkType": "response_url",
             "alexaRank": 293120,
-            "urlMain": "http://www.flashflashrevolution.com",
-            "url": "http://www.flashflashrevolution.com/profile/{username}/",
+            "urlMain": "https://www.flashflashrevolution.com",
+            "url": "https://www.flashflashrevolution.com/profile/{username}/",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -23571,8 +23571,8 @@
             ],
             "checkType": "status_code",
             "alexaRank": 349728,
-            "urlMain": "http://voicesevas.ru",
-            "url": "http://voicesevas.ru/user/{username}/",
+            "urlMain": "https://voicesevas.ru",
+            "url": "https://voicesevas.ru/user/{username}/",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -24122,8 +24122,8 @@
             "absenceStrs": [
                 "<TITLE>Произошла ошибка</TITLE>"
             ],
-            "urlMain": "http://capitalcity.combats.com",
-            "url": "http://capitalcity.combats.com/inf.pl?{username}",
+            "urlMain": "https://capitalcity.combats.com",
+            "url": "https://capitalcity.combats.com/inf.pl?{username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -24166,8 +24166,8 @@
             ],
             "checkType": "status_code",
             "alexaRank": 446689,
-            "urlMain": "http://wolpy.com",
-            "url": "http://wolpy.com/{username}/profile",
+            "urlMain": "https://wolpy.com",
+            "url": "https://wolpy.com/{username}/profile",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -24355,8 +24355,8 @@
             ],
             "checkType": "status_code",
             "alexaRank": 433984,
-            "urlMain": "http://autokadabra.ru/",
-            "url": "http://autokadabra.ru/users/{username}",
+            "urlMain": "https://autokadabra.ru/",
+            "url": "https://autokadabra.ru/users/{username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -28156,8 +28156,8 @@
             "absenceStrs": [
                 "Üzgünüz, böyle bir kullanıcı bulunmuyor"
             ],
-            "urlMain": "http://www.anime.web.tr/",
-            "url": "http://www.anime.web.tr/yazar/{username}/",
+            "urlMain": "https://www.anime.web.tr/",
+            "url": "https://www.anime.web.tr/yazar/{username}/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -28271,7 +28271,7 @@
             "presenseStrs": [
                 "\"archived_snapshots\": {\"closest\""
             ],
-            "url": "http://archive.org/wayback/available?url=https://parler.com/profile/{username}",
+            "url": "https://archive.org/wayback/available?url=https://parler.com/profile/{username}",
             "usernameClaimed": "JoePags",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -28287,7 +28287,7 @@
             "presenseStrs": [
                 "\"archived_snapshots\": {\"closest\""
             ],
-            "url": "http://archive.org/wayback/available?url=https://parler.com/profile/{username}/posts",
+            "url": "https://archive.org/wayback/available?url=https://parler.com/profile/{username}/posts",
             "usernameClaimed": "JoePags",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -28303,7 +28303,7 @@
             "presenseStrs": [
                 "\"archived_snapshots\": {\"closest\""
             ],
-            "url": "http://archive.org/wayback/available?url=https://twitter.com/{username}",
+            "url": "https://archive.org/wayback/available?url=https://twitter.com/{username}",
             "usernameClaimed": "jack",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -28319,7 +28319,7 @@
             "presenseStrs": [
                 "\"archived_snapshots\": {\"closest\""
             ],
-            "url": "http://archive.org/wayback/available?url=https://twitter.com/{username}/status/*",
+            "url": "https://archive.org/wayback/available?url=https://twitter.com/{username}/status/*",
             "usernameClaimed": "jack",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -28436,8 +28436,8 @@
             "absenceStrs": [
                 "Подходящих тем или сообщений не найдено."
             ],
-            "urlMain": "http://www.astro-talks.ru",
-            "url": "http://www.astro-talks.ru/forum/search.php?keywords=&terms=all&author={username}",
+            "urlMain": "https://www.astro-talks.ru",
+            "url": "https://www.astro-talks.ru/forum/search.php?keywords=&terms=all&author={username}",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "errors": {
@@ -31815,7 +31815,7 @@
             ],
             "checkType": "status_code",
             "urlMain": "http:/mixlr.com/",
-            "url": "http://api.mixlr.com/users/{username}",
+            "url": "https://api.mixlr.com/users/{username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -33144,8 +33144,8 @@
             "absenceStrs": [
                 "This nickpage is temporary not available or no longer exists."
             ],
-            "urlMain": "http://shoe.org",
-            "url": "http://{username}.shoe.org/",
+            "urlMain": "https://shoe.org",
+            "url": "https://{username}.shoe.org/",
             "usernameClaimed": "red",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -33863,8 +33863,8 @@
                 "ru"
             ],
             "checkType": "status_code",
-            "urlMain": "http://tkgr.ru/",
-            "url": "http://tkgr.ru/forum/member/{username}",
+            "urlMain": "https://tkgr.ru/",
+            "url": "https://tkgr.ru/forum/member/{username}",
             "usernameClaimed": "siber",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -53024,7 +53024,7 @@
             "urlMain": "https://talkleft.com",
             "usernameClaimed": "CaptHowdy",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "http://www.talkleft.com/user/{username}",
+            "url": "https://www.talkleft.com/user/{username}",
             "checkType": "status_code",
             "alexaRank": 74313
         },
@@ -70172,7 +70172,7 @@
             "urlMain": "https://mopedist.ru",
             "usernameClaimed": "TEHb",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "http://www.mopedist.ru/users/{username}",
+            "url": "https://www.mopedist.ru/users/{username}",
             "checkType": "status_code"
         },
         "movilab.org": {
@@ -76322,7 +76322,7 @@
             "urlMain": "https://www.accademiafabioscolari.it",
             "usernameClaimed": "Petra",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "http://www.accademiafabioscolari.it/forum/memberlist.php?mode=viewprofile&un={username}",
+            "url": "https://www.accademiafabioscolari.it/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code"
         },
         "www.aliasrevoltmaster.com": {
@@ -122597,7 +122597,7 @@
             "urlMain": "https://pkuboard.info",
             "usernameClaimed": "Sonja",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "http://www.pkuboard.info/u/{username}",
+            "url": "https://www.pkuboard.info/u/{username}",
             "checkType": "message",
             "presenseStrs": [
                 "\"username\":",
@@ -122918,7 +122918,7 @@
             "urlMain": "https://webdiabet.ru/forum",
             "usernameClaimed": "ExAUR",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "http://webdiabet.ru/forum/memberlist.php?mode=viewprofile&un={username}",
+            "url": "https://webdiabet.ru/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code"
         },
         "zdorovih.net/forum": {
