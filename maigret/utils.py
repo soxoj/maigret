@@ -43,8 +43,10 @@ def read_input_file(
         # A prefix that almost spells an id type is a typo, not a value. Values
         # with a colon in them (URLs and the like) are far enough from every
         # supported type that they stay silent.
-        if separator and difflib.get_close_matches(
-            prefix, supported_ids, n=1, cutoff=0.8
+        if (
+            separator
+            and prefix not in supported_ids
+            and difflib.get_close_matches(prefix, supported_ids, n=1, cutoff=0.8)
         ):
             print(
                 f"Unknown id type '{prefix}', taking the whole line as a value: {line}",
@@ -97,6 +99,7 @@ def enrich_link_str(link: str) -> str:
 class URLMatcher:
     _HTTP_URL_RE_STR = r"^https?://(www\.|m\.)?(.+)$"
     HTTP_URL_RE = re.compile(_HTTP_URL_RE_STR)
+    USERNAME_GROUP = "_maigret_username"
 
     @classmethod
     def extract_main_part(self, url: str) -> str:
@@ -110,11 +113,25 @@ class URLMatcher:
     def make_profile_url_regexp(self, url: str, username_regexp: str = ""):
         url_main_part = self.extract_main_part(url)
         prepared_username_regexp = (username_regexp or ".+?").lstrip('^').rstrip('$')
+        if username_regexp.startswith('^') and not username_regexp.endswith('$'):
+            # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
+            # not start with a digit", and the rest of the username is free.
+            prepared_username_regexp += r"[^/?#]*"
 
         url_regexp = f"({prepared_username_regexp})".join(
             re.escape(part) for part in url_main_part.split("{username}")
         )
-        regexp_str = self._HTTP_URL_RE_STR.replace("(.+)", url_regexp)
+        url_regexp = url_regexp.replace(
+            f"({prepared_username_regexp})",
+            f"(?P<{self.USERNAME_GROUP}>{prepared_username_regexp})",
+            1,
+        )
+        # A profile link often carries a trailing slash, a query string or a
+        # fragment (``/alice/``, ``/alice?tab=repos``); allow them after the
+        # username so they neither break a username regexp nor end up in it.
+        regexp_str = self._HTTP_URL_RE_STR.replace(
+            "(.+)$", url_regexp + r"/?(?:[?#].*)?$"
+        )
 
         return re.compile(regexp_str, re.IGNORECASE)
 

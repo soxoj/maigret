@@ -54,7 +54,7 @@
 
 <div align="center">
 <a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret1">
-<img src="https://github.com/user-attachments/assets/acd6bbd5-e830-41f0-93cd-e4ac0dc4fb36" alt="WebVetted OSINT" width="400">
+<img src="https://github.com/user-attachments/assets/f7f0a27f-ed81-4f86-a3af-cbea7837b4cb" alt="WebVetted OSINT" width="500">
 </a>
 <br><br>
 <i><b>Allez au-delà de l'énumération de comptes.</b> WebVetted transforme un e-mail ou un nom d'utilisateur en une enquête d'identité complète : enrichissement OSINT approfondi, données de fuites, analyse par IA et graphe d'identité interactif.</i><br>
@@ -75,16 +75,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt">
-    <img src="https://github.com/user-attachments/assets/6d92bda0-c953-49b5-ab7e-73b0e67f17e2" width="350" alt="Thordata">
-  </a>
+  <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>Votre logo ici</b></a>
 </p>
 
 <p>
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt"><b>ThorData</b></a> fournit des proxys résidentiels et des API de données web pour la recherche OSINT, la recherche de noms d'utilisateur et la reconnaissance via les moteurs de recherche.
-Accédez à <b>plus de 100 millions d'IP résidentielles</b> dans <b>plus de 190 pays</b> pour réduire les requêtes échouées, les erreurs 403 et les restrictions géographiques. Utilisez SERP API pour obtenir des résultats de recherche structurés, ou Web Scraper API pour collecter des données web publiques.
-<br>
-<b>Offre spéciale :</b> 3 jours d'essai gratuit et <b>10 % de réduction</b> avec le code <b>SOXOJ10</b>.
+  <b>Cet emplacement est libre.</b> Maigret est utilisé par des chercheurs OSINT, des journalistes et des enquêteurs. Si votre produit s'adresse à eux, il pourrait figurer ici : <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship">maigret@soxoj.com</a>
 </p>
 
 ## Sommaire
@@ -117,7 +112,7 @@ Vous préférez une interface web ? Voir [comment la lancer](#web-interface).
 <a id="main-features"></a>
 ## Principales fonctionnalités
 
-- Prend en charge 5 900 sites ([voir la liste complète](https://github.com/soxoj/maigret/blob/main/sites.md)). Une exécution par défaut vérifie les 500 sites les mieux classés par trafic ; passez `-a` pour tout parcourir, ou `--tags` pour restreindre par catégorie ou par pays.
+- Prend en charge plus de 10 000 sites ([voir la liste complète](https://github.com/soxoj/maigret/blob/main/sites.md)). Une exécution par défaut vérifie les 500 sites les mieux classés par trafic ; passez `-a` pour tout parcourir, ou `--tags` pour restreindre par catégorie ou par pays.
 - Intégrable dans vos projets Python : importez `maigret` et lancez des recherches depuis votre code (voir l'[utilisation en tant que bibliothèque](https://maigret.readthedocs.io/en/latest/library-usage.html)).
 - [Extrait](https://github.com/soxoj/socid_extractor) toutes les informations disponibles sur le titulaire du compte depuis les pages de profil et les API des sites, y compris les liens vers d'autres comptes.
 - Effectue une recherche récursive à partir des noms d'utilisateur et des identifiants découverts.
