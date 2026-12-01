@@ -1997,8 +1997,16 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
             results_info["ids_usernames"] = merged_usernames
 
             extra_links = ascii_data_display(extra.get("links", "[]"))
-            if "website" in extra:
-                extra_links.append(extra["website"])
+            if isinstance(extra_links, (list, tuple, set)):
+                extra_links = list(extra_links)
+            elif isinstance(extra_links, str) and extra_links.strip():
+                # a single link that is not a serialized list
+                extra_links = [extra_links.strip()]
+            else:
+                extra_links = []
+            website = extra.get("website")
+            if isinstance(website, str) and website.strip() and website not in extra_links:
+                extra_links.append(website)
             merged_links = list(results_info.get("ids_links") or [])
             new_links = []
             for link in extra_links:

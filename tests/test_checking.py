@@ -2412,3 +2412,54 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+@pytest.mark.asyncio
+async def test_run_url_mutations_tolerates_malformed_links(monkeypatch):
+    """A mutation extract whose links field is a bare string (not a
+    serialized list) must not lose the mutation's links and website.
+
+    update_results_info normalizes that shape for the base page; the
+    mutation merge path needs the same tolerance.
+    """
+    from maigret import checking as checking_mod
+
+    site = _make_site()
+    checker = _MutationChecker([("api-body", 200, None)])
+    result = MaigretCheckResult("alice", "TestSite", "https://x/alice", MaigretCheckStatus.CLAIMED)
+    result.ids_data = {}
+    results_info = {
+        "status": result,
+        "url_user": "https://x/alice",
+        "ids_usernames": {},
+        "ids_links": ["https://base.example/link"],
+    }
+
+    monkeypatch.setattr(
+        checking_mod,
+        "mutate_url",
+        lambda url: [("https://api.example.com/u/alice", {})],
+    )
+    monkeypatch.setattr(
+        checking_mod,
+        "extract",
+        lambda html: {
+            "uid": "42",
+            # a single link as a plain string, not a serialized list
+            "links": "'https://single.example/x'",
+            "website": "https://alice.example",
+        },
+    )
+
+    await run_url_mutations(
+        checker=checker,
+        site=site,
+        results_info=results_info,
+        options={"enrich": True},
+        logger=Mock(),
+    )
+
+    assert result.ids_data["uid"] == "42"
+    assert "https://base.example/link" in results_info["ids_links"]
+    assert "https://single.example/x" in results_info["ids_links"]
+    assert "https://alice.example" in results_info["ids_links"]
