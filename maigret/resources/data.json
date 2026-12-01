@@ -182211,6 +182211,129 @@
             "tags": [
                 "social"
             ]
+        },
+        "Aparat": {
+            "tags": [
+                "ir",
+                "video"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.aparat.com",
+            "url": "https://www.aparat.com/{username}",
+            "urlProbe": "https://www.aparat.com/api/fa/v1/user/user/information/username/{username}",
+            "usernameClaimed": "unni_gilda",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Artbreeder": {
+            "tags": [
+                "art"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.artbreeder.com",
+            "url": "https://www.artbreeder.com/{username}",
+            "usernameClaimed": "dolores",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Chocolatey": {
+            "tags": [
+                "coding",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://community.chocolatey.org",
+            "url": "https://community.chocolatey.org/profiles/{username}",
+            "usernameClaimed": "daronmcintosh",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Coda": {
+            "tags": [
+                "business",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://coda.io",
+            "url": "https://coda.io/@{username}/",
+            "usernameClaimed": "huizer",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Neocities": {
+            "tags": [
+                "blog",
+                "hobby"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://neocities.org",
+            "url": "https://neocities.org/site/{username}",
+            "usernameClaimed": "fauux",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Zenn": {
+            "tags": [
+                "coding",
+                "jp"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://zenn.dev",
+            "url": "https://zenn.dev/{username}",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Game Jolt": {
+            "tags": [
+                "gaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://gamejolt.com",
+            "url": "https://gamejolt.com/@{username}",
+            "urlProbe": "https://gamejolt.com/site-api/web/profile/@{username}/",
+            "usernameClaimed": "nilllzz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Pillowfort": {
+            "tags": [
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.pillowfort.social",
+            "url": "https://www.pillowfort.social/{username}",
+            "urlProbe": "https://www.pillowfort.social/{username}/json/?p=1",
+            "usernameClaimed": "MissMoonified",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "stats.fm": {
+            "tags": [
+                "music"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://stats.fm",
+            "url": "https://stats.fm/{username}",
+            "urlProbe": "https://api.stats.fm/api/v1/users/{username}",
+            "usernameClaimed": "korel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "YesWeHack": {
+            "tags": [
+                "hacking",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://yeswehack.com",
+            "url": "https://yeswehack.com/hunters/{username}",
+            "urlProbe": "https://api.yeswehack.com/hunters/{username}",
+            "usernameClaimed": "xel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "eToro": {
+            "tags": [
+                "finance",
+                "trading"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.etoro.com",
+            "url": "https://www.etoro.com/people/{username}",
+            "urlProbe": "https://www.etoro.com/api/logininfo/v1.1/users/{username}",
+            "usernameClaimed": "jeepsontrading",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {

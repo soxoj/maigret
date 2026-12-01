@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16617 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15737/16606 = 94.77%
-- **Check types:** message 9703 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
+- **Enabled sites:** 15748/16617 = 94.77%
+- **Check types:** message 9703 (61.61%), status_code 5969 (37.9%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11875 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7329/15737 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5958/15737 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15737 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15737 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7340/15748 = 46.61% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5969/15748 = 37.9% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15748 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15748 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 3985
+- **Sites with probing:** 3991
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -52,7 +52,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (92)	`tr`
 - (86)	`es`
 - (70)	`ca`
-- (61)	`jp`
+- (62)	`jp`
 
 
 ### Top 20 profile URLs
@@ -66,7 +66,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (505)	`/{username}`
+- (510)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (412)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
@@ -122,24 +122,24 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 - (9854)	`forum`
 - (5858)	`discussion`
-- (1722)	`tech`
-- (1719)	`social`
-- (1580)	`coding`
+- (1725)	`tech`
+- (1720)	`social`
+- (1582)	`coding`
 - (1352)	`wiki`
-- (841)	`gaming`
-- (559)	`video`
-- (444)	`hobby`
+- (842)	`gaming`
+- (560)	`video`
+- (445)	`hobby`
 - (389)	`education`
-- (307)	`business`
+- (308)	`business`
 - (304)	`NO_TAGS` (non-standard)
-- (230)	`music`
-- (200)	`blog`
+- (231)	`music`
+- (201)	`blog`
 - (191)	`auto`
 - (175)	`apps`
 - (172)	`science`
 - (170)	`sport`
 - (167)	`news`
-- (157)	`art`
+- (158)	`art`
 
 
 
@@ -16753,3 +16753,14 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://youvejustlostthega.me) [youvejustlostthega.me (https://youvejustlostthega.me)](https://youvejustlostthega.me)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.zhixunai.top) [zhixunai.top (https://www.zhixunai.top)](https://www.zhixunai.top)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.aparat.com) [Aparat (https://www.aparat.com)](https://www.aparat.com)*: top 100M, ir, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.artbreeder.com) [Artbreeder (https://www.artbreeder.com)](https://www.artbreeder.com)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.chocolatey.org) [Chocolatey (https://community.chocolatey.org)](https://community.chocolatey.org)*: top 100M, coding, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://coda.io) [Coda (https://coda.io)](https://coda.io)*: top 100M, business, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://neocities.org) [Neocities (https://neocities.org)](https://neocities.org)*: top 100M, blog, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://zenn.dev) [Zenn (https://zenn.dev)](https://zenn.dev)*: top 100M, coding, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://gamejolt.com) [Game Jolt (https://gamejolt.com)](https://gamejolt.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.pillowfort.social) [Pillowfort (https://www.pillowfort.social)](https://www.pillowfort.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://stats.fm) [stats.fm (https://stats.fm)](https://stats.fm)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://yeswehack.com) [YesWeHack (https://yeswehack.com)](https://yeswehack.com)*: top 100M, hacking, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.etoro.com) [eToro (https://www.etoro.com)](https://www.etoro.com)*: top 100M, finance, trading*
