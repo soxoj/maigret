@@ -182211,6 +182211,164 @@
             "tags": [
                 "social"
             ]
+        },
+        "Habbo.com": {
+            "tags": [
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.com",
+            "url": "https://www.habbo.com/profile/{username}",
+            "urlProbe": "https://www.habbo.com/api/public/users?name={username}",
+            "usernameClaimed": "john",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.de": {
+            "tags": [
+                "de",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.de",
+            "url": "https://www.habbo.de/profile/{username}",
+            "urlProbe": "https://www.habbo.de/api/public/users?name={username}",
+            "usernameClaimed": "klaus",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.es": {
+            "tags": [
+                "es",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.es",
+            "url": "https://www.habbo.es/profile/{username}",
+            "urlProbe": "https://www.habbo.es/api/public/users?name={username}",
+            "usernameClaimed": "juan",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.fi": {
+            "tags": [
+                "fi",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.fi",
+            "url": "https://www.habbo.fi/profile/{username}",
+            "urlProbe": "https://www.habbo.fi/api/public/users?name={username}",
+            "usernameClaimed": "cucumberz",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.fr": {
+            "tags": [
+                "fr",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.fr",
+            "url": "https://www.habbo.fr/profile/{username}",
+            "urlProbe": "https://www.habbo.fr/api/public/users?name={username}",
+            "usernameClaimed": "2006",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.it": {
+            "tags": [
+                "gaming",
+                "it",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.it",
+            "url": "https://www.habbo.it/profile/{username}",
+            "urlProbe": "https://www.habbo.it/api/public/users?name={username}",
+            "usernameClaimed": "samsebek",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Origins.Habbo.com": {
+            "tags": [
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://origins.habbo.com",
+            "url": "https://origins.habbo.com/profile/{username}",
+            "urlProbe": "https://origins.habbo.com/api/public/users?name={username}",
+            "usernameClaimed": "john",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Origins.Habbo.es": {
+            "tags": [
+                "es",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://origins.habbo.es",
+            "url": "https://origins.habbo.es/profile/{username}",
+            "urlProbe": "https://origins.habbo.es/api/public/users?name={username}",
+            "usernameClaimed": "carlos",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {

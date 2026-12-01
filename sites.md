@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16614 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15737/16606 = 94.77%
-- **Check types:** message 9703 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
+- **Enabled sites:** 15745/16614 = 94.77%
+- **Check types:** message 9711 (61.68%), status_code 5958 (37.84%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11868 sites (71.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7329/15737 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5958/15737 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15737 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15737 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7329/15745 = 46.55% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5958/15745 = 37.84% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15745 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15745 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 3985
+- **Sites with probing:** 3993
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -39,8 +39,8 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 ### Top 15 countries
 
 - (1619)	`ru`
-- (616)	`de`
-- (343)	`fr`
+- (617)	`de`
+- (344)	`fr`
 - (231)	`nl`
 - (174)	`pl`
 - (152)	`ua`
@@ -48,9 +48,9 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (137)	`gb`
 - (137)	`global`
 - (117)	`us`
-- (99)	`it`
+- (100)	`it`
 - (92)	`tr`
-- (86)	`es`
+- (88)	`es`
 - (70)	`ca`
 - (61)	`jp`
 
@@ -72,8 +72,8 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (368)	`{urlMain}/@{username} (Mastodon)`
+- (256)	`/profile/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
-- (248)	`/profile/{username}`
 - (246)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (235)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (211)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
@@ -122,11 +122,11 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 - (9854)	`forum`
 - (5858)	`discussion`
+- (1727)	`social`
 - (1722)	`tech`
-- (1719)	`social`
 - (1580)	`coding`
 - (1352)	`wiki`
-- (841)	`gaming`
+- (849)	`gaming`
 - (559)	`video`
 - (444)	`hobby`
 - (389)	`education`
@@ -16753,3 +16753,11 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://youvejustlostthega.me) [youvejustlostthega.me (https://youvejustlostthega.me)](https://youvejustlostthega.me)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.zhixunai.top) [zhixunai.top (https://www.zhixunai.top)](https://www.zhixunai.top)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.com) [Habbo.com (https://www.habbo.com)](https://www.habbo.com)*: top 100M, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.de) [Habbo.de (https://www.habbo.de)](https://www.habbo.de)*: top 100M, de, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.es) [Habbo.es (https://www.habbo.es)](https://www.habbo.es)*: top 100M, es, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.fi) [Habbo.fi (https://www.habbo.fi)](https://www.habbo.fi)*: top 100M, fi, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.fr) [Habbo.fr (https://www.habbo.fr)](https://www.habbo.fr)*: top 100M, fr, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.habbo.it) [Habbo.it (https://www.habbo.it)](https://www.habbo.it)*: top 100M, gaming, it, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://origins.habbo.com) [Origins.Habbo.com (https://origins.habbo.com)](https://origins.habbo.com)*: top 100M, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://origins.habbo.es) [Origins.Habbo.es (https://origins.habbo.es)](https://origins.habbo.es)*: top 100M, es, gaming, social*
