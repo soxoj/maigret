@@ -17641,12 +17641,9 @@
             ]
         },
         "Ani World": {
-            "url": "https://aniworld.to/user/profil/{username}",
+            "url": "https://aniworld.to/user/{username}",
             "urlMain": "https://aniworld.to/",
-            "checkType": "message",
-            "absenceStrs": [
-                "Dieses Profil ist nicht verfügbar"
-            ],
+            "checkType": "status_code",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "alexaRank": 49310,
