@@ -1476,6 +1476,19 @@ def test_markdown_summary_escapes_untrusted_profile_values():
         assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
+def test_markdown_last_seen_compares_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = 'Mon, 01 Jan 2024 10:00:00'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'updated_at': '2024-05-01 10:00:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-05-01 10:00:00' in out
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'

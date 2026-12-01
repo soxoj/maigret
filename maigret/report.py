@@ -543,6 +543,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     # Collect ALL values for key fields across all accounts
     all_fields: Dict[str, list] = {}
     last_seen = None
+    last_seen_dt = None
     for _, _, data in results:
         for _, v in data.items():
             if not v.get("found") or v.get("is_similar"):
@@ -566,8 +567,17 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
-                if ts and (last_seen is None or str(ts) > str(last_seen)):
-                    last_seen = ts
+                if not ts:
+                    continue
+                try:
+                    ts_dt = parse_datetime_str(str(ts), tzinfos=ADDITIONAL_TZINFO)
+                    if last_seen_dt is None or ts_dt > last_seen_dt:
+                        last_seen, last_seen_dt = ts, ts_dt
+                except Exception:
+                    if last_seen_dt is None and (
+                        last_seen is None or str(ts) > str(last_seen)
+                    ):
+                        last_seen = ts
 
     lines = []
     lines.append(f"# Report by searching on username \"{username}\"\n")
