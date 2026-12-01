@@ -122,7 +122,10 @@ def _fetch_meta(meta_url: str, timeout: int = 10, proxy: Optional[str] = None) -
     try:
         response = requests.get(meta_url, timeout=timeout, proxies=_proxies(proxy))
         if response.status_code == 200:
-            return response.json()
+            meta = response.json()
+            # A captive portal or an error page can answer 200 with JSON that
+            # is not an object; treat it like an unreachable server.
+            return meta if isinstance(meta, dict) else None
     except Exception:
         pass
     return None
@@ -193,9 +196,9 @@ def _best_local() -> str:
         try:
             with open(CACHED_DB_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            if "sites" in data:
+            if isinstance(data, dict) and "sites" in data:
                 return CACHED_DB_PATH
-        except (json.JSONDecodeError, OSError):
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
             pass
     return BUNDLED_DB_PATH
 
