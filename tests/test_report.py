@@ -21,6 +21,7 @@ from maigret.report import (
     sort_report_by_data_points,
     _md_format_value,
     generate_csv_report,
+    generate_markdown_report,
     generate_txt_report,
     save_csv_report,
     save_txt_report,
@@ -1317,6 +1318,37 @@ def test_md_format_value_url():
     assert _md_format_value('http://x.y') == '[http://x.y](http://x.y)'
 
 
+def test_md_format_value_keeps_untrusted_value_on_one_line():
+    assert _md_format_value('a\n\n# Heading') == 'a # Heading'
+    out = _md_format_value('https://x.y/a\n# H')
+    assert '\n' not in out
+    assert out == '[https://x.y/a # H](https://x.y/a%20#%20H)'
+
+
+def test_md_format_value_link_destination_cannot_end_early():
+    out = _md_format_value('https://a.com/x) [Click](https://evil.example/p')
+    # one link: text escaped, destination has no raw ")" "(" "[" "]" or space
+    dest = out[out.rindex('](') + 2:-1]
+    assert out.startswith('[') and out.endswith(')')
+    assert not any(c in dest for c in ' ()[]<>')
+    assert '\\[Click\\]' in out
+    assert _md_format_value('https://a.com/x]y') == '[https://a.com/x\\]y](https://a.com/x%5Dy)'
+
+
+def test_md_format_value_benign_parentheses_link_still_links():
+    assert _md_format_value('https://en.wikipedia.org/wiki/Foo_(bar)') == (
+        '[https://en.wikipedia.org/wiki/Foo_(bar)]'
+        '(https://en.wikipedia.org/wiki/Foo_%28bar%29)'
+    )
+
+
+def test_md_format_value_escapes_markup_in_text_and_lists():
+    assert _md_format_value(['a', '[b](c)']) == 'a, \\[b\\](c)'
+    assert _md_format_value('![i](https://e.x/i.png)') == '!\\[i\\](https://e.x/i.png)'
+    assert _md_format_value('`code` \\ x') == '\\`code\\` \\\\ x'
+    assert _md_format_value('<https://e.x>') == '\\<https://e.x>'
+
+
 def test_md_format_value_plain():
     assert _md_format_value('hello') == 'hello'
     assert _md_format_value(42) == '42'
@@ -1423,6 +1455,25 @@ def test_save_markdown_report():
     assert 'alice, alicea' in content
     # external url formatted as markdown link
     assert '[https://example.com/profile](https://example.com/profile)' in content
+
+
+def test_markdown_summary_escapes_untrusted_profile_values():
+    context = _markdown_context_with_rich_ids()
+    ids_data = context['results'][0][2]['Github']['ids_data']
+    ids_data['fullname'] = 'Alice [x](https://evil.example)'
+    ids_data['location'] = 'Berlin\n## Injected heading'
+    ids_data['bio'] = 'line one\n\n# Fake section\n`code`'
+    ids_data['last_online'] = '2024-01-02\n- injected'
+
+    out = generate_markdown_report(context)
+    summary = out[out.index('## Summary'):out.index('## Accounts found')]
+
+    assert '- Fullname: Alice \\[x\\](https://evil.example)' in summary
+    assert '- Location: Berlin ## Injected heading' in summary
+    assert '- Bio: line one # Fake section \\`code\\`' in summary
+    assert '**Last seen:** 2024-01-02 - injected' in summary
+    for line in summary.splitlines():
+        assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
 def test_save_markdown_report_minimal_context():

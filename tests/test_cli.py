@@ -254,3 +254,64 @@ async def test_report_folder_with_braces(folder, tmp_path, restore_maigret_log_l
         await maigret_module.main()
 
     assert (out / 'report_alice.csv').exists()
+
+
+# The block for scripts and AI agents: shown in --help and on a bad argument
+
+
+def test_help_ends_with_the_agents_block(argparser):
+    from maigret.maigret import AGENTS_HELP
+
+    assert argparser.format_help().rstrip().endswith(AGENTS_HELP)
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ['--username', 'user'],  # the flag agents guess most often
+        ['user', '--no-such-flag'],
+        ['user', '--top-sites', 'many'],  # a bad value, not a bad flag
+    ],
+)
+def test_argument_error_prints_the_agents_block(argparser, capsys, argv):
+    from maigret.maigret import AGENTS_HELP
+
+    with pytest.raises(SystemExit) as e:
+        argparser.parse_args(argv)
+
+    assert e.value.code == 2
+    err = capsys.readouterr().err
+    assert 'error:' in err
+    assert err.rstrip().endswith(AGENTS_HELP)
+
+
+def test_agents_block_names_only_real_options(argparser):
+    """Every --flag the block advertises must be accepted by the parser."""
+    import re
+
+    from maigret.maigret import AGENTS_HELP
+
+    known = {o for a in argparser._actions for o in a.option_strings}
+    advertised = set(re.findall(r'(?<![\w-])--?[A-Za-z][\w-]*', AGENTS_HELP))
+    advertised.discard('--username')  # named as the flag that does not exist
+    assert advertised and advertised <= known, advertised - known
+    assert '--username' not in known
+
+
+def test_agents_block_command_parses(argparser):
+    """The command line shown in the block is a valid one."""
+    from maigret.maigret import AGENTS_HELP
+
+    line = next(l for l in AGENTS_HELP.splitlines() if l.strip().startswith('maigret '))
+    args = argparser.parse_args(line.split()[1:])
+    assert args.username == ['USERNAME']
+    assert args.json == 'ndjson' and args.folderoutput == './out'
+    assert args.no_color and args.no_progressbar
+
+
+def test_agents_block_fits_a_terminal():
+    from maigret.maigret import AGENTS_HELP
+    from maigret.notify import AGENTS_DOCS_URL
+
+    assert AGENTS_DOCS_URL in AGENTS_HELP
+    assert max(len(l) for l in AGENTS_HELP.splitlines()) <= 80

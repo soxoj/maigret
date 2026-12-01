@@ -345,3 +345,26 @@ def test_read_input_file_stdin(monkeypatch):
     monkeypatch.setattr("sys.stdin", io.StringIO("john\n# skip\nvk_id:1\n"))
 
     assert read_input_file("-", SUPPORTED_IDS) == [("john", None), ("1", "vk_id")]
+
+
+def test_url_regexp_prefix_style_username_regexp():
+    """regexCheck is applied with re.search, so '^[^0-9]' only constrains the first
+    character. Detecting a username from a link must not cut it down to that one."""
+    regexp = URLMatcher.make_profile_url_regexp(
+        'http://www.example.ru/forum/user/{username}/', '^[^0-9]'
+    )
+    match = regexp.match('http://www.example.ru/forum/user/lisa/')
+    assert match and match.group(URLMatcher.USERNAME_GROUP) == 'lisa'
+    assert not regexp.match('http://www.example.ru/forum/user/9lisa/')
+    # the username still stops at the next path part, query or fragment
+    match = regexp.match('http://www.example.ru/forum/user/lisa?tab=1')
+    assert match and match.group(URLMatcher.USERNAME_GROUP) == 'lisa'
+    assert not regexp.match('http://www.example.ru/forum/user/lisa/posts')
+
+
+def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
+    regexp = URLMatcher.make_profile_url_regexp(
+        'https://example.com/{username}', '^[a-z]{3}$'
+    )
+    assert regexp.match('https://example.com/abc')
+    assert not regexp.match('https://example.com/abcd')

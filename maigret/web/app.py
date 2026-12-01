@@ -6,6 +6,7 @@ from flask import (
     Response,
     flash,
     redirect,
+    session,
     url_for,
 )
 from werkzeug.exceptions import NotFound
@@ -14,6 +15,7 @@ import os
 import asyncio
 import json
 import queue
+import secrets
 import uuid
 from urllib.parse import urlparse
 from datetime import datetime
@@ -193,9 +195,28 @@ def parse_settings_form(form):
     }
 
 
+def get_csrf_token():
+    token = session.get('csrf_token')
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session['csrf_token'] = token
+    return token
+
+
+@app.before_request
+def check_csrf_token():
+    if request.method != 'POST':
+        return None
+    expected = session.get('csrf_token')
+    sent = request.form.get('csrf_token') or request.headers.get('X-CSRF-Token')
+    if not expected or not sent or not secrets.compare_digest(expected, sent):
+        return {'error': 'Missing or invalid CSRF token'}, 400
+    return None
+
+
 @app.context_processor
 def inject_settings():
-    return {'web_settings': load_settings()}
+    return {'web_settings': load_settings(), 'csrf_token': get_csrf_token()}
 
 
 def setup_logger(log_level, name):
@@ -284,12 +305,18 @@ async def search_multiple_usernames(usernames, options):
         usernames = [u for u in variants if u not in usernames] + usernames
 
     results = []
+    first_error = None
     for username in usernames:
         try:
             search_results = await maigret_search(username.strip(), options)
             results.append((username.strip(), 'username', search_results))
         except Exception as e:
             logging.error(f"Error searching username {username}: {str(e)}")
+            if first_error is None:
+                first_error = e
+    if first_error is not None and not results:
+        # Every search failed: report the failure instead of an empty, "completed" result page.
+        raise first_error
     return results
 
 
@@ -310,9 +337,7 @@ def build_reports(general_results, usernames, session_key):
     both flows land on the same results.html (report buttons + profile list).
     """
     os.makedirs(app.config["REPORTS_FOLDER"], exist_ok=True)
-    session_folder = os.path.join(
-        app.config["REPORTS_FOLDER"], f"search_{session_key}"
-    )
+    session_folder = os.path.join(app.config["REPORTS_FOLDER"], f"search_{session_key}")
     os.makedirs(session_folder, exist_ok=True)
 
     graph_path = os.path.join(session_folder, "combined_graph.html")
@@ -439,7 +464,11 @@ def process_search_task(usernames, options, timestamp):
 
 def parse_usernames(form):
     usernames_input = form.get('usernames', '').strip()
-    return [u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()]
+    usernames = [
+        u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()
+    ]
+    # the same name twice would be searched twice and listed twice in the results
+    return list(dict.fromkeys(usernames))
 
 
 def parse_search_options(form):
