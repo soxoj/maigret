@@ -6,6 +6,7 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import socket
 import tempfile
 import zipfile
@@ -505,14 +506,29 @@ def get_plaintext_report(context: dict) -> str:
     return output.strip()
 
 
+_MD_TEXT_ESCAPE = re.compile(r"([\\`\[\]<])")
+_MD_URL_ENCODE = {
+    " ": "%20", "(": "%28", ")": "%29", "[": "%5B", "]": "%5D",
+    "<": "%3C", ">": "%3E", "`": "%60", "\\": "%5C",
+}
+
+
 def _md_format_value(value) -> str:
-    """Format a value for Markdown output, detecting links."""
+    """Format a value for Markdown output, detecting links.
+
+    Values come from remote profile pages, so they are untrusted: a line
+    break would start a new Markdown block, and brackets, parentheses or
+    backticks would change how the rest of the line renders. Links keep
+    working, with the characters that end a link destination encoded.
+    """
     if isinstance(value, list):
-        return ", ".join(str(v) for v in value)
-    s = str(value)
-    if s.startswith("http://") or s.startswith("https://"):
-        return f"[{s}]({s})"
-    return s
+        return ", ".join(_md_format_value(v) for v in value)
+    s = " ".join(str(value).split())
+    text = _MD_TEXT_ESCAPE.sub(r"\\\1", s)
+    if re.match(r"^https?://", s):
+        dest = "".join(_MD_URL_ENCODE.get(c, c) for c in s)
+        return f"[{text}]({dest})"
+    return text
 
 
 def generate_markdown_report(context: dict, run_info: dict = None) -> str:
@@ -576,7 +592,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
         lines.append("**Information extracted from accounts:**\n")
         for field, values in all_fields.items():
             title = CaseConverter.snake_to_title(field)
-            lines.append(f"- {title}: {'; '.join(values)}")
+            lines.append(f"- {title}: {'; '.join(_md_format_value(v) for v in values)}")
         lines.append("")
 
     if countries:
@@ -590,7 +606,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     if first_seen:
         lines.append(f"**First seen:** {first_seen}")
     if last_seen:
-        lines.append(f"**Last seen:** {last_seen}")
+        lines.append(f"**Last seen:** {_md_format_value(last_seen)}")
     if first_seen or last_seen:
         lines.append("")
 
