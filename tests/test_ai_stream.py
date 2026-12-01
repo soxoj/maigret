@@ -101,3 +101,38 @@ def test_event_framing(lines, expected):
         return [event async for event in ai._stream_events(content())]
 
     assert asyncio.run(read()) == expected
+
+
+def test_ai_request_honors_proxy():
+    """With a proxy configured the request must not bypass it and go direct."""
+    from aiohttp import web
+
+    reached = []
+
+    async def run():
+        async def completions(request):
+            reached.append(True)
+            return web.Response(text="data: [DONE]\n\n")
+
+        app = web.Application()
+        app.router.add_post("/v1/chat/completions", completions)
+        runner = web.AppRunner(app)
+        await runner.setup()
+        try:
+            site = web.TCPSite(runner, "127.0.0.1", 0)
+            await site.start()
+            port = runner.addresses[0][1]
+            await ai.get_ai_analysis(
+                "synthetic-test-key",
+                "Synthetic report",
+                api_base_url=f"http://127.0.0.1:{port}/v1",
+                proxy="socks5://127.0.0.1:1",
+            )
+        finally:
+            await runner.cleanup()
+
+    from aiohttp_socks import ProxyConnectionError
+
+    with pytest.raises(ProxyConnectionError):
+        asyncio.run(run())
+    assert reached == []
