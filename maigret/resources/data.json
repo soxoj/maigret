@@ -182207,6 +182207,269 @@
             "tags": [
                 "social"
             ]
+        },
+        "motor-forum.nl": {
+            "tags": [
+                "forum",
+                "nl"
+            ],
+            "engine": "XenForo",
+            "urlMain": "https://www.motor-forum.nl",
+            "usernameClaimed": "85hawker",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Chefadora": {
+            "tags": [
+                "cooking"
+            ],
+            "url": "https://www.chefadora.com/@{username}",
+            "urlMain": "https://www.chefadora.com",
+            "checkType": "message",
+            "absenceStrs": [
+                "<title>Author Not Found"
+            ],
+            "usernameClaimed": "jinous",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "HiAnime (hiaanime.buzz)": {
+            "tags": [
+                "anime",
+                "streaming"
+            ],
+            "url": "https://hiaanime.buzz/community/user/{username}/",
+            "urlMain": "https://hiaanime.buzz",
+            "checkType": "status_code",
+            "usernameClaimed": "zoroChan911",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "RedGIFs": {
+            "tags": [
+                "porn",
+                "video"
+            ],
+            "url": "https://www.redgifs.com/users/{username}",
+            "urlProbe": "https://api.redgifs.com/v1/users/{username}",
+            "urlMain": "https://www.redgifs.com",
+            "checkType": "status_code",
+            "usernameClaimed": "saracaptions",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "netforum.nl": {
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ],
+            "engine": "Invision",
+            "urlMain": "https://netforum.nl",
+            "usernameClaimed": "lichtzwaard",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "vwforum.nl": {
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ],
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.vwforum.nl",
+            "usernameClaimed": "Basw1985",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "resultaat gevonden",
+                "resultaten gevonden"
+            ]
+        },
+        "skodaforum.nl": {
+            "urlSubpath": "/forum",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ],
+            "engine": "XenForo",
+            "urlMain": "https://www.skodaforum.nl",
+            "usernameClaimed": "arjan1985",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "data-template=\"login\""
+            ],
+            "absenceStrs": [
+                "data-template=\"member_notable\""
+            ]
+        },
+        "credible.nl": {
+            "tags": [
+                "forum",
+                "nl",
+                "religion"
+            ],
+            "engine": "Invision",
+            "urlMain": "https://credible.nl",
+            "usernameClaimed": "willempie",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "spoorforum.nl": {
+            "urlSubpath": "/spoorforum/phpBB3",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ],
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.spoorforum.nl",
+            "usernameClaimed": "Henk",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "subaruclub.nl": {
+            "urlSubpath": "/forum",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ],
+            "engine": "phpBB/Search",
+            "urlMain": "https://subaruclub.nl",
+            "usernameClaimed": "louisz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "aan de zoekterm"
+            ],
+            "absenceStrs": [
+                "Er zijn geen zoekresultaten."
+            ]
+        },
+        "shespot.nl": {
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "nl",
+                "social"
+            ],
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.shespot.nl",
+            "usernameClaimed": "Neena",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "gamingforum.nl": {
+            "tags": [
+                "forum",
+                "gaming",
+                "nl"
+            ],
+            "engine": "phpBB/Search",
+            "urlMain": "https://gamingforum.nl",
+            "usernameClaimed": "R-Type",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fiets.nl": {
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ],
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.fiets.nl",
+            "usernameClaimed": "marsman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "resultaat gevonden",
+                "resultaten gevonden"
+            ]
+        },
+        "forum.festileaks.com": {
+            "tags": [
+                "forum",
+                "music",
+                "nl"
+            ],
+            "engine": "XenForo",
+            "urlMain": "https://forum.festileaks.com",
+            "usernameClaimed": "efdee",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ajaxtotaal.nl": {
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ],
+            "engine": "phpBB",
+            "urlMain": "https://www.ajaxtotaal.nl",
+            "usernameClaimed": "343",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "forum.opensubtitles.com": {
+            "tags": [
+                "forum",
+                "movies"
+            ],
+            "engine": "Discourse",
+            "urlMain": "https://forum.opensubtitles.com",
+            "usernameClaimed": "os_admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "community.justinguitar.com": {
+            "tags": [
+                "forum",
+                "music"
+            ],
+            "engine": "Discourse",
+            "urlMain": "https://community.justinguitar.com",
+            "usernameClaimed": "TheMadman_tobyjenner",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "forum.exitlag.com": {
+            "tags": [
+                "forum",
+                "gaming"
+            ],
+            "engine": "Discourse",
+            "urlMain": "https://forum.exitlag.com",
+            "usernameClaimed": "ExitLagOfficial",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "forums.windowslatest.com": {
+            "tags": [
+                "forum",
+                "tech"
+            ],
+            "engine": "Discourse",
+            "urlMain": "https://forums.windowslatest.com",
+            "usernameClaimed": "Mayank",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "forum.rotatrix.com": {
+            "tags": [
+                "forum",
+                "tech"
+            ],
+            "engine": "Discourse",
+            "urlMain": "https://forum.rotatrix.com",
+            "usernameClaimed": "DavidLiu",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "board.runalyze.com": {
+            "tags": [
+                "forum",
+                "sport"
+            ],
+            "engine": "Flarum",
+            "urlMain": "https://board.runalyze.com",
+            "usernameClaimed": "mynt",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "lastepochtools.com/forum": {
+            "tags": [
+                "forum",
+                "gaming"
+            ],
+            "engine": "Flarum",
+            "urlMain": "https://www.lastepochtools.com/forum",
+            "usernameClaimed": "Dammitt",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {
