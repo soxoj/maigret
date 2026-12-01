@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16609 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16611 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16609 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15740/16609 = 94.77%
-- **Check types:** message 9703 (61.65%), status_code 5961 (37.87%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11869 sites (71.46%) have no country tag
+- **Enabled sites:** 15742/16611 = 94.77%
+- **Check types:** message 9703 (61.64%), status_code 5963 (37.88%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11871 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7332/15740 = 46.58% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5961/15740 = 37.87% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15740 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15740 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7334/15742 = 46.59% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5963/15742 = 37.88% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15742 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15742 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -66,7 +66,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16609 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (505)	`/{username}`
+- (506)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (413)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
@@ -120,10 +120,10 @@ The file was updated on 2026-12-01. Maigret currently supports 16609 sites.
 
 ### Top 20 tags
 
-- (9854)	`forum`
+- (9855)	`forum`
 - (5858)	`discussion`
 - (1722)	`tech`
-- (1719)	`social`
+- (1720)	`social`
 - (1583)	`coding`
 - (1352)	`wiki`
 - (842)	`gaming`
@@ -16756,3 +16756,5 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://modrinth.com) [Modrinth (https://modrinth.com)](https://modrinth.com)*: top 100M, coding, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://wokwi.com) [Wokwi (https://wokwi.com)](https://wokwi.com)*: top 100M, coding, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://exercism.org) [Exercism (https://exercism.org)](https://exercism.org)*: top 100M, coding, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://spacehey.com) [SpaceHey (https://spacehey.com)](https://spacehey.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.hackthebox.com) [HackTheBox Forum (https://forum.hackthebox.com)](https://forum.hackthebox.com)*: top 100M, forum, hacking*

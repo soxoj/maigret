@@ -182246,6 +182246,27 @@
             "url": "https://exercism.org/profiles/{username}",
             "usernameClaimed": "iHiD",
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "SpaceHey": {
+            "url": "https://spacehey.com/{username}",
+            "urlMain": "https://spacehey.com",
+            "usernameClaimed": "jenny",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "social"
+            ]
+        },
+        "HackTheBox Forum": {
+            "url": "https://forum.hackthebox.com/u/{username}",
+            "urlMain": "https://forum.hackthebox.com",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "forum",
+                "hacking"
+            ]
         }
     },
     "engines": {
