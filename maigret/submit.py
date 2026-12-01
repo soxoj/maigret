@@ -254,7 +254,7 @@ class Submitter:
         def filter_tokens(token: str, html_response: str) -> bool:
             is_in_html = token in html_response
             is_long_str = len(token) >= 50
-            is_number = re.match(r'^\d\.?\d+$', token) or re.match(r':^\d+$', token)
+            is_number = re.match(r'^\d\.?\d+$', token) or re.match(r'^:\d+$', token)
             is_whitelisted_number = token in ['200', '404', '403']
 
             return not (
@@ -492,7 +492,7 @@ class Submitter:
         try:
             sites, _ = await self.detect_known_engine(
                 url_exists,
-                url_exists,
+                url_mainpage,
                 session=None,
                 follow_redirects=redirects,
                 headers=custom_headers,
@@ -580,13 +580,16 @@ class Submitter:
             self.logger.debug(json.dumps(chosen_site.json))
             return False
         else:
-            if (
+            answer = (
                 input(
                     f"{Fore.GREEN}[?] Site {chosen_site.name} successfully checked. Do you want to save it in the Maigret DB? [Yn] {Style.RESET_ALL}"
                 )
                 .lower()
-                .strip("y")
-            ):
+                .strip()
+            )
+            # Default is yes; decline on anything that is not an explicit
+            # affirmative, since saving writes the database file.
+            if answer not in ('', 'y', 'yes'):
                 return False
 
         if self.args.verbose:
