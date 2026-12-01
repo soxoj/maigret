@@ -182212,6 +182212,652 @@
                 "social"
             ]
         },
+        "Modrinth": {
+            "tags": [
+                "coding",
+                "gaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://modrinth.com",
+            "url": "https://modrinth.com/user/{username}",
+            "urlProbe": "https://api.modrinth.com/v2/user/{username}",
+            "regexCheck": "^[A-Za-z0-9_-]{3,39}$",
+            "usernameClaimed": "Jai",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Wokwi": {
+            "tags": [
+                "coding",
+                "hobby"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://wokwi.com",
+            "url": "https://wokwi.com/makers/{username}",
+            "usernameClaimed": "urish",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Exercism": {
+            "tags": [
+                "coding",
+                "education"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://exercism.org",
+            "url": "https://exercism.org/profiles/{username}",
+            "usernameClaimed": "iHiD",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "SpaceHey": {
+            "url": "https://spacehey.com/{username}",
+            "urlMain": "https://spacehey.com",
+            "usernameClaimed": "jenny",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "social"
+            ]
+        },
+        "HackTheBox Forum": {
+            "url": "https://forum.hackthebox.com/u/{username}",
+            "urlMain": "https://forum.hackthebox.com",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "forum",
+                "hacking"
+            ]
+        },
+        "Aparat": {
+            "tags": [
+                "ir",
+                "video"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.aparat.com",
+            "url": "https://www.aparat.com/{username}",
+            "urlProbe": "https://www.aparat.com/api/fa/v1/user/user/information/username/{username}",
+            "usernameClaimed": "unni_gilda",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Artbreeder": {
+            "tags": [
+                "art"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.artbreeder.com",
+            "url": "https://www.artbreeder.com/{username}",
+            "usernameClaimed": "dolores",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Chocolatey": {
+            "tags": [
+                "coding",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://community.chocolatey.org",
+            "url": "https://community.chocolatey.org/profiles/{username}",
+            "usernameClaimed": "daronmcintosh",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Coda": {
+            "tags": [
+                "business",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://coda.io",
+            "url": "https://coda.io/@{username}/",
+            "usernameClaimed": "huizer",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Neocities": {
+            "tags": [
+                "blog",
+                "hobby"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://neocities.org",
+            "url": "https://neocities.org/site/{username}",
+            "usernameClaimed": "fauux",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Zenn": {
+            "tags": [
+                "coding",
+                "jp"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://zenn.dev",
+            "url": "https://zenn.dev/{username}",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Game Jolt": {
+            "tags": [
+                "gaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://gamejolt.com",
+            "url": "https://gamejolt.com/@{username}",
+            "urlProbe": "https://gamejolt.com/site-api/web/profile/@{username}/",
+            "usernameClaimed": "nilllzz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Pillowfort": {
+            "tags": [
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.pillowfort.social",
+            "url": "https://www.pillowfort.social/{username}",
+            "urlProbe": "https://www.pillowfort.social/{username}/json/?p=1",
+            "usernameClaimed": "MissMoonified",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "stats.fm": {
+            "tags": [
+                "music"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://stats.fm",
+            "url": "https://stats.fm/{username}",
+            "urlProbe": "https://api.stats.fm/api/v1/users/{username}",
+            "usernameClaimed": "korel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "YesWeHack": {
+            "tags": [
+                "hacking",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://yeswehack.com",
+            "url": "https://yeswehack.com/hunters/{username}",
+            "urlProbe": "https://api.yeswehack.com/hunters/{username}",
+            "usernameClaimed": "xel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "eToro": {
+            "tags": [
+                "finance",
+                "trading"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.etoro.com",
+            "url": "https://www.etoro.com/people/{username}",
+            "urlProbe": "https://www.etoro.com/api/logininfo/v1.1/users/{username}",
+            "usernameClaimed": "jeepsontrading",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.com": {
+            "tags": [
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.com",
+            "url": "https://www.habbo.com/profile/{username}",
+            "urlProbe": "https://www.habbo.com/api/public/users?name={username}",
+            "usernameClaimed": "john",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.de": {
+            "tags": [
+                "de",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.de",
+            "url": "https://www.habbo.de/profile/{username}",
+            "urlProbe": "https://www.habbo.de/api/public/users?name={username}",
+            "usernameClaimed": "klaus",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.es": {
+            "tags": [
+                "es",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.es",
+            "url": "https://www.habbo.es/profile/{username}",
+            "urlProbe": "https://www.habbo.es/api/public/users?name={username}",
+            "usernameClaimed": "juan",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.fi": {
+            "tags": [
+                "fi",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.fi",
+            "url": "https://www.habbo.fi/profile/{username}",
+            "urlProbe": "https://www.habbo.fi/api/public/users?name={username}",
+            "usernameClaimed": "cucumberz",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.fr": {
+            "tags": [
+                "fr",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.fr",
+            "url": "https://www.habbo.fr/profile/{username}",
+            "urlProbe": "https://www.habbo.fr/api/public/users?name={username}",
+            "usernameClaimed": "2006",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habbo.it": {
+            "tags": [
+                "gaming",
+                "it",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.habbo.it",
+            "url": "https://www.habbo.it/profile/{username}",
+            "urlProbe": "https://www.habbo.it/api/public/users?name={username}",
+            "usernameClaimed": "samsebek",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Origins.Habbo.com": {
+            "tags": [
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://origins.habbo.com",
+            "url": "https://origins.habbo.com/profile/{username}",
+            "urlProbe": "https://origins.habbo.com/api/public/users?name={username}",
+            "usernameClaimed": "john",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Origins.Habbo.es": {
+            "tags": [
+                "es",
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://origins.habbo.es",
+            "url": "https://origins.habbo.es/profile/{username}",
+            "urlProbe": "https://origins.habbo.es/api/public/users?name={username}",
+            "usernameClaimed": "carlos",
+            "presenseStrs": [
+                "uniqueId\":"
+            ],
+            "absenceStrs": [
+                "error\": \"not-found",
+                "\"error\":\"not-found\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "expressional.social": {
+            "engine": "Mastodon",
+            "urlMain": "https://expressional.social",
+            "usernameClaimed": "jippi",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "hometech.social": {
+            "engine": "Mastodon",
+            "urlMain": "https://hometech.social",
+            "usernameClaimed": "one4ll",
+            "tags": [
+                "social",
+                "tech"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "libretooth.gr": {
+            "engine": "Mastodon",
+            "urlMain": "https://libretooth.gr",
+            "usernameClaimed": "infolibre",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "masto.nyc": {
+            "engine": "Mastodon",
+            "urlMain": "https://masto.nyc",
+            "usernameClaimed": "seano",
+            "tags": [
+                "social",
+                "us"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nitecrew.rip": {
+            "engine": "Mastodon",
+            "urlMain": "https://nitecrew.rip",
+            "usernameClaimed": "Myxx",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "poweredbygay.social": {
+            "engine": "Mastodon",
+            "urlMain": "https://poweredbygay.social",
+            "usernameClaimed": "aggiepm",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "vkl.world": {
+            "engine": "Mastodon",
+            "urlMain": "https://vkl.world",
+            "usernameClaimed": "king",
+            "tags": [
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "social.bund.de": {
+            "engine": "Mastodon",
+            "urlMain": "https://social.bund.de",
+            "usernameClaimed": "bfdi",
+            "tags": [
+                "de",
+                "social"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Bimpos": {
+            "tags": [
+                "q&a",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://ask.bimpos.com",
+            "url": "https://ask.bimpos.com/user/{username}",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Bio Site": {
+            "tags": [
+                "links",
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://bio.site",
+            "url": "https://bio.site/{username}",
+            "usernameClaimed": "leticiabufoni",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Cafecito": {
+            "tags": [
+                "finance",
+                "freelance"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://cafecito.app",
+            "url": "https://cafecito.app/{username}",
+            "usernameClaimed": "braftty",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "DIBIZ": {
+            "tags": [
+                "business"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.dibiz.com",
+            "url": "https://www.dibiz.com/{username}",
+            "usernameClaimed": "fractalhue",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Donatello": {
+            "tags": [
+                "finance"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://donatello.to",
+            "url": "https://donatello.to/{username}",
+            "usernameClaimed": "Metvix",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Habtium": {
+            "tags": [
+                "es",
+                "gaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://habtium.es",
+            "url": "https://habtium.es/{username}",
+            "usernameClaimed": "diegjeremy",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "hoo.be": {
+            "tags": [
+                "links",
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://hoo.be",
+            "url": "https://hoo.be/{username}",
+            "usernameClaimed": "chrishemsworth",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Pokec": {
+            "tags": [
+                "sk",
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://pokec.azet.sk",
+            "url": "https://pokec.azet.sk/{username}",
+            "usernameClaimed": "frantisekraj",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Pravda.me": {
+            "tags": [
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://pravda.me",
+            "url": "https://pravda.me/@{username}",
+            "usernameClaimed": "tass",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "solo.to": {
+            "tags": [
+                "links",
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://solo.to",
+            "url": "https://solo.to/{username}",
+            "usernameClaimed": "saruei",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Warmerise": {
+            "tags": [
+                "gaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://warmerise.com",
+            "url": "https://warmerise.com/profile/{username}",
+            "usernameClaimed": "alfrevid",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Topwar": {
+            "tags": [
+                "military",
+                "ru"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://topwar.ru",
+            "url": "https://topwar.ru/user/{username}/",
+            "usernameClaimed": "Cympak",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Planoly": {
+            "tags": [
+                "shopping"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://planoly.store",
+            "url": "https://planoly.store/{username}",
+            "usernameClaimed": "divinemystique",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Brickset": {
+            "tags": [
+                "hobby",
+                "shopping"
+            ],
+            "checkType": "message",
+            "urlMain": "https://brickset.com",
+            "url": "https://brickset.com/profile/{username}",
+            "presenseStrs": [
+                "Member since:</dt>"
+            ],
+            "usernameClaimed": "lowlead",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Blogmarks": {
+            "tags": [
+                "bookmarks",
+                "links"
+            ],
+            "checkType": "message",
+            "urlMain": "http://blogmarks.net",
+            "url": "http://blogmarks.net/user/{username}",
+            "presenseStrs": [
+                "Public marks from"
+            ],
+            "usernameClaimed": "test",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dot.cards": {
+            "tags": [
+                "business",
+                "links"
+            ],
+            "checkType": "message",
+            "urlMain": "https://dot.cards",
+            "url": "https://dot.cards/{username}",
+            "presenseStrs": [
+                "\"user_id\":\""
+            ],
+            "usernameClaimed": "dakmusic",
+            "absenceStrs": [
+                "\"status\":\"username_not_found"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Poe": {
+            "tags": [
+                "llm",
+                "tech"
+            ],
+            "checkType": "message",
+            "urlMain": "https://poe.com",
+            "url": "https://poe.com/profile/{username}",
+            "presenseStrs": [
+                "\"__isNode\":\"PoeUser\""
+            ],
+            "usernameClaimed": "spdustin",
+            "absenceStrs": [
+                "\"user\":null"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ruVoIP.net": {
+            "tags": [
+                "ru",
+                "tech"
+            ],
+            "checkType": "message",
+            "urlMain": "https://ruvoip.net",
+            "url": "https://ruvoip.net/members/{username}/",
+            "presenseStrs": [
+                "id=\"user-xprofile\""
+            ],
+            "usernameClaimed": "dominique",
+            "absenceStrs": [
+                "Error 404 - Not Found"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Actors Access": {
+            "tags": [
+                "career",
+                "professional"
+            ],
+            "checkType": "message",
+            "urlMain": "https://resumes.actorsaccess.com",
+            "url": "https://resumes.actorsaccess.com/{username}",
+            "presenseStrs": [
+                "- Resume | Actors Access</title>"
+            ],
+            "usernameClaimed": "veronicashelby",
+            "absenceStrs": [
+                "File was not found on this SERVER"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
         "Lemon8": {
             "tags": [
                 "social"
