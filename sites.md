@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16612 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15737/16606 = 94.77%
-- **Check types:** message 9703 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
+- **Enabled sites:** 15743/16612 = 94.77%
+- **Check types:** message 9709 (61.67%), status_code 5958 (37.85%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11871 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7329/15737 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5958/15737 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15737 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15737 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7331/15743 = 46.57% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5958/15743 = 37.85% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1373/15743 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15743 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Top 15 countries
 
-- (1619)	`ru`
+- (1620)	`ru`
 - (616)	`de`
 - (343)	`fr`
 - (231)	`nl`
@@ -66,14 +66,14 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (505)	`/{username}`
+- (507)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
-- (412)	`/user/{username}`
+- (413)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (368)	`{urlMain}/@{username} (Mastodon)`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
-- (248)	`/profile/{username}`
+- (250)	`/profile/{username}`
 - (246)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (235)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (211)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson/w)`
@@ -122,15 +122,15 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 - (9854)	`forum`
 - (5858)	`discussion`
-- (1722)	`tech`
+- (1724)	`tech`
 - (1719)	`social`
 - (1580)	`coding`
 - (1352)	`wiki`
 - (841)	`gaming`
 - (559)	`video`
-- (444)	`hobby`
+- (445)	`hobby`
 - (389)	`education`
-- (307)	`business`
+- (308)	`business`
 - (304)	`NO_TAGS` (non-standard)
 - (230)	`music`
 - (200)	`blog`
@@ -16753,3 +16753,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://youvejustlostthega.me) [youvejustlostthega.me (https://youvejustlostthega.me)](https://youvejustlostthega.me)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.zhixunai.top) [zhixunai.top (https://www.zhixunai.top)](https://www.zhixunai.top)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://brickset.com) [Brickset (https://brickset.com)](https://brickset.com)*: top 100M, hobby, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=http://blogmarks.net) [Blogmarks (http://blogmarks.net)](http://blogmarks.net)*: top 100M, bookmarks, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://dot.cards) [dot.cards (https://dot.cards)](https://dot.cards)*: top 100M, business, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://poe.com) [Poe (https://poe.com)](https://poe.com)*: top 100M, llm, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://ruvoip.net) [ruVoIP.net (https://ruvoip.net)](https://ruvoip.net)*: top 100M, ru, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://resumes.actorsaccess.com) [Actors Access (https://resumes.actorsaccess.com)](https://resumes.actorsaccess.com)*: top 100M, career, professional*
