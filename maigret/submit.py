@@ -492,7 +492,7 @@ class Submitter:
         try:
             sites, _ = await self.detect_known_engine(
                 url_exists,
-                url_exists,
+                url_mainpage,
                 session=None,
                 follow_redirects=redirects,
                 headers=custom_headers,
