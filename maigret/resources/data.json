@@ -182211,6 +182211,142 @@
             "tags": [
                 "social"
             ]
+        },
+        "Lemon8": {
+            "tags": [
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://www.lemon8-app.com",
+            "url": "https://www.lemon8-app.com/{username}?region=us",
+            "usernameClaimed": "dateandtravell",
+            "presenseStrs": [
+                "id=\"user-description\""
+            ],
+            "absenceStrs": [
+                "class=\"not_found_text\""
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Vibilagare": {
+            "tags": [
+                "dating",
+                "se"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.vibilagare.se",
+            "url": "https://www.vibilagare.se/users/{username}",
+            "usernameClaimed": "lars01",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "DateInAsia": {
+            "tags": [
+                "dating"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.dateinasia.com",
+            "url": "https://www.dateinasia.com/{username}",
+            "usernameClaimed": "shime",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "UEFConnect": {
+            "tags": [
+                "education",
+                "fi"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://uefconnect.uef.fi",
+            "url": "https://uefconnect.uef.fi/en/{username}/",
+            "usernameClaimed": "heli.mutanen",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Uwumarket": {
+            "tags": [
+                "shopping"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://uwumarket.us",
+            "url": "https://uwumarket.us/collections/{username}",
+            "usernameClaimed": "saki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Commudle": {
+            "tags": [
+                "coding",
+                "networking"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.commudle.com",
+            "url": "https://www.commudle.com/users/{username}",
+            "usernameClaimed": "akaashtripathi",
+            "urlProbe": "https://json.commudle.com/api/v2/users?username={username}",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Donatty": {
+            "tags": [
+                "finance",
+                "streaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://donatty.com",
+            "url": "https://donatty.com/{username}",
+            "usernameClaimed": "takaisekai",
+            "urlProbe": "https://api.donatty.com/users/find/{username}",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Komi": {
+            "tags": [
+                "business",
+                "social"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://komi.io",
+            "url": "https://{username}.komi.io",
+            "usernameClaimed": "abbysage",
+            "urlProbe": "https://api.komi.io/api/talent/usernames/{username}",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "TipeeeStream": {
+            "tags": [
+                "finance",
+                "streaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.tipeeestream.com",
+            "url": "https://www.tipeeestream.com/{username}/",
+            "usernameClaimed": "gagzzz",
+            "urlProbe": "https://www.tipeeestream.com/v3.0/pages/{username}",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "StreamElements": {
+            "tags": [
+                "finance",
+                "streaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://streamelements.com",
+            "url": "https://streamelements.com/{username}",
+            "usernameClaimed": "honey",
+            "urlProbe": "https://api.streamelements.com/kappa/v2/channels/{username}",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Zepeto": {
+            "tags": [
+                "gaming",
+                "social"
+            ],
+            "checkType": "message",
+            "urlMain": "https://web.zepeto.me",
+            "url": "https://web.zepeto.me/share/user/profile/{username}?language=en",
+            "usernameClaimed": "joe",
+            "urlProbe": "https://gw-napi.zepeto.io/profiles/{username}",
+            "presenseStrs": [
+                "zepetoId\":"
+            ],
+            "absenceStrs": [
+                "errorCode\":"
+            ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {
