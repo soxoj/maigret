@@ -43,8 +43,10 @@ def read_input_file(
         # A prefix that almost spells an id type is a typo, not a value. Values
         # with a colon in them (URLs and the like) are far enough from every
         # supported type that they stay silent.
-        if separator and difflib.get_close_matches(
-            prefix, supported_ids, n=1, cutoff=0.8
+        if (
+            separator
+            and prefix not in supported_ids
+            and difflib.get_close_matches(prefix, supported_ids, n=1, cutoff=0.8)
         ):
             print(
                 f"Unknown id type '{prefix}', taking the whole line as a value: {line}",

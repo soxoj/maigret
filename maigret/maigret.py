@@ -662,6 +662,8 @@ async def main():
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
+    if args.top_sites < 0:
+        arg_parser.error("--top-sites must be zero or greater")
 
     input_entries: List[Tuple[str, Optional[str]]] = []
     if args.input_file:
