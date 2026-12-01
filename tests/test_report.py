@@ -1476,6 +1476,25 @@ def test_markdown_summary_escapes_untrusted_profile_values():
         assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
+def test_markdown_account_url_keeps_link_intact_for_special_characters():
+    context = _markdown_context_with_rich_ids()
+    site = context['results'][0][2]['Github']
+    site['url_user'] = 'https://example.com/u/alice(1) b'
+
+    out = generate_markdown_report(context)
+
+    assert '- **URL:** [https://example.com/u/alice(1) b](https://example.com/u/alice%281%29%20b)' in out
+
+
+def test_markdown_account_tags_are_escaped():
+    context = _markdown_context_with_rich_ids()
+    context['results'][0][2]['Github']['status'].tags = ['photo', 'x`y']
+
+    out = generate_markdown_report(context)
+
+    assert '- **Tags:** photo, x\\`y' in out
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'
