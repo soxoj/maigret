@@ -370,6 +370,16 @@ def test_url_regexp_prefix_style_username_regexp():
     assert not regexp.match('http://www.example.ru/forum/user/lisa/posts')
 
 
+def test_url_regexp_unanchored_username_regexp():
+    regexp = URLMatcher.make_profile_url_regexp(
+        'https://example.com/{username}', r'\w{4,32}'
+    )
+    match = regexp.match('https://example.com/john.doe')
+    assert match and match.group(URLMatcher.USERNAME_GROUP) == 'john.doe'
+    assert not regexp.match('https://example.com/j.d')
+    assert not regexp.match('https://example.com/john/posts')
+
+
 def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
     regexp = URLMatcher.make_profile_url_regexp(
         'https://example.com/{username}', '^[a-z]{3}$'
