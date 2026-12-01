@@ -182212,6 +182212,41 @@
                 "social"
             ]
         },
+        "Modrinth": {
+            "tags": [
+                "coding",
+                "gaming"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://modrinth.com",
+            "url": "https://modrinth.com/user/{username}",
+            "urlProbe": "https://api.modrinth.com/v2/user/{username}",
+            "regexCheck": "^[A-Za-z0-9_-]{3,39}$",
+            "usernameClaimed": "Jai",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Wokwi": {
+            "tags": [
+                "coding",
+                "hobby"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://wokwi.com",
+            "url": "https://wokwi.com/makers/{username}",
+            "usernameClaimed": "urish",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Exercism": {
+            "tags": [
+                "coding",
+                "education"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://exercism.org",
+            "url": "https://exercism.org/profiles/{username}",
+            "usernameClaimed": "iHiD",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
         "SpaceHey": {
             "url": "https://spacehey.com/{username}",
             "urlMain": "https://spacehey.com",

@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
+The file was updated on 2026-12-01. Maigret currently supports 16611 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15737/16606 = 94.77%
-- **Check types:** message 9703 (61.66%), status_code 5958 (37.86%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11866 sites (71.46%) have no country tag
+- **Enabled sites:** 15742/16611 = 94.77%
+- **Check types:** message 9703 (61.64%), status_code 5963 (37.88%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11871 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7329/15737 = 46.57% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5958/15737 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15737 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15737 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7334/15742 = 46.59% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5963/15742 = 37.88% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15742 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15742 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 3985
+- **Sites with probing:** 3986
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -66,9 +66,9 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (505)	`/{username}`
+- (506)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
-- (412)	`/user/{username}`
+- (413)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (368)	`{urlMain}/@{username} (Mastodon)`
@@ -120,16 +120,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16606 sites.
 
 ### Top 20 tags
 
-- (9854)	`forum`
+- (9855)	`forum`
 - (5858)	`discussion`
 - (1722)	`tech`
-- (1719)	`social`
-- (1580)	`coding`
+- (1720)	`social`
+- (1583)	`coding`
 - (1352)	`wiki`
-- (841)	`gaming`
+- (842)	`gaming`
 - (559)	`video`
-- (444)	`hobby`
-- (389)	`education`
+- (445)	`hobby`
+- (390)	`education`
 - (307)	`business`
 - (304)	`NO_TAGS` (non-standard)
 - (230)	`music`
@@ -16753,3 +16753,8 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://youvejustlostthega.me) [youvejustlostthega.me (https://youvejustlostthega.me)](https://youvejustlostthega.me)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.zhixunai.top) [zhixunai.top (https://www.zhixunai.top)](https://www.zhixunai.top)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://modrinth.com) [Modrinth (https://modrinth.com)](https://modrinth.com)*: top 100M, coding, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://wokwi.com) [Wokwi (https://wokwi.com)](https://wokwi.com)*: top 100M, coding, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://exercism.org) [Exercism (https://exercism.org)](https://exercism.org)*: top 100M, coding, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://spacehey.com) [SpaceHey (https://spacehey.com)](https://spacehey.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.hackthebox.com) [HackTheBox Forum (https://forum.hackthebox.com)](https://forum.hackthebox.com)*: top 100M, forum, hacking*
