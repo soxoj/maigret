@@ -105,6 +105,23 @@ def test_social_networks_have_social_tag(default_db):
     )
 
 
+def test_claimed_username_passes_the_site_regex(default_db):
+    """Maigret skips a username that fails a site's regexCheck, so a site whose
+    usernameClaimed fails its own regex can never pass --self-check, and the
+    regex is probably wrong or the claimed account is stale."""
+    import re
+
+    bad = [
+        (site.name, site.regex_check, site.username_claimed)
+        for site in default_db.sites
+        if not site.disabled
+        and site.regex_check
+        and site.username_claimed
+        and not re.search(site.regex_check, site.username_claimed)
+    ]
+    assert not bad, bad
+
+
 def test_planetaexcel_does_not_pin_bot_user_agent(default_db):
     """Planetaexcel is filtered by an Anubis bot rule that serves an HTTP 200
     'Access Denied' page to the python-requests User-Agent, which a
