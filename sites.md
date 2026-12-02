@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
+The file was updated on 2026-12-02. Maigret currently supports 16668 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15799/16668 = 94.79%
-- **Check types:** message 9719 (61.52%), status_code 6004 (38.0%), response_url 76 (0.48%)
+- **Enabled sites:** 15800/16668 = 94.79%
+- **Check types:** message 9719 (61.51%), status_code 6005 (38.01%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7377/15799 = 46.69% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6004/15799 = 38.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1373/15799 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15799 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7378/15800 = 46.7% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6005/15800 = 38.01% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1373/15800 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15800 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -367,7 +367,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.roblox.com/) [Roblox (https://www.roblox.com/)](https://www.roblox.com/)*: top 5K, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.flightradar24.com/) [Flightradar24 (https://www.flightradar24.com/)](https://www.flightradar24.com/)*: top 5K, apps, maps, tech, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://max.ru) [Max (https://max.ru)](https://max.ru)*: top 5K, messaging, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.metacritic.com/) [Metacritic (https://www.metacritic.com/)](https://www.metacritic.com/)*: top 5K, gaming, movies, music, review*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.metacritic.com/) [Metacritic (https://www.metacritic.com/)](https://www.metacritic.com/)*: top 5K, gaming, movies, music, review*
 1. ![](https://www.google.com/s2/favicons?domain=https://infoq.com) [infoq.com (https://infoq.com)](https://infoq.com)*: top 5K, news, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://tvtropes.org) [TVTropes (https://tvtropes.org)](https://tvtropes.org)*: top 5K, discussion, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://boardgamegeek.com) [BoardGameGeek (https://boardgamegeek.com)](https://boardgamegeek.com)*: top 5K, forum, gaming, review*, search is disabled
