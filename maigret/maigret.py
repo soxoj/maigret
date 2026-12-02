@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree
+from .utils import close_name_matches, get_dict_ascii_tree
 from .settings import Settings
 from .permutator import Permute
 
@@ -618,6 +618,61 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
         return False
 
 
+def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
+    """Site names and source names that ``--site`` can match."""
+    names: List[str] = []
+    seen = set()
+    for site in db.sites:
+        for value in (site.name, site.source):
+            if not value:
+                continue
+            key = value.lower()
+            if key not in seen:
+                names.append(value)
+                seen.add(key)
+    return names
+
+
+def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
+    """Values that ``--tags`` can match: tags, engines, protocols, and 'disabled'."""
+    names: List[str] = []
+    seen = set()
+
+    def add(value):
+        if not value:
+            return
+        key = str(value).lower()
+        if key not in seen:
+            names.append(str(value))
+            seen.add(key)
+
+    add("disabled")
+    for tag in db._tags:
+        add(tag)
+    for engine in db.engines:
+        add(engine.name)
+    for site in db.sites:
+        for tag in site.tags:
+            add(tag)
+        if isinstance(site.engine, str):
+            add(site.engine)
+        add(site.protocol)
+    return names
+
+
+def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
+    """Name unknown --site/--tags values and suggest close matches."""
+    known_lower = {item.lower() for item in known}
+    for value in values:
+        if value.lower() in known_lower:
+            continue
+        message = f"Unknown {kind}: {value}"
+        suggestions = close_name_matches(value, known)
+        if suggestions:
+            message += f". Did you mean {', '.join(suggestions)}?"
+        query_notify.warning(message)
+
+
 def format_run_flags(args) -> List[str]:
     """Render the active search filters as CLI-style flags for report headers.
 
@@ -815,6 +870,15 @@ async def main():
     )
 
     site_data = get_top_sites_for_id(args.id_type)
+
+    if args.site_list:
+        _warn_unknown_filters(
+            query_notify, "site", args.site_list, _known_site_identifiers(db)
+        )
+    if args.tags:
+        _warn_unknown_filters(
+            query_notify, "tag", args.tags, _known_tag_identifiers(db)
+        )
 
     if args.new_site_to_submit:
         submitter = Submitter(db=db, logger=logger, settings=settings, args=args)
