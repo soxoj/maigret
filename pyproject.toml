@@ -8,6 +8,16 @@ version = "0.6.7"
 description = "🕵️‍♂️ Collect a dossier on a person by username from thousands of sites."
 authors = ["Soxoj <soxoj@protonmail.com>"]
 readme = "README.md"
+# Ship the test suite in the sdist so downstream packagers can run it.
+include = [
+    {path = "tests", format = "sdist"},
+    {path = "pytest.ini", format = "sdist"},
+    # Files that some tests read from the source tree.
+    {path = "utils", format = "sdist"},
+    {path = "pyinstaller", format = "sdist"},
+    {path = "docs/source/*.rst", format = "sdist"},
+    {path = ".github/workflows/pyinstaller.yml", format = "sdist"},
+]
 license = "MIT License"
 homepage = "https://pypi.org/project/maigret"
 documentation = "https://maigret.readthedocs.io"
