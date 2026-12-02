@@ -150,6 +150,7 @@ def setup_arguments_parser(settings: Settings):
             super().error(f"{message}\n\n{AGENTS_HELP}")
 
     parser = Parser(
+        prog="maigret",
         formatter_class=RawDescriptionHelpFormatter,
         description=f"Maigret v{__version__}\n"
         "Documentation: https://maigret.readthedocs.io/\n"
