@@ -16971,15 +16971,11 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "TravellersPoint": {
-            "disabled": true,
             "tags": [
                 "blog",
                 "travel"
             ],
-            "checkType": "message",
-            "absenceStrs": [
-                "Wooops. Sorry!"
-            ],
+            "checkType": "status_code",
             "alexaRank": 42390,
             "urlMain": "https://www.travellerspoint.com",
             "url": "https://www.travellerspoint.com/users/{username}",
@@ -17499,16 +17495,12 @@
                 "social",
                 "us"
             ],
-            "checkType": "message",
-            "absenceStrs": [
-                "<title>Error Page - VERO™ – True Social</title>"
-            ],
+            "checkType": "status_code",
             "alexaRank": 52993,
             "urlMain": "https://vero.co",
             "url": "https://vero.co/{username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "gcup.ru": {
             "tags": [
@@ -23371,14 +23363,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Pepper": {
-            "disabled": true,
             "tags": [
                 "ru"
             ],
-            "checkType": "message",
-            "absenceStrs": [
-                "title>Ошибка!</title"
-            ],
+            "checkType": "status_code",
             "alexaRank": 319690,
             "urlMain": "https://www.pepper.ru/",
             "url": "https://www.pepper.ru/profile/{username}",
@@ -28944,14 +28932,11 @@
             ]
         },
         "Buzznet": {
-            "checkType": "message",
-            "absenceStrs": [
-                "<title>Author: &#x2d; Buzznet</title>"
-            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.buzznet.com",
             "url": "https://www.buzznet.com/author/{username}",
             "usernameClaimed": "karynbailey",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true,
             "tags": [
                 "blog",
                 "music",

@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
+The file was updated on 2026-12-02. Maigret currently supports 16668 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15799/16668 = 94.79%
-- **Check types:** message 9719 (61.52%), status_code 6004 (38.0%), response_url 76 (0.48%)
+- **Enabled sites:** 15803/16668 = 94.81%
+- **Check types:** message 9719 (61.5%), status_code 6008 (38.02%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7377/15799 = 46.69% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6004/15799 = 38.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1373/15799 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15799 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7381/15803 = 46.71% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6008/15803 = 38.02% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1373/15803 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15803 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -875,7 +875,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wirtube.de) [wirtube.de (https://wirtube.de)](https://wirtube.de)*: top 100K, de, streaming, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://supergame.one) [supergame.one (https://supergame.one)](https://supergame.one)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://diariodocomercio.com.br) [Diário do Comércio (https://diariodocomercio.com.br)](https://diariodocomercio.com.br)*: top 100K, br, news*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.travellerspoint.com) [TravellersPoint (https://www.travellerspoint.com)](https://www.travellerspoint.com)*: top 100K, blog, travel*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.travellerspoint.com) [TravellersPoint (https://www.travellerspoint.com)](https://www.travellerspoint.com)*: top 100K, blog, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://aus.social) [aus.social (https://aus.social)](https://aus.social)*: top 100K, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://developpez.net/forums) [developpez.net/forums (https://developpez.net/forums)](https://developpez.net/forums)*: top 100K, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.viewbug.com) [ViewBug (https://www.viewbug.com)](https://www.viewbug.com)*: top 100K, art, photo, social*, search is disabled
@@ -948,7 +948,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://tek-tips.com) [tek-tips.com (https://tek-tips.com)](https://tek-tips.com)*: top 100K, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://kakuyomu.jp) [Kakuyomu (https://kakuyomu.jp)](https://kakuyomu.jp)*: top 100K, jp, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://tapuz.co.il) [tapuz.co.il (https://tapuz.co.il)](https://tapuz.co.il)*: top 100K, discussion, forum, il*
-1. ![](https://www.google.com/s2/favicons?domain=https://vero.co) [Vero (https://vero.co)](https://vero.co)*: top 100K, in, social, us*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://vero.co) [Vero (https://vero.co)](https://vero.co)*: top 100K, in, social, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.uno) [mastodon.uno (https://mastodon.uno)](https://mastodon.uno)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lowendtalk.com) [lowendtalk.com (https://lowendtalk.com)](https://lowendtalk.com)*: top 100K, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://reibert.info/) [Reibert (https://reibert.info/)](https://reibert.info/)*: top 100K, forum, ru, ua*
@@ -1735,7 +1735,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://piccsy.com) [Piccsy (http://piccsy.com)](http://piccsy.com)*: top 10M, art, photo, sharing*
 1. ![](https://www.google.com/s2/favicons?domain=https://mander.xyz) [mander.xyz (https://mander.xyz)](https://mander.xyz)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://peertube.wtf) [peertube.wtf (https://peertube.wtf)](https://peertube.wtf)*: top 10M, streaming, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.pepper.ru/) [Pepper (https://www.pepper.ru/)](https://www.pepper.ru/)*: top 10M, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.pepper.ru/) [Pepper (https://www.pepper.ru/)](https://www.pepper.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://click49.net) [click49.net (https://click49.net)](https://click49.net)*: top 10M, discussion, forum, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.rusforum.com/) [Rusforum (https://www.rusforum.com/)](https://www.rusforum.com/)*: top 10M, forum, pk, ru, ua*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.ibizaclubpt.com) [ibizaclubpt.com (https://www.ibizaclubpt.com)](https://www.ibizaclubpt.com)*: top 10M, forum*
@@ -3614,7 +3614,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://boxing.ru/) [Boxing (http://boxing.ru/)](http://boxing.ru/)*: top 100M, ru, sport*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://brute.su) [Brute (https://brute.su)](https://brute.su)*: top 100M, hacking, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Bugcrowd ()]()*: top 100M, hacking, tech*
-1. ![](https://www.google.com/s2/favicons?domain=) [Buzznet ()]()*: top 100M, blog, music, social*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.buzznet.com) [Buzznet (https://www.buzznet.com)](https://www.buzznet.com)*: top 100M, blog, music, social*
 1. ![](https://www.google.com/s2/favicons?domain=) [Caringbridge ()]()*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=) [Carrd.co ()]()*: top 100M, apps, design, social*
 1. ![](https://www.google.com/s2/favicons?domain=) [Cash.app ()]()*: top 100M, finance, fintech, us*
