@@ -156,8 +156,12 @@ def _is_version_compatible(meta: dict) -> bool:
 def _is_update_available(meta: dict, state: dict) -> bool:
     if not path.isfile(CACHED_DB_PATH):
         return True
-    remote_date = meta.get("updated_at", "")
-    cached_date = state.get("last_meta", {}).get("updated_at", "")
+    last_meta = state.get("last_meta")
+    remote_date = meta.get("updated_at")
+    cached_date = last_meta.get("updated_at") if isinstance(last_meta, dict) else None
+    # a missing or non-text date counts as "" so the comparison cannot raise
+    remote_date = remote_date if isinstance(remote_date, str) else ""
+    cached_date = cached_date if isinstance(cached_date, str) else ""
     return remote_date > cached_date
 
 
