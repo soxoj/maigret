@@ -602,6 +602,21 @@ def setup_arguments_parser(settings: Settings):
     return parser
 
 
+def _split_tag_filter(value) -> List[str]:
+    """Split a --tags/--exclude-tags value into tag names.
+
+    Commas separate tags; surrounding whitespace is not part of the tag, and
+    empty entries (a trailing or doubled comma) are dropped instead of
+    becoming a "" tag that matches nothing.
+    """
+    seen = []
+    for tag in str(value).split(','):
+        tag = tag.strip()
+        if tag and tag not in seen:
+            seen.append(tag)
+    return seen
+
+
 def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     """Persist the sites database, tolerating a read-only installation.
 
@@ -735,13 +750,8 @@ async def main():
             arg_parser.error(f"can't parse page {args.parse_url}: {error}")
         targets.update(dict.fromkeys(extracted_ids.items()))
 
-    if args.tags:
-        args.tags = list(set(str(args.tags).split(',')))
-
-    if args.exclude_tags:
-        args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
-    else:
-        args.exclude_tags = []
+    args.tags = _split_tag_filter(args.tags)
+    args.exclude_tags = _split_tag_filter(args.exclude_tags)
 
     from .db_updater import resolve_db_path, force_update, BUNDLED_DB_PATH
 
