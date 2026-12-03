@@ -567,9 +567,36 @@ class MaigretDatabase:
 
     def load_from_json(self, json_data: dict) -> "MaigretDatabase":
         # Add all of site information from the json file to internal site list.
+        if not isinstance(json_data, dict):
+            raise ValueError("Problem parsing the database: the root must be an object.")
+
         site_data = json_data.get("sites", {})
         engines_data = json_data.get("engines", {})
         tags = json_data.get("tags", [])
+
+        for key, value, kind in (
+            ("sites", site_data, dict),
+            ("engines", engines_data, dict),
+            ("tags", tags, list),
+        ):
+            if not isinstance(value, kind):
+                raise ValueError(
+                    f"Problem parsing the database: '{key}' must be "
+                    f"{'an object' if kind is dict else 'a list'}."
+                )
+
+        for site_name, site_info in site_data.items():
+            if not isinstance(site_info, dict):
+                raise ValueError(
+                    f"Problem parsing json content for site {site_name}: "
+                    f"the entry must be an object."
+                )
+        for engine_name, engine_info in engines_data.items():
+            if not isinstance(engine_info, dict):
+                raise ValueError(
+                    f"Problem parsing json content for engine {engine_name}: "
+                    f"the entry must be an object."
+                )
 
         self._tags += tags
 
