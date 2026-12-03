@@ -642,3 +642,45 @@ async def test_check_features_manually_refuses_url_without_the_username(settings
     assert result[0] is None and result[1] is None
     assert "not in the URL" in result[2]
     assert httpserver.log == []
+
+
+def _editable_site():
+    return MaigretSite(
+        "Example",
+        {
+            "url": "https://example.com/{username}",
+            "urlMain": "https://example.com",
+            "usernameClaimed": "claimed",
+            "usernameUnclaimed": "unclaimed",
+            "tags": ["coding"],
+            "presenseStrs": ["profile"],
+            "absenceStrs": ["missing"],
+        },
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("choice", ["2", "7", "8"])
+async def test_add_site_empty_answer_keeps_list_fields(settings, choice):
+    site = _editable_site()
+    before = (list(site.tags), list(site.presense_strs), list(site.absence_strs))
+    submitter = _submitter(settings)
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    with patch('builtins.input', side_effect=[choice, '', '0']):
+        result = await submitter.add_site(site)
+
+    assert result == {"valid": True}
+    assert (site.tags, site.presense_strs, site.absence_strs) == before
+
+
+@pytest.mark.asyncio
+async def test_add_site_list_fields_drop_empty_items(settings):
+    site = _editable_site()
+    submitter = _submitter(settings)
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    with patch('builtins.input', side_effect=['2', ' photo, ,music ,', '0']):
+        await submitter.add_site(site)
+
+    assert site.tags == ["photo", "music"]
