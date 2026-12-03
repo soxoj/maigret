@@ -347,3 +347,95 @@ def test_failed_download_does_not_postpone_the_next_check(mock_get, tmp_path):
             with patch("maigret.db_updater.CACHED_DB_PATH", str(tmp_path / "missing.json")):
                 assert resolve_db_path("resources/data.json") == BUNDLED_DB_PATH
                 assert _needs_check(_load_state(), 24) is True
+
+
+@pytest.mark.parametrize("content", [b"[1, 2]", b"null", b'"sites"', b"\xff\xfe\x00"])
+def test_best_local_ignores_cache_that_is_not_a_database(tmp_path, content):
+    cache = tmp_path / "data.json"
+    cache.write_bytes(content)
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+        assert _best_local() == BUNDLED_DB_PATH
+
+
+@pytest.mark.parametrize("payload", [[1], "text", None, 5])
+@patch("maigret.db_updater.requests.get")
+def test_fetch_meta_rejects_a_response_that_is_not_an_object(mock_get, payload):
+    mock_get.return_value = MagicMock(status_code=200, json=lambda: payload)
+
+    assert _fetch_meta("https://example.com/meta.json") is None
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("1.0", (1, 0, 0)),
+        ("v0.7.0", (0, 7, 0)),
+        ("0.7.0rc1", (0, 7, 0)),
+        ("0.7.0.dev1", (0, 7, 0)),
+        (" 2.1.4 ", (2, 1, 4)),
+        ("1.2.3.4", (1, 2, 3, 4)),
+        ("rc1", (0, 0, 0)),
+        (None, (0, 0, 0)),
+    ],
+)
+def test_parse_version_handles_short_and_prerelease_versions(text, expected):
+    assert _parse_version(text) == expected
+
+
+def test_prerelease_build_still_meets_an_older_minimum_version():
+    with patch("maigret.db_updater.__version__", "0.7.0rc1"):
+        assert _is_version_compatible({"min_maigret_version": "0.6.0"}) is True
+
+
+def test_short_installed_version_meets_the_same_minimum():
+    with patch("maigret.db_updater.__version__", "1.0"):
+        assert _is_version_compatible({"min_maigret_version": "1.0.0"}) is True
+
+
+@pytest.mark.parametrize("last_meta", [None, "x", [], {"updated_at": None}, {"updated_at": 5}])
+def test_update_available_with_a_malformed_saved_meta(tmp_path, last_meta):
+    cache = tmp_path / "data.json"
+    cache.write_text("{}")
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+        meta = {"updated_at": "2026-02-01T00:00:00Z"}
+        assert _is_update_available(meta, {"last_meta": last_meta}) is True
+
+
+@pytest.mark.parametrize("remote", [None, 5, ["2026"]])
+def test_update_available_with_a_malformed_remote_date(tmp_path, remote):
+    cache = tmp_path / "data.json"
+    cache.write_text("{}")
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+        state = {"last_meta": {"updated_at": "2026-01-01T00:00:00Z"}}
+        assert _is_update_available({"updated_at": remote}, state) is False
+
+
+@patch("maigret.db_updater.requests.get")
+def test_download_accepts_uppercase_or_padded_sha256(mock_get, tmp_path):
+    from maigret.db_updater import _download_and_verify
+
+    payload = json.dumps({"sites": {}, "engines": {}, "tags": []}).encode()
+    mock_get.return_value = MagicMock(status_code=200, content=payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    cache = tmp_path / "data.json"
+
+    with patch("maigret.db_updater.MAIGRET_HOME", str(tmp_path)), patch(
+        "maigret.db_updater.CACHED_DB_PATH", str(cache)
+    ):
+        result = _download_and_verify("https://example.com/data.json", f" {digest.upper()}\n")
+
+    assert result == str(cache)
+    assert cache.read_bytes() == payload
+
+
+@patch("maigret.db_updater.requests.get")
+def test_download_still_rejects_a_wrong_sha256(mock_get, tmp_path):
+    from maigret.db_updater import _download_and_verify
+
+    payload = b'{"sites": {}, "engines": {}, "tags": []}'
+    mock_get.return_value = MagicMock(status_code=200, content=payload)
+
+    with patch("maigret.db_updater.MAIGRET_HOME", str(tmp_path)), patch(
+        "maigret.db_updater.CACHED_DB_PATH", str(tmp_path / "data.json")
+    ):
+        assert _download_and_verify("https://example.com/data.json", "0" * 64) is None
