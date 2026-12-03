@@ -11,7 +11,7 @@ import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file
+from maigret.utils import extract_usernames, read_input_file, split_tag_list
 
 try:
     from socid_extractor import extract, parse
@@ -736,10 +736,10 @@ async def main():
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
-        args.tags = list(set(str(args.tags).split(',')))
+        args.tags = split_tag_list(args.tags)
 
     if args.exclude_tags:
-        args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
+        args.exclude_tags = split_tag_list(args.exclude_tags)
     else:
         args.exclude_tags = []
 
