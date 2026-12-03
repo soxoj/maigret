@@ -180,7 +180,7 @@ def _download_and_verify(
 
         content = response.content
         actual_sha256 = hashlib.sha256(content).hexdigest()
-        if actual_sha256 != expected_sha256:
+        if actual_sha256 != str(expected_sha256 or "").strip().lower():
             _print_warning("DB auto-update: SHA-256 mismatch, download rejected")
             return None
 
