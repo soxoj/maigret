@@ -624,3 +624,19 @@ def test_activation_cache_does_not_leak_into_shared_headers(monkeypatch, tmp_pat
     assert db.sites_dict['NoHeaders'].headers['x-guest-token'] == 'secret'
     assert 'x-guest-token' not in db.sites_dict['Bystander'].headers
     assert 'x-guest-token' not in MaigretSite.headers
+
+
+def test_activation_cache_ignores_non_text_header_values(activation_db, tmp_path):
+    cache_file = tmp_path / 'activation.json'
+    cache_file.write_text(
+        json.dumps(
+            {'Twitter': {'x-guest-token': 'fresh', 'x-bad': 5, 'x-list': ['a'], 'x-null': None}}
+        )
+    )
+
+    load_activation_cache(activation_db, Mock())
+
+    headers = activation_db.sites_dict['Twitter'].headers
+    assert headers['x-guest-token'] == 'fresh'
+    assert headers['accept'] == 'text/html'
+    assert not {'x-bad', 'x-list', 'x-null'} & set(headers)
