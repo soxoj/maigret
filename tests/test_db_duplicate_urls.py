@@ -2,6 +2,7 @@
 list the account twice in every report."""
 
 import collections
+import re
 
 from maigret.sites import MaigretDatabase
 
@@ -18,6 +19,8 @@ KNOWN_SHARED = {
 
 def _normalized(site):
     url = site.url.replace("{urlMain}", site.url_main or "")
+    url = url.replace("{urlSubpath}", getattr(site, "url_subpath", "") or "")
+    url = re.sub(r"(?<!:)/{2,}", "/", url)
     url = url.replace("http://", "https://", 1).replace("://www.", "://", 1)
     return url.rstrip("/").lower()
 
@@ -45,7 +48,6 @@ UNCONFIRMED_CLAIMED = {"Tuna"}
 def test_probe_usernames_pass_the_sites_own_regex_check():
     """A username the site's regexCheck rejects is skipped before any request,
     so a self-check built on it never exercises the site."""
-    import re
 
     db = MaigretDatabase().load_from_path("maigret/resources/data.json")
     wrong = []
