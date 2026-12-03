@@ -139,7 +139,7 @@ class URLMatcher:
 def ascii_data_display(data: str) -> Any:
     try:
         return ast.literal_eval(data)
-    except (ValueError, SyntaxError):
+    except (ValueError, SyntaxError, MemoryError, RecursionError):
         return data
 
 
@@ -161,7 +161,10 @@ def get_dict_ascii_tree(items, prepend="", new_line=True):
                 is_last_item = num == len(items) - 1
                 prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
                 data = ascii_data_display(field_value)
-                field_value = get_dict_ascii_tree(data, prepend_symbols)
+                # Text that only looks like a list ("['a', ") stays as it is,
+                # otherwise the tree would print it one character per line.
+                if isinstance(data, (list, tuple, set)):
+                    field_value = get_dict_ascii_tree(data, prepend_symbols)
             text += f"\n{prepend}{box_symbol}{field_name}: {field_value}"
         else:
             text += f"\n{prepend}{box_symbol} {item}"
