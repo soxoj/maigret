@@ -182993,6 +182993,226 @@
                 "errorCode\":"
             ],
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fountain.fm": {
+            "tags": [
+                "crypto",
+                "music"
+            ],
+            "urlMain": "https://fountain.fm",
+            "usernameClaimed": "absaras",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://fountain.fm/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "getalby.com": {
+            "tags": [
+                "crypto"
+            ],
+            "urlMain": "https://getalby.com",
+            "usernameClaimed": "aheahead",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://getalby.com/.well-known/nostr.json?name={username}",
+            "checkType": "status_code"
+        },
+        "nostr.com": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://nostr.com",
+            "usernameClaimed": "bitkarrot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nostr.com/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{},\"relays\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "stacker.news": {
+            "tags": [
+                "crypto",
+                "news"
+            ],
+            "urlMain": "https://stacker.news",
+            "usernameClaimed": "bookguy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://stacker.news/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "21.gifts": {
+            "tags": [
+                "crypto"
+            ],
+            "urlMain": "https://21.gifts",
+            "usernameClaimed": "adelina-supangan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://21.gifts/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{},\"relays\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "bpay.chat": {
+            "tags": [
+                "crypto",
+                "social"
+            ],
+            "urlMain": "https://bpay.chat",
+            "usernameClaimed": "alessandrofazenda",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bpay.chat/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "coinos.io": {
+            "tags": [
+                "crypto"
+            ],
+            "urlMain": "https://coinos.io",
+            "usernameClaimed": "adisa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://coinos.io/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "cosanostr.com": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://cosanostr.com",
+            "usernameClaimed": "aladdin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://cosanostr.com/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "minibits.cash": {
+            "tags": [
+                "crypto"
+            ],
+            "urlMain": "https://minibits.cash",
+            "usernameClaimed": "ablazefoyer579",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://minibits.cash/.well-known/nostr.json?name={username}",
+            "checkType": "status_code"
+        },
+        "nostrcheck.me": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://nostrcheck.me",
+            "usernameClaimed": "ambersong92",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nostrcheck.me/.well-known/nostr.json?name={username}",
+            "checkType": "status_code"
+        },
+        "nostrplebs.com": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://nostrplebs.com",
+            "usernameClaimed": "abstractmetz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nostrplebs.com/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "primal.net": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://primal.net",
+            "usernameClaimed": "a13mw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://primal.net/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\n  \"names\": {}\n}"
+            ],
+            "presenseStrs": [
+                "{\n  \"names\": {\n    \""
+            ]
+        },
+        "psstpsst.chat": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://psstpsst.chat",
+            "usernameClaimed": "a.boitsov",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://psstpsst.chat/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
+        },
+        "rizful.com": {
+            "tags": [
+                "crypto"
+            ],
+            "urlMain": "https://rizful.com",
+            "usernameClaimed": "adexnostrer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://rizful.com/.well-known/nostr.json?name={username}",
+            "checkType": "status_code"
+        },
+        "zaps.lol": {
+            "tags": [
+                "crypto",
+                "social"
+            ],
+            "urlMain": "https://zaps.lol",
+            "usernameClaimed": "acorn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://zaps.lol/.well-known/nostr.json?name={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
+            ]
         }
     },
     "engines": {
