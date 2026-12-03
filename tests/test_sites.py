@@ -897,3 +897,31 @@ def test_ranked_sites_tags_ignore_surrounding_spaces():
 
 def test_ranked_sites_excluded_tags_ignore_surrounding_spaces():
     assert list(_filter_db().ranked_sites_dict(excluded_tags=[' photo '])) == ['Beta']
+
+
+@pytest.mark.parametrize(
+    "data, message",
+    [
+        ([], "root must be an object"),
+        ({"sites": [], "engines": {}, "tags": []}, "'sites' must be an object"),
+        ({"sites": {}, "engines": [], "tags": []}, "'engines' must be an object"),
+        ({"sites": {}, "engines": {}, "tags": {}}, "'tags' must be a list"),
+        ({"sites": {"A": "x"}, "engines": {}, "tags": []}, "site A: the entry must be an object"),
+        ({"sites": {}, "engines": {"E": 5}, "tags": []}, "engine E: the entry must be an object"),
+    ],
+)
+def test_load_from_json_reports_a_wrong_shape_as_value_error(data, message):
+    db = MaigretDatabase()
+
+    with pytest.raises(ValueError, match=message):
+        db.load_from_json(data)
+
+    assert db.sites == [] and db.engines == [] and db._tags == []
+
+
+def test_load_from_json_keeps_loading_a_valid_database():
+    db = MaigretDatabase().load_from_json(
+        {"sites": {"A": {"url": "https://a.example/{username}", "urlMain": "https://a.example"}}, "engines": {}, "tags": ["x"]}
+    )
+
+    assert [s.name for s in db.sites] == ["A"]
