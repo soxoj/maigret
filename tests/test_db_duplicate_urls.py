@@ -35,3 +35,27 @@ def test_no_two_enabled_sites_share_a_profile_url():
         if len(names) > 1 and url not in known
     }
     assert not duplicates, duplicates
+
+
+# Tuna's claimed name "bob" is shorter than its own regexCheck allows and no
+# 4+ character account has been confirmed for it yet.
+UNCONFIRMED_CLAIMED = {"Tuna"}
+
+
+def test_probe_usernames_pass_the_sites_own_regex_check():
+    """A username the site's regexCheck rejects is skipped before any request,
+    so a self-check built on it never exercises the site."""
+    import re
+
+    db = MaigretDatabase().load_from_path("maigret/resources/data.json")
+    wrong = []
+    for site in db.sites:
+        if site.disabled or not site.regex_check:
+            continue
+        for field in ("username_claimed", "username_unclaimed"):
+            value = getattr(site, field, None)
+            if not value or (field == "username_claimed" and site.name in UNCONFIRMED_CLAIMED):
+                continue
+            if re.search(site.regex_check, value) is None:
+                wrong.append((site.name, field, value))
+    assert not wrong, wrong
