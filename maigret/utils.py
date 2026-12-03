@@ -71,6 +71,8 @@ class CaseConverter:
     @staticmethod
     def snake_to_camel(snakecased_string: str) -> str:
         formatted = "".join(word.title() for word in snakecased_string.split("_"))
+        if not formatted:
+            return formatted
         result = formatted[0].lower() + formatted[1:]
         return result
 
@@ -105,7 +107,7 @@ def enrich_link_str(link: str) -> str:
 
 class URLMatcher:
     _HTTP_URL_RE_STR = r"^https?://(www\.|m\.)?(.+)$"
-    HTTP_URL_RE = re.compile(_HTTP_URL_RE_STR)
+    HTTP_URL_RE = re.compile(_HTTP_URL_RE_STR, re.IGNORECASE)
     USERNAME_GROUP = "_maigret_username"
 
     @classmethod
@@ -193,7 +195,8 @@ def get_match_ratio(base_strs: list):
                 [
                     difflib.SequenceMatcher(a=s.lower(), b=s2.lower()).ratio()
                     for s2 in base_strs
-                ]
+                ],
+                default=0.0,
             ),
             2,
         )
