@@ -302,7 +302,9 @@ async def search_multiple_usernames(usernames, options):
     # bypassing that code. Expand the list the same way the CLI does.
     if options.get('permute') and len(usernames) > 1:
         variants = Permute({u: 'username' for u in usernames}).gather(method='strict')
-        usernames = [u for u in variants if u not in usernames] + usernames
+        # The user's own names stay first: the variants exist to widen the
+        # search, not to bury the queried usernames at the end of the report.
+        usernames = usernames + [u for u in variants if u not in usernames]
 
     results = []
     first_error = None
