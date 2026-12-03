@@ -1,8 +1,23 @@
 #!/usr/bin/env python3
 import random
+import sys
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 
 from maigret.maigret import MaigretDatabase
+
+
+def pick_site(db, name=None):
+    """Pick a random site, optionally restricted to a name match.
+
+    Returns None when the name matches nothing, so the caller can say so
+    instead of dying on random.choice of an empty list.
+    """
+    if name:
+        sites = list(db.ranked_sites_dict(names=[name]).values())
+        if not sites:
+            return None
+        return random.choice(sites)
+    return random.choice(db.sites)
 
 
 def update_tags(site):
@@ -37,11 +52,10 @@ if __name__ == '__main__':
     db.load_from_file(args.base_file).sites
 
     while True:
-        if args.name:
-            sites = list(db.ranked_sites_dict(names=[args.name]).values())
-            site = random.choice(sites)
-        else:
-            site = random.choice(db.sites)
+        site = pick_site(db, args.name)
+        if site is None:
+            print(f"No site matches --name {args.name!r}")
+            sys.exit(1)
 
         if site.engine == 'uCoz':
             continue
