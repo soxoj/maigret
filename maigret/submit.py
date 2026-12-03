@@ -147,7 +147,9 @@ class Submitter:
     @staticmethod
     def extract_username_dialog(url):
         url_parts = url.rstrip("/").split("/")
-        supposed_username = url_parts[-1].strip('@')
+        # The last path segment is the supposed username; drop any query
+        # string or fragment that came along with the pasted URL.
+        supposed_username = url_parts[-1].split("?", 1)[0].split("#", 1)[0].strip('@')
         entered_username = input(
             f"{Fore.GREEN}[?] Is \"{supposed_username}\" a valid username? If not, write it manually: {Style.RESET_ALL}"
         )
