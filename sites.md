@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
+The file was updated on 2026-12-03. Maigret currently supports 16668 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15799/16668 = 94.79%
-- **Check types:** message 9719 (61.52%), status_code 6004 (38.0%), response_url 76 (0.48%)
+- **Enabled sites:** 15802/16668 = 94.8%
+- **Check types:** message 9721 (61.52%), status_code 6005 (38.0%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7377/15799 = 46.69% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6004/15799 = 38.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1373/15799 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15799 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7378/15802 = 46.69% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6005/15802 = 38.0% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1373/15802 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15802 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -86,7 +86,7 @@ The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
 - `phpBB/Search`: 1333/1354 (98.4%)
 - `DiscourseJson`: 1238/1252 (98.9%)
 - `Gitea`: 728/740 (98.4%)
-- `uCoz`: 632/709 (89.1%)
+- `uCoz`: 634/709 (89.4%)
 - `Flarum`: 582/583 (99.8%)
 - `MediaWikiJson`: 557/565 (98.6%)
 - `Discuz`: 524/527 (99.4%)
@@ -1551,7 +1551,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://nethackwiki.com) [nethackwiki.com (https://nethackwiki.com)](https://nethackwiki.com)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://caravanistan.com/forum) [caravanistan.com/forum (https://caravanistan.com/forum)](https://caravanistan.com/forum)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.romanticcollection.ru) [RomanticCollection (https://www.romanticcollection.ru)](https://www.romanticcollection.ru)*: top 10M, dating, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=http://justmj.ru) [justmj.ru (http://justmj.ru)](http://justmj.ru)*: top 10M, blog, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://justmj.ru) [justmj.ru (http://justmj.ru)](http://justmj.ru)*: top 10M, blog, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.edugeek.net) [EduGeek (https://www.edugeek.net)](https://www.edugeek.net)*: top 10M, education, forum, gb, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://writtent.com/forum) [writtent.com/forum (https://writtent.com/forum)](https://writtent.com/forum)*: top 10M, discussion, forum, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.indeleiderstrui.nl) [InDeLeiderstrui (https://www.indeleiderstrui.nl)](https://www.indeleiderstrui.nl)*: top 10M, news, nl, sport*
@@ -2132,7 +2132,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://gbf.wiki) [gbf.wiki (https://gbf.wiki)](https://gbf.wiki)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://revolutionpi.com/forum) [revolutionpi.com/forum (https://revolutionpi.com/forum)](https://revolutionpi.com/forum)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://stripchat.global) [stripchat.global (https://stripchat.global)](https://stripchat.global)*: top 10M, dating, social, webcam*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=http://ruanekdot.ru) [ruanekdot.ru (http://ruanekdot.ru)](http://ruanekdot.ru)*: top 10M, forum, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://ruanekdot.ru) [ruanekdot.ru (http://ruanekdot.ru)](http://ruanekdot.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://khaosgaming.de) [khaosgaming.de (https://khaosgaming.de)](https://khaosgaming.de)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://feddit.fr) [feddit.fr (https://feddit.fr)](https://feddit.fr)*: top 10M, discussion, forum, fr, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lemy.nl) [lemy.nl (https://lemy.nl)](https://lemy.nl)*: top 10M, discussion, forum, lemmy, nl, social*
@@ -3740,7 +3740,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://gulfcoastgunforum.com) [Gulfcoastgunforum (https://gulfcoastgunforum.com)](https://gulfcoastgunforum.com)*: top 100M, discussion, forum, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.gunandgame.co) [Gunandgame (https://www.gunandgame.co)](https://www.gunandgame.co)*: top 100M, auto, forum, hobby, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://hackeralexaRank.com/) [HackeralexaRank (https://hackeralexaRank.com/)](https://hackeralexaRank.com/)*: top 100M, forum, hacking, tech*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://www.hairmaniac.ru/) [Hairmaniac (https://www.hairmaniac.ru/)](https://www.hairmaniac.ru/)*: top 100M, medicine, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.hairmaniac.ru/) [Hairmaniac (https://www.hairmaniac.ru/)](https://www.hairmaniac.ru/)*: top 100M, medicine, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.handgunforum.net) [Handgunforum (https://www.handgunforum.net)](https://www.handgunforum.net)*: top 100M, ca, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Hexrpg ()]()*: top 100M, forum, gaming, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hockeyforum.com) [Hockeyforum (https://www.hockeyforum.com)](https://www.hockeyforum.com)*: top 100M, forum, hobby, sport*, search is disabled

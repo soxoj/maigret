@@ -22121,7 +22121,6 @@
             "alexaRank": 239950
         },
         "justmj.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://justmj.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -25036,7 +25035,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "ruanekdot.ru": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
@@ -30710,8 +30708,7 @@
             "urlMain": "https://www.hairmaniac.ru/",
             "url": "https://www.hairmaniac.ru/profile/{username}/",
             "usernameClaimed": "irina",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Handgunforum": {
             "disabled": true,
