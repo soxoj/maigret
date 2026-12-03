@@ -71,6 +71,8 @@ class CaseConverter:
     @staticmethod
     def snake_to_camel(snakecased_string: str) -> str:
         formatted = "".join(word.title() for word in snakecased_string.split("_"))
+        if not formatted:
+            return formatted
         result = formatted[0].lower() + formatted[1:]
         return result
 
@@ -86,19 +88,26 @@ def is_country_tag(tag: str) -> bool:
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
 
 
+_LINK_RE = re.compile(r"^(?:https?://|www\.)\S", re.IGNORECASE)
+
+
 def enrich_link_str(link: str) -> str:
     link = link.strip()
-    if link.startswith("www.") or (link.startswith("http") and "//" in link):
+    if _LINK_RE.match(link):
+        # A bare "www." link has no scheme, so as an href it would resolve
+        # relative to the report file instead of opening the site.
+        href = link if "//" in link.split("?", 1)[0] else "http://" + link
         # escape the link to avoid XSS; Markup keeps the <a> tag itself intact
         # under the template's autoescaping.
-        safe = escape(link)
-        return Markup(f'<a class="auto-link" href="{safe}">{safe}</a>')
+        return Markup(
+            f'<a class="auto-link" href="{escape(href)}">{escape(link)}</a>'
+        )
     return link
 
 
 class URLMatcher:
     _HTTP_URL_RE_STR = r"^https?://(www\.|m\.)?(.+)$"
-    HTTP_URL_RE = re.compile(_HTTP_URL_RE_STR)
+    HTTP_URL_RE = re.compile(_HTTP_URL_RE_STR, re.IGNORECASE)
     USERNAME_GROUP = "_maigret_username"
 
     @classmethod
@@ -139,7 +148,7 @@ class URLMatcher:
 def ascii_data_display(data: str) -> Any:
     try:
         return ast.literal_eval(data)
-    except (ValueError, SyntaxError):
+    except (ValueError, SyntaxError, MemoryError, RecursionError):
         return data
 
 
@@ -161,7 +170,10 @@ def get_dict_ascii_tree(items, prepend="", new_line=True):
                 is_last_item = num == len(items) - 1
                 prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
                 data = ascii_data_display(field_value)
-                field_value = get_dict_ascii_tree(data, prepend_symbols)
+                # Text that only looks like a list ("['a', ") stays as it is,
+                # otherwise the tree would print it one character per line.
+                if isinstance(data, (list, tuple, set)):
+                    field_value = get_dict_ascii_tree(data, prepend_symbols)
             text += f"\n{prepend}{box_symbol}{field_name}: {field_value}"
         else:
             text += f"\n{prepend}{box_symbol} {item}"
@@ -183,7 +195,8 @@ def get_match_ratio(base_strs: list):
                 [
                     difflib.SequenceMatcher(a=s.lower(), b=s2.lower()).ratio()
                     for s2 in base_strs
-                ]
+                ],
+                default=0.0,
             ),
             2,
         )
@@ -221,6 +234,34 @@ def is_plausible_username(value: Any) -> bool:
     return True
 
 
+def parse_username_list(value: Any, logger, key: str = "") -> List[str]:
+    """Return the plausible usernames held by a ``*_usernames`` extractor field.
+
+    The field is normally a serialized list ("['a', 'b']"), but a real list
+    is accepted too. Anything else is logged and ignored.
+    """
+    if isinstance(value, str):
+        try:
+            value = ast.literal_eval(value)
+        except Exception as e:
+            logger.warning(e)
+            return []
+
+    if not isinstance(value, (list, tuple, set)):
+        logger.debug(f"Ignored non-list value under key {key!r}: {value!r}")
+        return []
+
+    results = []
+    for item in value:
+        if is_plausible_username(item):
+            results.append(item)
+        else:
+            logger.debug(
+                f"Rejected non-username item from list under key {key!r}: {item!r}"
+            )
+    return results
+
+
 def extract_usernames(info, logger):
     """Extract plausible usernames from socid_extractor results.
 
@@ -240,18 +281,6 @@ def extract_usernames(info, logger):
                     f"under key {key!r}: {value!r}"
                 )
         elif "usernames" in key:
-            try:
-                parsed = ast.literal_eval(value)
-                if isinstance(parsed, list):
-                    for item in parsed:
-                        if is_plausible_username(item):
-                            results.append(item)
-                        else:
-                            logger.debug(
-                                f"Rejected non-username item "
-                                f"from list under key {key!r}: {item!r}"
-                            )
-            except Exception as e:
-                logger.warning(e)
+            results.extend(parse_username_list(value, logger, key))
 
     return results
