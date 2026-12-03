@@ -29,3 +29,27 @@ async def test_cli_rejects_unreadable_cookie_file(cookie_path, tmp_path, monkeyp
 
     assert exc.value.code == 2
     assert f"can't read cookie file: {cookie_path}" in capsys.readouterr().err
+
+
+@pytest.mark.asyncio
+async def test_cli_rejects_cookie_file_in_wrong_format(tmp_path, monkeypatch, capsys):
+    """A file that is not in Netscape format used to raise LoadError from deep
+    inside the search; it is now reported before anything is scanned."""
+    from maigret import maigret as cli
+
+    cookie_path = tmp_path / 'cookies.txt'
+    cookie_path.write_text('{"name": "value"}\n')
+    monkeypatch.setattr(logging.getLogger('maigret'), 'level', logging.NOTSET)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        'sys.argv',
+        ['maigret', 'alice', '--cookies-jar-file', str(cookie_path), '--no-color'],
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        await cli.main()
+
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert f"can't read cookie file: {cookie_path}" in err
+    assert 'Netscape' in err
