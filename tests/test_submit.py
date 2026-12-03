@@ -665,6 +665,22 @@ async def test_check_features_manually_closes_session_on_error(settings):
     session.close.assert_awaited_once()
 
 
+@pytest.mark.parametrize(
+    "url,expected",
+    [
+        ("https://example.com/u/alice", "alice"),
+        ("https://example.com/u/alice/", "alice"),
+        ("https://example.com/u/alice?tab=info", "alice"),
+        ("https://example.com/u/alice#top", "alice"),
+        ("https://example.com/u/alice?tab=info#top", "alice"),
+        ("https://example.com/u/@alice?tab=info", "alice"),
+    ],
+)
+def test_extract_username_dialog_drops_query_and_fragment(url, expected, monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "")
+    assert Submitter.extract_username_dialog(url) == expected
+
+
 def _editable_site():
     return MaigretSite(
         "Example",
