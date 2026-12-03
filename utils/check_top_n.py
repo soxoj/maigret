@@ -279,6 +279,10 @@ def load_sites(db_path: Path) -> Dict[str, dict]:
 
 def get_top_sites(sites: Dict[str, dict], n: int) -> List[Tuple[str, dict]]:
     """Get top N sites by Alexa rank."""
+    if n < 0:
+        # ranked[:n] with a negative n would silently drop sites from the end
+        # and return almost the whole database.
+        raise ValueError(f"top sites count must be zero or greater, got {n}")
     ranked = []
     for name, config in sites.items():
         rank = config.get("alexaRank", 999999)
