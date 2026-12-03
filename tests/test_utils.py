@@ -77,7 +77,7 @@ def test_enrich_link_str():
     assert enrich_link_str('test') == 'test'
     assert (
         enrich_link_str(' www.flickr.com/photos/alexaimephotography/')
-        == '<a class="auto-link" href="www.flickr.com/photos/alexaimephotography/">www.flickr.com/photos/alexaimephotography/</a>'
+        == '<a class="auto-link" href="http://www.flickr.com/photos/alexaimephotography/">www.flickr.com/photos/alexaimephotography/</a>'
     )
 
 
@@ -414,3 +414,22 @@ def test_extract_usernames_ignores_scalar_usernames_value():
     from maigret.utils import extract_usernames
 
     assert extract_usernames({"other_usernames": 5}, logging.getLogger("t")) == []
+
+
+def test_enrich_link_str_gives_www_link_a_scheme():
+    result = enrich_link_str('www.example.com/u')
+
+    assert 'href="http://www.example.com/u"' in result
+    assert '>www.example.com/u</a>' in result
+
+
+def test_enrich_link_str_keeps_existing_scheme():
+    result = enrich_link_str('https://example.com/u?next=//x')
+
+    assert 'href="https://example.com/u?next=//x"' in result
+
+
+def test_enrich_link_str_ignores_text_that_only_starts_like_a_link():
+    for text in ('httpbin is // a tool', 'http', 'www.', 'wwwx.example'):
+        assert not isinstance(enrich_link_str(text), Markup)
+        assert enrich_link_str(text) == text
