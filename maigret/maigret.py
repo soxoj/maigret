@@ -7,6 +7,7 @@ import logging
 import os
 import sys
 import platform
+import re
 import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from typing import Any, Dict, Iterator, List, Optional, Tuple
@@ -611,6 +612,16 @@ def setup_arguments_parser(settings: Settings):
     return parser
 
 
+def _safe_report_username(username: str) -> str:
+    """Make a username safe to embed in a report file name.
+
+    Only "/" was stripped before, so a username like "a:b" or "a?b" became a
+    file name the report writer could not create on Windows (and a confusing
+    one elsewhere). Replace every character a major filesystem rejects.
+    """
+    return re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', username)
+
+
 def _split_tag_filter(value) -> List[str]:
     """Split a --tags/--exclude-tags value into tag names.
 
@@ -1126,25 +1137,25 @@ async def main():
 
         # reporting for a one username
         if args.xmind:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(username=username, postfix='.xmind')
             save_xmind_report(filename, username, results)
             query_notify.warning(f'XMind report for {username} saved in {filename}')
 
         if args.csv:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(username=username, postfix='.csv')
             save_csv_report(filename, username, results)
             query_notify.warning(f'CSV report for {username} saved in {filename}')
 
         if args.txt:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(username=username, postfix='.txt')
             save_txt_report(filename, username, results)
             query_notify.warning(f'TXT report for {username} saved in {filename}')
 
         if args.json:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(
                 username=username, postfix=f'_{args.json}.json'
             )
@@ -1174,7 +1185,7 @@ async def main():
         username = report_context['username']
 
         if args.html:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(
                 username=username, postfix='_plain.html'
             )
@@ -1182,7 +1193,7 @@ async def main():
             query_notify.warning(f'HTML report on all usernames saved in {filename}')
 
         if args.pdf:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(username=username, postfix='.pdf')
             try:
                 save_pdf_report(filename, report_context)
@@ -1194,7 +1205,7 @@ async def main():
                 )
 
         if args.md:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(username=username, postfix='.md')
             run_flags = format_run_flags(args)
             run_info = {
@@ -1205,7 +1216,7 @@ async def main():
             query_notify.warning(f'Markdown report on all usernames saved in {filename}')
 
         if args.graph:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(
                 username=username, postfix='_graph.html'
             )
@@ -1213,7 +1224,7 @@ async def main():
             query_notify.warning(f'Graph report on all usernames saved in {filename}')
 
         if args.neo4j:
-            username = username.replace('/', '_')
+            username = _safe_report_username(username)
             filename = report_filepath_tpl.format(
                 username=username, postfix='_neo4j.cypher'
             )
