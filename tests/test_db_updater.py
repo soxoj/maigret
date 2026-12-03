@@ -408,3 +408,34 @@ def test_update_available_with_a_malformed_remote_date(tmp_path, remote):
     with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
         state = {"last_meta": {"updated_at": "2026-01-01T00:00:00Z"}}
         assert _is_update_available({"updated_at": remote}, state) is False
+
+
+@patch("maigret.db_updater.requests.get")
+def test_download_accepts_uppercase_or_padded_sha256(mock_get, tmp_path):
+    from maigret.db_updater import _download_and_verify
+
+    payload = json.dumps({"sites": {}, "engines": {}, "tags": []}).encode()
+    mock_get.return_value = MagicMock(status_code=200, content=payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    cache = tmp_path / "data.json"
+
+    with patch("maigret.db_updater.MAIGRET_HOME", str(tmp_path)), patch(
+        "maigret.db_updater.CACHED_DB_PATH", str(cache)
+    ):
+        result = _download_and_verify("https://example.com/data.json", f" {digest.upper()}\n")
+
+    assert result == str(cache)
+    assert cache.read_bytes() == payload
+
+
+@patch("maigret.db_updater.requests.get")
+def test_download_still_rejects_a_wrong_sha256(mock_get, tmp_path):
+    from maigret.db_updater import _download_and_verify
+
+    payload = b'{"sites": {}, "engines": {}, "tags": []}'
+    mock_get.return_value = MagicMock(status_code=200, content=payload)
+
+    with patch("maigret.db_updater.MAIGRET_HOME", str(tmp_path)), patch(
+        "maigret.db_updater.CACHED_DB_PATH", str(tmp_path / "data.json")
+    ):
+        assert _download_and_verify("https://example.com/data.json", "0" * 64) is None
