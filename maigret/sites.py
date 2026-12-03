@@ -165,7 +165,10 @@ class MaigretSite:
         return f"{self.name} ({self.url_main})"
 
     def __is_equal_by_url_or_name(self, url_or_name_str: str):
-        lower_url_or_name_str = url_or_name_str.lower()
+        lower_url_or_name_str = url_or_name_str.strip().lower()
+        if not lower_url_or_name_str:
+            # "" is a substring of every url, so it used to equal every site
+            return False
         lower_url = self.url.lower()
         lower_name = self.name.lower()
         lower_url_main = self.url_main.lower()
