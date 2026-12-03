@@ -128,9 +128,13 @@ def run_site_checks(new_sites, logger, ok_usernames, bad_usernames, progress=Non
     return ok_sites
 
 
-if __name__ == '__main__':
-    parser = ArgumentParser(formatter_class=RawDescriptionHelpFormatter
-                            )
+def make_parser():
+    return ArgumentParser(formatter_class=RawDescriptionHelpFormatter
+                          )
+
+
+def parse_args(argv=None):
+    parser = make_parser()
     parser.add_argument("--base", "-b", metavar="BASE_FILE",
                         dest="base_file", default="maigret/resources/data.json",
                         help="JSON file with sites data to update.")
@@ -181,7 +185,14 @@ if __name__ == '__main__':
                         help="File with base site URLs"
                         )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.top <= 0:
+        parser.error(f"--top must be a positive number, got {args.top}")
+    return args
+
+
+if __name__ == '__main__':
+    args = parse_args()
 
     log_level = logging.ERROR
     if args.debug:
