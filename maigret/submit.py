@@ -380,8 +380,10 @@ class Submitter:
                     f"Enter new value for {field} (current: {current_value}): "
                 ).strip()
 
-                if field in ['tags', 'presense_strs', 'absence_strs']:
-                    new_value = list(map(str.strip, new_value.split(',')))  # type: ignore[assignment]
+                if new_value and field in ['tags', 'presense_strs', 'absence_strs']:
+                    new_value = [  # type: ignore[assignment]
+                        item.strip() for item in new_value.split(',') if item.strip()
+                    ]
 
                 if new_value:
                     setattr(site, field, new_value)
