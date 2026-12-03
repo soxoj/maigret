@@ -433,3 +433,22 @@ def test_enrich_link_str_ignores_text_that_only_starts_like_a_link():
     for text in ('httpbin is // a tool', 'http', 'www.', 'wwwx.example'):
         assert not isinstance(enrich_link_str(text), Markup)
         assert enrich_link_str(text) == text
+
+
+def test_snake_to_camel_empty_string():
+    assert CaseConverter.snake_to_camel('') == ''
+
+
+def test_snake_to_title_empty_string():
+    assert CaseConverter.snake_to_title('') == ''
+
+
+def test_match_ratio_without_reference_strings():
+    assert get_match_ratio([])('anything') == 0.0
+
+
+def test_url_matcher_accepts_uppercase_scheme_and_host():
+    assert URLMatcher.extract_main_part('HTTPS://Www.Example.com/u/') == 'Example.com/u'
+    regexp = URLMatcher.make_profile_url_regexp('HTTPS://example.com/{username}')
+
+    assert regexp.match('https://example.com/alice').group('_maigret_username') == 'alice'
