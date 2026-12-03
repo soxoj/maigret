@@ -613,9 +613,11 @@ async def test_check_features_manually_keeps_case_of_the_rest_of_the_url(setting
         return Response("<html>hello</html>", status=200, content_type="text/html")
 
     httpserver.expect_request("/Users/Profile/Alice/View").respond_with_handler(serve)
-    httpserver.expect_request(re.compile(r"^/Users/Profile/[a-z]{10}/View$")).respond_with_handler(
-        lambda request: (requested.append(request.full_path) or Response("gone", status=404))
-    )
+    def missing(request):
+        requested.append(request.full_path)
+        return Response("gone", status=404)
+
+    httpserver.expect_request(re.compile(r"^/Users/Profile/[a-z]{10}/View$")).respond_with_handler(missing)
 
     _, _, _, random_username, _, _ = await submitter.check_features_manually(
         username="alice",
