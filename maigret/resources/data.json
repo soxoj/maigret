@@ -183006,6 +183006,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "getalby.com": {
@@ -183029,6 +183032,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{},\"relays\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "stacker.news": {
@@ -183043,6 +183049,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "21.gifts": {
@@ -183056,6 +183065,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{},\"relays\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "bpay.chat": {
@@ -183070,6 +183082,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "coinos.io": {
@@ -183083,6 +183098,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "cosanostr.com": {
@@ -183096,6 +183114,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "minibits.cash": {
@@ -183129,6 +183150,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "primal.net": {
@@ -183142,6 +183166,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\n  \"names\": {}\n}"
+            ],
+            "presenseStrs": [
+                "{\n  \"names\": {\n    \""
             ]
         },
         "psstpsst.chat": {
@@ -183155,6 +183182,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         },
         "rizful.com": {
@@ -183179,6 +183209,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"names\":{}}"
+            ],
+            "presenseStrs": [
+                "{\"names\":{\""
             ]
         }
     },
