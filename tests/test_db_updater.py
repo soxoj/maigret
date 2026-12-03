@@ -347,3 +347,11 @@ def test_failed_download_does_not_postpone_the_next_check(mock_get, tmp_path):
             with patch("maigret.db_updater.CACHED_DB_PATH", str(tmp_path / "missing.json")):
                 assert resolve_db_path("resources/data.json") == BUNDLED_DB_PATH
                 assert _needs_check(_load_state(), 24) is True
+
+
+@pytest.mark.parametrize("content", [b"[1, 2]", b"null", b'"sites"', b"\xff\xfe\x00"])
+def test_best_local_ignores_cache_that_is_not_a_database(tmp_path, content):
+    cache = tmp_path / "data.json"
+    cache.write_bytes(content)
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+        assert _best_local() == BUNDLED_DB_PATH
