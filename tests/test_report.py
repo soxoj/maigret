@@ -1596,3 +1596,47 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     assert 'alexaimephotographycars' in str(
         list(graph.nodes(data=True))
     ), 'a username with claimed accounts disappeared from the graph'
+
+
+def test_markdown_last_seen_orders_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = '2024-12-01 10:00:00'
+    ids['updated_at'] = '9 Jan 2024'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-12-01 10:00:00' in out
+
+
+def test_markdown_last_seen_ignores_values_that_are_not_dates():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = 'zzz never'
+    ids['updated_at'] = '2024-01-02'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-01-02' in out
+    assert '**Last seen:** zzz never' not in out
+
+
+def test_markdown_last_seen_mixes_aware_and_naive_dates():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = '2024-01-02T10:00:00+05:00'
+    ids['updated_at'] = '2024-01-02 06:00:00'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-01-02 06:00:00' in out
+
+
+def test_markdown_last_seen_falls_back_to_text_when_no_date_parses():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = 'recently'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** recently' in out
