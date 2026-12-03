@@ -68,7 +68,7 @@ class _FakeSession:
 
 
 def test_check_engine_of_site_detects_marker():
-    found = []
+    found: list = []
     ok = asyncio.run(
         check_engines.check_engine_of_site(
             "Example",
@@ -85,7 +85,7 @@ def test_check_engine_of_site_detects_marker():
 
 
 def test_check_engine_of_site_misses_other_engines():
-    found = []
+    found: list = []
     ok = asyncio.run(
         check_engines.check_engine_of_site(
             "Example",
@@ -102,7 +102,7 @@ def test_check_engine_of_site_misses_other_engines():
 
 
 def test_check_engine_of_site_survives_request_errors():
-    found = []
+    found: list = []
     ok = asyncio.run(
         check_engines.check_engine_of_site(
             "Example",
