@@ -18,16 +18,16 @@ The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15800/16668 = 94.79%
-- **Check types:** message 9712 (61.47%), status_code 6012 (38.05%), response_url 76 (0.48%)
+- **Enabled sites:** 15809/16668 = 94.85%
+- **Check types:** message 9721 (61.49%), status_code 6012 (38.03%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7384/15800 = 46.73% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6012/15800 = 38.05% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15800 = 8.68% (presence or absence strings, not both)
-- **Message checks without presence markers:** 250/15800 = 1.58% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7384/15809 = 46.71% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6012/15809 = 38.03% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1372/15809 = 8.68% (presence or absence strings, not both)
+- **Message checks without presence markers:** 250/15809 = 1.58% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -86,7 +86,7 @@ The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 - `phpBB/Search`: 1333/1354 (98.4%)
 - `DiscourseJson`: 1238/1252 (98.9%)
 - `Gitea`: 728/740 (98.4%)
-- `uCoz`: 632/709 (89.1%)
+- `uCoz`: 641/709 (90.4%)
 - `Flarum`: 582/583 (99.8%)
 - `MediaWikiJson`: 557/565 (98.6%)
 - `Discuz`: 524/527 (99.4%)
@@ -1926,7 +1926,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mouse-sensitivity.com) [mouse-sensitivity.com (https://www.mouse-sensitivity.com)](https://www.mouse-sensitivity.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://dogforum.co.uk) [dogforum.co.uk (https://dogforum.co.uk)](https://dogforum.co.uk)*: top 10M, discussion, forum, gb, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://tkz.one) [tkz.one (https://tkz.one)](https://tkz.one)*: top 10M, mastodon, social*
-1. ![](https://www.google.com/s2/favicons?domain=http://nwo-team.ru) [nwo-team.ru (http://nwo-team.ru)](http://nwo-team.ru)*: top 10M, gaming, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://nwo-team.ru) [nwo-team.ru (http://nwo-team.ru)](http://nwo-team.ru)*: top 10M, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://hiveon.com/forum) [hiveon.com forum (https://hiveon.com/forum)](https://hiveon.com/forum)*: top 10M, coding, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.kuharka.ru/) [Kuharka (https://www.kuharka.ru/)](https://www.kuharka.ru/)*: top 10M, cooking, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://theindiestone.com) [theindiestone.com (https://theindiestone.com)](https://theindiestone.com)*: top 10M, forum, gaming*
@@ -2336,7 +2336,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://fordtransit.org) [fordtransit.org (https://fordtransit.org)](https://fordtransit.org)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://nesiditsa.ru) [Nesiditsa (https://nesiditsa.ru)](https://nesiditsa.ru)*: top 10M, ru, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://vger.social) [vger.social (https://vger.social)](https://vger.social)*: top 10M, discussion, forum, lemmy, social*
-1. ![](https://www.google.com/s2/favicons?domain=http://masterkosta.com) [masterkosta.com (http://masterkosta.com)](http://masterkosta.com)*: top 10M, blog, education, forum, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://masterkosta.com) [masterkosta.com (http://masterkosta.com)](http://masterkosta.com)*: top 10M, blog, education, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.gelsight.com) [gelsight.com/forums (https://www.gelsight.com)](https://www.gelsight.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://agriviet.com) [agriviet.com (https://agriviet.com)](https://agriviet.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.astroblogs.nl) [Astroblogs (https://www.astroblogs.nl)](https://www.astroblogs.nl)*: top 10M, forum, nl, science*
@@ -2595,7 +2595,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.animeforum.ru) [animeforum.ru (https://www.animeforum.ru)](https://www.animeforum.ru)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://galactictalk.org) [galactictalk.org (https://galactictalk.org)](https://galactictalk.org)*: top 10M, crypto, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mcmiddleearth.com/community) [mcmiddleearth.com/community (https://mcmiddleearth.com/community)](https://mcmiddleearth.com/community)*: top 10M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=http://nsk66.ru) [nsk66.ru (http://nsk66.ru)](http://nsk66.ru)*: top 10M, classified, forum, news, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://nsk66.ru) [nsk66.ru (http://nsk66.ru)](http://nsk66.ru)*: top 10M, classified, forum, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://boi.pub) [boi.pub (https://boi.pub)](https://boi.pub)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.homemodelenginemachinist.com) [homemodelenginemachinist.com (https://www.homemodelenginemachinist.com)](https://www.homemodelenginemachinist.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://pokefarm.com) [PokeFarm (https://pokefarm.com)](https://pokefarm.com)*: top 10M, gaming*
@@ -2895,7 +2895,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://ankord.ucoz.ru) [ankord.ucoz.ru (http://ankord.ucoz.ru)](http://ankord.ucoz.ru)*: top 100M, business, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://deutsch-auto68.ucoz.ru) [deutsch-auto68.ucoz.ru (http://deutsch-auto68.ucoz.ru)](http://deutsch-auto68.ucoz.ru)*: top 100M, auto, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://krum.ucoz.ru) [krum.ucoz.ru (http://krum.ucoz.ru)](http://krum.ucoz.ru)*: top 100M, business, ru*
-1. ![](https://www.google.com/s2/favicons?domain=http://wallpost.ucoz.ru) [wallpost.ucoz.ru (http://wallpost.ucoz.ru)](http://wallpost.ucoz.ru)*: top 100M, ru, social*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://wallpost.ucoz.ru) [wallpost.ucoz.ru (http://wallpost.ucoz.ru)](http://wallpost.ucoz.ru)*: top 100M, ru, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://playlist-iptv.ucoz.ru) [playlist-iptv.ucoz.ru (http://playlist-iptv.ucoz.ru)](http://playlist-iptv.ucoz.ru)*: top 100M, ru, streaming, video*
 1. ![](https://www.google.com/s2/favicons?domain=http://mamki-papki.ucoz.ru) [mamki-papki.ucoz.ru (http://mamki-papki.ucoz.ru)](http://mamki-papki.ucoz.ru)*: top 100M, forum, hobby, ru, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://magic-square.ucoz.ru) [magic-square.ucoz.ru (http://magic-square.ucoz.ru)](http://magic-square.ucoz.ru)*: top 100M, education, forum, ru*
@@ -2920,7 +2920,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://dcsoft.ucoz.ru) [dcsoft.ucoz.ru (http://dcsoft.ucoz.ru)](http://dcsoft.ucoz.ru)*: top 100M, apps, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://dok17.ucoz.ru) [dok17.ucoz.ru (http://dok17.ucoz.ru)](http://dok17.ucoz.ru)*: top 100M, military, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://cadaverzian.ucoz.ru) [cadaverzian.ucoz.ru (http://cadaverzian.ucoz.ru)](http://cadaverzian.ucoz.ru)*: top 100M, gaming, ru*
-1. ![](https://www.google.com/s2/favicons?domain=http://rurip.ucoz.ru) [rurip.ucoz.ru (http://rurip.ucoz.ru)](http://rurip.ucoz.ru)*: top 100M, coding, forum, ru, tech*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://rurip.ucoz.ru) [rurip.ucoz.ru (http://rurip.ucoz.ru)](http://rurip.ucoz.ru)*: top 100M, coding, forum, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=http://yras.ucoz.ru) [yras.ucoz.ru (http://yras.ucoz.ru)](http://yras.ucoz.ru)*: top 100M, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://doccarb.ucoz.ru) [doccarb.ucoz.ru (http://doccarb.ucoz.ru)](http://doccarb.ucoz.ru)*: top 100M, documents, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://chelentano.ucoz.ru) [chelentano.ucoz.ru (http://chelentano.ucoz.ru)](http://chelentano.ucoz.ru)*: top 100M, hobby, ru*
@@ -2944,7 +2944,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://pro-svet.ucoz.ru) [pro-svet.ucoz.ru (http://pro-svet.ucoz.ru)](http://pro-svet.ucoz.ru)*: top 100M, blog, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://memory57.ucoz.ru) [memory57.ucoz.ru (https://memory57.ucoz.ru)](https://memory57.ucoz.ru)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://baggi.ucoz.ru) [baggi.ucoz.ru (http://baggi.ucoz.ru)](http://baggi.ucoz.ru)*: top 100M, classified, forum, hobby, ru*
-1. ![](https://www.google.com/s2/favicons?domain=http://gorbuha.ucoz.ru) [gorbuha.ucoz.ru (http://gorbuha.ucoz.ru)](http://gorbuha.ucoz.ru)*: top 100M, blog, ru, social*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://gorbuha.ucoz.ru) [gorbuha.ucoz.ru (http://gorbuha.ucoz.ru)](http://gorbuha.ucoz.ru)*: top 100M, blog, ru, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://big-game.ucoz.ru) [big-game.ucoz.ru (http://big-game.ucoz.ru)](http://big-game.ucoz.ru)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://soft-deniz.ucoz.ru) [soft-deniz.ucoz.ru (http://soft-deniz.ucoz.ru)](http://soft-deniz.ucoz.ru)*: top 100M, apps, coding, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=http://lifeway.ucoz.ru) [lifeway.ucoz.ru (http://lifeway.ucoz.ru)](http://lifeway.ucoz.ru)*: top 100M, ru, travel*
@@ -4071,7 +4071,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://relasko.ru) [relasko.ru (http://relasko.ru)](http://relasko.ru)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.reverse4you.org) [reverse4you (https://forum.reverse4you.org)](https://forum.reverse4you.org)*: top 100M, forum, lk, ru, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.ruboard.ru) [ruboard (https://forum.ruboard.ru)](https://forum.ruboard.ru)*: top 100M, forum, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=http://russiinitalia.com) [russiinitalia.com (http://russiinitalia.com)](http://russiinitalia.com)*: top 100M, dating, forum, it, news*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://russiinitalia.com) [russiinitalia.com (http://russiinitalia.com)](http://russiinitalia.com)*: top 100M, dating, forum, it, news*
 1. ![](https://www.google.com/s2/favicons?domain=http://samp-rus.com) [samp-rus.com (http://samp-rus.com)](http://samp-rus.com)*: top 100M, gaming, ua*
 1. ![](https://www.google.com/s2/favicons?domain=http://samp-sektor.ru) [samp-sektor.ru (http://samp-sektor.ru)](http://samp-sektor.ru)*: top 100M, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.sciax2.it/forum/) [sciax2.it (https://www.sciax2.it/forum/)](https://www.sciax2.it/forum/)*: top 100M, forum, tr*
@@ -4095,7 +4095,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://transit-club.com) [transit-club.com (http://transit-club.com)](http://transit-club.com)*: top 100M, auto, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://uaodessa.com) [uaodessa.com (http://uaodessa.com)](http://uaodessa.com)*: top 100M, discussion, forum, ua*
 1. ![](https://www.google.com/s2/favicons?domain=http://ucozon.ru) [ucozon.ru (http://ucozon.ru)](http://ucozon.ru)*: top 100M, apps, business, ru, tech*
-1. ![](https://www.google.com/s2/favicons?domain=http://usman48.ru) [usman48.ru (http://usman48.ru)](http://usman48.ru)*: top 100M, forum, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://usman48.ru) [usman48.ru (http://usman48.ru)](http://usman48.ru)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://vento-club.com) [vento-club.com (http://vento-club.com)](http://vento-club.com)*: top 100M, design, fashion*
 1. ![](https://www.google.com/s2/favicons?domain=http://vilinburg.net) [vilinburg.net (http://vilinburg.net)](http://vilinburg.net)*: top 100M, forum, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://forum.watcheshop.ru) [watcheshop (http://forum.watcheshop.ru)](http://forum.watcheshop.ru)*: top 100M, forum, ru*, search is disabled
@@ -4113,7 +4113,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://dr-denisov.ru) [dr-denisov.ru (http://dr-denisov.ru)](http://dr-denisov.ru)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://electronic-cigarette.ru) [electronic-cigarette.ru (http://electronic-cigarette.ru)](http://electronic-cigarette.ru)*: top 100M, business, ru, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=http://help-baby.org) [help-baby.org (http://help-baby.org)](http://help-baby.org)*: top 100M, gambling, id*
-1. ![](https://www.google.com/s2/favicons?domain=http://psy-dv.org) [psy-dv.org (http://psy-dv.org)](http://psy-dv.org)*: top 100M, medicine, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://psy-dv.org) [psy-dv.org (http://psy-dv.org)](http://psy-dv.org)*: top 100M, medicine, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://psy-music.ru) [psy-music.ru (http://psy-music.ru)](http://psy-music.ru)*: top 100M, fi, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://ford-mondeoff.ru) [ford-mondeoff.ru (http://ford-mondeoff.ru)](http://ford-mondeoff.ru)*: top 100M, auto, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://auto63.ru) [auto63.ru (http://auto63.ru)](http://auto63.ru)*: top 100M, auto, business, forum, ru*, search is disabled
