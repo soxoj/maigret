@@ -56,3 +56,17 @@ def test_fetch_main_page_does_not_swallow_unrelated_errors(monkeypatch):
     monkeypatch.setattr(import_sites.requests, "get", boom)
     with pytest.raises(ValueError):
         import_sites.fetch_main_page("https://example.com")
+
+
+def test_parse_args_rejects_non_positive_top():
+    import pytest
+
+    with pytest.raises(SystemExit):
+        import_sites.parse_args(["urls.txt", "--top", "0"])
+    with pytest.raises(SystemExit):
+        import_sites.parse_args(["urls.txt", "--top", "-5"])
+
+
+def test_parse_args_accepts_positive_top():
+    args = import_sites.parse_args(["urls.txt", "--top", "50"])
+    assert args.top == 50
