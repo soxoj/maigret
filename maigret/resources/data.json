@@ -23524,6 +23524,7 @@
         "Golangbridge": {
             "engine": "DiscourseJson",
             "tags": [
+                "coding",
                 "forum",
                 "sa",
                 "ua",
@@ -39788,17 +39789,6 @@
                 "tech"
             ]
         },
-        "discuss.elastic.co": {
-            "checkType": "status_code",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://discuss.elastic.co/u/{username}",
-            "tags": [
-                "discussion",
-                "forum",
-                "tech"
-            ]
-        },
         "discuss.huel.com": {
             "checkType": "status_code",
             "usernameClaimed": "adam",
@@ -40154,16 +40144,6 @@
                 "tech"
             ]
         },
-        "forum.golangbridge.org": {
-            "checkType": "status_code",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://forum.golangbridge.org/u/{username}",
-            "tags": [
-                "coding",
-                "forum"
-            ]
-        },
         "forum.leasehackr.com": {
             "checkType": "status_code",
             "usernameClaimed": "adam",
@@ -40204,17 +40184,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forum.seeedstudio.com/u/{username}",
             "tags": [
-                "forum",
-                "tech"
-            ]
-        },
-        "forum.sublimetext.com": {
-            "checkType": "status_code",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://forum.sublimetext.com/u/{username}",
-            "tags": [
-                "coding",
                 "forum",
                 "tech"
             ]
@@ -40502,17 +40471,6 @@
             "tags": [
                 "music",
                 "wiki"
-            ]
-        },
-        "meta.discourse.org": {
-            "checkType": "status_code",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://meta.discourse.org/u/{username}",
-            "tags": [
-                "discussion",
-                "forum",
-                "social"
             ]
         },
         "metroidwiki.org": {
@@ -81798,6 +81756,7 @@
         "affiliateguarddog.com": {
             "urlSubpath": "/community",
             "tags": [
+                "business",
                 "discussion",
                 "forum",
                 "gambling",
@@ -90036,23 +89995,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Discourse"
         },
-        "vietpetgo.com": {
-            "tags": [
-                "discussion",
-                "forum",
-                "hobby",
-                "vn"
-            ],
-            "urlMain": "https://vietpetgo.com",
-            "usernameClaimed": "dongbang",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://vietpetgo.com/vietpet/members/?username={username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"memberHeader-blurb\"",
-                "class=\"has-no-js template-member_view\""
-            ]
-        },
         "webforumet.no": {
             "tags": [
                 "business",
@@ -90277,20 +90219,6 @@
             "usernameClaimed": "florent",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Discourse"
-        },
-        "affiliateguarddog.com/community": {
-            "tags": [
-                "business",
-                "discussion",
-                "forum",
-                "gambling",
-                "hobby"
-            ],
-            "urlMain": "https://affiliateguarddog.com/community",
-            "usernameClaimed": "AussieDave",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo",
-            "alexaRank": 782619
         },
         "agora.picapp.org": {
             "tags": [
