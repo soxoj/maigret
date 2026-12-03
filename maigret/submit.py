@@ -185,8 +185,21 @@ class Submitter:
     ]:
 
         random_username = generate_random_username()
-        url_of_non_existing_account = url_exists.lower().replace(
-            username.lower(), random_username
+        username_in_url = re.compile(re.escape(username), re.IGNORECASE)
+        if not username or not username_in_url.search(url_exists):
+            # Without the name in the URL both requests would fetch the same
+            # page and the comparison would be of a page against itself.
+            return (
+                None,
+                None,
+                f'The username "{username}" is not in the URL {url_exists}',
+                random_username,
+                None,
+                None,
+            )
+        # Replace only the username: the rest of the URL can be case-sensitive.
+        url_of_non_existing_account = username_in_url.sub(
+            lambda _: random_username, url_exists
         )
 
         try:
