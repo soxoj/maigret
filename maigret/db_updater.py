@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import os.path as path
+import re
 import tempfile
 from datetime import datetime, timezone
 from typing import Optional
@@ -49,11 +50,27 @@ BUNDLED_DB_PATH = path.join(path.dirname(path.realpath(__file__)), "resources", 
 
 
 def _parse_version(version_str: str) -> tuple:
-    """Parse a version string like '0.5.0' into a comparable tuple (0, 5, 0)."""
+    """Parse a version string like '0.5.0' into a comparable tuple (0, 5, 0).
+
+    A leading "v" and a pre-release or dev suffix ("0.7.0rc1", "0.7.0.dev1")
+    are ignored, and the result has at least three parts so "1.0" equals
+    "1.0.0". An unreadable string gives (0, 0, 0).
+    """
     try:
-        return tuple(int(x) for x in version_str.strip().split("."))
-    except (ValueError, AttributeError):
+        text = version_str.strip().lower().lstrip("v")
+        parts = []
+        for piece in text.split("."):
+            match = re.match(r"\d+", piece)
+            if not match:
+                break
+            parts.append(int(match.group()))
+            if match.end() != len(piece):
+                break
+    except AttributeError:
         return (0, 0, 0)
+    if not parts:
+        return (0, 0, 0)
+    return tuple(parts) + (0,) * (3 - len(parts))
 
 
 def _ensure_maigret_home() -> None:
