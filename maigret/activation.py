@@ -245,6 +245,13 @@ def load_activation_cache(db, logger) -> Dict[str, Dict[str, str]]:
     for site in _activation_sites(db):
         cached = cache.get(site.name)
         if isinstance(cached, dict):
+            # Header values go on the wire, so only text pairs are taken: a
+            # number or list from a hand-edited file would fail the request.
+            cached = {
+                k: v
+                for k, v in cached.items()
+                if isinstance(k, str) and isinstance(v, str)
+            }
             # Assign rather than update: MaigretSite.headers defaults to a
             # mutable class attribute shared by every site that doesn't
             # declare its own, and updating it in place would leak these
