@@ -396,3 +396,21 @@ def test_ascii_data_display_survives_deeply_nested_input():
     text = "-" * 100000 + "1"
 
     assert ascii_data_display(text) == text
+
+
+def test_extract_usernames_accepts_real_list_value():
+    import logging
+
+    from maigret.utils import extract_usernames
+
+    info = {"other_usernames": ["alice", "https://x.example/bob", "carol"]}
+
+    assert extract_usernames(info, logging.getLogger("t")) == ["alice", "carol"]
+
+
+def test_extract_usernames_ignores_scalar_usernames_value():
+    import logging
+
+    from maigret.utils import extract_usernames
+
+    assert extract_usernames({"other_usernames": 5}, logging.getLogger("t")) == []
