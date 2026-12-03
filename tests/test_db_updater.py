@@ -363,3 +363,30 @@ def test_fetch_meta_rejects_a_response_that_is_not_an_object(mock_get, payload):
     mock_get.return_value = MagicMock(status_code=200, json=lambda: payload)
 
     assert _fetch_meta("https://example.com/meta.json") is None
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("1.0", (1, 0, 0)),
+        ("v0.7.0", (0, 7, 0)),
+        ("0.7.0rc1", (0, 7, 0)),
+        ("0.7.0.dev1", (0, 7, 0)),
+        (" 2.1.4 ", (2, 1, 4)),
+        ("1.2.3.4", (1, 2, 3, 4)),
+        ("rc1", (0, 0, 0)),
+        (None, (0, 0, 0)),
+    ],
+)
+def test_parse_version_handles_short_and_prerelease_versions(text, expected):
+    assert _parse_version(text) == expected
+
+
+def test_prerelease_build_still_meets_an_older_minimum_version():
+    with patch("maigret.db_updater.__version__", "0.7.0rc1"):
+        assert _is_version_compatible({"min_maigret_version": "0.6.0"}) is True
+
+
+def test_short_installed_version_meets_the_same_minimum():
+    with patch("maigret.db_updater.__version__", "1.0"):
+        assert _is_version_compatible({"min_maigret_version": "1.0.0"}) is True
