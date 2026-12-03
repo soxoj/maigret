@@ -172,7 +172,9 @@ def get_step_rank(rank):
     if rank == 0 or rank == sys.maxsize:
         return get_readable_rank(valid_step_ranks[-1])
     else:
-        return get_readable_rank(list(filter(lambda x: x >= rank, valid_step_ranks))[0])
+        # A rank beyond the largest step must not crash with IndexError.
+        step = next((x for x in valid_step_ranks if x >= rank), valid_step_ranks[-1])
+        return get_readable_rank(step)
 
 
 def main():
