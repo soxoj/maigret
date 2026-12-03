@@ -644,6 +644,27 @@ async def test_check_features_manually_refuses_url_without_the_username(settings
     assert httpserver.log == []
 
 
+@pytest.mark.asyncio
+async def test_check_features_manually_closes_session_on_error(settings):
+    submitter = _submitter(settings)
+    session = MagicMock()
+    session.close = AsyncMock()
+    submitter.get_html_response_to_compare = AsyncMock(  # type: ignore[method-assign]
+        side_effect=RuntimeError("boom")
+    )
+
+    result = await submitter.check_features_manually(
+        username="alice",
+        url_exists="https://example.com/u/alice",
+        session=session,
+    )
+    await submitter.close()
+
+    assert result[0] is None and result[1] is None
+    assert "boom" in result[2]
+    session.close.assert_awaited_once()
+
+
 def _editable_site():
     return MaigretSite(
         "Example",
