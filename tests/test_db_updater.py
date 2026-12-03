@@ -355,3 +355,11 @@ def test_best_local_ignores_cache_that_is_not_a_database(tmp_path, content):
     cache.write_bytes(content)
     with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
         assert _best_local() == BUNDLED_DB_PATH
+
+
+@pytest.mark.parametrize("payload", [[1], "text", None, 5])
+@patch("maigret.db_updater.requests.get")
+def test_fetch_meta_rejects_a_response_that_is_not_an_object(mock_get, payload):
+    mock_get.return_value = MagicMock(status_code=200, json=lambda: payload)
+
+    assert _fetch_meta("https://example.com/meta.json") is None
