@@ -402,3 +402,31 @@ def test_save_db_safely_writes_when_target_is_writable(default_db, tmp_path):
 )
 def test_split_tag_filter(given, expected):
     assert _split_tag_filter(given) == expected
+
+
+def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, capsys):
+    import requests
+    import maigret.maigret as maigret_mod
+    import socid_extractor
+
+    monkeypatch.setattr(
+        socid_extractor,
+        "mutate_url",
+        lambda url: [("https://api.example.com/u/alice", {"X-Api": "1"})],
+    )
+
+    def fake_parse(url, cookies_str="", headers=None, timeout=5):
+        if "api.example.com" in url:
+            raise requests.exceptions.ConnectionError("refused")
+        return "<html>main page</html>", None
+
+    monkeypatch.setattr(maigret_mod, "parse", fake_parse)
+    monkeypatch.setattr(
+        maigret_mod, "extract", lambda page: {"steam_id": "42", "other": "x"}
+    )
+
+    results = maigret_mod.extract_ids_from_page(
+        "https://example.com/alice", Mock(), timeout=1
+    )
+
+    assert results == {"42": "steam_id"}
