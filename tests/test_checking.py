@@ -336,6 +336,11 @@ def test_timeout_check_invalid():
         timeout_check("0")
     with pytest.raises(ArgumentTypeError):
         timeout_check("-1")
+    # nan and inf parse as floats but are not usable timeouts
+    with pytest.raises(ArgumentTypeError):
+        timeout_check("nan")
+    with pytest.raises(ArgumentTypeError):
+        timeout_check("inf")
 
 
 def test_debug_response_logging_writes(tmp_path, monkeypatch):
