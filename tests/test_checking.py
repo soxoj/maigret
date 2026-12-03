@@ -2412,3 +2412,9 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+def test_parse_usernames_accepts_real_list_value():
+    logger = Mock()
+    result = parse_usernames({"other_usernames": ["alice", "bob@example.com"]}, logger)
+    assert result == {"alice": "username"}
