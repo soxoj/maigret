@@ -1663,3 +1663,24 @@ def test_markdown_unparseable_list_text_stays_one_escaped_value():
     out = generate_markdown_report(context)
 
     assert "- Links: \\['https://a.example/x'," in out
+
+
+def test_markdown_username_cannot_break_heading_or_code_span():
+    context = _markdown_context_with_rich_ids()
+    context['username'] = 'al`ice\n## Injected'
+
+    out = generate_markdown_report(context)
+
+    assert '# Report by searching on username "al\\`ice ## Injected"' in out
+    assert 'matching the username ``al`ice ## Injected``.' in out
+    assert not any(line.startswith('## Injected') for line in out.splitlines())
+
+
+def test_markdown_site_heading_is_single_escaped_line():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Gi[t]\nhub'] = data.pop('Github')
+
+    out = generate_markdown_report(context)
+
+    assert '### Gi\\[t\\] hub' in out
