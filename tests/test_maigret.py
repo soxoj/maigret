@@ -239,11 +239,24 @@ def test_extract_ids_from_url(default_db):
 
 
 @pytest.mark.slow
-def test_extract_ids_from_page(test_db):
-    logger = Mock()
-    extract_ids_from_page('https://www.reddit.com/user/test', logger) == {
-        'test': 'username'
-    }
+def test_extract_ids_from_page(monkeypatch):
+    """The previous version compared the result to a dict without assert,
+    so it passed regardless of the return value. Mock the page fetch and
+    assert the extracted ids for real."""
+    import maigret.maigret as maigret_module
+
+    page = {'username': 'test', 'yandex_public_id': 'abc123'}
+    monkeypatch.setattr(
+        maigret_module,
+        'parse',
+        lambda url, cookies_str, headers, timeout: (page, None),
+    )
+    monkeypatch.setattr(maigret_module, 'extract', lambda p: p)
+
+    result = extract_ids_from_page('https://www.reddit.com/user/test', Mock())
+    assert result['test'] == 'username'
+    assert result['abc123'] == 'yandex_public_id'
+
 
 
 def test_extract_ids_from_results_aggregates_usernames_and_links(default_db):
