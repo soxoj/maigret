@@ -202,8 +202,8 @@ class Submitter:
             lambda _: random_username, url_exists
         )
 
+        session = session or self.session
         try:
-            session = session or self.session
             first_html_response, first_status = await self.get_html_response_to_compare(
                 url_exists, session, follow_redirects, headers
             )
@@ -212,13 +212,14 @@ class Submitter:
                     url_of_non_existing_account, session, follow_redirects, headers
                 )
             )
-            await session.close()
         except Exception as e:
             self.logger.error(
                 f"Error while getting HTTP response for username {username}: {e}",
                 exc_info=True,
             )
             return None, None, str(e), random_username, None, None
+        finally:
+            await session.close()
 
         self.logger.info(f"URL with existing account: {url_exists}")
         self.logger.info(
