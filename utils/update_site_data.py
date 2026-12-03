@@ -177,6 +177,18 @@ def get_step_rank(rank):
         return get_readable_rank(step)
 
 
+def rotate_zero_ranks(sites_full_list):
+    """Move sites with rank 0 to the end of the list, keeping the order.
+
+    The loop this replaces popped from the front while the first entry had
+    rank 0 and appended it at the back: it never terminated when EVERY site
+    had rank 0, and it raised IndexError on an empty list.
+    """
+    nonzero = [t for t in sites_full_list if t[1] != 0]
+    zero = [t for t in sites_full_list if t[1] == 0]
+    return nonzero + zero
+
+
 def main():
     parser = ArgumentParser(formatter_class=RawDescriptionHelpFormatter
                             )
@@ -245,9 +257,7 @@ Rank data fetched from Majestic Million by domains.
 
     sites_full_list.sort(reverse=False, key=lambda x: x[1])
 
-    while sites_full_list[0][1] == 0:
-        site = sites_full_list.pop(0)
-        sites_full_list.append(site)
+    sites_full_list = rotate_zero_ranks(sites_full_list)
 
     for num, site_tuple in enumerate(sites_full_list):
         site, rank = site_tuple
