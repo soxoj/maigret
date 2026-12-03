@@ -13,6 +13,7 @@ from maigret.utils import (
     enrich_link_str,
     URLMatcher,
     get_dict_ascii_tree,
+    ascii_data_display,
     get_match_ratio,
     is_plausible_username,
 )
@@ -376,3 +377,22 @@ def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
     )
     assert regexp.match('https://example.com/abc')
     assert not regexp.match('https://example.com/abcd')
+
+
+def test_ascii_tree_keeps_unparseable_list_text():
+    tree = get_dict_ascii_tree([("links", "['https://a.example', ")])
+
+    assert tree == "\n└─links: ['https://a.example', "
+
+
+def test_ascii_tree_still_expands_serialized_list():
+    tree = get_dict_ascii_tree([("links", "['a', 'b']")])
+
+    assert "├─ a" in tree
+    assert "└─ b" in tree
+
+
+def test_ascii_data_display_survives_deeply_nested_input():
+    text = "-" * 100000 + "1"
+
+    assert ascii_data_display(text) == text
