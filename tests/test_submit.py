@@ -596,3 +596,130 @@ async def test_submitter_site_self_check_dns_resolver_forwarded(test_db):
         mock_ssc.assert_awaited_once()
         _, kwargs = mock_ssc.call_args
         assert kwargs.get('dns_resolver') == 'threaded'
+
+
+def _submitter(settings):
+    args = type("Args", (object,), {"proxy": None, "cookie_file": None, "verbose": False})()
+    return Submitter(MaigretDatabase(), settings, logging.getLogger("test_logger"), args)
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_keeps_case_of_the_rest_of_the_url(settings, httpserver):
+    submitter = _submitter(settings)
+    requested = []
+
+    def serve(request):
+        requested.append(request.full_path)
+        return Response("<html>hello</html>", status=200, content_type="text/html")
+
+    httpserver.expect_request("/Users/Profile/Alice/View").respond_with_handler(serve)
+    def missing(request):
+        requested.append(request.full_path)
+        return Response("gone", status=404)
+
+    httpserver.expect_request(re.compile(r"^/Users/Profile/[a-z]{10}/View$")).respond_with_handler(missing)
+
+    _, _, _, random_username, _, _ = await submitter.check_features_manually(
+        username="alice",
+        url_exists=httpserver.url_for("/Users/Profile/Alice/View?Tab=Info"),
+        session=ClientSession(),
+    )
+    await submitter.close()
+
+    assert requested[0].startswith("/Users/Profile/Alice/View")
+    assert requested[1] == f"/Users/Profile/{random_username}/View?Tab=Info"
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_refuses_url_without_the_username(settings, httpserver):
+    submitter = _submitter(settings)
+    session = ClientSession()
+
+    result = await submitter.check_features_manually(
+        username="alice", url_exists=httpserver.url_for("/profile/42"), session=session
+    )
+    await session.close()
+    await submitter.close()
+
+    assert result[0] is None and result[1] is None
+    assert "not in the URL" in result[2]
+    assert httpserver.log == []
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_closes_session_on_error(settings):
+    submitter = _submitter(settings)
+    session = MagicMock()
+    session.close = AsyncMock()
+    submitter.get_html_response_to_compare = AsyncMock(  # type: ignore[method-assign]
+        side_effect=RuntimeError("boom")
+    )
+
+    result = await submitter.check_features_manually(
+        username="alice",
+        url_exists="https://example.com/u/alice",
+        session=session,
+    )
+    await submitter.close()
+
+    assert result[0] is None and result[1] is None
+    assert "boom" in result[2]
+    session.close.assert_awaited_once()
+
+
+@pytest.mark.parametrize(
+    "url,expected",
+    [
+        ("https://example.com/u/alice", "alice"),
+        ("https://example.com/u/alice/", "alice"),
+        ("https://example.com/u/alice?tab=info", "alice"),
+        ("https://example.com/u/alice#top", "alice"),
+        ("https://example.com/u/alice?tab=info#top", "alice"),
+        ("https://example.com/u/@alice?tab=info", "alice"),
+    ],
+)
+def test_extract_username_dialog_drops_query_and_fragment(url, expected, monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "")
+    assert Submitter.extract_username_dialog(url) == expected
+
+
+def _editable_site():
+    return MaigretSite(
+        "Example",
+        {
+            "url": "https://example.com/{username}",
+            "urlMain": "https://example.com",
+            "usernameClaimed": "claimed",
+            "usernameUnclaimed": "unclaimed",
+            "tags": ["coding"],
+            "presenseStrs": ["profile"],
+            "absenceStrs": ["missing"],
+        },
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("choice", ["2", "7", "8"])
+async def test_add_site_empty_answer_keeps_list_fields(settings, choice):
+    site = _editable_site()
+    before = (list(site.tags), list(site.presense_strs), list(site.absence_strs))
+    submitter = _submitter(settings)
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    with patch('builtins.input', side_effect=[choice, '', '0']):
+        result = await submitter.add_site(site)
+
+    assert result == {"valid": True}
+    assert (site.tags, site.presense_strs, site.absence_strs) == before
+
+
+@pytest.mark.asyncio
+async def test_add_site_list_fields_drop_empty_items(settings):
+    site = _editable_site()
+    submitter = _submitter(settings)
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    with patch('builtins.input', side_effect=['2', ' photo, ,music ,', '0']):
+        await submitter.add_site(site)
+
+    assert site.tags == ["photo", "music"]
