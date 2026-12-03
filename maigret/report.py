@@ -531,6 +531,28 @@ def _md_format_value(value) -> str:
     return text
 
 
+def _parse_report_datetime(value) -> Optional[datetime]:
+    """Parse a profile timestamp for ordering; None when it is not a date.
+
+    Compared as text, "9 Jan 2024" sorts after "2024-12-01", and a value that
+    is not a date at all could win. A date without a timezone is read as UTC
+    so it can be ordered against one that has a timezone.
+    """
+    if not isinstance(value, (str, datetime)) or not value:
+        return None
+    try:
+        parsed = (
+            value
+            if isinstance(value, datetime)
+            else parse_datetime_str(value, tzinfos=ADDITIONAL_TZINFO)
+        )
+    except (ValueError, OverflowError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=gettz("UTC"))
+    return parsed
+
+
 def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     username = context.get("username", "unknown")
     generated_at = context.get("generated_at", "")
@@ -543,6 +565,8 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     # Collect ALL values for key fields across all accounts
     all_fields: Dict[str, list] = {}
     last_seen = None
+    last_seen_dt = None
+    unparsed_last_seen = None
     for _, _, data in results:
         for _, v in data.items():
             if not v.get("found") or v.get("is_similar"):
@@ -566,8 +590,19 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
-                if ts and (last_seen is None or str(ts) > str(last_seen)):
+                if not ts:
+                    continue
+                ts_dt = _parse_report_datetime(ts)
+                if ts_dt is None:
+                    # shown only when no account has a date that can be ordered
+                    if unparsed_last_seen is None:
+                        unparsed_last_seen = ts
+                elif last_seen_dt is None or ts_dt > last_seen_dt:
+                    last_seen_dt = ts_dt
                     last_seen = ts
+
+    if last_seen is None:
+        last_seen = unparsed_last_seen
 
     lines = []
     lines.append(f"# Report by searching on username \"{username}\"\n")
