@@ -12,6 +12,7 @@ from maigret.maigret import self_check, maigret, save_db_safely
 from maigret.maigret import (
     extract_ids_from_page,
     extract_ids_from_results,
+    _split_tag_filter,
 )
 from maigret.checking import site_self_check
 from maigret.sites import MaigretSite, MaigretDatabase
@@ -381,3 +382,23 @@ def test_save_db_safely_writes_when_target_is_writable(default_db, tmp_path):
 
     assert save_db_safely(default_db, str(target), logger) is True
     assert "sites" in json.loads(target.read_text())
+
+
+@pytest.mark.parametrize(
+    "given,expected",
+    [
+        ("", []),
+        ("news", ["news"]),
+        ("news,social", ["news", "social"]),
+        # whitespace around a comma is not part of the tag
+        ("news, social", ["news", "social"]),
+        # empty entries from trailing/doubled commas match nothing
+        ("news,", ["news"]),
+        ("news,,social", ["news", "social"]),
+        (",", []),
+        # duplicates collapse, order kept
+        ("news,social,news", ["news", "social"]),
+    ],
+)
+def test_split_tag_filter(given, expected):
+    assert _split_tag_filter(given) == expected
