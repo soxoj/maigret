@@ -53,7 +53,7 @@ async def maigret_check(site, site_data, username, status, logger):
     return site_data
 
 
-async def check_and_add_maigret_site(site_data, semaphore, logger, ok_usernames, bad_usernames):
+async def check_and_add_maigret_site(site_data, semaphore, logger, ok_usernames, bad_usernames, ok_sites):
     async with semaphore:
         sitename = site_data.name
         positive = False
@@ -86,6 +86,34 @@ async def check_and_add_maigret_site(site_data, semaphore, logger, ok_usernames,
                 logging.error(e, exc_info=True)
             print(f'Saved new site {sitename}...')
             ok_sites.append(site_data)
+
+
+def run_site_checks(new_sites, logger, ok_usernames, bad_usernames, progress=None):
+    """Check candidate sites concurrently and return the ones that pass.
+
+    The old loop iterated asyncio.as_completed without ever running the
+    loop, then awaited only the last future, so the checks never ran.
+    Gather every task inside asyncio.run instead; a task that raises is
+    collected as an exception result and does not cancel the rest.
+    """
+    ok_sites = []
+
+    async def runner():
+        sem = asyncio.Semaphore(20)
+        tasks = []
+        for site in new_sites:
+            f = asyncio.ensure_future(
+                check_and_add_maigret_site(
+                    site, sem, logger, ok_usernames, bad_usernames, ok_sites
+                )
+            )
+            if progress is not None:
+                f.add_done_callback(lambda _f: progress())
+            tasks.append(f)
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+    asyncio.run(runner())
+    return ok_sites
 
 
 if __name__ == '__main__':
@@ -258,22 +286,7 @@ if __name__ == '__main__':
             print(s.url_main)
         sys.exit(0)
 
-    sem = asyncio.Semaphore(20)
-    loop = asyncio.get_event_loop()
-
-    ok_sites = []
-    tasks = []
-    for site in new_sites:
-        check_coro = check_and_add_maigret_site(site, sem, logger, ok_usernames, bad_usernames)
-        future = asyncio.ensure_future(check_coro)
-        tasks.append(future)
-
-    with alive_progress(len(tasks), title='Checking sites') as progress:
-        for f in asyncio.as_completed(tasks):
-            progress()
-        try:
-            loop.run_until_complete(f)
-        except asyncio.exceptions.TimeoutError:
-            pass
+    with alive_progress(len(new_sites), title='Checking sites') as progress:
+        ok_sites = run_site_checks(new_sites, logger, ok_usernames, bad_usernames, progress=progress)
 
     print(f'Found and saved {len(ok_sites)} sites!')
