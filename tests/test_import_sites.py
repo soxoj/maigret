@@ -35,3 +35,24 @@ def test_run_site_checks_ticks_progress(monkeypatch):
     ticks = []
     import_sites.run_site_checks(["a", "b"], _logger(), [], [], progress=lambda: ticks.append(1))
     assert len(ticks) == 2
+
+
+def test_fetch_main_page_returns_none_on_request_error(monkeypatch):
+    import requests as _requests
+
+    def boom(url, timeout):
+        raise _requests.ConnectionError("refused")
+
+    monkeypatch.setattr(import_sites.requests, "get", boom)
+    assert import_sites.fetch_main_page("https://example.com") is None
+
+
+def test_fetch_main_page_does_not_swallow_unrelated_errors(monkeypatch):
+    import pytest
+
+    def boom(url, timeout):
+        raise ValueError("programmer error")
+
+    monkeypatch.setattr(import_sites.requests, "get", boom)
+    with pytest.raises(ValueError):
+        import_sites.fetch_main_page("https://example.com")
