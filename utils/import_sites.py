@@ -16,6 +16,18 @@ URL_RE = re.compile(r"https?://(www\.)?")
 TIMEOUT = 200
 
 
+def fetch_main_page(url, timeout=5):
+    """Fetch a site's main page, returning None on any request error.
+
+    The old bare except also swallowed KeyboardInterrupt, which made a
+    hanging sweep impossible to stop with Ctrl+C.
+    """
+    try:
+        return requests.get(url, timeout=timeout)
+    except requests.RequestException:
+        return None
+
+
 async def maigret_check(site, site_data, username, status, logger):
     query_notify = Mock()
     logger.debug(f'Checking {site}...')
@@ -232,11 +244,7 @@ if __name__ == '__main__':
             'name': domain_raw,
         }
 
-        try:
-            r = requests.get(main_page_url, timeout=5)
-        except:
-            r = None
-            pass
+        r = fetch_main_page(main_page_url)
 
         detected_engines = []
 
