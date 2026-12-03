@@ -13,6 +13,7 @@ from maigret.maigret import (
     extract_ids_from_page,
     extract_ids_from_results,
     _split_tag_filter,
+    _safe_report_username,
 )
 from maigret.checking import site_self_check
 from maigret.sites import MaigretSite, MaigretDatabase
@@ -430,3 +431,17 @@ def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, caps
     )
 
     assert results == {"42": "steam_id"}
+
+
+@pytest.mark.parametrize(
+    "given,expected",
+    [
+        ("alice", "alice"),
+        ("a/b", "a_b"),
+        ("a\\b", "a_b"),
+        ('a:b*c?d"e<f>g|h', "a_b_c_d_e_f_g_h"),
+        ("a\tb", "a_b"),
+    ],
+)
+def test_safe_report_username(given, expected):
+    assert _safe_report_username(given) == expected
