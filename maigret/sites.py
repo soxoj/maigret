@@ -448,9 +448,9 @@ class MaigretDatabase:
             dict: Dictionary of filtered and ranked sites (base top slice plus mirrors),
             with site names as keys and MaigretSite objects as values
         """
-        normalized_names = list(map(str.lower, names))
-        normalized_tags = list(map(str.lower, tags))
-        normalized_excluded_tags = list(map(str.lower, excluded_tags))
+        normalized_names = [n.strip().lower() for n in names]
+        normalized_tags = [t.strip().lower() for t in tags]
+        normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names
