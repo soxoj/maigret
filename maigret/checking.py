@@ -34,7 +34,12 @@ from .errors import CheckError
 from .executors import AsyncioQueueGeneratorExecutor
 from .result import MaigretCheckResult, MaigretCheckStatus, KeywordMatchStatus, SiteResult
 from .sites import MaigretDatabase, MaigretSite
-from .utils import ascii_data_display, get_random_user_agent, is_plausible_username
+from .utils import (
+    ascii_data_display,
+    get_random_user_agent,
+    is_plausible_username,
+    parse_username_list,
+)
 
 
 _DNS_ERROR_MARKERS = (
@@ -2031,18 +2036,8 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
                     f"Rejected non-username value extracted under key {k!r}: {v!r}"
                 )
         elif "usernames" in k:
-            try:
-                tree = ast.literal_eval(v)
-                if isinstance(tree, list):
-                    for n in tree:
-                        if is_plausible_username(n):
-                            new_usernames[n] = "username"
-                        else:
-                            logger.debug(
-                                f"Rejected non-username item from list under key {k!r}: {n!r}"
-                            )
-            except Exception as e:
-                logger.warning(e)
+            for n in parse_username_list(v, logger, k):
+                new_usernames[n] = "username"
         elif k in SUPPORTED_IDS:
             # an extractor field that is present but empty is not a target
             if v is None or (isinstance(v, str) and not v.strip()):
