@@ -23,7 +23,7 @@ from jinja2 import Template
 from .checking import SUPPORTED_IDS
 from .result import MaigretCheckStatus
 from .sites import MaigretDatabase
-from .utils import is_country_tag, CaseConverter, enrich_link_str
+from .utils import is_country_tag, CaseConverter, enrich_link_str, ascii_data_display
 
 
 ADDITIONAL_TZINFO = {"CDT": gettz("America/Chicago")}
@@ -521,6 +521,11 @@ def _md_format_value(value) -> str:
     backticks would change how the rest of the line renders. Links keep
     working, with the characters that end a link destination encoded.
     """
+    if isinstance(value, str) and value.startswith("['"):
+        # extractors store lists as their repr; show them as a list of links
+        parsed = ascii_data_display(value)
+        if isinstance(parsed, list):
+            value = parsed
     if isinstance(value, list):
         return ", ".join(_md_format_value(v) for v in value)
     s = " ".join(str(value).split())
