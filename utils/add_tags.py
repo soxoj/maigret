@@ -30,12 +30,16 @@ def update_tags(site):
 
     print(f'URL: {site.url_main}')
 
-    new_tags = set(input('Enter new tags: ').split(', '))
+    # Split on commas alone: ", " is only the common case, and a bare ","
+    # would otherwise glue tags together or leave stray spaces behind.
+    # Sort for a stable order, so re-tagging does not scramble data.json.
+    new_tags = {t.strip() for t in input('Enter new tags: ').split(',')}
+    new_tags.discard('')
     if "disabled" in new_tags:
         new_tags.remove("disabled")
         site.disabled = True
 
-    site.tags = [x for x in list(new_tags) if x]
+    site.tags = sorted(new_tags)
 
 
 if __name__ == '__main__':
