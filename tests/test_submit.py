@@ -596,3 +596,49 @@ async def test_submitter_site_self_check_dns_resolver_forwarded(test_db):
         mock_ssc.assert_awaited_once()
         _, kwargs = mock_ssc.call_args
         assert kwargs.get('dns_resolver') == 'threaded'
+
+
+def _submitter(settings):
+    args = type("Args", (object,), {"proxy": None, "cookie_file": None, "verbose": False})()
+    return Submitter(MaigretDatabase(), settings, logging.getLogger("test_logger"), args)
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_keeps_case_of_the_rest_of_the_url(settings, httpserver):
+    submitter = _submitter(settings)
+    requested = []
+
+    def serve(request):
+        requested.append(request.full_path)
+        return Response("<html>hello</html>", status=200, content_type="text/html")
+
+    httpserver.expect_request("/Users/Profile/Alice/View").respond_with_handler(serve)
+    httpserver.expect_request(re.compile(r"^/Users/Profile/[a-z]{10}/View$")).respond_with_handler(
+        lambda request: (requested.append(request.full_path) or Response("gone", status=404))
+    )
+
+    _, _, _, random_username, _, _ = await submitter.check_features_manually(
+        username="alice",
+        url_exists=httpserver.url_for("/Users/Profile/Alice/View?Tab=Info"),
+        session=ClientSession(),
+    )
+    await submitter.close()
+
+    assert requested[0].startswith("/Users/Profile/Alice/View")
+    assert requested[1] == f"/Users/Profile/{random_username}/View?Tab=Info"
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_refuses_url_without_the_username(settings, httpserver):
+    submitter = _submitter(settings)
+    session = ClientSession()
+
+    result = await submitter.check_features_manually(
+        username="alice", url_exists=httpserver.url_for("/profile/42"), session=session
+    )
+    await session.close()
+    await submitter.close()
+
+    assert result[0] is None and result[1] is None
+    assert "not in the URL" in result[2]
+    assert httpserver.log == []
