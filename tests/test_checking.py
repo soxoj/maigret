@@ -1520,6 +1520,52 @@ async def test_run_url_mutations_merges_extracted_fields(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_run_url_mutations_accepts_a_single_link_string(monkeypatch):
+    """An extractor may return "links" as one bare URL instead of a serialized
+    list. The merge must treat it as one link, not iterate it character by
+    character or crash on .append."""
+    from maigret import checking as checking_mod
+
+    site = _make_site()
+    checker = _MutationChecker([("api-body", 200, None)])
+    result = MaigretCheckResult("alice", "TestSite", "https://x/alice", MaigretCheckStatus.CLAIMED)
+    result.ids_data = {}
+    results_info = {
+        "status": result,
+        "url_user": "https://x/alice",
+        "ids_usernames": {},
+        "ids_links": [],
+    }
+
+    monkeypatch.setattr(
+        checking_mod,
+        "mutate_url",
+        lambda url: [("https://api.example.com/u/alice", {})],
+    )
+    monkeypatch.setattr(
+        checking_mod,
+        "extract",
+        lambda html: {
+            "links": "https://single.example/page",
+            "website": "https://alice.example",
+        },
+    )
+
+    await run_url_mutations(
+        checker=checker,
+        site=site,
+        results_info=results_info,
+        options={"enrich": True},
+        logger=Mock(),
+    )
+
+    assert results_info["ids_links"] == [
+        "https://single.example/page",
+        "https://alice.example",
+    ]
+
+
+@pytest.mark.asyncio
 async def test_run_url_mutations_merge_is_silent_by_default(monkeypatch):
     """A successful merge does NOT emit its own enrich line — the new fields
     show up in the [+] Site: block's tree once run_url_mutations returns
