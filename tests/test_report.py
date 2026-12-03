@@ -1640,3 +1640,26 @@ def test_markdown_last_seen_falls_back_to_text_when_no_date_parses():
     out = generate_markdown_report(context)
 
     assert '**Last seen:** recently' in out
+
+
+def test_markdown_serialized_list_value_becomes_links():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['links'] = "['https://a.example/x', 'https://b.example/y']"
+
+    out = generate_markdown_report(context)
+
+    assert (
+        '- Links: [https://a.example/x](https://a.example/x), '
+        '[https://b.example/y](https://b.example/y)'
+    ) in out
+
+
+def test_markdown_unparseable_list_text_stays_one_escaped_value():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['links'] = "['https://a.example/x', "
+
+    out = generate_markdown_report(context)
+
+    assert "- Links: \\['https://a.example/x'," in out
