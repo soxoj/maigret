@@ -92,7 +92,7 @@ def fetch_majestic_million():
     ranks = {}
     url = "https://downloads.majestic.com/majestic_million.csv"
     try:
-        response = requests.get(url, stream=True)
+        response = requests.get(url, stream=True, timeout=60)
         response.raise_for_status()
         
         csv_file = io.StringIO(response.text)
