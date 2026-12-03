@@ -86,13 +86,20 @@ def is_country_tag(tag: str) -> bool:
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
 
 
+_LINK_RE = re.compile(r"^(?:https?://|www\.)\S", re.IGNORECASE)
+
+
 def enrich_link_str(link: str) -> str:
     link = link.strip()
-    if link.startswith("www.") or (link.startswith("http") and "//" in link):
+    if _LINK_RE.match(link):
+        # A bare "www." link has no scheme, so as an href it would resolve
+        # relative to the report file instead of opening the site.
+        href = link if "//" in link.split("?", 1)[0] else "http://" + link
         # escape the link to avoid XSS; Markup keeps the <a> tag itself intact
         # under the template's autoescaping.
-        safe = escape(link)
-        return Markup(f'<a class="auto-link" href="{safe}">{safe}</a>')
+        return Markup(
+            f'<a class="auto-link" href="{escape(href)}">{escape(link)}</a>'
+        )
     return link
 
 
