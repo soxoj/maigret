@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
+The file was updated on 2026-12-03. Maigret currently supports 16668 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-01. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15799/16668 = 94.79%
-- **Check types:** message 9719 (61.52%), status_code 6004 (38.0%), response_url 76 (0.48%)
+- **Enabled sites:** 15800/16668 = 94.79%
+- **Check types:** message 9720 (61.52%), status_code 6004 (38.0%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7377/15799 = 46.69% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6004/15799 = 38.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1373/15799 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15799 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7377/15800 = 46.69% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6004/15800 = 38.0% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1373/15800 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 251/15800 = 1.59% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4014
+- **Sites with probing:** 4015
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -3957,7 +3957,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://tkgr.ru/) [Tkgr (https://tkgr.ru/)](https://tkgr.ru/)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://torrent-soft.net) [Torrent-soft (https://torrent-soft.net)](https://torrent-soft.net)*: top 100M, apps, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://totalstavki.ru) [TotalStavki (https://totalstavki.ru)](https://totalstavki.ru)*: top 100M, gambling, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=) [Anilist ()]()*: top 100M, anime, social*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://anilist.co) [Anilist (https://anilist.co)](https://anilist.co)*: top 100M, anime, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://en.tm-ladder.com/index.php) [TrackmaniaLadder (http://en.tm-ladder.com/index.php)](http://en.tm-ladder.com/index.php)*: top 100M, au, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Traktrain ()]()*: top 100M, business, music, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://travis-ci.community) [Travis (https://travis-ci.community)](https://travis-ci.community)*: top 100M, coding, forum*

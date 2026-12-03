@@ -33896,15 +33896,23 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Anilist": {
-            "disabled": true,
             "checkType": "message",
-            "absenceStrs": [
-                "/img/404/"
-            ],
+            "requestMethod": "POST",
+            "requestPayload": {
+                "query": "query {{ User(name: \"{username}\") {{ id name }} }}"
+            },
+            "headers": {
+                "Content-Type": "application/json"
+            },
             "presenseStrs": [
-                "/user/uehkon/animelist"
+                "\"User\":{\"id\":"
+            ],
+            "absenceStrs": [
+                "\"User\":null"
             ],
             "url": "https://anilist.co/user/{username}",
+            "urlProbe": "https://graphql.anilist.co",
+            "urlMain": "https://anilist.co",
             "usernameClaimed": "uehkon",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
