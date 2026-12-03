@@ -295,6 +295,10 @@ def get_top_sites(sites: Dict[str, dict], n: int) -> List[Tuple[str, dict]]:
 async def check_sites_batch(sites: List[Tuple[str, dict]], parallel: int = 5,
                             timeout: int = 15, progress_callback=None) -> List[SiteCheckResult]:
     """Check multiple sites with parallelism control."""
+    if parallel < 1:
+        # asyncio.Semaphore(0) blocks every acquire: the batch would wait
+        # forever without a single request going out.
+        raise ValueError(f"parallel must be at least 1, got {parallel}")
     results = []
     semaphore = asyncio.Semaphore(parallel)
 
