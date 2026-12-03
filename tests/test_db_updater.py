@@ -390,3 +390,21 @@ def test_prerelease_build_still_meets_an_older_minimum_version():
 def test_short_installed_version_meets_the_same_minimum():
     with patch("maigret.db_updater.__version__", "1.0"):
         assert _is_version_compatible({"min_maigret_version": "1.0.0"}) is True
+
+
+@pytest.mark.parametrize("last_meta", [None, "x", [], {"updated_at": None}, {"updated_at": 5}])
+def test_update_available_with_a_malformed_saved_meta(tmp_path, last_meta):
+    cache = tmp_path / "data.json"
+    cache.write_text("{}")
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+        meta = {"updated_at": "2026-02-01T00:00:00Z"}
+        assert _is_update_available(meta, {"last_meta": last_meta}) is True
+
+
+@pytest.mark.parametrize("remote", [None, 5, ["2026"]])
+def test_update_available_with_a_malformed_remote_date(tmp_path, remote):
+    cache = tmp_path / "data.json"
+    cache.write_text("{}")
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+        state = {"last_meta": {"updated_at": "2026-01-01T00:00:00Z"}}
+        assert _is_update_available({"updated_at": remote}, state) is False
