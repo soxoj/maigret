@@ -862,3 +862,19 @@ def test_detect_username_keeps_query_when_the_template_uses_it():
     )
 
     assert site.detect_username("https://example.com/profile.php?u=alice") == "alice"
+
+
+def test_site_does_not_equal_empty_or_blank_string():
+    site = MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'})
+
+    assert not (site == '')
+    assert not (site == '   ')
+
+
+def test_database_does_not_contain_empty_string():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'}))
+
+    assert '' not in db
+    assert 'alpha' in db
+    assert ' alpha.example ' in db
