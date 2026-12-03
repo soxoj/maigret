@@ -193,9 +193,9 @@ def _best_local() -> str:
         try:
             with open(CACHED_DB_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            if "sites" in data:
+            if isinstance(data, dict) and "sites" in data:
                 return CACHED_DB_PATH
-        except (json.JSONDecodeError, OSError):
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
             pass
     return BUNDLED_DB_PATH
 
