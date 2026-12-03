@@ -652,6 +652,17 @@ def load_site_from_db(site_name: str) -> Tuple[Optional[dict], Optional['Maigret
     return config, maigret_site
 
 
+def parse_headers_arg(value: str) -> dict:
+    """Parse the --headers JSON object, rejecting anything else cleanly."""
+    try:
+        parsed = json.loads(value)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"--headers is not valid JSON: {e}") from e
+    if not isinstance(parsed, dict):
+        raise ValueError("--headers must be a JSON object, e.g. '{\"Cookie\": \"...\"}'")
+    return parsed
+
+
 async def main():
     parser = argparse.ArgumentParser(
         description="Site check utility for Maigret development",
@@ -725,7 +736,10 @@ Examples:
 
     # Custom headers
     if args.headers:
-        headers.update(json.loads(args.headers))
+        try:
+            headers.update(parse_headers_arg(args.headers))
+        except ValueError as e:
+            parser.error(str(e))
 
     # Actions
     if args.diagnose:
