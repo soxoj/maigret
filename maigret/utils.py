@@ -224,6 +224,34 @@ def is_plausible_username(value: Any) -> bool:
     return True
 
 
+def parse_username_list(value: Any, logger, key: str = "") -> List[str]:
+    """Return the plausible usernames held by a ``*_usernames`` extractor field.
+
+    The field is normally a serialized list ("['a', 'b']"), but a real list
+    is accepted too. Anything else is logged and ignored.
+    """
+    if isinstance(value, str):
+        try:
+            value = ast.literal_eval(value)
+        except Exception as e:
+            logger.warning(e)
+            return []
+
+    if not isinstance(value, (list, tuple, set)):
+        logger.debug(f"Ignored non-list value under key {key!r}: {value!r}")
+        return []
+
+    results = []
+    for item in value:
+        if is_plausible_username(item):
+            results.append(item)
+        else:
+            logger.debug(
+                f"Rejected non-username item from list under key {key!r}: {item!r}"
+            )
+    return results
+
+
 def extract_usernames(info, logger):
     """Extract plausible usernames from socid_extractor results.
 
@@ -243,18 +271,6 @@ def extract_usernames(info, logger):
                     f"under key {key!r}: {value!r}"
                 )
         elif "usernames" in key:
-            try:
-                parsed = ast.literal_eval(value)
-                if isinstance(parsed, list):
-                    for item in parsed:
-                        if is_plausible_username(item):
-                            results.append(item)
-                        else:
-                            logger.debug(
-                                f"Rejected non-username item "
-                                f"from list under key {key!r}: {item!r}"
-                            )
-            except Exception as e:
-                logger.warning(e)
+            results.extend(parse_username_list(value, logger, key))
 
     return results
