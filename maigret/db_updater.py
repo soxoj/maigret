@@ -122,7 +122,10 @@ def _fetch_meta(meta_url: str, timeout: int = 10, proxy: Optional[str] = None) -
     try:
         response = requests.get(meta_url, timeout=timeout, proxies=_proxies(proxy))
         if response.status_code == 200:
-            return response.json()
+            meta = response.json()
+            # a list or string from a broken mirror has no .get()
+            if isinstance(meta, dict):
+                return meta
     except Exception:
         pass
     return None
