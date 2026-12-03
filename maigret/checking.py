@@ -1996,9 +1996,7 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
                     new_username_keys.append(k)
             results_info["ids_usernames"] = merged_usernames
 
-            extra_links = ascii_data_display(extra.get("links", "[]"))
-            if "website" in extra:
-                extra_links.append(extra["website"])
+            extra_links = _extracted_links(extra)
             merged_links = list(results_info.get("ids_links") or [])
             new_links = []
             for link in extra_links:
@@ -2052,8 +2050,7 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
     return new_usernames
 
 
-def update_results_info(results_info, extracted_ids_data, new_usernames):
-    results_info["ids_usernames"] = new_usernames
+def _extracted_links(extracted_ids_data) -> list:
     links = ascii_data_display(extracted_ids_data.get("links", "[]"))
     if isinstance(links, (list, tuple, set)):
         links = list(links)
@@ -2065,5 +2062,10 @@ def update_results_info(results_info, extracted_ids_data, new_usernames):
     website = extracted_ids_data.get("website")
     if isinstance(website, str) and website.strip() and website not in links:
         links.append(website)
-    results_info["ids_links"] = links
+    return links
+
+
+def update_results_info(results_info, extracted_ids_data, new_usernames):
+    results_info["ids_usernames"] = new_usernames
+    results_info["ids_links"] = _extracted_links(extracted_ids_data)
     return results_info
