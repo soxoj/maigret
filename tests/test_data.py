@@ -595,3 +595,9 @@ def test_phpbb_search_flood_page_is_unknown(default_db):
 def test_phpbb_search_results_still_claimed(default_db):
     body = '<div class="postprofile"><a class="username-coloured">alex</a></div>'
     assert _phpbb_search_status(default_db, body) == MaigretCheckStatus.CLAIMED
+
+
+def test_tiktok_absence_strings_cover_not_found_status(default_db):
+    site = default_db.sites_dict["TikTok"]
+
+    assert '"statusCode":10221' in site.absence_strs
