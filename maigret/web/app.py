@@ -157,7 +157,11 @@ def load_settings():
     if os.path.exists(path):
         try:
             with open(path, encoding='utf-8') as f:
-                settings.update(json.load(f))
+                saved = json.load(f)
+            if isinstance(saved, dict):
+                settings.update(saved)
+            else:
+                logging.error(f"Ignoring settings in {path}: expected a JSON object")
         except (json.JSONDecodeError, OSError) as e:
             logging.error(f"Failed to load settings from {path}: {e}")
     return settings

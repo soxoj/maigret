@@ -1538,6 +1538,16 @@ def test_report_context_first_seen_ignores_unparseable_first_value():
         _username_results_with_created_at('garbage', '2020-01-01', '2019-05-05')
     )
     assert context['first_seen'] == '2019-05-05'
+def test_report_context_first_seen_compares_naive_and_aware_dates():
+    """A date with a timezone and one without must still be ordered, in any order."""
+    for dates in (
+        ('2021-03-02', '2020-01-01T00:00:00Z'),
+        ('2020-01-01T00:00:00Z', '2021-03-02'),
+    ):
+        context = generate_report_context(_username_results_with_created_at(*dates))
+        assert context['first_seen'] == '2020-01-01T00:00:00Z', dates
+
+
 def test_graph_skips_usernames_without_claimed_accounts(default_db):
     """A username with zero hits must not become a node.
 
