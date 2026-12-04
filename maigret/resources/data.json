@@ -5681,7 +5681,6 @@
             ]
         },
         "wallpost.ucoz.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://wallpost.ucoz.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -5944,7 +5943,6 @@
             ]
         },
         "rurip.ucoz.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://rurip.ucoz.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -6201,7 +6199,6 @@
             ]
         },
         "gorbuha.ucoz.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://gorbuha.ucoz.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -23975,7 +23972,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "nwo-team.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "alexaRank": 407839,
             "urlMain": "http://nwo-team.ru",
@@ -25462,7 +25458,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "masterkosta.com": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://masterkosta.com",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -27424,7 +27419,6 @@
             ]
         },
         "nsk66.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://nsk66.ru",
             "usernameClaimed": "alex",
@@ -35308,7 +35302,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "russiinitalia.com": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://russiinitalia.com",
             "usernameClaimed": "alex",
@@ -35586,7 +35579,6 @@
             ]
         },
         "usman48.ru": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
@@ -35770,7 +35762,6 @@
             ]
         },
         "psy-dv.org": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://psy-dv.org",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -183092,7 +183083,8 @@
                     "Гостям запрещено просматривать персональные страницы пользователей.",
                     "profile-section-name",
                     "webo4ka_dannii",
-                    "Дата регистрации"
+                    "Дата регистрации",
+                    "Доступ запрещен"
                 ],
                 "checkType": "message",
                 "regexCheck": "^[^\\.\\-]+$",
