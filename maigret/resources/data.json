@@ -9146,6 +9146,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Periscope": {
+            "disabled": true,
             "checkType": "message",
             "absenceStrs": [
                 "error-fill"
@@ -37959,6 +37960,7 @@
             ]
         },
         "pikabu.monster": {
+            "disabled": true,
             "tags": [
                 "ru",
                 "sharing"
