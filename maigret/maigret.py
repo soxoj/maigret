@@ -664,6 +664,13 @@ async def main():
         arg_parser.error("--max-connections must be greater than zero")
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
+    if args.permute and args.id_type == 'username':
+        permute_names = {u for u in args.username if u and u != '-'}
+        if len(permute_names) > Permute.MAX_ELEMENTS:
+            arg_parser.error(
+                f"--permute accepts at most {Permute.MAX_ELEMENTS} usernames, "
+                f"got {len(permute_names)}"
+            )
 
     input_entries: List[Tuple[str, Optional[str]]] = []
     if args.input_file:
