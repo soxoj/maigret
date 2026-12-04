@@ -2403,18 +2403,11 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Giphy": {
-            "absenceStrs": [
-                "404 Not Found"
-            ],
-            "presenseStrs": [
-                "Giphy",
-                "al:ios:app_name"
-            ],
             "url": "https://giphy.com/channel/{username}",
             "urlMain": "https://giphy.com",
             "usernameClaimed": "theabbie",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "checkType": "message",
+            "checkType": "status_code",
             "alexaRank": 412,
             "tags": [
                 "art",
@@ -9146,6 +9139,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Periscope": {
+            "disabled": true,
             "checkType": "message",
             "absenceStrs": [
                 "error-fill"
@@ -17353,6 +17347,10 @@
         },
         "Sugoidesu": {
             "engine": "XenForo",
+            "protection": [
+                "cf_js_challenge"
+            ],
+            "disabled": true,
             "alexaRank": 45578,
             "urlMain": "https://sugoidesu.net",
             "usernameClaimed": "adam",
@@ -24618,6 +24616,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Thelion": {
+            "disabled": true,
             "tags": [
                 "blog",
                 "finance",
@@ -29668,15 +29667,9 @@
                 "coding",
                 "ru"
             ],
-            "checkType": "message",
-            "urlMain": "http://esate.ru",
-            "presenseStrs": [
-                "<div class=\"blog-mainpage-item\">"
-            ],
-            "absenceStrs": [
-                "Блог не найден"
-            ],
-            "url": "http://esate.ru/blogs/{username}/",
+            "checkType": "status_code",
+            "urlMain": "https://esate.ru",
+            "url": "https://esate.ru/blogs/{username}/",
             "usernameClaimed": "Flashhell",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -34019,6 +34012,7 @@
             ]
         },
         "ulub.pl": {
+            "disabled": true,
             "checkType": "message",
             "absenceStrs": [
                 "Strona nie istnieje."
@@ -37959,6 +37953,7 @@
             ]
         },
         "pikabu.monster": {
+            "disabled": true,
             "tags": [
                 "ru",
                 "sharing"
@@ -38650,6 +38645,7 @@
             ]
         },
         "ContactInBio (URL)": {
+            "disabled": true,
             "absenceStrs": [
                 "Page not found."
             ],
