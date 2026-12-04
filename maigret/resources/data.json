@@ -461,7 +461,8 @@
                 "\"nickname\":"
             ],
             "absenceStrs": [
-                "serverCode\":404"
+                "serverCode\":404",
+                "\"statusCode\":10221"
             ],
             "alexaRank": 24,
             "urlMain": "https://www.tiktok.com/",
