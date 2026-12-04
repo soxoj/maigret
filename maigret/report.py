@@ -168,13 +168,18 @@ def save_pdf_report(filename: str, context: dict):
     template, css = generate_report_template(is_pdf=True)
     filled_template = template.render(**context)
 
-    with open(filename, "w+b") as f:
-        pisa.pisaDocument(
-            io.StringIO(filled_template),
-            dest=f,
-            default_css=css,
-            link_callback=_pdf_report_link_callback,
-        )
+    # Render in memory first: opening the target before rendering would
+    # truncate an existing report when rendering fails.
+    buffer = io.BytesIO()
+    pisa.pisaDocument(
+        io.StringIO(filled_template),
+        dest=buffer,
+        default_css=css,
+        link_callback=_pdf_report_link_callback,
+    )
+
+    with open(filename, "wb") as f:
+        f.write(buffer.getvalue())
 
 
 def save_json_report(filename: str, username: str, results: dict, report_type: str):
