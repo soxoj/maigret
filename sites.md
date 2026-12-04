@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-02. Maigret currently supports 17315 sites.
+The file was updated on 2026-12-04. Maigret currently supports 17315 sites.
 
 ## Contents
 
@@ -19,14 +19,14 @@ The file was updated on 2026-12-02. Maigret currently supports 17315 sites.
 ### Coverage
 
 - **Enabled sites:** 16446/17315 = 94.98%
-- **Check types:** message 9794 (59.55%), status_code 6576 (39.99%), response_url 76 (0.46%)
+- **Check types:** message 9816 (59.69%), status_code 6554 (39.85%), response_url 76 (0.46%)
 - **Countries:** 77 tagged, 12392 sites (71.57%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8024/16446 = 48.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6576/16446 = 39.99% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1448/16446 = 8.8% (presence or absence strings, not both)
+- **Weak-signal checks:** 7997/16446 = 48.63% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6554/16446 = 39.85% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1443/16446 = 8.77% (presence or absence strings, not both)
 - **Message checks without presence markers:** 251/16446 = 1.53% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
@@ -57,23 +57,23 @@ The file was updated on 2026-12-02. Maigret currently supports 17315 sites.
 
 ### Top 20 profile URLs
 
-- (2161)	`{urlMain}/u/{username}/summary (Discourse)`
+- (2166)	`{urlMain}/u/{username}/summary (Discourse)`
 - (1502)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1354)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
 - (740)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (672)	`/user/{username}`
-- (583)	`{urlMain}/u/{username} (Flarum)`
+- (605)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (526)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
-- (389)	`/u/{username}`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (376)	`{urlMain}/@{username} (Mastodon)`
 - (367)	`/users/{username}`
+- (362)	`/u/{username}`
 - (259)	`/profile/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
 - (246)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
@@ -81,13 +81,13 @@ The file was updated on 2026-12-02. Maigret currently supports 17315 sites.
 
 ### Sites by engine
 
-- `Discourse`: 2146/2161 (99.3%)
+- `Discourse`: 2151/2166 (99.3%)
 - `XenForo`: 1404/1502 (93.5%)
 - `phpBB/Search`: 1333/1354 (98.4%)
 - `DiscourseJson`: 1238/1252 (98.9%)
 - `Gitea`: 728/740 (98.4%)
 - `uCoz`: 632/709 (89.1%)
-- `Flarum`: 582/583 (99.8%)
+- `Flarum`: 604/605 (99.8%)
 - `MediaWikiJson`: 557/565 (98.6%)
 - `Discuz`: 524/527 (99.4%)
 - `GitLab`: 497/499 (99.6%)
