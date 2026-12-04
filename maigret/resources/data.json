@@ -139003,7 +139003,6 @@
             ]
         },
         "community.userig.app": {
-            "disabled": true,
             "engine": "NodeBB",
             "urlMain": "https://community.userig.app",
             "usernameClaimed": "jovitaspoffort",

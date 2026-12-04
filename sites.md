@@ -18,16 +18,16 @@ The file was updated on 2026-12-04. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15685/16656 = 94.17%
-- **Check types:** message 9637 (61.44%), status_code 5974 (38.09%), response_url 74 (0.47%)
+- **Enabled sites:** 15686/16656 = 94.18%
+- **Check types:** message 9637 (61.44%), status_code 5975 (38.09%), response_url 74 (0.47%)
 - **Countries:** 77 tagged, 11902 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7342/15685 = 46.81% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5974/15685 = 38.09% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1368/15685 = 8.72% (presence or absence strings, not both)
-- **Message checks without presence markers:** 248/15685 = 1.58% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7343/15686 = 46.81% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5975/15686 = 38.09% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1368/15686 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 248/15686 = 1.58% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -103,7 +103,7 @@ The file was updated on 2026-12-04. Maigret currently supports 16656 sites.
 - `Lemmy`: 142/144 (98.6%)
 - `MyBB`: 139/139 (100.0%)
 - `MediaWiki`: 93/94 (98.9%)
-- `NodeBB`: 74/76 (97.4%)
+- `NodeBB`: 75/76 (98.7%)
 - `BuddyPress`: 73/75 (97.3%)
 - `phpBB`: 65/73 (89.0%)
 - `MediaWikiJson/wiki`: 29/30 (96.7%)
@@ -12521,7 +12521,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://community.swissphotoclub.com) [community.swissphotoclub.com (https://community.swissphotoclub.com)](https://community.swissphotoclub.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.theforeman.org) [community.theforeman.org (https://community.theforeman.org)](https://community.theforeman.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.timextender.com) [community.timextender.com (https://community.timextender.com)](https://community.timextender.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://community.userig.app) [community.userig.app (https://community.userig.app)](https://community.userig.app)*: top 100M, forum*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://community.userig.app) [community.userig.app (https://community.userig.app)](https://community.userig.app)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.vuo.org) [community.vuo.org (https://community.vuo.org)](https://community.vuo.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.yourdata.network) [community.yourdata.network (https://community.yourdata.network)](https://community.yourdata.network)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.councilofexmuslims.com) [councilofexmuslims.com (https://www.councilofexmuslims.com)](https://www.councilofexmuslims.com)*: top 100M, forum*
