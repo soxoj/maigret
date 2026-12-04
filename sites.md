@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-03. Maigret currently supports 16668 sites.
+The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-03. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15796/16668 = 94.77%
-- **Check types:** message 9715 (61.5%), status_code 6005 (38.02%), response_url 76 (0.48%)
+- **Enabled sites:** 15793/16668 = 94.75%
+- **Check types:** message 9711 (61.49%), status_code 6006 (38.03%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7377/15796 = 46.7% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6005/15796 = 38.02% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15796 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 250/15796 = 1.58% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7378/15793 = 46.72% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6006/15793 = 38.03% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1372/15793 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 250/15793 = 1.58% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -82,7 +82,7 @@ The file was updated on 2026-12-03. Maigret currently supports 16668 sites.
 ### Sites by engine
 
 - `Discourse`: 2146/2161 (99.3%)
-- `XenForo`: 1404/1502 (93.5%)
+- `XenForo`: 1403/1502 (93.4%)
 - `phpBB/Search`: 1333/1354 (98.4%)
 - `DiscourseJson`: 1238/1252 (98.9%)
 - `Gitea`: 728/740 (98.4%)
@@ -439,7 +439,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.librarything.com/) [LibraryThing (https://www.librarything.com/)](https://www.librarything.com/)*: top 5K, books, reading, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fodors.com) [Fodors (https://www.fodors.com)](https://www.fodors.com)*: top 5K, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://99designs.com) [Designs99 (https://99designs.com)](https://99designs.com)*: top 5K, business, design, freelance, photo*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.pscp.tv) [Periscope (https://www.pscp.tv)](https://www.pscp.tv)*: top 5K, social, streaming, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.pscp.tv) [Periscope (https://www.pscp.tv)](https://www.pscp.tv)*: top 5K, social, streaming, video*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://freesound.org/) [Freesound (https://freesound.org/)](https://freesound.org/)*: top 5K, archive, music, sharing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.metal-archives.com) [Metal-archives (https://www.metal-archives.com)](https://www.metal-archives.com)*: top 5K, archive, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://figshare.com/) [figshare (https://figshare.com/)](https://figshare.com/)*: top 5K, education, research*
@@ -896,7 +896,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://smart-lab.ru/) [smart-lab.ru (https://smart-lab.ru/)](https://smart-lab.ru/)*: top 100K, finance, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://aseannow.com) [aseannow.com (https://aseannow.com)](https://aseannow.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.weblancer.net) [Weblancer (https://www.weblancer.net)](https://www.weblancer.net)*: top 100K, freelance, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://sugoidesu.net) [Sugoidesu (https://sugoidesu.net)](https://sugoidesu.net)*: top 100K, anime, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://sugoidesu.net) [Sugoidesu (https://sugoidesu.net)](https://sugoidesu.net)*: top 100K, anime, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://3ddd.ru) [3ddd (https://3ddd.ru)](https://3ddd.ru)*: top 100K, design, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://profi.ru) [profi.ru (https://profi.ru)](https://profi.ru)*: top 100K, business, freelance, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://myslo.ru) [myslo.ru (https://myslo.ru)](https://myslo.ru)*: top 100K, news, ru*
@@ -4311,7 +4311,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wblitz.net) [wblitz.net (https://wblitz.net)](https://wblitz.net)*: top 100M, business, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://unc.ua) [unc.ua (https://unc.ua)](https://unc.ua)*: top 100M, hobby, ua*
 1. ![](https://www.google.com/s2/favicons?domain=http://nevrotic.net) [nevrotic.net (http://nevrotic.net)](http://nevrotic.net)*: top 100M, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://pikabu.monster) [pikabu.monster (https://pikabu.monster)](https://pikabu.monster)*: top 100M, ru, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://pikabu.monster) [pikabu.monster (https://pikabu.monster)](https://pikabu.monster)*: top 100M, ru, sharing*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://smihub.com) [SmiHub (https://smihub.com)](https://smihub.com)*: top 100M, apps, photo, social, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://do100verno.info) [do100verno.info (https://do100verno.info)](https://do100verno.info)*: top 100M, blog, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.kinokopilka.pro) [www.kinokopilka.pro (https://www.kinokopilka.pro)](https://www.kinokopilka.pro)*: top 100M, il, movies*

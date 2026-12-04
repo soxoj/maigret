@@ -2403,18 +2403,11 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Giphy": {
-            "absenceStrs": [
-                "404 Not Found"
-            ],
-            "presenseStrs": [
-                "Giphy",
-                "al:ios:app_name"
-            ],
             "url": "https://giphy.com/channel/{username}",
             "urlMain": "https://giphy.com",
             "usernameClaimed": "theabbie",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "checkType": "message",
+            "checkType": "status_code",
             "alexaRank": 412,
             "tags": [
                 "art",
@@ -9153,6 +9146,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Periscope": {
+            "disabled": true,
             "checkType": "message",
             "absenceStrs": [
                 "error-fill"
@@ -17360,6 +17354,10 @@
         },
         "Sugoidesu": {
             "engine": "XenForo",
+            "protection": [
+                "cf_js_challenge"
+            ],
+            "disabled": true,
             "alexaRank": 45578,
             "urlMain": "https://sugoidesu.net",
             "usernameClaimed": "adam",
@@ -37962,6 +37960,7 @@
             ]
         },
         "pikabu.monster": {
+            "disabled": true,
             "tags": [
                 "ru",
                 "sharing"
