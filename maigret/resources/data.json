@@ -13354,8 +13354,8 @@
             "absenceStrs": [
                 "По вашему запросу ничего не найдено."
             ],
-            "urlMain": "http://gribnikikybani.mybb.ru",
-            "url": "http://gribnikikybani.mybb.ru/search.php?action=search&keywords=&author={username}",
+            "urlMain": "https://gribnikikybani.mybb.ru",
+            "url": "https://gribnikikybani.mybb.ru/search.php?action=search&keywords=&author={username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -19143,8 +19143,8 @@
                 "Пользователь не зарегистрирован и не имеет профиля для просмотра."
             ],
             "alexaRank": 87032,
-            "urlMain": "http://www.cqham.ru",
-            "url": "http://www.cqham.ru/forum/member.php?username={username}",
+            "urlMain": "https://www.cqham.ru",
+            "url": "https://www.cqham.ru/forum/member.php?username={username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -24120,8 +24120,8 @@
             "absenceStrs": [
                 "не найден"
             ],
-            "urlMain": "http://demonscity.combats.com",
-            "url": "http://demonscity.combats.com/inf.pl?{username}",
+            "urlMain": "https://demonscity.combats.com",
+            "url": "https://demonscity.combats.com/inf.pl?{username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -25078,8 +25078,8 @@
                 "Указанный пользователь не найден. Пожалуйста, введите другое имя."
             ],
             "alexaRank": 548713,
-            "urlMain": "http://www.rusarmy.com",
-            "url": "http://www.rusarmy.com/forum/members/?username={username}",
+            "urlMain": "https://www.rusarmy.com",
+            "url": "https://www.rusarmy.com/forum/members/?username={username}",
             "usernameClaimed": "vtsp1",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -25154,8 +25154,8 @@
                 "profile-dd",
                 "hatena-profile"
             ],
-            "url": "http://profile.hatena.com/{username}/",
-            "urlMain": "http://profile.hatena.com",
+            "url": "https://profile.hatena.com/{username}/",
+            "urlMain": "https://profile.hatena.com",
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "checkType": "message",
@@ -29069,7 +29069,7 @@
                 "404 Page Not Found"
             ],
             "urlMain": "https://3examplesite.ru",
-            "url": "http://www.cplusplus.com/user/{username}/",
+            "url": "https://www.cplusplus.com/user/{username}/",
             "usernameClaimed": "red",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -31698,8 +31698,8 @@
             "absenceStrs": [
                 "Указанный пользователь не найден. Пожалуйста, введите другое имя."
             ],
-            "urlMain": "http://megane2.ru/",
-            "url": "http://megane2.ru/forum/members/?username={username}",
+            "urlMain": "https://megane2.ru/",
+            "url": "https://megane2.ru/forum/members/?username={username}",
             "usernameClaimed": "red",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "alexaRank": 416609
@@ -182766,8 +182766,8 @@
                 "links"
             ],
             "checkType": "message",
-            "urlMain": "http://blogmarks.net",
-            "url": "http://blogmarks.net/user/{username}",
+            "urlMain": "https://blogmarks.net",
+            "url": "https://blogmarks.net/user/{username}",
             "presenseStrs": [
                 "Public marks from"
             ],
