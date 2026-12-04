@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree
+from .utils import get_dict_ascii_tree, report_filename_part
 from .settings import Settings
 from .permutator import Permute
 
@@ -1108,26 +1108,30 @@ async def main():
         # reporting for a one username
         if args.xmind:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.xmind')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.xmind')
             save_xmind_report(filename, username, results)
             query_notify.warning(f'XMind report for {username} saved in {filename}')
 
         if args.csv:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.csv')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.csv')
             save_csv_report(filename, username, results)
             query_notify.warning(f'CSV report for {username} saved in {filename}')
 
         if args.txt:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.txt')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.txt')
             save_txt_report(filename, username, results)
             query_notify.warning(f'TXT report for {username} saved in {filename}')
 
         if args.json:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix=f'_{args.json}.json'
+                username=file_username, postfix=f'_{args.json}.json'
             )
             save_json_report(filename, username, results, report_type=args.json)
             query_notify.warning(
@@ -1156,15 +1160,17 @@ async def main():
 
         if args.html:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_plain.html'
+                username=file_username, postfix='_plain.html'
             )
             save_html_report(filename, report_context)
             query_notify.warning(f'HTML report on all usernames saved in {filename}')
 
         if args.pdf:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.pdf')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.pdf')
             try:
                 save_pdf_report(filename, report_context)
             except RuntimeError as e:
@@ -1176,7 +1182,8 @@ async def main():
 
         if args.md:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.md')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.md')
             run_flags = format_run_flags(args)
             run_info = {
                 "sites_count": sum(len(d) for _, _, d in general_results),
@@ -1187,16 +1194,18 @@ async def main():
 
         if args.graph:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_graph.html'
+                username=file_username, postfix='_graph.html'
             )
             save_graph_report(filename, general_results, db)
             query_notify.warning(f'Graph report on all usernames saved in {filename}')
 
         if args.neo4j:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_neo4j.cypher'
+                username=file_username, postfix='_neo4j.cypher'
             )
             save_neo4j_report(filename, general_results, db)
             query_notify.warning(f'Neo4j report on all usernames saved in {filename}')
