@@ -1,5 +1,247 @@
 {
     "sites": {
+        "Luogu": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://www.luogu.com.cn/user/{username}",
+            "urlMain": "https://www.luogu.com.cn/",
+            "usernameClaimed": "1",
+            "usernameUnclaimed": "999999999",
+            "tags": [
+                "cn",
+                "coding"
+            ]
+        },
+        "AcFun": {
+            "checkType": "status_code",
+            "url": "https://www.acfun.cn/u/{username}",
+            "urlMain": "https://www.acfun.cn/",
+            "usernameClaimed": "1",
+            "usernameUnclaimed": "9752303726253",
+            "tags": [
+                "cn",
+                "video"
+            ]
+        },
+        "52Night": {
+            "checkType": "message",
+            "presenseStrs": [
+                "个人资料"
+            ],
+            "absenceStrs": [
+                "抱歉，您指定的用户空间不存在"
+            ],
+            "url": "https://bbs.52night.com/home.php?mod=space&username={username}",
+            "urlMain": "https://bbs.52night.com/",
+            "usernameClaimed": "河蟹",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "forum"
+            ]
+        },
+        "Jianshu": {
+            "checkType": "status_code",
+            "url": "https://www.jianshu.com/u/{username}",
+            "urlMain": "https://www.jianshu.com/",
+            "usernameClaimed": "a6529a8446fd",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "blog",
+                "cn"
+            ]
+        },
+        "SMZDM": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://zhiyou.smzdm.com/member/{username}/",
+            "urlMain": "https://zhiyou.smzdm.com/",
+            "usernameClaimed": "8704424342",
+            "usernameUnclaimed": "9999999999999",
+            "tags": [
+                "cn",
+                "shopping"
+            ]
+        },
+        "ZOL": {
+            "checkType": "message",
+            "absenceStrs": [
+                "location.href=\"/\""
+            ],
+            "url": "https://my.zol.com.cn/{username}",
+            "urlMain": "https://my.zol.com.cn/",
+            "usernameClaimed": "zol4561",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "tech"
+            ]
+        },
+        "TencentCloud": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://cloud.tencent.com/developer/user/{username}",
+            "urlMain": "https://cloud.tencent.com/",
+            "usernameClaimed": "11081884",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "coding"
+            ]
+        },
+        "Gcores": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://www.gcores.com/users/{username}/talks",
+            "urlMain": "https://www.gcores.com/",
+            "usernameClaimed": "39192",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "gaming"
+            ]
+        },
+        "HuaweiCloud": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://bbs.huaweicloud.com/community/usersnew/id_{username}",
+            "urlMain": "https://bbs.huaweicloud.com/",
+            "usernameClaimed": "1533526811468810",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "coding"
+            ]
+        },
+        "TMTPost": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://www.tmtpost.com/user/{username}",
+            "urlMain": "https://www.tmtpost.com/",
+            "usernameClaimed": "282654",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "Jiemian": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://www.jiemian.com/account/{username}.html",
+            "urlMain": "https://www.jiemian.com/",
+            "usernameClaimed": "1562",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "iFanr": {
+            "checkType": "status_code",
+            "url": "https://www.ifanr.com/author/{username}",
+            "urlMain": "https://www.ifanr.com/",
+            "usernameClaimed": "duchen",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "Sohu": {
+            "checkType": "status_code",
+            "url": "https://mp.sohu.com/profile?xpt={username}",
+            "urlMain": "https://mp.sohu.com/",
+            "usernameClaimed": "MTJlYTI1YzYtMjdiZi00ZmMwLWE0MjEtOWU0Y2YwNTc0MGUx",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "PingWest": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://www.pingwest.com/user/{username}",
+            "urlMain": "https://www.pingwest.com/",
+            "usernameClaimed": "82043743",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "Yicai": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "status_code",
+            "url": "https://www.yicai.com/author/{username}.html",
+            "urlMain": "https://www.yicai.com/",
+            "usernameClaimed": "82",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "Leiphone": {
+            "checkType": "message",
+            "absenceStrs": [
+                "\"total\":0"
+            ],
+            "url": "https://www.leiphone.com/author/{username}",
+            "urlMain": "https://www.leiphone.com/",
+            "usernameClaimed": "huoju",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "Guancha": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "message",
+            "absenceStrs": [
+                "无此用户"
+            ],
+            "url": "https://user.guancha.cn/user/interactive?uid={username}",
+            "urlMain": "https://user.guancha.cn/",
+            "usernameClaimed": "187393",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "news"
+            ]
+        },
+        "Wallstreetcn": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "message",
+            "absenceStrs": [
+                "404 Not Found"
+            ],
+            "url": "https://wallstreetcn.com/authors/{username}",
+            "urlMain": "https://wallstreetcn.com/",
+            "usernameClaimed": "100001415753",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "finance"
+            ]
+        },
+        "Nowcoder": {
+            "regexCheck": "^[0-9]+$",
+            "checkType": "message",
+            "presenseStrs": [
+                "coder-name"
+            ],
+            "url": "https://ac.nowcoder.com/acm/contest/profile/{username}",
+            "urlMain": "https://ac.nowcoder.com/",
+            "usernameClaimed": "284486440",
+            "usernameUnclaimed": "qzxvw93kfpl2x",
+            "tags": [
+                "cn",
+                "coding"
+            ]
+        },
         "Codédex": {
             "url": "https://www.codedex.io/@{username}",
             "urlMain": "https://www.codedex.io",
