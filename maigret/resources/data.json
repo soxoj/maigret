@@ -14166,19 +14166,20 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "chaos.social": {
-            "disabled": true,
-            "checkType": "status_code",
+            "engine": "Mastodon",
             "alexaRank": 14296,
             "regexCheck": "^[a-zA-Z0-9_]+$",
-            "urlMain": "https://chaos.social/",
-            "url": "https://chaos.social/@{username}",
+            "urlMain": "https://chaos.social",
             "usernameClaimed": "rixx",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum",
                 "geosocial",
                 "social"
-            ]
+            ],
+            "headers": {
+                "User-Agent": "Mozilla/5.0"
+            }
         },
         "mastodon.social": {
             "engine": "Mastodon",

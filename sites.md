@@ -18,20 +18,20 @@ The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15798/16668 = 94.78%
-- **Check types:** message 9711 (61.47%), status_code 6011 (38.05%), response_url 76 (0.48%)
+- **Enabled sites:** 15799/16668 = 94.79%
+- **Check types:** message 9711 (61.47%), status_code 6012 (38.05%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7383/15798 = 46.73% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6011/15798 = 38.05% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15798 = 8.68% (presence or absence strings, not both)
-- **Message checks without presence markers:** 250/15798 = 1.58% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7384/15799 = 46.74% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6012/15799 = 38.05% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1372/15799 = 8.68% (presence or absence strings, not both)
+- **Message checks without presence markers:** 250/15799 = 1.58% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4014
+- **Sites with probing:** 4015
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -71,7 +71,7 @@ The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 - (416)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
-- (376)	`{urlMain}/@{username} (Mastodon)`
+- (377)	`{urlMain}/@{username} (Mastodon)`
 - (259)	`/profile/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
 - (246)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
@@ -93,7 +93,7 @@ The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 - `GitLab`: 497/499 (99.6%)
 - `PeerTube`: 402/402 (100.0%)
 - `Misskey`: 382/382 (100.0%)
-- `Mastodon`: 373/376 (99.2%)
+- `Mastodon`: 374/377 (99.2%)
 - `bbPress`: 246/252 (97.6%)
 - `DLE`: 242/246 (98.4%)
 - `SMF`: 227/235 (96.6%)
@@ -634,7 +634,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://paragraph.com) [Paragraph (https://paragraph.com)](https://paragraph.com)*: top 100K, blog, business, crypto*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.huntingnet.com) [Huntingnet (https://www.huntingnet.com)](https://www.huntingnet.com)*: top 100K, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://telescope.ac) [telescope.ac (https://telescope.ac)](https://telescope.ac)*: top 100K, apps, blog, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://chaos.social/) [chaos.social (https://chaos.social/)](https://chaos.social/)*: top 100K, forum, geosocial, social*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://chaos.social) [chaos.social (https://chaos.social)](https://chaos.social)*: top 100K, forum, geosocial, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.social) [mastodon.social (https://mastodon.social)](https://mastodon.social)*: top 100K, forum, geosocial, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://theyeshivaworld.com) [theyeshivaworld.com (https://theyeshivaworld.com)](https://theyeshivaworld.com)*: top 100K*
 1. ![](https://www.google.com/s2/favicons?domain=https://notabug.org/) [notabug.org (https://notabug.org/)](https://notabug.org/)*: top 100K, archive, coding*
