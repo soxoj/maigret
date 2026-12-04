@@ -17248,7 +17248,7 @@
         "valinor.com.br": {
             "engine": "XenForo",
             "alexaRank": 63474,
-            "urlMain": "http://www.valinor.com.br/forum/",
+            "urlMain": "https://www.valinor.com.br/forum/",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -17999,7 +17999,7 @@
             ],
             "engine": "XenForo",
             "alexaRank": 61430,
-            "urlMain": "http://www.tfw2005.com/boards/",
+            "urlMain": "https://www.tfw2005.com/boards/",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -21379,7 +21379,7 @@
             ],
             "engine": "XenForo",
             "alexaRank": 220198,
-            "urlMain": "http://the-mainboard.com/index.php",
+            "urlMain": "https://the-mainboard.com/index.php",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -23258,7 +23258,7 @@
         "not606.com": {
             "engine": "XenForo",
             "alexaRank": 345901,
-            "urlMain": "http://www.not606.com/",
+            "urlMain": "https://www.not606.com/",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -24822,7 +24822,7 @@
         },
         "nucastle.co.uk": {
             "engine": "XenForo",
-            "urlMain": "http://www.nucastle.co.uk/",
+            "urlMain": "https://www.nucastle.co.uk/",
             "usernameClaimed": "red",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -26023,7 +26023,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "webos-forums.ru": {
-            "urlMain": "http://webos-forums.ru",
+            "urlMain": "https://webos-forums.ru",
             "engine": "phpBB/Search",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -139290,7 +139290,7 @@
         "foosball.com": {
             "urlSubpath": "/forum",
             "engine": "SMF",
-            "urlMain": "http://foosball.com",
+            "urlMain": "https://foosball.com",
             "usernameClaimed": "papafoos",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -141543,7 +141543,7 @@
         },
         "proscooters.ru": {
             "engine": "SMF",
-            "urlMain": "http://proscooters.ru",
+            "urlMain": "https://proscooters.ru",
             "usernameClaimed": "Exorsist",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [

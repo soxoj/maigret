@@ -1003,7 +1003,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://fediscience.org) [fediscience.org (https://fediscience.org)](https://fediscience.org)*: top 100K, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://numer.ai) [numer.ai (https://numer.ai)](https://numer.ai)*: top 100K, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.homebrewtalk.com) [homebrewtalk.com (https://www.homebrewtalk.com)](https://www.homebrewtalk.com)*: top 100K, forum, hobby, us*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.tfw2005.com/boards/) [tfw2005.com (http://www.tfw2005.com/boards/)](http://www.tfw2005.com/boards/)*: top 100K, forum, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.tfw2005.com/boards/) [tfw2005.com (https://www.tfw2005.com/boards/)](https://www.tfw2005.com/boards/)*: top 100K, forum, us*
 1. ![](https://www.google.com/s2/favicons?domain=http://jcdqzdh.com) [jcdqzdh.com (http://jcdqzdh.com)](http://jcdqzdh.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://candlepowerforums.com) [candlepowerforums.com (https://candlepowerforums.com)](https://candlepowerforums.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://lemmy.world) [Lemmy World (https://lemmy.world)](https://lemmy.world)*: top 100K, discussion, forum, lemmy, social*
@@ -1018,7 +1018,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wigle.net) [Wigle (https://wigle.net)](https://wigle.net)*: top 100K, forum, networking, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.trainsim.com/) [Trainsim (https://www.trainsim.com/)](https://www.trainsim.com/)*: top 100K, forum, gaming, hobby*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://genglobal.org) [genglobal.org (https://genglobal.org)](https://genglobal.org)*: top 100K, tech*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.valinor.com.br/forum/) [valinor.com.br (http://www.valinor.com.br/forum/)](http://www.valinor.com.br/forum/)*: top 100K, br, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.valinor.com.br/forum/) [valinor.com.br (https://www.valinor.com.br/forum/)](https://www.valinor.com.br/forum/)*: top 100K, br, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.scot) [mastodon.scot (https://mastodon.scot)](https://mastodon.scot)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://gunsandammo.com/) [GunsAndAmmo (https://gunsandammo.com/)](https://gunsandammo.com/)*: top 100K, auto, firearms, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://ohai.social) [ohai.social (https://ohai.social)](https://ohai.social)*: top 100K, mastodon, social*
@@ -1477,7 +1477,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.redcafe.net) [Redcafe (https://www.redcafe.net)](https://www.redcafe.net)*: top 10M, forum, gb, sg*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-triod.win) [wiki-triod.win (https://wiki-triod.win)](https://wiki-triod.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://defcad.com/) [DEFCAD (https://defcad.com/)](https://defcad.com/)*: top 10M, 3d, firearms*
-1. ![](https://www.google.com/s2/favicons?domain=http://foosball.com) [foosball.com (http://foosball.com)](http://foosball.com)*: top 10M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://foosball.com) [foosball.com (https://foosball.com)](https://foosball.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://libregamewiki.org) [libregamewiki.org (https://libregamewiki.org)](https://libregamewiki.org)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.showme.com) [Showme (https://www.showme.com)](https://www.showme.com)*: top 10M, apps, education, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://empyriononline.com) [empyriononline.com (https://empyriononline.com)](https://empyriononline.com)*: top 10M, discussion, forum, gaming*
@@ -1506,7 +1506,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://criu.org) [criu.org (https://criu.org)](https://criu.org)*: top 10M, coding, tech, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://bikepost.ru) [Bikepost (https://bikepost.ru)](https://bikepost.ru)*: top 10M, auto, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://pixey.org) [pixey.org (https://pixey.org)](https://pixey.org)*: top 10M, photo, social*
-1. ![](https://www.google.com/s2/favicons?domain=http://the-mainboard.com/index.php) [the-mainboard.com (http://the-mainboard.com/index.php)](http://the-mainboard.com/index.php)*: top 10M, forum, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://the-mainboard.com/index.php) [the-mainboard.com (https://the-mainboard.com/index.php)](https://the-mainboard.com/index.php)*: top 10M, forum, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.australianfrequentflyer.com.au/community/) [australianfrequentflyer.com.au (https://www.australianfrequentflyer.com.au/community/)](https://www.australianfrequentflyer.com.au/community/)*: top 10M, au, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://4stor.ru) [4stor (https://4stor.ru)](https://4stor.ru)*: top 10M, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://subaruoutback.org) [subaruoutback.org (https://subaruoutback.org)](https://subaruoutback.org)*: top 10M, forum, us*
@@ -1809,7 +1809,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://autopia.org) [autopia.org (https://autopia.org)](https://autopia.org)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://leminal.space) [leminal.space (https://leminal.space)](https://leminal.space)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://arcai.com) [arcai.com/forums (https://arcai.com)](https://arcai.com)*: top 10M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.not606.com/) [not606.com (http://www.not606.com/)](http://www.not606.com/)*: top 10M, discussion, forum, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.not606.com/) [not606.com (https://www.not606.com/)](https://www.not606.com/)*: top 10M, discussion, forum, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://grandtheftwiki.com) [grandtheftwiki.com (https://grandtheftwiki.com)](https://grandtheftwiki.com)*: top 10M, gaming, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://coppermind.net) [coppermind.net (https://coppermind.net)](https://coppermind.net)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://libertycity.ru) [libertycity.ru (https://libertycity.ru)](https://libertycity.ru)*: top 10M, discussion, forum, gaming, ru*
@@ -1912,7 +1912,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://fuerthwiki.de) [fuerthwiki.de (https://fuerthwiki.de)](https://fuerthwiki.de)*: top 10M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.russpuss.ru) [russpuss.ru (https://www.russpuss.ru)](https://www.russpuss.ru)*: top 10M, erotic, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://aryion.com) [Aryion (https://aryion.com)](https://aryion.com)*: top 10M, art, erotic*
-1. ![](https://www.google.com/s2/favicons?domain=http://proscooters.ru) [proscooters.ru (http://proscooters.ru)](http://proscooters.ru)*: top 10M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://proscooters.ru) [proscooters.ru (https://proscooters.ru)](https://proscooters.ru)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://tealswan.com) [tealswan.com (https://tealswan.com)](https://tealswan.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://intfiction.org) [intfiction.org (https://intfiction.org)](https://intfiction.org)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.aldeid.com) [aldeid.com/wiki (https://www.aldeid.com)](https://www.aldeid.com)*: top 10M, wiki*
@@ -2141,7 +2141,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://pkgbuild.com) [pkgbuild.com (https://pkgbuild.com)](https://pkgbuild.com)*: top 10M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://astrogalaxy.ru) [Astrogalaxy (https://astrogalaxy.ru)](https://astrogalaxy.ru)*: top 10M, ru, science*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://qingye.world) [qingye.world (https://qingye.world)](https://qingye.world)*: top 10M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.nucastle.co.uk/) [nucastle.co.uk (http://www.nucastle.co.uk/)](http://www.nucastle.co.uk/)*: top 10M, discussion, forum, gb, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.nucastle.co.uk/) [nucastle.co.uk (https://www.nucastle.co.uk/)](https://www.nucastle.co.uk/)*: top 10M, discussion, forum, gb, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://chinwag.org) [chinwag.org (https://chinwag.org)](https://chinwag.org)*: top 10M, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://newreporter.org) [Newreporter (https://newreporter.org)](https://newreporter.org)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ben10club.org) [ben10club.org (https://ben10club.org)](https://ben10club.org)*: top 10M, discussion, forum, movies*
@@ -2314,7 +2314,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://joomlead.com) [joomlead.com/forums (https://joomlead.com)](https://joomlead.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mbclub.ru/) [Mbclub (https://www.mbclub.ru/)](https://www.mbclub.ru/)*: top 10M, auto, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://photomacrography.net/forum) [photomacrography.net/forum (https://photomacrography.net/forum)](https://photomacrography.net/forum)*: top 10M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=http://webos-forums.ru) [webos-forums.ru (http://webos-forums.ru)](http://webos-forums.ru)*: top 10M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://webos-forums.ru) [webos-forums.ru (https://webos-forums.ru)](https://webos-forums.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://bonfire.cafe) [bonfire.cafe (https://bonfire.cafe)](https://bonfire.cafe)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://48pedia.org) [48pedia.org (https://48pedia.org)](https://48pedia.org)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://beneluxspoor.net) [beneluxspoor.net (https://beneluxspoor.net)](https://beneluxspoor.net)*: top 10M, forum*
