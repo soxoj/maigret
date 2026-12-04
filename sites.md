@@ -18,16 +18,16 @@ The file was updated on 2026-12-04. Maigret currently supports 16668 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15796/16668 = 94.77%
-- **Check types:** message 9715 (61.5%), status_code 6005 (38.02%), response_url 76 (0.48%)
+- **Enabled sites:** 15793/16668 = 94.75%
+- **Check types:** message 9711 (61.49%), status_code 6006 (38.03%), response_url 76 (0.48%)
 - **Countries:** 77 tagged, 11912 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7378/15796 = 46.71% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6005/15796 = 38.02% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1373/15796 = 8.69% (presence or absence strings, not both)
-- **Message checks without presence markers:** 251/15796 = 1.59% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7378/15793 = 46.72% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6006/15793 = 38.03% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1372/15793 = 8.69% (presence or absence strings, not both)
+- **Message checks without presence markers:** 250/15793 = 1.58% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -2112,7 +2112,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://polymaths.social) [polymaths.social (https://polymaths.social)](https://polymaths.social)*: top 10M, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://donotsta.re) [donotsta.re (https://donotsta.re)](https://donotsta.re)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.pajero4x4.ru/bbs/phpBB2) [pajero4x4.ru (http://www.pajero4x4.ru/bbs/phpBB2)](http://www.pajero4x4.ru/bbs/phpBB2)*: top 10M, forum, ru*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.thelion.com) [Thelion (http://www.thelion.com)](http://www.thelion.com)*: top 10M, blog, finance, forum, trading, us*
+1. ![](https://www.google.com/s2/favicons?domain=http://www.thelion.com) [Thelion (http://www.thelion.com)](http://www.thelion.com)*: top 10M, blog, finance, forum, trading, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://incels.wiki) [incels.wiki (https://incels.wiki)](https://incels.wiki)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://diygokarts.com/community) [diygokarts.com/community (https://diygokarts.com/community)](https://diygokarts.com/community)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://nghiencuuquocte.org) [nghiencuuquocte.org/forums (https://nghiencuuquocte.org)](https://nghiencuuquocte.org)*: top 10M, forum*
@@ -3665,7 +3665,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://enot-poloskun.ru/) [Enot-poloskun (https://enot-poloskun.ru/)](https://enot-poloskun.ru/)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=) [Eporner ()]()*: top 100M, es, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://erboh.com/) [Erboh (https://erboh.com/)](https://erboh.com/)*: top 100M, forum, pk*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=http://esate.ru) [Esate (http://esate.ru)](http://esate.ru)*: top 100M, coding, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://esate.ru) [Esate (https://esate.ru)](https://esate.ru)*: top 100M, coding, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://ezoterikaconversion.ru) [EzoterikaConversion (http://ezoterikaconversion.ru)](http://ezoterikaconversion.ru)*: top 100M, esoteric, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=) [8tracks.com ()]()*: top 100M, music, social, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=) [www.adultism.com ()]()*: top 100M, social*
@@ -3966,7 +3966,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=) [Twitcasting ()]()*: top 100M, jp, social, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=) [Twpro.jp ()]()*: top 100M, jp, social*
 1. ![](https://www.google.com/s2/favicons?domain=) [ultrasdiary.pl ()]()*: top 100M, forum, pl, social*
-1. ![](https://www.google.com/s2/favicons?domain=) [ulub.pl ()]()*: top 100M, pl, social*
+1. ![](https://www.google.com/s2/favicons?domain=) [ulub.pl ()]()*: top 100M, pl, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Usa.life ()]()*: top 100M, social, us*
 1. ![](https://www.google.com/s2/favicons?domain=http://uwr1.de) [Uwr1 (http://uwr1.de)](http://uwr1.de)*: top 100M, de, sport*
 1. ![](https://www.google.com/s2/favicons?domain=) [Viddler ()]()*: top 100M, business, tech, video*
@@ -4368,7 +4368,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://actual-porn.org) [actual-porn.org (http://actual-porn.org)](http://actual-porn.org)*: top 100M, forum, porn*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://wls.social) [wls.social (https://wls.social)](https://wls.social)*: top 100M, blog, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://linkkle.com) [Linkkle (https://linkkle.com)](https://linkkle.com)*: top 100M, links, sharing, social*
-1. ![](https://www.google.com/s2/favicons?domain=http://allmy.link) [ContactInBio (URL) (http://allmy.link)](http://allmy.link)*: top 100M, links, social*
+1. ![](https://www.google.com/s2/favicons?domain=http://allmy.link) [ContactInBio (URL) (http://allmy.link)](http://allmy.link)*: top 100M, links, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.skypli.com) [Skypli (https://www.skypli.com)](https://www.skypli.com)*: top 100M, gaming, messaging*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.purephoto.com) [Purephoto (https://www.purephoto.com)](https://www.purephoto.com)*: top 100M, art, design, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://elibrary.tips) [elibrary.tips (https://elibrary.tips)](https://elibrary.tips)*: top 100M, education, pl*
