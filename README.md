@@ -75,6 +75,16 @@
 </p>
 
 <p align="center">
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
+  </a>
+</p>
+
+<p>
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code <b>PROXY90</b>.
+</p>
+
+<p align="center">
   <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>Your logo here</b></a>
 </p>
 
