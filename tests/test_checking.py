@@ -338,6 +338,12 @@ def test_timeout_check_invalid():
         timeout_check("-1")
 
 
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf", "Infinity", "1e999"])
+def test_timeout_check_rejects_non_finite(value):
+    with pytest.raises(ArgumentTypeError, match="finite"):
+        timeout_check(value)
+
+
 def test_debug_response_logging_writes(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     debug_response_logging("https://example.com", "<html>hi</html>", 200, None)
@@ -2371,3 +2377,44 @@ def test_nested_request_payload_reaches_checker_with_username():
     assert checker.payloads_seen == [
         {"pointer": {"type": "URL", "value": "http://localhost:8989/alice"}}
     ]
+
+
+def test_parse_usernames_skips_empty_supported_id():
+    """An extractor field that is present but empty must not become a search target."""
+    logger = Mock()
+    result = parse_usernames(
+        {"gaia_id": "", "vk_id": None, "yandex_public_id": "abc"}, logger
+    )
+    assert result == {"abc": "yandex_public_id"}
+
+
+def test_update_results_info_links_and_website():
+    info = update_results_info(
+        {}, {"links": "['https://a.example', 'https://b.example']", "website": "https://c.example"}, {}
+    )
+    assert info["ids_links"] == [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example",
+    ]
+
+
+def test_update_results_info_links_that_are_not_a_list():
+    """A plain-string 'links' value together with 'website' used to raise AttributeError
+    and lose the whole CLAIMED result."""
+    info = update_results_info(
+        {}, {"links": "https://a.example", "website": "https://c.example"}, {}
+    )
+    assert info["ids_links"] == ["https://a.example", "https://c.example"]
+
+
+def test_update_results_info_ignores_empty_website():
+    info = update_results_info({}, {"links": "['https://a.example']", "website": None}, {})
+    assert info["ids_links"] == ["https://a.example"]
+
+
+def test_update_results_info_does_not_repeat_website():
+    info = update_results_info(
+        {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
+    )
+    assert info["ids_links"] == ["https://a.example"]
