@@ -1561,6 +1561,14 @@ def test_save_pdf_report_keeps_previous_file_when_rendering_fails(tmp_path):
             save_pdf_report(str(target), context)
 
     assert target.read_bytes() == b'previous report'
+def test_report_context_first_seen_compares_naive_and_aware_dates():
+    """A date with a timezone and one without must still be ordered, in any order."""
+    for dates in (
+        ('2021-03-02', '2020-01-01T00:00:00Z'),
+        ('2020-01-01T00:00:00Z', '2021-03-02'),
+    ):
+        context = generate_report_context(_username_results_with_created_at(*dates))
+        assert context['first_seen'] == '2020-01-01T00:00:00Z', dates
 
 
 def test_graph_skips_usernames_without_claimed_accounts(default_db):

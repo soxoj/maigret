@@ -10,7 +10,7 @@ import re
 import socket
 import tempfile
 import zipfile
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -772,6 +772,10 @@ def generate_report_context(username_results: list):
                         new_time = parse_datetime_str(
                             created_at, tzinfos=ADDITIONAL_TZINFO
                         )
+                        # A date without a timezone cannot be ordered against
+                        # one with a timezone, so read it as UTC.
+                        if new_time.tzinfo is None:
+                            new_time = new_time.replace(tzinfo=timezone.utc)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at
