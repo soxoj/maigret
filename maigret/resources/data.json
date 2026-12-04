@@ -7263,7 +7263,6 @@
             ]
         },
         "Metacritic": {
-            "disabled": true,
             "tags": [
                 "gaming",
                 "movies",
@@ -7271,13 +7270,7 @@
                 "review"
             ],
             "regexCheck": "^(?![-_])[A-Za-z0-9-_]{3,15}$",
-            "checkType": "message",
-            "absenceStrs": [
-                "This user hasn’t rated anything yet"
-            ],
-            "presenseStrs": [
-                "Avg. User score"
-            ],
+            "checkType": "status_code",
             "alexaRank": 2339,
             "urlMain": "https://www.metacritic.com/",
             "url": "https://www.metacritic.com/user/{username}",
