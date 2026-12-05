@@ -573,6 +573,7 @@ def test_real_report_generation_does_not_crash(client, web_app, monkeypatch):
     the unmocked report functions throws, the task records a failed status and
     this assertion catches it.
     """
+    pytest.importorskip("pyvis")  # asserts on the combined graph file
 
     async def fake_search(*args, **kwargs):
         return {}
@@ -687,6 +688,46 @@ def test_build_reports_computes_found_count(web_app, monkeypatch):
 
     assert report['found_count'] == 1
     assert report['individual_reports'][0]['claimed_profiles'][0]['site_name'] == 'GitHub'
+
+
+def _stub_reports_and_graph(monkeypatch, graph):
+    for name in ('save_csv_report', 'save_json_report', 'save_pdf_report', 'save_html_report'):
+        monkeypatch.setattr(maigret.report, name, lambda *a, **kw: None)
+    monkeypatch.setattr(maigret.report, 'generate_report_context', lambda *a, **kw: {})
+    monkeypatch.setattr(maigret.report, 'save_graph_report', graph)
+
+
+def _one_claimed_result():
+    claimed = MaigretCheckResult(
+        username='soxoj',
+        site_name='GitHub',
+        site_url_user='https://github.com/soxoj',
+        status=MaigretCheckStatus.CLAIMED,
+    )
+    return [('soxoj', 'username', {'GitHub': {'status': claimed, 'url_user': claimed.site_url_user}})]
+
+
+def test_build_reports_without_pyvis_skips_graph(web_app, monkeypatch):
+    """pyvis is optional: the other reports are still built, without a graph."""
+
+    def no_pyvis(*a, **kw):
+        raise ImportError("No module named 'pyvis'")
+
+    _stub_reports_and_graph(monkeypatch, no_pyvis)
+
+    report = web_app.build_reports(_one_claimed_result(), ['soxoj'], 'testkey')
+
+    assert report['graph_file'] is None
+    assert report['found_count'] == 1
+    assert len(report['individual_reports']) == 1
+
+
+def test_build_reports_with_graph_keeps_graph_file(web_app, monkeypatch):
+    _stub_reports_and_graph(monkeypatch, lambda *a, **kw: None)
+
+    report = web_app.build_reports(_one_claimed_result(), ['soxoj'], 'testkey')
+
+    assert report['graph_file'].endswith('combined_graph.html')
 
 
 def test_process_search_task_records_started_at_on_success(web_app, monkeypatch):
