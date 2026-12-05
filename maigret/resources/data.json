@@ -115343,7 +115343,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.kanzenshuu.com/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
-            "alexaRank": 207708
+            "alexaRank": 207708,
+            "disabled": true
         },
         "kvraudio.com/forum": {
             "tags": [
