@@ -35,7 +35,12 @@ from .errors import CheckError
 from .executors import AsyncioQueueGeneratorExecutor
 from .result import MaigretCheckResult, MaigretCheckStatus, KeywordMatchStatus, SiteResult
 from .sites import MaigretDatabase, MaigretSite
-from .utils import ascii_data_display, get_random_user_agent, is_plausible_username
+from .utils import (
+    ascii_data_display,
+    get_random_user_agent,
+    is_plausible_username,
+    quote_username,
+)
 
 
 _DNS_ERROR_MARKERS = (
@@ -1017,7 +1022,7 @@ def make_site_result(
 
     # URL of user on site (if it exists)
     url = site.url.format(
-        urlMain=site.url_main, urlSubpath=site.url_subpath, username=quote(username)
+        urlMain=site.url_main, urlSubpath=site.url_subpath, username=quote_username(username)
     )
 
     # workaround to prevent slash errors
@@ -1109,7 +1114,7 @@ def make_site_result(
             url_probe = url_probe.format(
                 urlMain=site.url_main,
                 urlSubpath=site.url_subpath,
-                username=quote(username),
+                username=quote_username(username),
             )
 
         for k, v in site.get_params.items():

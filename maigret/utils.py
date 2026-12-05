@@ -7,6 +7,7 @@ import random
 import string
 import sys
 from typing import Any, List, Optional, Tuple
+from urllib.parse import quote, unquote
 
 from markupsafe import Markup, escape
 
@@ -217,6 +218,44 @@ def generate_random_username():
     return ''.join(random.choices(string.ascii_lowercase, k=10))
 
 
+_PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def quote_username(username: str) -> str:
+    """Percent-encode a username for use as one URL path segment or query value.
+
+    ``urllib.parse.quote`` leaves "/" alone by default, so "foo/bar" would be
+    requested as ``https://site/foo/bar`` (another resource, often a 200) and
+    "../x" would climb out of the profile path. Encode every reserved
+    character, and the dots of "." and "..", which servers resolve as path
+    segments.
+    """
+    encoded = quote(username, safe="")
+    if encoded and not encoded.strip("."):
+        encoded = encoded.replace(".", "%2E")
+    return encoded
+
+
+def decode_percent_username(username: str) -> str:
+    """Turn a username pasted in its URL-encoded form back into the real name.
+
+    "%D0%90%D0%BB%D0%B5%D0%BA%D1%81" would otherwise be encoded a second time
+    ("%25D0%2590...") and every site would be asked about a different, bogus
+    account (#459). Only a value whose every "%" starts a valid escape that
+    decodes to UTF-8 is touched, so a name that merely contains a lone "%"
+    is left as typed.
+    """
+    if "%" not in username:
+        return username
+    if len(_PERCENT_ENCODED_RE.findall(username)) != username.count("%"):
+        return username
+    try:
+        decoded = unquote(username, errors="strict")
+    except UnicodeDecodeError:
+        return username
+    return decoded if decoded.strip() else username
+
+
 def is_plausible_username(value: Any) -> bool:
     """Reject obviously non-username strings extracted from sites' identity data.
 
@@ -234,7 +273,10 @@ def is_plausible_username(value: Any) -> bool:
         return False
     if "://" in s or s.startswith(("http://", "https://", "www.", "//")):
         return False
-    if "/" in s:
+    if "/" in s or "\\" in s:
+        return False
+    if not s.strip("."):
+        # "." and ".." are path segments, not names
         return False
     if any(c.isspace() for c in s):
         return False

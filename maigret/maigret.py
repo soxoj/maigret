@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree, report_filename_part
+from .utils import decode_percent_username, get_dict_ascii_tree, report_filename_part
 from .settings import Settings
 from .permutator import Permute
 
@@ -708,7 +708,7 @@ async def main():
 
     # Usernames initial list
     usernames = {
-        u: args.id_type
+        (decode_percent_username(u) if args.id_type == 'username' else u): args.id_type
         for u in args.username
         if u and u not in ['-'] and u not in args.ignore_ids_list
     }
