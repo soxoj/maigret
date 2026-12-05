@@ -182945,6 +182945,214 @@
                 "errorCode\":"
             ],
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "bipa.app": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://bipa.app",
+            "usernameClaimed": "abin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bipa.app/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"not found\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "breez.tips": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://breez.tips",
+            "usernameClaimed": "amberfalcon11",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://breez.tips/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "btc.mybuho.de": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://btc.mybuho.de",
+            "usernameClaimed": "chiefminnow864",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://btc.mybuho.de/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "cake.cash": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://cake.cash",
+            "usernameClaimed": "apvbtc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://cake.cash/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "noahwallet.io": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://noahwallet.io",
+            "usernameClaimed": "electroform31",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://noahwallet.io/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "nostrich.org": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://nostrich.org",
+            "usernameClaimed": "agilestarling31",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nostrich.org/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "npub.cash": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://npub.cash",
+            "usernameClaimed": "azz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://npub.cash/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"Recipient unavailable.\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "pay.nostr.wine": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://pay.nostr.wine",
+            "usernameClaimed": "katie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://pay.nostr.wine/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "sats.zap.cooking": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://sats.zap.cooking",
+            "usernameClaimed": "cyanocelot52",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://sats.zap.cooking/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
+        },
+        "shockwallet.app": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://shockwallet.app",
+            "usernameClaimed": "imageclay49",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://shockwallet.app/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"Mapping entry not found\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "speed.app": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://speed.app",
+            "usernameClaimed": "aee87",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://speed.app/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"User not found!\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "strike.me": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://strike.me",
+            "usernameClaimed": "abonce21",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://strike.me/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"Could not get user information\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "walletofsatoshi.com": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://walletofsatoshi.com",
+            "usernameClaimed": "abidingyellow994",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://walletofsatoshi.com/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"Unable to find valid user wallet.\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "wavlake.com": {
+            "tags": [
+                "crypto",
+                "finance",
+                "music"
+            ],
+            "urlMain": "https://wavlake.com",
+            "usernameClaimed": "briz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://wavlake.com/.well-known/lnurlp/{username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"status\":\"ERROR\",\"reason\":\"Username not found\"}"
+            ],
+            "presenseStrs": [
+                "\"callback\""
+            ]
+        },
+        "zeuspay.com": {
+            "tags": [
+                "crypto",
+                "finance"
+            ],
+            "urlMain": "https://zeuspay.com",
+            "usernameClaimed": "adventuroustortoise06",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://zeuspay.com/.well-known/lnurlp/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {

@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
+The file was updated on 2026-12-05. Maigret currently supports 16671 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15686/16656 = 94.18%
-- **Check types:** message 9638 (61.44%), status_code 5974 (38.08%), response_url 74 (0.47%)
-- **Countries:** 77 tagged, 11902 sites (71.46%) have no country tag
+- **Enabled sites:** 15701/16671 = 94.18%
+- **Check types:** message 9645 (61.43%), status_code 5982 (38.1%), response_url 74 (0.47%)
+- **Countries:** 77 tagged, 11917 sites (71.48%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7343/15686 = 46.81% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5974/15686 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1369/15686 = 8.73% (presence or absence strings, not both)
-- **Message checks without presence markers:** 248/15686 = 1.58% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7351/15701 = 46.82% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5982/15701 = 38.1% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1369/15701 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 248/15701 = 1.58% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -132,14 +132,14 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 - (390)	`education`
 - (311)	`business`
 - (304)	`NO_TAGS` (non-standard)
-- (231)	`music`
+- (232)	`music`
 - (201)	`blog`
 - (191)	`auto`
 - (175)	`apps`
 - (171)	`science`
 - (170)	`sport`
 - (167)	`news`
-- (158)	`art`
+- (167)	`crypto`
 
 
 
@@ -16803,3 +16803,18 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tipeeestream.com) [TipeeeStream (https://www.tipeeestream.com)](https://www.tipeeestream.com)*: top 100M, finance, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://streamelements.com) [StreamElements (https://streamelements.com)](https://streamelements.com)*: top 100M, finance, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://web.zepeto.me) [Zepeto (https://web.zepeto.me)](https://web.zepeto.me)*: top 100M, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://bipa.app) [bipa.app (https://bipa.app)](https://bipa.app)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://breez.tips) [breez.tips (https://breez.tips)](https://breez.tips)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://btc.mybuho.de) [btc.mybuho.de (https://btc.mybuho.de)](https://btc.mybuho.de)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://cake.cash) [cake.cash (https://cake.cash)](https://cake.cash)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://noahwallet.io) [noahwallet.io (https://noahwallet.io)](https://noahwallet.io)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://nostrich.org) [nostrich.org (https://nostrich.org)](https://nostrich.org)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://npub.cash) [npub.cash (https://npub.cash)](https://npub.cash)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://pay.nostr.wine) [pay.nostr.wine (https://pay.nostr.wine)](https://pay.nostr.wine)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://sats.zap.cooking) [sats.zap.cooking (https://sats.zap.cooking)](https://sats.zap.cooking)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://shockwallet.app) [shockwallet.app (https://shockwallet.app)](https://shockwallet.app)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://speed.app) [speed.app (https://speed.app)](https://speed.app)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://strike.me) [strike.me (https://strike.me)](https://strike.me)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://walletofsatoshi.com) [walletofsatoshi.com (https://walletofsatoshi.com)](https://walletofsatoshi.com)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://wavlake.com) [wavlake.com (https://wavlake.com)](https://wavlake.com)*: top 100M, crypto, finance, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://zeuspay.com) [zeuspay.com (https://zeuspay.com)](https://zeuspay.com)*: top 100M, crypto, finance*
