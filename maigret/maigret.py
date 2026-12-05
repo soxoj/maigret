@@ -79,10 +79,19 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
     except Exception as e:
         logger.warning(e)
 
-    for req in reqs:
+    for i, req in enumerate(reqs):
         url, headers = req
         print(f'Scanning webpage by URL {url}...')
-        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        try:
+            page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        except requests.exceptions.RequestException as e:
+            if i == 0:
+                # The page the user asked for: let the caller report it.
+                raise
+            # A failing mutation must not sink the IDs already extracted from
+            # the other URLs.
+            logger.warning(f'Failed to parse {url}: {e}')
+            continue
         logger.debug(page)
         info = extract(page)
         if not info:
