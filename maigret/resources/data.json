@@ -3973,7 +3973,10 @@
             "presenseStrs": [
                 "Open source code hosting and collaboration - AtomGit"
             ],
-            "alexaRank": 29165
+            "alexaRank": 29165,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Yuque": {
             "tags": [
