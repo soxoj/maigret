@@ -222,18 +222,20 @@ _PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
 
 
 def quote_username(username: str) -> str:
-    """Percent-encode a username for use as one URL path segment or query value.
+    """Percent-encode a username for a site URL, keeping its "/" separators.
 
-    ``urllib.parse.quote`` leaves "/" alone by default, so "foo/bar" would be
-    requested as ``https://site/foo/bar`` (another resource, often a 200) and
-    "../x" would climb out of the profile path. Encode every reserved
-    character, and the dots of "." and "..", which servers resolve as path
-    segments.
+    A few entries put a path in the name on purpose (XShaker's claimed
+    account is "tube/lily89", requested as /tube/lily89.html), so "/" stays.
+    What must not survive is a "." or ".." segment: servers resolve it as a
+    path step, so ".." or "../x" climbs out of the profile path and answers
+    for another page, usually with a 200. Those segments get their dots
+    encoded; everything else is quoted as before.
     """
-    encoded = quote(username, safe="")
-    if encoded and not encoded.strip("."):
-        encoded = encoded.replace(".", "%2E")
-    return encoded
+    parts = quote(username).split("/")
+    return "/".join(
+        part.replace(".", "%2E") if part and not part.strip(".") else part
+        for part in parts
+    )
 
 
 def decode_percent_username(username: str) -> str:
