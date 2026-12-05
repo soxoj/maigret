@@ -562,7 +562,9 @@ class MaigretDatabase:
         # not leave a truncated database behind.
         tmp_name = f"{filename}.tmp"
         try:
-            with open(tmp_name, "w", encoding="utf-8") as f:
+            # db_meta.json hashes these bytes, so the newlines must not depend
+            # on the OS: text mode would write CRLF on Windows.
+            with open(tmp_name, "w", encoding="utf-8", newline="\n") as f:
                 f.write(json_data)
             os.replace(tmp_name, filename)
         except BaseException:
