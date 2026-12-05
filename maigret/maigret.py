@@ -129,6 +129,23 @@ AGENTS_HELP = (
 )
 
 
+def browse_found_accounts(results: Dict[str, SiteResult], opener=None) -> int:
+    """Open every found account URL in a browser tab, return how many were opened."""
+    if opener is None:
+        import webbrowser
+
+        opener = webbrowser.open_new_tab
+
+    opened = 0
+    for dictionary in results.values():
+        status = dictionary.get('status')
+        url = dictionary.get('url_user')
+        if status and status.is_found() and url:
+            opener(url)
+            opened += 1
+    return opened
+
+
 def setup_arguments_parser(settings: Settings):
     from aiohttp import __version__ as aiohttp_version
     from requests import __version__ as requests_version
@@ -443,6 +460,14 @@ def setup_arguments_parser(settings: Settings):
     )
     output_group = parser.add_argument_group(
         'Output options', 'Options to change verbosity and view of the console output'
+    )
+    output_group.add_argument(
+        "--browse",
+        "-b",
+        action="store_true",
+        dest="browse",
+        default=False,
+        help="Open the found accounts in the default web browser.",
     )
     output_group.add_argument(
         "--print-not-found",
@@ -1107,6 +1132,10 @@ async def main():
             results = sort_report_by_data_points(results)
 
         general_results.append((username, id_type, results))
+
+        if args.browse:
+            opened = browse_found_accounts(results)
+            query_notify.warning(f'Opened {opened} found account(s) in the browser')
 
         if recursive_search_enabled:
             extracted_targets = list(_iter_result_ids(results, db))

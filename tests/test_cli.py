@@ -26,6 +26,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'disable_extracting': False,
     'disable_recursive_search': False,
     'enrich': False,
+    'browse': False,
     'folderoutput': 'reports',
     'html': False,
     'graph': False,
@@ -124,6 +125,17 @@ def test_args_self_check_mode(argparser):
 
     for arg in vars(args):
         assert getattr(args, arg) == want_args[arg]
+
+
+def test_args_browse(argparser):
+    for flag in ('--browse', '-b'):
+        args = argparser.parse_args(f'{flag} username'.split())
+
+        want_args = dict(DEFAULT_ARGS)
+        want_args.update({'browse': True, 'username': ['username']})
+
+        for arg in vars(args):
+            assert getattr(args, arg) == want_args[arg]
 
 
 def test_args_multiple_sites(argparser):

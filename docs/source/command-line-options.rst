@@ -90,6 +90,9 @@ Main options
 Options are also configurable through settings files, see
 :doc:`settings section <settings>`.
 
+``-b``, ``--browse`` - Open the found accounts in the default web browser,
+one tab per account, as soon as the search for a username finishes.
+
 ``--tags`` - Filter sites for searching by tags: sites categories and
 two-letter country codes (**not a language!**). E.g. photo, dating, sport; jp, us, global.
 Multiple tags can be associated with one site. **Warning**: tags markup is
