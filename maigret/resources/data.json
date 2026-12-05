@@ -18345,7 +18345,8 @@
                 "networking",
                 "tech"
             ],
-            "alexaRank": 63157
+            "alexaRank": 63157,
+            "disabled": true
         },
         "Ariva": {
             "tags": [
@@ -19193,7 +19194,8 @@
             "urlMain": "https://www.euro-football.ru",
             "url": "https://www.euro-football.ru/user/{username}",
             "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Govloop": {
             "tags": [
