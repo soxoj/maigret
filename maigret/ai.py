@@ -176,10 +176,12 @@ async def get_ai_analysis(
     markdown_report: str,
     model: str = "gpt-4o",
     api_base_url: str = "https://api.openai.com/v1",
+    proxy: str | None = None,
 ) -> str:
     """Send the markdown report to an OpenAI-compatible API and return the analysis.
 
     Uses streaming to display tokens as they arrive.
+    When proxy is set, the request goes through it like every other Maigret request.
     Raises on HTTP errors with descriptive messages.
     """
     system_prompt = load_ai_prompt()
@@ -203,7 +205,12 @@ async def get_ai_analysis(
     first_token = True
 
     try:
-        async with aiohttp.ClientSession() as session:
+        connector = None
+        if proxy:
+            from aiohttp_socks import ProxyConnector
+
+            connector = ProxyConnector.from_url(proxy)
+        async with aiohttp.ClientSession(connector=connector) as session:
             async with session.post(url, json=payload, headers=headers) as resp:
                 await _check_response(resp)
                 first_token, analysis = await _stream_response(resp, spinner, first_token)
