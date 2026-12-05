@@ -17594,7 +17594,7 @@
             "alexaRank": 51984,
             "urlMain": "https://www.chitalnya.ru",
             "url": "https://www.chitalnya.ru/users/{username}/",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "cup.izba",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "awd.ru": {
@@ -50651,7 +50651,7 @@
         },
         "elgg.org": {
             "urlMain": "https://elgg.org",
-            "usernameClaimed": "InnaDubb",
+            "usernameClaimed": "jdalsem",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://elgg.org/profile/{username}",
             "checkType": "message",
