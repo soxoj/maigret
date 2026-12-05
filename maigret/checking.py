@@ -973,9 +973,14 @@ def process_site_result(
 
 
 def format_payload(value: Any, username: str) -> Any:
-    """Substitute {username} in request payload strings, including nested ones."""
+    """Substitute {username} in request payload strings, including nested ones.
+
+    A plain replace, not str.format: a payload string can carry other braces
+    (raw JSON, a regex, a template for some other tool), and str.format would
+    raise on them and sink the site check.
+    """
     if isinstance(value, str):
-        return value.format(username=username)
+        return value.replace("{username}", username)
     if isinstance(value, dict):
         return {k: format_payload(v, username) for k, v in value.items()}
     if isinstance(value, list):
