@@ -28,6 +28,7 @@ def completed_results(*names):
 
 
 def test_missing_pdf_extra_keeps_other_reports(isolated_web, monkeypatch, tmp_path):
+    pytest.importorskip("pyvis")  # asserts on the combined graph file
     monkeypatch.setitem(sys.modules, 'xhtml2pdf', None)
     result = web.build_reports(
         completed_results('alice', 'bob'), ['alice', 'bob'], 'nopdf'

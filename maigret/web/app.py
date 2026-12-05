@@ -350,11 +350,18 @@ def build_reports(general_results, usernames, session_key):
     os.makedirs(session_folder, exist_ok=True)
 
     graph_path = os.path.join(session_folder, "combined_graph.html")
-    maigret.report.save_graph_report(
-        graph_path,
-        general_results,
-        MaigretDatabase().load_from_path(app.config["MAIGRET_DB_FILE"]),
-    )
+    # pyvis is optional: without it the other reports still get written and
+    # results.html simply leaves the graph out.
+    try:
+        maigret.report.save_graph_report(
+            graph_path,
+            general_results,
+            MaigretDatabase().load_from_path(app.config["MAIGRET_DB_FILE"]),
+        )
+        graph_file = os.path.join(f"search_{session_key}", "combined_graph.html")
+    except ImportError:
+        logging.warning("pyvis is not installed, skipping the combined graph")
+        graph_file = None
 
     individual_reports = []
     found_count = 0
@@ -438,7 +445,7 @@ def build_reports(general_results, usernames, session_key):
     return {
         'status': 'completed',
         'session_folder': f"search_{session_key}",
-        'graph_file': os.path.join(f"search_{session_key}", "combined_graph.html"),
+        'graph_file': graph_file,
         'usernames': usernames,
         'individual_reports': individual_reports,
         'found_count': found_count,
