@@ -2418,3 +2418,28 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        "<title>александр</title>",                        # canonical spelling in another case
+        "<title>&#1040;&#1083;&#1077;&#1082;&#1089;&#1072;&#1085;&#1076;&#1088;</title>",  # entities
+        '{"name":"\\u0410\\u043b\\u0435\\u043a\\u0441\\u0430\\u043d\\u0434\\u0440"}',      # JSON escapes
+        '<a href="/u/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80">profile</a>',  # encoded link
+    ],
+)
+def test_non_ascii_username_is_found_however_the_page_writes_it(page):
+    """#2633 must not turn a real profile into a miss: the same name written in
+    another case, as entities, as a JSON escape or as an encoded link counts."""
+    site = _make_site({"checkType": "message", "presenseStrs": [], "absenceStrs": []})
+    info = {"username": "Александр", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result((page, 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.CLAIMED
+
+
+def test_non_ascii_username_still_not_found_on_a_generic_page():
+    site = _make_site({"checkType": "message", "presenseStrs": [], "absenceStrs": []})
+    info = {"username": "Александр", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result(("<p>Борис</p>", 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status != MaigretCheckStatus.CLAIMED
