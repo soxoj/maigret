@@ -8,21 +8,48 @@ import json
 import logging
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 
-from maigret.maigret import get_response
+import aiohttp
+import alive_progress
+
+from maigret.checking import site_self_check
 from maigret.sites import MaigretDatabase, MaigretEngine
 
-async def check_engine_of_site(site_name, sites_with_engines, future, engine_name, semaphore, logger):
+async def check_engine_of_site(site_name, sites_with_engines, session, url, markers, semaphore, logger):
+    """Fetch a site's main page and report whether it shows an engine marker.
+
+    Fetches through the session directly: the get_response helper this
+    used to call no longer exists. A request failure is logged and
+    skipped instead of aborting the whole engine sweep.
+    """
     async with semaphore:
-        response = await get_response(request_future=future,
-                                      site_name=site_name,
-                                      logger=logger)
+        try:
+            async with session.get(url=url, allow_redirects=True, timeout=10) as response:
+                html_text = await response.text()
+        except Exception as e:
+            logger.debug(f'{site_name}: main page request failed: {e}')
+            return False
 
-        html_text, status_code, error_text, expection_text = response
-
-        if html_text and engine_name in html_text:
+        if html_text and any(m in html_text for m in markers):
             sites_with_engines.append(site_name)
             return True
     return False
+
+
+async def update_site_data(site_name, site_data, db, logger):
+    """Self-check one site against the current checking API.
+
+    The old call passed positional arguments for a site_self_check
+    signature that no longer exists (name, data, logger, no_progressbar),
+    so it could never run. Apply the reported "disabled" outcome to the
+    site and log any issues.
+    """
+    changes = await site_self_check(
+        site_data, logger, asyncio.Semaphore(1), db, silent=True
+    )
+    for issue in changes.get("issues", []):
+        logger.info(f'{site_name}: {issue}')
+    if changes.get("disabled"):
+        site_data.disabled = True
 
 
 if __name__ == '__main__':
@@ -74,16 +101,14 @@ if __name__ == '__main__':
 
         # check sites without engine if they look like sites on this engine
         new_engine_sites = []
+        markers = engine_data.get('presenseStrs') or [engine_name]
         for site_name, site_data in sites.items():
             if site_data.engine:
                 continue
 
-            future = session.get(url=site_data.url_main,
-                                 allow_redirects=True,
-                                 timeout=10,
-                                 )
-
-            check_engine_coro = check_engine_of_site(site_name, new_engine_sites, future, engine_name, sem, logger)
+            check_engine_coro = check_engine_of_site(
+                site_name, new_engine_sites, session, site_data.url_main, markers, sem, logger
+            )
             future = asyncio.ensure_future(check_engine_coro)
             tasks.append(future)
 
@@ -103,9 +128,6 @@ if __name__ == '__main__':
             site.engine = engine_name
             site.update_from_engine(engine_obj)
 
-        async def update_site_data(site_name, site_data, all_sites, logger, no_progressbar):
-            updates = await site_self_check(site_name, site_data, logger, no_progressbar)
-            all_sites[site_name].update(updates)
 
         tasks = []
         # for new_site_name, new_site_data in new_sites.items():
@@ -115,7 +137,7 @@ if __name__ == '__main__':
 
         # asyncio.gather(*tasks)
         for new_site_name, new_site_data in new_sites.items():
-            coro = update_site_data(new_site_name, new_site_data, new_sites, logger, no_progressbar=True)
+            coro = update_site_data(new_site_name, new_site_data, db, logger)
             loop.run_until_complete(coro)
 
         updated_sites_count = 0
