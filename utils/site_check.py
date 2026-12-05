@@ -222,7 +222,7 @@ async def check_url_maigret(site: 'MaigretSite', username: str, logger=None) -> 
     return result
 
 
-async def find_valid_username(url_template: str, usernames: list = None, headers: dict = None) -> Optional[str]:
+async def find_valid_username(url_template: str, usernames: list = None, headers: dict = None, timeout: int = 15) -> Optional[str]:
     """Try common usernames to find one that works."""
     usernames = usernames or COMMON_USERNAMES
     headers = headers or DEFAULT_HEADERS.copy()
@@ -231,7 +231,7 @@ async def find_valid_username(url_template: str, usernames: list = None, headers
 
     for username in usernames:
         url = url_template.replace("{username}", username)
-        result = await check_url_aiohttp(url, headers)
+        result = await check_url_aiohttp(url, headers, timeout=timeout)
 
         status = result["status"]
         markers = result.get("markers", {})
@@ -249,7 +249,7 @@ async def find_valid_username(url_template: str, usernames: list = None, headers
 
 
 async def compare_users_aiohttp(url_template: str, claimed: str, unclaimed: str = "noonewouldeverusethis7",
-                                headers: dict = None) -> Tuple[dict, dict]:
+                                headers: dict = None, timeout: int = 15) -> Tuple[dict, dict]:
     """Compare responses for claimed vs unclaimed usernames using aiohttp."""
     headers = headers or DEFAULT_HEADERS.copy()
 
@@ -263,8 +263,8 @@ async def compare_users_aiohttp(url_template: str, claimed: str, unclaimed: str 
     url_unclaimed = url_template.replace("{username}", unclaimed)
 
     result_claimed, result_unclaimed = await asyncio.gather(
-        check_url_aiohttp(url_claimed, headers),
-        check_url_aiohttp(url_unclaimed, headers)
+        check_url_aiohttp(url_claimed, headers, timeout=timeout),
+        check_url_aiohttp(url_unclaimed, headers, timeout=timeout)
     )
 
     def print_result(name, r, c):
@@ -652,6 +652,17 @@ def load_site_from_db(site_name: str) -> Tuple[Optional[dict], Optional['Maigret
     return config, maigret_site
 
 
+def parse_headers_arg(value: str) -> dict:
+    """Parse the --headers JSON object, rejecting anything else cleanly."""
+    try:
+        parsed = json.loads(value)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"--headers is not valid JSON: {e}") from e
+    if not isinstance(parsed, dict):
+        raise ValueError("--headers must be a JSON object, e.g. '{\"Cookie\": \"...\"}'")
+    return parsed
+
+
 async def main():
     parser = argparse.ArgumentParser(
         description="Site check utility for Maigret development",
@@ -725,7 +736,10 @@ Examples:
 
     # Custom headers
     if args.headers:
-        headers.update(json.loads(args.headers))
+        try:
+            headers.update(parse_headers_arg(args.headers))
+        except ValueError as e:
+            parser.error(str(e))
 
     # Actions
     if args.diagnose:
@@ -764,7 +778,7 @@ Examples:
         if not url_template:
             print("--find-user requires --site or --url")
             sys.exit(1)
-        result = await find_valid_username(url_template, headers=headers)
+        result = await find_valid_username(url_template, headers=headers, timeout=args.timeout)
         if result:
             print(f"\n{color('Found valid username:', Colors.GREEN)} {result}")
         else:
@@ -774,7 +788,7 @@ Examples:
         if not url_template:
             print("--compare requires --site or --url")
             sys.exit(1)
-        result = await compare_users_aiohttp(url_template, args.compare[0], args.compare[1], headers)
+        result = await compare_users_aiohttp(url_template, args.compare[0], args.compare[1], headers, timeout=args.timeout)
         if args.json:
             # Remove content field for JSON output (too large)
             for r in result:
@@ -783,7 +797,7 @@ Examples:
             print(json.dumps(result, indent=2, default=str))
 
     elif args.check_claimed and claimed:
-        result = await compare_users_aiohttp(url_template, claimed, unclaimed, headers)
+        result = await compare_users_aiohttp(url_template, claimed, unclaimed, headers, timeout=args.timeout)
 
     elif args.test:
         if not url_template:
@@ -798,7 +812,7 @@ Examples:
     else:
         # Default: check claimed username if available
         if url_template and claimed:
-            await compare_users_aiohttp(url_template, claimed, unclaimed, headers)
+            await compare_users_aiohttp(url_template, claimed, unclaimed, headers, timeout=args.timeout)
         else:
             parser.print_help()
 
