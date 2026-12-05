@@ -46584,7 +46584,14 @@
             "usernameClaimed": "juanky",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "alexaRank": 115235
+            "alexaRank": 115235,
+            "checkType": "message",
+            "presenseStrs": [
+                "\"id\":"
+            ],
+            "errors": {
+                "/api/status-page/": "Instance status page (maintenance)"
+            }
         },
         "mastodon.scot": {
             "tags": [

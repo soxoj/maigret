@@ -535,6 +535,81 @@ def test_livelib_configuration(default_db):
     assert "User-Agent" not in (site.headers or {})
 
 
+def _masto_es_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["masto.es"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_masto_es_existing_account_is_claimed(default_db):
+    """The accounts lookup API answers an existing account with JSON that
+    starts with the account id."""
+    body = '{"id":"1","username":"juanky","acct":"juanky","display_name":"Juanky"}'
+    assert _masto_es_status(default_db, body, 200, "juanky") == MaigretCheckStatus.CLAIMED
+
+
+def test_masto_es_missing_account_is_available(default_db):
+    """A missing account answers 404 with the JSON error body."""
+    body = '{"error":"Record not found"}'
+    assert (
+        _masto_es_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_masto_es_status_page_is_unknown(default_db):
+    """While the instance is degraded every path answers HTTP 200 with the
+    outage status page; a recognized maintenance page is an error condition,
+    not evidence about the username (#3683)."""
+    body = (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+        '<link rel="icon" href="/icon.svg">'
+        '<link rel="manifest" href="/api/status-page/mastoes/manifest.json">'
+        "<title>masto.es</title></head><body>"
+        '<div class="noscript-message">masto.es</div></body></html>'
+    )
+    assert (
+        _masto_es_status(default_db, body, 200, "dgurbjilvhev")
+        == MaigretCheckStatus.UNKNOWN
+    )
+
+
+def test_masto_es_claimed_account_mentioning_not_found_text_is_claimed(default_db):
+    """The former absence marker searched the whole body, so a real account
+    whose display name mentions the error text would read as available."""
+    body = '{"id":"1","username":"juanky","display_name":"Record not found collector"}'
+    assert _masto_es_status(default_db, body, 200, "juanky") == MaigretCheckStatus.CLAIMED
+
+
+def test_masto_es_configuration(default_db):
+    """The Mastodon engine defaults to checkType status_code, which claims
+    every username while the instance serves its soft-200 status page."""
+    site = default_db.sites_dict["masto.es"]
+    assert not site.disabled
+    assert site.check_type == "message"
+    assert site.presense_strs == ['"id":']
+    assert not site.absence_strs
+    assert site.errors_dict == {
+        "/api/status-page/": "Instance status page (maintenance)"
+    }
+    assert site.url_probe == "{urlMain}/api/v1/accounts/lookup?acct={username}"
+
+
 def test_dota2_requires_results_list_marker(default_db):
     site = default_db.sites_dict["Dota2"]
     assert site.check_type == "message"
