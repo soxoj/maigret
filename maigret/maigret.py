@@ -28,6 +28,7 @@ except ImportError as e:
 
 
 from .__version__ import __version__
+from .gateways import preflight_gateways
 from .checking import (
     timeout_check,
     SUPPORTED_IDS,
@@ -321,6 +322,13 @@ def setup_arguments_parser(settings: Settings):
         action="store",
         default=settings.i2p_proxy_url,
         help="Specify URL of your I2P gateway. Default is http://127.0.0.1:4444",
+    )
+    parser.add_argument(
+        "--darknet",
+        action="store_true",
+        default=False,
+        help="Search only the Tor (.onion) and I2P sites. Needs --tor-proxy / "
+        "--i2p-proxy gateways to be running. Cannot be combined with --tags or --site.",
     )
     parser.add_argument(
         "--with-domains",
@@ -743,7 +751,12 @@ async def main():
             arg_parser.error(f"can't parse page {args.parse_url}: {error}")
         targets.update(dict.fromkeys(extracted_ids.items()))
 
-    if args.tags:
+    if args.darknet:
+        if args.tags or args.site_list:
+            arg_parser.error("--darknet cannot be combined with --tags or --site")
+        args.tags = ['tor', 'i2p']
+        args.top_sites = sys.maxsize
+    elif args.tags:
         args.tags = list(set(str(args.tags).split(',')))
 
     if args.exclude_tags:
@@ -1003,6 +1016,8 @@ async def main():
 
     _signal.signal(_signal.SIGINT, _on_sigint)
 
+    gateway_cache: Dict[str, Optional[str]] = {}
+
     while targets:
         username, id_type = next(iter(targets))
         del targets[(username, id_type)]
@@ -1045,13 +1060,20 @@ async def main():
         # site checks complete; on Ctrl+C cancellation it still holds the
         # checks that finished before the cancel, so partial state survives.
         partial_results: Dict[str, SiteResult] = {}
+        tor_gateway, i2p_gateway = await preflight_gateways(
+            sites_to_check,
+            args.tor_proxy,
+            args.i2p_proxy,
+            query_notify.warning,
+            cache=gateway_cache,
+        )
         search_task = asyncio.ensure_future(maigret(
             username=username,
             site_dict=dict(sites_to_check),
             query_notify=query_notify,
             proxy=args.proxy,
-            tor_proxy=args.tor_proxy,
-            i2p_proxy=args.i2p_proxy,
+            tor_proxy=tor_gateway,
+            i2p_proxy=i2p_gateway,
             timeout=args.timeout,
             is_parsing_enabled=parsing_enabled,
             is_enrich_enabled=args.enrich,
