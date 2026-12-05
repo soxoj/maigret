@@ -18,16 +18,16 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15686/16656 = 94.18%
-- **Check types:** message 9638 (61.44%), status_code 5974 (38.08%), response_url 74 (0.47%)
+- **Enabled sites:** 15683/16656 = 94.16%
+- **Check types:** message 9637 (61.45%), status_code 5973 (38.09%), response_url 73 (0.47%)
 - **Countries:** 77 tagged, 11902 sites (71.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7342/15686 = 46.81% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5974/15686 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1368/15686 = 8.72% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/15686 = 1.57% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7341/15683 = 46.81% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5973/15683 = 38.09% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1368/15683 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 247/15683 = 1.57% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -666,7 +666,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://cont.ws) [Cont (https://cont.ws)](https://cont.ws)*: top 100K, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://garden.org) [Garden (https://garden.org)](https://garden.org)*: top 100K, hobby, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.avforums.com) [Avforums (https://www.avforums.com)](https://www.avforums.com)*: top 100K, forum, gb*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.mobypicture.com) [Mobypicture (http://www.mobypicture.com)](http://www.mobypicture.com)*: top 100K, photo*
+1. ![](https://www.google.com/s2/favicons?domain=http://www.mobypicture.com) [Mobypicture (http://www.mobypicture.com)](http://www.mobypicture.com)*: top 100K, photo*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://advego.com/) [Advego (https://advego.com/)](https://advego.com/)*: top 100K, freelance, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nkj.ru/) [Nkj (https://www.nkj.ru/)](https://www.nkj.ru/)*: top 100K, ru, science*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hackthebox.com/) [HackTheBox (https://www.hackthebox.com/)](https://www.hackthebox.com/)*: top 100K, education, hacking*, search is disabled
@@ -903,7 +903,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://troet.cafe) [troet.cafe (https://troet.cafe)](https://troet.cafe)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://pandia.ru) [Pandia (https://pandia.ru)](https://pandia.ru)*: top 100K, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.reality-check.ca) [reality-check.ca (https://www.reality-check.ca)](https://www.reality-check.ca)*: top 100K, ca, forum, medicine*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://publiclab.org) [Publiclab (https://publiclab.org)](https://publiclab.org)*: top 100K, archive, education, research, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://publiclab.org) [Publiclab (https://publiclab.org)](https://publiclab.org)*: top 100K, archive, education, research, science*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://framapiaf.org) [Framapiaf (https://framapiaf.org)](https://framapiaf.org)*: top 100K, forum, fr, mastodon, social, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.vid419.com) [vid419.com (https://www.vid419.com)](https://www.vid419.com)*: top 100K, forum, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://easyeda.com) [EasyEDA (https://easyeda.com)](https://easyeda.com)*: top 100K, de, mx, tech*
@@ -964,7 +964,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.sooplive.co.kr/) [Soop (https://www.sooplive.co.kr/)](https://www.sooplive.co.kr/)*: top 100K, kr*
 1. ![](https://www.google.com/s2/favicons?domain=https://elgg.org) [elgg.org (https://elgg.org)](https://elgg.org)*: top 100K*
 1. ![](https://www.google.com/s2/favicons?domain=https://libreplanet.org) [libreplanet.org (https://libreplanet.org)](https://libreplanet.org)*: top 100K, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://coinfolk.net) [coinfolk.net (https://coinfolk.net)](https://coinfolk.net)*: top 100K, crypto, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://coinfolk.net) [coinfolk.net (https://coinfolk.net)](https://coinfolk.net)*: top 100K, crypto, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://wevolver.com) [wevolver.com (https://wevolver.com)](https://wevolver.com)*: top 100K, coding, professional, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://freelancehunt.com) [Freelancehunt (https://freelancehunt.com)](https://freelancehunt.com)*: top 100K, freelance, ru, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://rcfl.com.hk) [rcfl.com.hk (https://rcfl.com.hk)](https://rcfl.com.hk)*: top 100K, forum*
