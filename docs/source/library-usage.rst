@@ -65,8 +65,8 @@ Filtering sites
    # All sites tagged as coding, top 200 by rank
    sites = db.ranked_sites_dict(top=200, tags=["coding"])
 
-   # Exclude NSFW and dating sites
-   sites = db.ranked_sites_dict(excluded_tags=["nsfw", "dating"])
+   # Exclude adult and dating sites
+   sites = db.ranked_sites_dict(excluded_tags=["porn", "erotic", "dating"])
 
    # Only specific sites by name
    sites = db.ranked_sites_dict(names=["GitHub", "Reddit", "VK"])

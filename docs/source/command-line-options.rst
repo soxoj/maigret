@@ -101,6 +101,9 @@ tagged with ``porn`` or ``dating``. Can be combined with ``--tags`` to
 include certain categories while excluding others. Read more
 :doc:`in the separate section <tags>`.
 
+``--sfw`` - Skip adult sites (tagged ``porn`` or ``erotic``). Shorthand for
+``--exclude-tags porn,erotic``; extra ``--exclude-tags`` values are kept.
+
 ``-n``, ``--max-connections`` - Allowed number of concurrent connections
 **(default: 100)**.
 

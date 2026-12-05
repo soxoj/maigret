@@ -67,6 +67,9 @@ from .settings import Settings
 from .permutator import Permute
 
 
+SFW_EXCLUDED_TAGS = ('porn', 'erotic')
+
+
 def extract_ids_from_page(url, logger, timeout=5) -> dict:
     results = {}
     # url, headers
@@ -363,6 +366,14 @@ def setup_arguments_parser(settings: Settings):
         dest="exclude_tags",
         default='',
         help="Specify tags to exclude from search (blacklist).",
+    )
+    filter_group.add_argument(
+        "--sfw",
+        action="store_true",
+        dest="sfw",
+        default=False,
+        help="Skip adult sites (tags: porn, erotic). Shortcut for "
+        "--exclude-tags porn,erotic, which it adds to.",
     )
     filter_group.add_argument(
         "--keywords",
@@ -750,6 +761,8 @@ async def main():
         args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
     else:
         args.exclude_tags = []
+    if args.sfw:
+        args.exclude_tags = list(dict.fromkeys([*args.exclude_tags, *SFW_EXCLUDED_TAGS]))
 
     from .db_updater import resolve_db_path, force_update, BUNDLED_DB_PATH
 

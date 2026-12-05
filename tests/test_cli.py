@@ -46,6 +46,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'proxy': None,
     'reports_sorting': 'default',
     'retries': 0,
+    'sfw': False,
     'self_check': False,
     'site_list': [],
     'stats': False,
