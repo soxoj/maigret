@@ -7,6 +7,7 @@ import random
 import string
 import sys
 from typing import Any, List, Optional, Tuple
+from urllib.parse import quote, unquote
 
 from markupsafe import Markup, escape
 
@@ -217,6 +218,46 @@ def generate_random_username():
     return ''.join(random.choices(string.ascii_lowercase, k=10))
 
 
+_PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def quote_username(username: str) -> str:
+    """Percent-encode a username for a site URL, keeping its "/" separators.
+
+    A few entries put a path in the name on purpose (XShaker's claimed
+    account is "tube/lily89", requested as /tube/lily89.html), so "/" stays.
+    What must not survive is a "." or ".." segment: servers resolve it as a
+    path step, so ".." or "../x" climbs out of the profile path and answers
+    for another page, usually with a 200. Those segments get their dots
+    encoded; everything else is quoted as before.
+    """
+    parts = quote(username).split("/")
+    return "/".join(
+        part.replace(".", "%2E") if part and not part.strip(".") else part
+        for part in parts
+    )
+
+
+def decode_percent_username(username: str) -> str:
+    """Turn a username pasted in its URL-encoded form back into the real name.
+
+    "%D0%90%D0%BB%D0%B5%D0%BA%D1%81" would otherwise be encoded a second time
+    ("%25D0%2590...") and every site would be asked about a different, bogus
+    account (#459). Only a value whose every "%" starts a valid escape that
+    decodes to UTF-8 is touched, so a name that merely contains a lone "%"
+    is left as typed.
+    """
+    if "%" not in username:
+        return username
+    if len(_PERCENT_ENCODED_RE.findall(username)) != username.count("%"):
+        return username
+    try:
+        decoded = unquote(username, errors="strict")
+    except UnicodeDecodeError:
+        return username
+    return decoded if decoded.strip() else username
+
+
 def is_plausible_username(value: Any) -> bool:
     """Reject obviously non-username strings extracted from sites' identity data.
 
@@ -234,7 +275,10 @@ def is_plausible_username(value: Any) -> bool:
         return False
     if "://" in s or s.startswith(("http://", "https://", "www.", "//")):
         return False
-    if "/" in s:
+    if "/" in s or "\\" in s:
+        return False
+    if not s.strip("."):
+        # "." and ".." are path segments, not names
         return False
     if any(c.isspace() for c in s):
         return False

@@ -28,6 +28,7 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
+from maigret.utils import decode_percent_username
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -474,7 +475,9 @@ def process_search_task(usernames, options, timestamp):
 def parse_usernames(form):
     usernames_input = form.get('usernames', '').strip()
     usernames = [
-        u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()
+        decode_percent_username(u.strip())
+        for u in usernames_input.replace(',', ' ').split()
+        if u.strip()
     ]
     # the same name twice would be searched twice and listed twice in the results
     return list(dict.fromkeys(usernames))

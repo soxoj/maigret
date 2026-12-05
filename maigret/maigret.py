@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree, report_filename_part
+from .utils import decode_percent_username, get_dict_ascii_tree, report_filename_part
 from .settings import Settings
 from .permutator import Permute
 
@@ -707,11 +707,15 @@ async def main():
     logger.setLevel(log_level)
 
     # Usernames initial list
-    usernames = {
-        u: args.id_type
-        for u in args.username
-        if u and u not in ['-'] and u not in args.ignore_ids_list
-    }
+    usernames = {}
+    for u in args.username:
+        if not u or u == '-':
+            continue
+        # A name pasted URL-encoded is searched as the real name (#459)
+        name = decode_percent_username(u) if args.id_type == 'username' else u
+        if u in args.ignore_ids_list or name in args.ignore_ids_list:
+            continue
+        usernames[name] = args.id_type
     original_usernames = ""
     if args.permute and len(usernames) > 1 and args.id_type == 'username':
         original_usernames = " ".join(usernames.keys())
@@ -723,8 +727,10 @@ async def main():
     # Added after permutation on purpose: a file can hold thousands of names and
     # ids of several types, and permuting those makes no sense.
     for value, id_type in input_entries:
-        if value not in args.ignore_ids_list:
-            targets[(value, id_type or args.id_type)] = None
+        id_type = id_type or args.id_type
+        name = decode_percent_username(value) if id_type == 'username' else value
+        if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
+            targets[(name, id_type)] = None
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
