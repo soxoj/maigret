@@ -20238,8 +20238,12 @@
                 "ru"
             ],
             "checkType": "message",
+            "presenseStrs": [
+                "<link rel=\"canonical\" href=\"https://www.vsemayki.ru/designer/{username}\""
+            ],
             "absenceStrs": [
-                "404 Not Found"
+                "404 Not Found",
+                "Запрашиваемая Вами страница не найдена"
             ],
             "alexaRank": 147557,
             "urlMain": "https://www.vsemayki.ru/",
