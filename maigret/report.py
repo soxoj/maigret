@@ -23,7 +23,7 @@ from jinja2 import Template
 from .checking import SUPPORTED_IDS
 from .result import MaigretCheckStatus
 from .sites import MaigretDatabase
-from .utils import is_country_tag, CaseConverter, enrich_link_str
+from .utils import is_country_tag, CaseConverter, enrich_link_str, ascii_data_display
 
 
 ADDITIONAL_TZINFO = {"CDT": gettz("America/Chicago")}
@@ -518,6 +518,20 @@ _MD_URL_ENCODE = {
 }
 
 
+def _md_plain(value) -> str:
+    """Collapse line breaks and escape Markdown characters in a short text."""
+    return _MD_TEXT_ESCAPE.sub(r"\\\1", " ".join(str(value).split()))
+
+
+def _md_code(value) -> str:
+    """Wrap a text in a code span that a backtick inside it cannot close."""
+    text = " ".join(str(value).split())
+    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
+    fence = "`" * (longest + 1)
+    pad = " " if text.startswith("`") or text.endswith("`") else ""
+    return f"{fence}{pad}{text}{pad}{fence}"
+
+
 def _md_format_value(value) -> str:
     """Format a value for Markdown output, detecting links.
 
@@ -526,6 +540,11 @@ def _md_format_value(value) -> str:
     backticks would change how the rest of the line renders. Links keep
     working, with the characters that end a link destination encoded.
     """
+    if isinstance(value, str) and value.startswith("['"):
+        # extractors store lists as their repr; show them as a list of links
+        parsed = ascii_data_display(value)
+        if isinstance(parsed, list):
+            value = parsed
     if isinstance(value, list):
         return ", ".join(_md_format_value(v) for v in value)
     s = " ".join(str(value).split())
@@ -534,6 +553,28 @@ def _md_format_value(value) -> str:
         dest = "".join(_MD_URL_ENCODE.get(c, c) for c in s)
         return f"[{text}]({dest})"
     return text
+
+
+def _parse_report_datetime(value) -> Optional[datetime]:
+    """Parse a profile timestamp for ordering; None when it is not a date.
+
+    Compared as text, "9 Jan 2024" sorts after "2024-12-01", and a value that
+    is not a date at all could win. A date without a timezone is read as UTC
+    so it can be ordered against one that has a timezone.
+    """
+    if not isinstance(value, (str, datetime)) or not value:
+        return None
+    try:
+        parsed = (
+            value
+            if isinstance(value, datetime)
+            else parse_datetime_str(value, tzinfos=ADDITIONAL_TZINFO)
+        )
+    except (ValueError, OverflowError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=gettz("UTC"))
+    return parsed
 
 
 def generate_markdown_report(context: dict, run_info: dict = None) -> str:
@@ -548,6 +589,8 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     # Collect ALL values for key fields across all accounts
     all_fields: Dict[str, list] = {}
     last_seen = None
+    last_seen_dt = None
+    unparsed_last_seen = None
     for _, _, data in results:
         for _, v in data.items():
             if not v.get("found") or v.get("is_similar"):
@@ -571,11 +614,22 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
-                if ts and (last_seen is None or str(ts) > str(last_seen)):
+                if not ts:
+                    continue
+                ts_dt = _parse_report_datetime(ts)
+                if ts_dt is None:
+                    # shown only when no account has a date that can be ordered
+                    if unparsed_last_seen is None:
+                        unparsed_last_seen = ts
+                elif last_seen_dt is None or ts_dt > last_seen_dt:
+                    last_seen_dt = ts_dt
                     last_seen = ts
 
+    if last_seen is None:
+        last_seen = unparsed_last_seen
+
     lines = []
-    lines.append(f"# Report by searching on username \"{username}\"\n")
+    lines.append(f"# Report by searching on username \"{_md_plain(username)}\"\n")
 
     # Generated line with run info
     gen_line = f"Generated at {generated_at} by [Maigret](https://github.com/soxoj/maigret)"
@@ -591,7 +645,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
 
     # Summary
     lines.append("## Summary\n")
-    lines.append(f"{brief}\n")
+    lines.append(f"{' '.join(str(brief).split())}\n")
 
     if all_fields:
         lines.append("**Information extracted from accounts:**\n")
@@ -623,12 +677,12 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             if not v.get("found") or v.get("is_similar"):
                 continue
 
-            lines.append(f"### {site_name}\n")
-            lines.append(f"- **URL:** [{v.get('url_user', '')}]({v.get('url_user', '')})")
+            lines.append(f"### {_md_plain(site_name)}\n")
+            lines.append(f"- **URL:** {_md_format_value(v.get('url_user', ''))}")
 
             tags = v.get("status") and v["status"].tags or []
             if tags:
-                lines.append(f"- **Tags:** {', '.join(tags)}")
+                lines.append(f"- **Tags:** {_md_format_value(list(tags))}")
                 lines.append("")
 
             ids_data = v.get("ids_data", {})
@@ -644,7 +698,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     # Possible false positives
     lines.append("## Possible false positives\n")
     lines.append(
-        f"This report was generated by searching for accounts matching the username `{username}`. "
+        f"This report was generated by searching for accounts matching the username {_md_code(username)}. "
         f"Accounts listed above may belong to different people who happen to use the same "
         f"or similar username. Results without extracted personal information could contain "
         f"some false positive findings. Always verify findings before drawing conclusions.\n"
