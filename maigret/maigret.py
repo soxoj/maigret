@@ -799,6 +799,14 @@ async def main():
         db = MaigretDatabase().load_from_path(db_file, proxy=args.proxy)
         query_notify.success(f'Using sites database: {db_file} ({len(db.sites)} sites)')
     except Exception as e:
+        # Only an explicit --db should abort. The autoupdate cache
+        # (CACHED_DB_PATH from _best_local) is also not the bundled file,
+        # but a schema-broken cache must keep falling back to bundled.
+        user_passed_custom_db = args.db_file != "resources/data.json"
+        if user_passed_custom_db:
+            arg_parser.error(
+                f"Custom database could not be loaded: {db_file}: {e}"
+            )
         logger.warning(f"Failed to load database from {db_file}: {e}")
         if db_file != BUNDLED_DB_PATH:
             query_notify.warning(
