@@ -429,8 +429,15 @@ class AiodnsDomainResolver(CheckerBase):
         return text, status, error
 
 
-from curl_cffi import CurlError
-from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
+try:
+    from curl_cffi import CurlError
+    from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
+
+    CURL_CFFI_AVAILABLE = True
+except ImportError:  # optional: only sites with 'tls_fingerprint' protection need it
+    CurlError = Exception  # type: ignore[assignment,misc]
+    CurlCffiAsyncSession = None  # type: ignore[assignment,misc]
+    CURL_CFFI_AVAILABLE = False
 
 
 class CurlCffiChecker(CheckerBase):
@@ -1040,6 +1047,8 @@ def make_site_result(
             f"Using Cloudflare webgate for {site.name} "
             f"(protection: {list(site.protection)})"
         )
+    elif needs_impersonation and not CURL_CFFI_AVAILABLE:
+        checker = CheckerMock()
     elif needs_impersonation:
         checker = CurlCffiChecker(
             logger=logger,
@@ -1051,13 +1060,16 @@ def make_site_result(
         checker = make_protocol_checker(options, site.protocol)
 
     if isinstance(checker, CheckerMock):
-        protocol = site.protocol or "protocol"
+        if needs_impersonation and not CURL_CFFI_AVAILABLE:
+            reason = "curl_cffi is not installed (needed for TLS fingerprinting)"
+        else:
+            reason = f"no {site.protocol or 'protocol'} gateway configured"
         results_site["status"] = MaigretCheckResult(
             username,
             site.name,
             url,
             MaigretCheckStatus.ILLEGAL,
-            error=CheckError("Skipped", f"no {protocol} gateway configured"),
+            error=CheckError("Skipped", reason),
         )
     # site check is disabled
     elif site.disabled and not options['forced']:

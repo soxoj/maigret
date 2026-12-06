@@ -1610,3 +1610,10 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     assert 'alexaimephotographycars' in str(
         list(graph.nodes(data=True))
     ), 'a username with claimed accounts disappeared from the graph'
+
+
+def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch):
+    """XMind is optional: a missing package gives a clear error, not an import crash."""
+    monkeypatch.setattr('maigret.report.xmind', None)
+    with pytest.raises(RuntimeError, match="XMind"):
+        save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})

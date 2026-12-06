@@ -2418,3 +2418,26 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+@pytest.mark.asyncio
+async def test_tls_fingerprint_site_is_skipped_when_curl_cffi_is_missing(monkeypatch):
+    """curl_cffi is optional: without it, sites that need TLS impersonation are
+    reported as skipped instead of being requested with a plain client."""
+    monkeypatch.setattr("maigret.checking.CURL_CFFI_AVAILABLE", False)
+    site = _make_site({"protection": ["tls_fingerprint"]})
+    options = {
+        "parsing": False,
+        "cookie_jar": None,
+        "forced": True,
+        "id_type": "username",
+        "timeout": 3,
+        "proxy": None,
+    }
+
+    _, result = await check_site_for_username(site, "a", options, Mock(), Mock())
+
+    status = result["status"]
+    assert status.status == MaigretCheckStatus.ILLEGAL
+    assert status.error.type == "Skipped"
+    assert "curl_cffi" in status.error.desc
