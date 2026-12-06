@@ -166,8 +166,10 @@ async def test_check_features_manually_cloudflare(settings):
     )
     await submitter.close()
 
-    # Assert
-    assert status == "Cloudflare detected, skipping"
+    # Assert: detected through the shared errors.detect machinery (issue
+    # #2668), so the exact vendor wording is no longer hardcoded here.
+    assert status.endswith(", skipping")
+    assert "Cloudflare" in status
     assert presence_list is None
     assert absence_list is None
     assert random_username != username
@@ -710,4 +712,54 @@ async def test_check_features_manually_keeps_caller_session_open(settings):
     )
 
     caller_session.close.assert_not_called()
+    await submitter.close()
+@pytest.mark.asyncio
+async def test_check_features_manually_detects_block_pages_via_errors_detect(settings):
+    """Anti-bot pages are caught by errors.detect for any vendor (#2668)."""
+    db = MaigretDatabase()
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.get_html_response_to_compare = AsyncMock(
+        side_effect=[
+            ('<html><title>Attention Required! | Cloudflare</title></html>', 403),
+            ('<html><title>Attention Required! | Cloudflare</title></html>', 403),
+        ]
+    )
+
+    presence, absence, status, _, first, second = (
+        await submitter.check_features_manually(
+            username="claimed",
+            url_exists="https://example.com/claimed",
+            session=MagicMock(close=AsyncMock()),
+        )
+    )
+
+    assert presence is None
+    assert absence is None
+    assert status.endswith(", skipping")
+    assert "Captcha" in status
+    assert (first, second) == (403, 403)
+    await submitter.close()
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_detects_non_cloudflare_vendor(settings):
+    """Incapsula (not Cloudflare) is handled by the same uniform path."""
+    db = MaigretDatabase()
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.get_html_response_to_compare = AsyncMock(
+        side_effect=[
+            ('<html>Incapsula incident ID 12345</html>', 200),
+            ('<html>Incapsula incident ID 12345</html>', 200),
+        ]
+    )
+
+    _, _, status, _, _, _ = await submitter.check_features_manually(
+        username="claimed",
+        url_exists="https://example.com/claimed",
+        session=MagicMock(close=AsyncMock()),
+    )
+
+    assert status == "Bot protection detected (Incapsula), skipping"
     await submitter.close()

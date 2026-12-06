@@ -13,6 +13,7 @@ from .activation import import_aiohttp_cookies
 from .settings import Settings
 from .sites import MaigretDatabase, MaigretEngine, MaigretSite
 from .utils import get_random_user_agent
+from .errors import detect
 from .checking import (
     SimpleAiohttpChecker,
     site_self_check,
@@ -287,17 +288,16 @@ class Submitter:
         )
         self.logger.debug(second_html_response)
 
-        # TODO: filter by errors, move to dialog function
-        if (
-            "/cdn-cgi/challenge-platform" in first_html_response
-            or "\t\t\t\tnow: " in first_html_response
-            or "Sorry, you have been blocked" in first_html_response
-        ):
-            self.logger.info("Cloudflare detected, skipping")
+        # Anti-bot / block pages (Cloudflare, Incapsula, DDoS-Guard, ...)
+        # are detected through the shared errors.detect machinery so every
+        # vendor is handled uniformly (issue #2668).
+        detected = detect(first_html_response)
+        if detected:
+            self.logger.info("%s (%s), skipping", detected.type, detected.desc)
             return (
                 None,
                 None,
-                "Cloudflare detected, skipping",
+                f"{detected.type} detected ({detected.desc}), skipping",
                 random_username,
                 first_status,
                 second_status,
