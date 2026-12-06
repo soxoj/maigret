@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
+The file was updated on 2026-12-06. Maigret currently supports 16656 sites.
 
 ## Contents
 
@@ -24,10 +24,10 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 
 ### Check strength
 
-- **Weak-signal checks:** 7342/15686 = 46.81% (status code checks, plus message checks missing a string)
+- **Weak-signal checks:** 7341/15686 = 46.8% (status code checks, plus message checks missing a string)
 - **Status code checks:** 5974/15686 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1368/15686 = 8.72% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/15686 = 1.57% (subset of the line above, absence strings are the only signal)
+- **Message checks missing a string:** 1367/15686 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 246/15686 = 1.57% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
