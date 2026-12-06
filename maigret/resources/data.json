@@ -182949,6 +182949,153 @@
                 "errorCode\":"
             ],
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mu.social": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://mu.social",
+            "usernameClaimed": "ahmaadahmaa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.mu.social",
+            "urlProbe": "https://{username}.mu.social/.well-known/atproto-did",
+            "checkType": "status_code"
+        },
+        "surf.social": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://surf.social",
+            "usernameClaimed": "adris",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.surf.social",
+            "urlProbe": "https://{username}.surf.social/.well-known/atproto-did",
+            "checkType": "status_code"
+        },
+        "skyphone.social": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://skyphone.social",
+            "usernameClaimed": "aiueo0517",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.skyphone.social",
+            "urlProbe": "https://{username}.skyphone.social/.well-known/atproto-did",
+            "checkType": "status_code"
+        },
+        "blacksky.app": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://blacksky.app",
+            "usernameClaimed": "afromystic37",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.blacksky.app",
+            "urlProbe": "https://blacksky.app/xrpc/com.atproto.identity.resolveHandle?handle={username}.blacksky.app",
+            "checkType": "status_code"
+        },
+        "at.app.wafrn.net": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://at.app.wafrn.net",
+            "usernameClaimed": "arctic",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.at.app.wafrn.net",
+            "urlProbe": "https://at.app.wafrn.net/xrpc/com.atproto.identity.resolveHandle?handle={username}.at.app.wafrn.net",
+            "checkType": "status_code"
+        },
+        "pds.clear.community": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://pds.clear.community",
+            "usernameClaimed": "aliia",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.pds.clear.community",
+            "urlProbe": "https://pds.clear.community/xrpc/com.atproto.identity.resolveHandle?handle={username}.pds.clear.community",
+            "checkType": "status_code"
+        },
+        "rx-social.net": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://rx-social.net",
+            "usernameClaimed": "ai-ootomo0626-igees0",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.rx-social.net",
+            "urlProbe": "https://{username}.rx-social.net/.well-known/atproto-did",
+            "checkType": "status_code"
+        },
+        "selfhosted.social": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://selfhosted.social",
+            "usernameClaimed": "aariizinha",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.selfhosted.social",
+            "urlProbe": "https://selfhosted.social/xrpc/com.atproto.identity.resolveHandle?handle={username}.selfhosted.social",
+            "checkType": "status_code"
+        },
+        "sprk.so": {
+            "tags": [
+                "social",
+                "video"
+            ],
+            "urlMain": "https://sprk.so",
+            "usernameClaimed": "amelia6",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.sprk.so",
+            "urlProbe": "https://pds.sprk.so/xrpc/com.atproto.identity.resolveHandle?handle={username}.sprk.so",
+            "checkType": "status_code"
+        },
+        "tngl.sh": {
+            "tags": [
+                "coding",
+                "social"
+            ],
+            "urlMain": "https://tngl.sh",
+            "usernameClaimed": "aarol",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.tngl.sh",
+            "urlProbe": "https://{username}.tngl.sh/.well-known/atproto-did",
+            "checkType": "status_code"
+        },
+        "workolio.app": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://workolio.app",
+            "usernameClaimed": "ajsffh",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.workolio.app",
+            "urlProbe": "https://pds.workolio.app/xrpc/com.atproto.identity.resolveHandle?handle={username}.workolio.app",
+            "checkType": "status_code"
+        },
+        "eurosky.social": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://eurosky.social",
+            "usernameClaimed": "a2b2c2",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.eurosky.social",
+            "urlProbe": "https://eurosky.social/xrpc/com.atproto.identity.resolveHandle?handle={username}.eurosky.social",
+            "checkType": "status_code"
+        },
+        "objkt.social": {
+            "tags": [
+                "art",
+                "crypto",
+                "social"
+            ],
+            "urlMain": "https://objkt.social",
+            "usernameClaimed": "alihkhaman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bsky.app/profile/{username}.objkt.social",
+            "urlProbe": "https://01.pds.objkt.network/xrpc/com.atproto.identity.resolveHandle?handle={username}.objkt.social",
+            "checkType": "status_code"
         }
     },
     "engines": {
