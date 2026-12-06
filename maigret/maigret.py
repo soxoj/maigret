@@ -9,9 +9,10 @@ import sys
 import platform
 import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file
+from maigret.utils import extract_usernames, read_input_file, split_tag_list
 
 try:
     from socid_extractor import extract, parse
@@ -680,8 +681,16 @@ async def main():
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
 
-    if args.cookie_file and not os.path.isfile(args.cookie_file):
-        arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+    if args.cookie_file:
+        if not os.path.isfile(args.cookie_file):
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+        try:
+            MozillaCookieJar(args.cookie_file).load(
+                ignore_discard=True, ignore_expires=True
+            )
+        except OSError as e:
+            # includes LoadError for a file that is not in Netscape format
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}: {e}")
 
     # Resolve Cloudflare webgate config (CLI flag OR settings.cloudflare_bypass.enabled)
     cf_bypass_config = build_cloudflare_bypass_config(
@@ -744,10 +753,10 @@ async def main():
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
-        args.tags = list(set(str(args.tags).split(',')))
+        args.tags = split_tag_list(args.tags)
 
     if args.exclude_tags:
-        args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
+        args.exclude_tags = split_tag_list(args.exclude_tags)
     else:
         args.exclude_tags = []
 

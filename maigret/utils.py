@@ -103,6 +103,20 @@ class CaseConverter:
         return " ".join(words)
 
 
+def split_tag_list(text: Any) -> List[str]:
+    """Split a comma-separated --tags value, keeping the first-seen order.
+
+    Spaces around a tag ("photo, music") and empty entries ("a,,b" or a
+    trailing comma) are dropped, since neither can name a tag.
+    """
+    tags: List[str] = []
+    for tag in str(text).split(","):
+        tag = tag.strip()
+        if tag and tag not in tags:
+            tags.append(tag)
+    return tags
+
+
 def is_country_tag(tag: str) -> bool:
     """detect if tag represent a country"""
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"

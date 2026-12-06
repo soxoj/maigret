@@ -378,6 +378,24 @@ def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
     assert not regexp.match('https://example.com/abcd')
 
 
+def test_split_tag_list_strips_spaces_and_empty_entries():
+    from maigret.utils import split_tag_list
+
+    assert split_tag_list('photo, music ,,') == ['photo', 'music']
+
+
+def test_split_tag_list_keeps_order_and_drops_repeats():
+    from maigret.utils import split_tag_list
+
+    assert split_tag_list('c,a,b,a,c') == ['c', 'a', 'b']
+
+
+def test_split_tag_list_only_separators_is_empty():
+    from maigret.utils import split_tag_list
+
+    assert split_tag_list(' , ,') == []
+
+
 def test_report_filename_part_replaces_unsafe_characters():
     from maigret.utils import report_filename_part
 

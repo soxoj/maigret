@@ -166,7 +166,10 @@ class MaigretSite:
         return f"{self.name} ({self.url_main})"
 
     def __is_equal_by_url_or_name(self, url_or_name_str: str):
-        lower_url_or_name_str = url_or_name_str.lower()
+        lower_url_or_name_str = url_or_name_str.strip().lower()
+        if not lower_url_or_name_str:
+            # "" is a substring of every url, so it used to equal every site
+            return False
         lower_url = self.url.lower()
         lower_name = self.name.lower()
         lower_url_main = self.url_main.lower()
@@ -446,9 +449,9 @@ class MaigretDatabase:
             dict: Dictionary of filtered and ranked sites (base top slice plus mirrors),
             with site names as keys and MaigretSite objects as values
         """
-        normalized_names = list(map(str.lower, names))
-        normalized_tags = list(map(str.lower, tags))
-        normalized_excluded_tags = list(map(str.lower, excluded_tags))
+        normalized_names = [n.strip().lower() for n in names]
+        normalized_tags = [t.strip().lower() for t in tags]
+        normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names
@@ -576,9 +579,36 @@ class MaigretDatabase:
 
     def load_from_json(self, json_data: dict) -> "MaigretDatabase":
         # Add all of site information from the json file to internal site list.
+        if not isinstance(json_data, dict):
+            raise ValueError("Problem parsing the database: the root must be an object.")
+
         site_data = json_data.get("sites", {})
         engines_data = json_data.get("engines", {})
         tags = json_data.get("tags", [])
+
+        for key, value, kind in (
+            ("sites", site_data, dict),
+            ("engines", engines_data, dict),
+            ("tags", tags, list),
+        ):
+            if not isinstance(value, kind):
+                raise ValueError(
+                    f"Problem parsing the database: '{key}' must be "
+                    f"{'an object' if kind is dict else 'a list'}."
+                )
+
+        for site_name, site_info in site_data.items():
+            if not isinstance(site_info, dict):
+                raise ValueError(
+                    f"Problem parsing json content for site {site_name}: "
+                    f"the entry must be an object."
+                )
+        for engine_name, engine_info in engines_data.items():
+            if not isinstance(engine_info, dict):
+                raise ValueError(
+                    f"Problem parsing json content for engine {engine_name}: "
+                    f"the entry must be an object."
+                )
 
         self._tags += tags
 
