@@ -639,3 +639,75 @@ async def test_dialog_aborts_on_no_at_existing_site_prompt(tmp_path, monkeypatch
         await submitter.close()
 
     assert result is False
+@pytest.mark.asyncio
+async def test_check_features_manually_without_session_uses_checker(settings):
+    """No session handed in: fetches go through SimpleAiohttpChecker (#2668)."""
+    db = MaigretDatabase()
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+
+    checker = MagicMock()
+    checker.prepare = MagicMock()
+    checker.check = AsyncMock(
+        side_effect=[("claimed page", 200, None), ("other page", 404, None)]
+    )
+
+    with patch('maigret.submit.SimpleAiohttpChecker', return_value=checker):
+        result = await submitter.check_features_manually(
+            username="claimed",
+            url_exists="https://example.com/claimed",
+        )
+
+    assert result[2] == "Found"
+    assert result[4:] == (200, 404)
+    assert checker.check.await_count == 2
+    # the checker carries the submitter's proxy/cookie settings
+    assert checker.prepare.call_count == 2
+    await submitter.close()
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_checker_error_reported(settings):
+    """A checker-level failure surfaces as the status, not a crash."""
+    db = MaigretDatabase()
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+
+    checker = MagicMock()
+    checker.prepare = MagicMock()
+    checker.check = AsyncMock(return_value=("", 0, MagicMock()))
+
+    with patch('maigret.submit.SimpleAiohttpChecker', return_value=checker):
+        presence, absence, status, _, first, second = (
+            await submitter.check_features_manually(
+                username="claimed",
+                url_exists="https://example.com/claimed",
+            )
+        )
+
+    assert presence is None
+    assert absence is None
+    assert first is None
+    assert second is None
+    await submitter.close()
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_keeps_caller_session_open(settings):
+    """A session passed by the caller belongs to the caller: never closed."""
+    db = MaigretDatabase()
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.get_html_response_to_compare = AsyncMock(
+        side_effect=[("same response", 200), ("same response", 404)]
+    )
+
+    caller_session = MagicMock(close=AsyncMock())
+    await submitter.check_features_manually(
+        username="claimed",
+        url_exists="https://example.com/claimed",
+        session=caller_session,
+    )
+
+    caller_session.close.assert_not_called()
+    await submitter.close()
