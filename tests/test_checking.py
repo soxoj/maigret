@@ -338,6 +338,12 @@ def test_timeout_check_invalid():
         timeout_check("-1")
 
 
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf", "Infinity", "1e999"])
+def test_timeout_check_rejects_non_finite(value):
+    with pytest.raises(ArgumentTypeError, match="finite"):
+        timeout_check(value)
+
+
 def test_debug_response_logging_writes(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     debug_response_logging("https://example.com", "<html>hi</html>", 200, None)

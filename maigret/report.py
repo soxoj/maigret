@@ -10,7 +10,7 @@ import re
 import socket
 import tempfile
 import zipfile
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -171,13 +171,18 @@ def save_pdf_report(filename: str, context: dict):
     template, css = generate_report_template(is_pdf=True)
     filled_template = template.render(**context)
 
-    with open(filename, "w+b") as f:
-        pisa.pisaDocument(
-            io.StringIO(filled_template),
-            dest=f,
-            default_css=css,
-            link_callback=_pdf_report_link_callback,
-        )
+    # Render in memory first: opening the target before rendering would
+    # truncate an existing report when rendering fails.
+    buffer = io.BytesIO()
+    pisa.pisaDocument(
+        io.StringIO(filled_template),
+        dest=buffer,
+        default_css=css,
+        link_callback=_pdf_report_link_callback,
+    )
+
+    with open(filename, "wb") as f:
+        f.write(buffer.getvalue())
 
 
 def save_json_report(filename: str, username: str, results: dict, report_type: str):
@@ -770,6 +775,10 @@ def generate_report_context(username_results: list):
                         new_time = parse_datetime_str(
                             created_at, tzinfos=ADDITIONAL_TZINFO
                         )
+                        # A date without a timezone cannot be ordered against
+                        # one with a timezone, so read it as UTC.
+                        if new_time.tzinfo is None:
+                            new_time = new_time.replace(tzinfo=timezone.utc)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at

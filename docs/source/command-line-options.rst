@@ -72,6 +72,9 @@ Note that ``--permute`` applies to positional usernames only. Names coming from
 a file are searched as they are written, because a file can hold thousands of
 lines and permuting those is rarely what you want.
 
+``--permute`` accepts at most 6 usernames: 6 names already give 11,700 variants,
+8 give more than 650,000, and every variant is checked on every site.
+
 Parsing of account pages and online documents
 ---------------------------------------------
 

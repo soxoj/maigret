@@ -425,12 +425,16 @@ class Submitter:
                 )
             )
 
-            if (
+            answer = (
                 input(
                     f"{Fore.GREEN}[?] Do you want to continue? [yN] {Style.RESET_ALL}"
-                ).lower()
-                in "n"
-            ):
+                )
+                .lower()
+                .strip()
+            )
+            # Default is no; proceed only on an explicit affirmative,
+            # since continuing may overwrite an existing site entry.
+            if answer not in ('y', 'yes'):
                 return False
 
             site_names = [site.name for site in matched_sites]
