@@ -50666,11 +50666,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://musicbrainz.org/user/{username}",
             "checkType": "status_code",
-            "alexaRank": 5956,
-            "disabled": true,
-            "protection": [
-                "js_challenge"
-            ]
+            "alexaRank": 5956
         },
         "backloggd.com": {
             "urlMain": "https://backloggd.com",
