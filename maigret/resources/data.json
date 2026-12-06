@@ -2300,7 +2300,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
-                "og:type\" content=\"profile\"",
+                "content=\"profile\" property=\"og:type\"",
                 "data-qa=\"xing-id-container\""
             ],
             "absenceStrs": [
@@ -42868,29 +42868,15 @@
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "OP.GG LoL Singapore": {
+        "OP.GG LoL Southeast Asia": {
             "tags": [
-                "gaming",
-                "sg"
+                "gaming"
             ],
             "engine": "op.gg",
             "presenseStrs": [
-                "href=\"/lol/summoners/sg/"
+                "href=\"/lol/summoners/sea/"
             ],
-            "url": "https://op.gg/lol/summoners/search?q={username}&region=sg",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "OP.GG LoL Phillippines": {
-            "tags": [
-                "gaming",
-                "ph"
-            ],
-            "engine": "op.gg",
-            "presenseStrs": [
-                "href=\"/lol/summoners/ph/"
-            ],
-            "url": "https://op.gg/lol/summoners/search?q={username}&region=ph",
+            "url": "https://op.gg/lol/summoners/search?q={username}&region=sea",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -42917,19 +42903,6 @@
                 "href=\"/lol/summoners/vn/"
             ],
             "url": "https://op.gg/lol/summoners/search?q={username}&region=vn",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "OP.GG LoL Thailand": {
-            "tags": [
-                "gaming",
-                "th"
-            ],
-            "engine": "op.gg",
-            "presenseStrs": [
-                "href=\"/lol/summoners/th/"
-            ],
-            "url": "https://op.gg/lol/summoners/search?q={username}&region=th",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
