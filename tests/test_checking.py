@@ -2418,3 +2418,20 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+# ---- certificate verification on the curl_cffi path ----
+
+
+@pytest.mark.asyncio
+async def test_curl_cffi_does_not_verify_certificates(fake_curl_cffi):
+    """libcurl verifies by default, so an expired or self-signed site came back
+    Unknown on every tls_fingerprint entry. verify=False keeps the impersonated
+    handshake and only skips validation."""
+    from maigret.checking import CurlCffiChecker
+
+    checker = CurlCffiChecker(logger=Mock(), browser_emulate='chrome')
+    checker.prepare(url='https://self-signed.badssl.com/', headers={})
+    await checker.check()
+
+    assert fake_curl_cffi.last_kwargs['verify'] is False
+    assert fake_curl_cffi.last_kwargs['impersonate'] == 'chrome'
