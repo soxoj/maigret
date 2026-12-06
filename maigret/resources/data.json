@@ -8222,7 +8222,13 @@
                 "video",
                 "webcam"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "window.initialRoomDossier"
+            ],
+            "absenceStrs": [
+                "HTTP 404 - Page Not Found"
+            ],
             "alexaRank": 3611,
             "urlMain": "https://chaturbate.com",
             "url": "https://chaturbate.com/{username}/",
