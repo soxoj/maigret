@@ -47,3 +47,9 @@ def test_lobsters_requires_profile_class():
     site = _sites()["Lobsters"]
     assert site["checkType"] == "message"
     assert 'class="profile"' in site["presenseStrs"]
+def test_proshkolu_requires_profile_stats_marker():
+    """Proshkolu redirects unknown URL-encoded usernames to its homepage, which
+    can coincidentally contain the username; require the profile stats block."""
+    site = _sites()["Proshkolu"]
+    assert site["checkType"] == "message"
+    assert "Просмотров:" in site["presenseStrs"]

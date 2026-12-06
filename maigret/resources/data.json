@@ -22497,6 +22497,9 @@
             "absenceStrs": [
                 "Пользователь не найден"
             ],
+            "presenseStrs": [
+                "Просмотров:"
+            ],
             "alexaRank": 269333,
             "urlMain": "https://proshkolu.ru",
             "url": "https://proshkolu.ru/user/{username}/",
