@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
+The file was updated on 2026-12-06. Maigret currently supports 16654 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15686/16656 = 94.18%
-- **Check types:** message 9638 (61.44%), status_code 5974 (38.08%), response_url 74 (0.47%)
-- **Countries:** 77 tagged, 11902 sites (71.46%) have no country tag
+- **Enabled sites:** 15684/16654 = 94.18%
+- **Check types:** message 9636 (61.44%), status_code 5974 (38.09%), response_url 74 (0.47%)
+- **Countries:** 77 tagged, 11903 sites (71.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7342/15686 = 46.81% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5974/15686 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1368/15686 = 8.72% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/15686 = 1.57% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7342/15684 = 46.81% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5974/15684 = 38.09% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1368/15684 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 247/15684 = 1.57% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -110,7 +110,7 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 - `engine404`: 18/23 (78.3%)
 - `Chevereto`: 20/21 (95.2%)
 - `Vanilla`: 20/20 (100.0%)
-- `op.gg`: 17/17 (100.0%)
+- `op.gg`: 15/15 (100.0%)
 - `MediaWikiJson/mediawiki`: 15/15 (100.0%)
 - `Wordpress/Author`: 4/8 (50.0%)
 - `engineRedirect`: 3/4 (75.0%)
@@ -126,7 +126,7 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 - (1726)	`tech`
 - (1583)	`coding`
 - (1352)	`wiki`
-- (854)	`gaming`
+- (852)	`gaming`
 - (560)	`video`
 - (444)	`hobby`
 - (390)	`education`
@@ -140,7 +140,6 @@ The file was updated on 2026-12-05. Maigret currently supports 16656 sites.
 - (170)	`sport`
 - (167)	`news`
 - (158)	`art`
-
 
 
 ## List of supported sites (search methods)
@@ -244,11 +243,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL LAN (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, mx*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Russia (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Turkey (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, tr*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Singapore (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, sg*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Phillippines (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, ph*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Southeast Asia (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Taiwan (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, tw*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Vietnam (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, vn*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Thailand (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, th*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.xing.com/) [Xing (https://www.xing.com/)](https://www.xing.com/)*: top 500, de*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.patreon.com/) [Patreon (https://www.patreon.com/)](https://www.patreon.com/)*: top 500, business, finance, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://deviantart.com) [DeviantART (https://deviantart.com)](https://deviantart.com)*: top 500, art, photo*
