@@ -115334,6 +115334,7 @@
             "alexaRank": 565178
         },
         "kanzenshuu.com/forum": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum"
@@ -153040,7 +153041,11 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 80690
+            "alexaRank": 80690,
+            "checkType": "message",
+            "presenseStrs": [
+                "bbp-user-profile"
+            ]
         },
         "rogerk.net/forum": {
             "urlSubpath": "/forum",
