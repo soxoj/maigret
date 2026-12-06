@@ -50901,6 +50901,7 @@
             "checkType": "status_code"
         },
         "wavedream.wiki": {
+            "disabled": true,
             "tags": [
                 "wiki"
             ],
