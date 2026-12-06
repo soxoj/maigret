@@ -12,6 +12,7 @@ from flask import (
 from werkzeug.exceptions import NotFound
 import logging
 import os
+import os.path as path
 import asyncio
 import json
 import queue
@@ -26,6 +27,7 @@ import maigret.settings
 from maigret.checking import build_cloudflare_bypass_config
 from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
+from maigret.db_updater import MAIGRET_HOME
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
 
@@ -130,7 +132,10 @@ app.config["MAIGRET_DB_FILE"] = os.path.join(
 )
 app.config["COOKIES_FILE"] = "cookies.txt"
 app.config["UPLOAD_FOLDER"] = 'uploads'
-app.config["REPORTS_FOLDER"] = os.path.abspath('/tmp/maigret_reports')
+# Reports carry everything a scan extracted about a person. A shared /tmp
+# makes them readable by every local user, loses them to reboot cleaners and
+# does not even exist on Windows. Keep them with the rest of maigret's data.
+app.config["REPORTS_FOLDER"] = path.join(MAIGRET_HOME, 'reports')
 app.config["SETTINGS_FILE"] = "web_settings.json"
 
 # Search-wide defaults, editable from the Settings modal (base.html). Persisted
@@ -311,7 +316,9 @@ async def search_multiple_usernames(usernames, options):
     # bypassing that code. Expand the list the same way the CLI does.
     if options.get('permute') and len(usernames) > 1:
         variants = Permute({u: 'username' for u in usernames}).gather(method='strict')
-        usernames = [u for u in variants if u not in usernames] + usernames
+        # The user's own names stay first: the variants exist to widen the
+        # search, not to bury the queried usernames at the end of the report.
+        usernames = usernames + [u for u in variants if u not in usernames]
 
     results = []
     first_error = None

@@ -11,7 +11,7 @@ class Permute:
         self.separators = ["", "_", "-", "."]
         self.elements = elements
 
-    def gather(self, method: str = "strict" or "all") -> dict:
+    def gather(self, method: str = "strict") -> dict:
         if len(self.elements) > self.MAX_ELEMENTS:
             raise ValueError(
                 f"Can't permute {len(self.elements)} usernames, "
