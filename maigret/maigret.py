@@ -122,6 +122,7 @@ AGENTS_HELP = (
     "  USERNAME is positional, there is no --username flag.\n"
     "  --print-errors tells a blocked or failed check from a real miss.\n"
     "  [?] results are similar-name guesses, not confirmed accounts.\n"
+    "  --confidence tags each account high, medium or low; check low ones.\n"
     "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
     "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
     "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
@@ -459,6 +460,13 @@ def setup_arguments_parser(settings: Settings):
         help="Print errors messages: connection, captcha, site country ban, etc.",
     )
     output_group.add_argument(
+        "--confidence",
+        action="store_true",
+        default=False,
+        help="Show a confidence level (high, medium, low) for every found "
+        "account. The level is always written to JSON reports.",
+    )
+    output_group.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -784,6 +792,7 @@ async def main():
         skip_check_errors=not args.print_check_errors,
         color=not args.no_color,
         silent=args.ai,
+        show_confidence=args.confidence,
     )
 
     if args.enrich:
