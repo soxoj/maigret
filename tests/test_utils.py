@@ -452,3 +452,25 @@ def test_url_matcher_accepts_uppercase_scheme_and_host():
     regexp = URLMatcher.make_profile_url_regexp('HTTPS://example.com/{username}')
 
     assert regexp.match('https://example.com/alice').group('_maigret_username') == 'alice'
+
+
+def test_report_filename_part_replaces_unsafe_characters():
+    from maigret.utils import report_filename_part
+
+    assert report_filename_part('alice') == 'alice'
+    assert report_filename_part('a/b\\c') == 'a_b_c'
+    assert report_filename_part('a:b*c?d"e<f>g|h') == 'a_b_c_d_e_f_g_h'
+    assert report_filename_part('a\x00b\nc') == 'a_b_c'
+    assert report_filename_part('..') == '..'
+
+
+def test_report_filename_part_shortens_long_names_without_collisions():
+    from maigret.utils import report_filename_part
+
+    first = report_filename_part('a' * 300)
+    second = report_filename_part('a' * 299 + 'b')
+    assert len(first.encode()) <= 100 and len(second.encode()) <= 100
+    assert first != second
+    assert first == report_filename_part('a' * 300)
+    # multi-byte characters are cut on a character boundary
+    assert len(report_filename_part('ж' * 300).encode()) <= 100
