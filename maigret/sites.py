@@ -275,14 +275,24 @@ class MaigretSite:
     @property
     def json(self):
         result = {}
+        engine_data = self.engine_obj.site if self.engine_obj else {}
         for k, v in self.__dict__.items():
             # convert to camelCase
             field = CaseConverter.snake_to_camel(k)
-            # strip empty elements
-            if v in (False, "", [], {}, None, sys.maxsize, "username"):
-                continue
             if field in self.NOT_SERIALIZABLE_FIELDS:
                 continue
+            # Strip empty elements. False is deliberately NOT in this tuple:
+            # `in` compares with ==, so False also swallowed 0 and 0.0, and a
+            # false that overrides an engine's true is real data.
+            if v in ("", [], {}, None, sys.maxsize, "username"):
+                continue
+            if v == getattr(type(self), k, None):
+                # A plain restatement of the class default carries nothing,
+                # unless it pins down a value the engine would otherwise set
+                # (e.g. ignore403: false against an engine's true), which
+                # strip_engine_data kept on purpose.
+                if engine_data.get(field, v) == v:
+                    continue
             result[field] = v
 
         return result
