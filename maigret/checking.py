@@ -2,6 +2,7 @@
 import ast
 import asyncio
 import logging
+import math
 import os
 import random
 import re
@@ -1526,6 +1527,8 @@ def timeout_check(value):
         timeout = float(value)
     except ValueError:
         raise ArgumentTypeError(f"Timeout '{value}' must be a number.")
+    if not math.isfinite(timeout):
+        raise ArgumentTypeError(f"Timeout '{value}' must be a finite number.")
     if timeout <= 0:
         raise ArgumentTypeError(f"Timeout '{value}' must be greater than 0.0s.")
     return timeout
