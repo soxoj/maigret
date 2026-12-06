@@ -13,7 +13,9 @@ from .activation import import_aiohttp_cookies
 from .settings import Settings
 from .sites import MaigretDatabase, MaigretEngine, MaigretSite
 from .utils import get_random_user_agent
+from .errors import detect
 from .checking import (
+    SimpleAiohttpChecker,
     site_self_check,
     normalize_proxy_scheme,
     PYTHON_SOCKS_TRANSPORT,
@@ -57,6 +59,9 @@ class Submitter:
         self.session = ClientSession(
             connector=connector, trust_env=True, cookie_jar=cookie_jar
         )
+        # Kept so ad-hoc fetches (engine detection, manual feature checks) can
+        # go through SimpleAiohttpChecker with the same cookies as the session.
+        self.cookie_jar = cookie_jar
 
     async def close(self):
         await self.session.close()
@@ -94,10 +99,17 @@ class Submitter:
         self, url_exists, url_mainpage, session, follow_redirects, headers
     ) -> Tuple[List[MaigretSite], str]:
 
-        session = session or self.session
-        resp_text, _ = await self.get_html_response_to_compare(
-            url_exists, session, follow_redirects, headers
-        )
+        if session is not None:
+            resp_text, _ = await self.get_html_response_to_compare(
+                url_exists, session, follow_redirects, headers
+            )
+        else:
+            resp_text, _ = await self.get_html_response_to_compare(
+                url_exists,
+                redirects=follow_redirects,
+                headers=headers,
+                checker=self._build_checker(url_exists, follow_redirects, headers),
+            )
 
         for engine in self.db.engines:
             strs_to_check = engine.__dict__.get("presenseStrs")
@@ -153,11 +165,34 @@ class Submitter:
         )
         return entered_username if entered_username else supposed_username
 
-    # TODO: replace with checking.py/SimpleAiohttpChecker call
+    def _build_checker(
+        self, url: str, redirects: bool, headers: Optional[Dict]
+    ) -> SimpleAiohttpChecker:
+        # Submit-mode ad-hoc fetches go through the same checker as the main
+        # scan so they get its SSL handling, transient retries, DNS resolver
+        # options and proxy scheme normalization for free (issue #2668).
+        checker = SimpleAiohttpChecker(
+            logger=self.logger,
+            proxy=self.args.proxy,
+            cookie_jar=self.cookie_jar,
+            dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
+        )
+        checker.prepare(url, headers=headers, allow_redirects=redirects)
+        return checker
+
     @staticmethod
     async def get_html_response_to_compare(
-        url: str, session: Optional[ClientSession] = None, redirects=False, headers: Optional[Dict] = None
+        url: str,
+        session: Optional[ClientSession] = None,
+        redirects=False,
+        headers: Optional[Dict] = None,
+        checker: Optional[SimpleAiohttpChecker] = None,
     ):
+        if checker is not None:
+            html_text, status_code, error = await checker.check()
+            if error is not None:
+                raise RuntimeError(str(error))
+            return html_text, status_code
         assert session is not None, "session must not be None"
         async with session.get(
             url, allow_redirects=redirects, headers=headers
@@ -190,16 +225,44 @@ class Submitter:
         )
 
         try:
-            session = session or self.session
-            first_html_response, first_status = await self.get_html_response_to_compare(
-                url_exists, session, follow_redirects, headers
-            )
-            second_html_response, second_status = (
-                await self.get_html_response_to_compare(
-                    url_of_non_existing_account, session, follow_redirects, headers
+            # No session handed in: fetch through SimpleAiohttpChecker (issue
+            # #2668). A session that WAS handed in belongs to the caller, so
+            # it is never closed here.
+            if session is None:
+                first_html_response, first_status = (
+                    await self.get_html_response_to_compare(
+                        url_exists,
+                        redirects=follow_redirects,
+                        headers=headers,
+                        checker=self._build_checker(
+                            url_exists, follow_redirects, headers
+                        ),
+                    )
                 )
-            )
-            await session.close()
+                second_html_response, second_status = (
+                    await self.get_html_response_to_compare(
+                        url_of_non_existing_account,
+                        redirects=follow_redirects,
+                        headers=headers,
+                        checker=self._build_checker(
+                            url_of_non_existing_account, follow_redirects, headers
+                        ),
+                    )
+                )
+            else:
+                first_html_response, first_status = (
+                    await self.get_html_response_to_compare(
+                        url_exists, session, follow_redirects, headers
+                    )
+                )
+                second_html_response, second_status = (
+                    await self.get_html_response_to_compare(
+                        url_of_non_existing_account,
+                        session,
+                        follow_redirects,
+                        headers,
+                    )
+                )
         except Exception as e:
             self.logger.error(
                 f"Error while getting HTTP response for username {username}: {e}",
@@ -225,17 +288,16 @@ class Submitter:
         )
         self.logger.debug(second_html_response)
 
-        # TODO: filter by errors, move to dialog function
-        if (
-            "/cdn-cgi/challenge-platform" in first_html_response
-            or "\t\t\t\tnow: " in first_html_response
-            or "Sorry, you have been blocked" in first_html_response
-        ):
-            self.logger.info("Cloudflare detected, skipping")
+        # Anti-bot / block pages (Cloudflare, Incapsula, DDoS-Guard, ...)
+        # are detected through the shared errors.detect machinery so every
+        # vendor is handled uniformly (issue #2668).
+        detected = detect(first_html_response)
+        if detected:
+            self.logger.info("%s (%s), skipping", detected.type, detected.desc)
             return (
                 None,
                 None,
-                "Cloudflare detected, skipping",
+                f"{detected.type} detected ({detected.desc}), skipping",
                 random_username,
                 first_status,
                 second_status,
