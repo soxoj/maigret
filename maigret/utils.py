@@ -1,6 +1,7 @@
 # coding: utf8
 import ast
 import difflib
+import hashlib
 import re
 import random
 import string
@@ -56,6 +57,27 @@ def read_input_file(
         entries.append((line, None))
 
     return entries
+
+
+_FILENAME_UNSAFE = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
+_FILENAME_PART_MAX_BYTES = 100
+
+
+def report_filename_part(username: str) -> str:
+    """Make a username safe to put inside a report file name.
+
+    Path separators and the characters Windows forbids in file names become
+    ``_``. A name that would still be too long for a file system (a username
+    pulled from a profile page can be anything) is cut and given a short hash so
+    that two long names that start alike keep different files.
+    """
+    safe = _FILENAME_UNSAFE.sub("_", username)
+    encoded = safe.encode("utf-8")
+    if len(encoded) <= _FILENAME_PART_MAX_BYTES:
+        return safe
+    digest = hashlib.sha1(encoded).hexdigest()[:8]
+    head = encoded[: _FILENAME_PART_MAX_BYTES - 9].decode("utf-8", errors="ignore")
+    return f"{head}_{digest}"
 
 
 DEFAULT_USER_AGENTS = [

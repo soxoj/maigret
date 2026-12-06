@@ -925,3 +925,27 @@ def test_load_from_json_keeps_loading_a_valid_database():
     )
 
     assert [s.name for s in db.sites] == ["A"]
+
+
+def test_save_to_file_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypatch):
+    target = tmp_path / "data.json"
+    target.write_text("old contents")
+    db = MaigretDatabase().load_from_str('{"sites": {}, "engines": {}, "tags": []}')
+
+    real_open = open
+
+    def failing_open(name, mode="r", *args, **kwargs):
+        f = real_open(name, mode, *args, **kwargs)
+        if "w" in mode:
+            def boom(_):
+                raise OSError("disk full")
+            f.write = boom
+        return f
+
+    monkeypatch.setattr("builtins.open", failing_open)
+    with pytest.raises(OSError):
+        db.save_to_file(str(target))
+    monkeypatch.undo()
+
+    assert target.read_text() == "old contents"
+    assert [p.name for p in tmp_path.iterdir()] == ["data.json"]

@@ -3,6 +3,7 @@
 
 import copy
 import json
+import os
 import logging
 import sys
 from typing import Optional, List, Dict, Any, Tuple
@@ -560,8 +561,19 @@ class MaigretDatabase:
 
         json_data = json.dumps(db_data, indent=4, ensure_ascii=False)
 
-        with open(filename, "w", encoding="utf-8") as f:
-            f.write(json_data)
+        # Write beside the target and swap it in, so an interrupted save can
+        # not leave a truncated database behind.
+        tmp_name = f"{filename}.tmp"
+        try:
+            with open(tmp_name, "w", encoding="utf-8") as f:
+                f.write(json_data)
+            os.replace(tmp_name, filename)
+        except BaseException:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            raise
 
         return self
 
