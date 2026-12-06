@@ -1493,7 +1493,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Yelp": {
-            "disabled": true,
             "absenceStrs": [
                 "viewName",
                 " dropdown_user-name"
@@ -4000,8 +3999,7 @@
             "presenseStrs": [
                 "\"userAvatar\""
             ],
-            "alexaRank": 19184,
-            "disabled": true
+            "alexaRank": 19184
         },
         "Bangumi": {
             "tags": [
@@ -14846,7 +14844,6 @@
                 "forum",
                 "gb"
             ],
-            "disabled": true,
             "engine": "XenForo",
             "urlMain": "https://forums.overclockers.co.uk",
             "usernameClaimed": "adam",
@@ -21985,7 +21982,6 @@
             "disabled": true
         },
         "GotovimDoma": {
-            "disabled": true,
             "tags": [
                 "cooking",
                 "ru"
@@ -22120,7 +22116,6 @@
             "alexaRank": 239950
         },
         "justmj.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://justmj.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -24534,7 +24529,6 @@
             "disabled": true
         },
         "rezzoclub.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://rezzoclub.ru",
             "usernameClaimed": "alex",
@@ -25034,7 +25028,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "ruanekdot.ru": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
@@ -28875,7 +28868,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "BoomInfo": {
-            "disabled": true,
             "ignore403": true,
             "tags": [
                 "ru",
@@ -70404,8 +70396,7 @@
             "usernameClaimed": "dovid",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://tchumim.com/user/{username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "tunnel.ru": {
             "tags": [
@@ -74606,7 +74597,6 @@
             "engine": "GitLab"
         },
         "gitlab.tudelft.nl": {
-            "disabled": true,
             "tags": [
                 "coding",
                 "nl",
@@ -79148,8 +79138,7 @@
             "urlMain": "https://git.keks.cloud",
             "usernameClaimed": "kekskurse",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea",
-            "disabled": true
+            "engine": "Gitea"
         },
         "git.kantos.pl": {
             "tags": [
