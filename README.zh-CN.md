@@ -75,11 +75,13 @@
 </p>
 
 <p align="center">
-  <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>您的标志放在这里</b></a>
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
+  </a>
 </p>
 
 <p>
-  <b>此广告位虚位以待。</b>Maigret 的用户包括 OSINT 研究人员、记者和调查人员。如果您的产品面向他们，可以出现在这里：<a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship">maigret@soxoj.com</a>
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> 提供覆盖全球 220 多个地区的 9000 万+ 优质住宅 IP，支持动态和静态住宅代理，帮助用户进行跨地区 OSINT 调查和多站点用户名搜索。提供免费测试，使用优惠码 <b>PROXY90</b> 可享 9 折优惠。
 </p>
 
 ## 目录
