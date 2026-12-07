@@ -422,3 +422,7 @@ OSINT techniques used:
 ### License
 
 MIT © [Maigret](https://github.com/soxoj/maigret)
+
+## Related MCP resources
+
+- [RDAP Domain WHOIS Security MCP](https://mcpstamp.com/free-servers/rdap-domain-whois-security-mcp/) exposes zero-key RDAP domain registration, registrar, and nameserver lookups for OSINT workflows in MCP clients.
