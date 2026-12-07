@@ -24,10 +24,10 @@ The file was updated on 2026-12-07. Maigret currently supports 16667 sites.
 
 ### Check strength
 
-- **Weak-signal checks:** 7351/15697 = 46.83% (status code checks, plus message checks missing a string)
+- **Weak-signal checks:** 7350/15697 = 46.82% (status code checks, plus message checks missing a string)
 - **Status code checks:** 5981/15697 = 38.1% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1370/15697 = 8.73% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/15697 = 1.57% (subset of the line above, absence strings are the only signal)
+- **Message checks missing a string:** 1369/15697 = 8.72% (presence or absence strings, not both)
+- **Message checks without presence markers:** 246/15697 = 1.57% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 

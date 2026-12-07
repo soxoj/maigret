@@ -182982,6 +182982,9 @@
             "checkType": "message",
             "absenceStrs": [
                 "{\"ec\":400,\"em\":\"\\u7528\\u6237\\u4e0d\\u5b58\\u5728\",\"data\":{}}"
+            ],
+            "presenseStrs": [
+                "\"ec\":200"
             ]
         },
         "buymemomo.com": {
