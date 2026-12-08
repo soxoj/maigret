@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15684/16656 = 94.16%
-- **Check types:** message 9638 (61.45%), status_code 5972 (38.08%), response_url 74 (0.47%)
+- **Enabled sites:** 15683/16656 = 94.16%
+- **Check types:** message 9638 (61.46%), status_code 5971 (38.07%), response_url 74 (0.47%)
 - **Countries:** 81 tagged, 11837 sites (71.07%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7338/15684 = 46.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5972/15684 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1366/15684 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15684 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7337/15683 = 46.78% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5971/15683 = 38.07% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1366/15683 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15683 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -1462,7 +1462,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://rigpawiki.org) [rigpawiki.org/index.php (https://rigpawiki.org)](https://rigpawiki.org)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://postila.ru/) [Postila (https://postila.ru/)](https://postila.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.chemport.ru) [Chemport (https://www.chemport.ru)](https://www.chemport.ru)*: top 10M, forum, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://kanzenshuu.com/forum) [kanzenshuu.com/forum (https://kanzenshuu.com/forum)](https://kanzenshuu.com/forum)*: top 10M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://kanzenshuu.com/forum) [kanzenshuu.com/forum (https://kanzenshuu.com/forum)](https://kanzenshuu.com/forum)*: top 10M, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://goldenskate.com/forum) [goldenskate.com/forum (https://goldenskate.com/forum)](https://goldenskate.com/forum)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://vapenews.ru/) [Vapenews (https://vapenews.ru/)](https://vapenews.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://wirednewyork.com/) [WiredNewYork (http://wirednewyork.com/)](http://wirednewyork.com/)*: top 10M, forum, pk, us*, search is disabled
