@@ -460,6 +460,24 @@ def test_interfaith_disabled_behind_xenforo_bot_guard(default_db):
     assert "custom_bot_protection" in site.protection
 
 
+def test_compcar_disabled_member_pages_gone(default_db):
+    """compcar.ru's member search answers nginx 410 Gone for the recorded
+    claimed username and the bot-probed random usernames, so the vBulletin
+    message check reads an error page instead of a profile (#3711); no
+    working alternative username endpoint could be confirmed, so the check
+    is disabled."""
+    site = default_db.sites_dict["compcar.ru"]
+    assert site.disabled is True
+
+
+def test_compcar_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "compcar.ru" not in default_db.ranked_sites_dict(disabled=False)
+    assert "compcar.ru" in default_db.ranked_sites_dict(disabled=True)
+
+
 def _dota2_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
@@ -676,3 +694,53 @@ def test_tiktok_absence_strings_cover_not_found_status(default_db):
     site = default_db.sites_dict["TikTok"]
 
     assert '"statusCode":10221' in site.absence_strs
+
+
+def _vsemayki_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Vsemayki"]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(username=username),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_vsemayki_requires_canonical_designer_marker(default_db):
+    site = default_db.sites_dict["Vsemayki"]
+    assert site.check_type == "message"
+    assert (
+        '<link rel="canonical" href="https://www.vsemayki.ru/designer/{username}"'
+        in site.presense_strs
+    )
+
+
+def test_vsemayki_designer_profile_is_claimed(default_db):
+    body = (
+        '<head><link rel="canonical" href="https://www.vsemayki.ru/designer/alex"/>'
+        "<title>ALEX - мерч, подарки, вещи с принтом купить в интернет-магазине Vsemayki</title></head>"
+    )
+    assert _vsemayki_status(default_db, body, 200, "alex") == MaigretCheckStatus.CLAIMED
+
+
+def test_vsemayki_missing_designer_is_available(default_db):
+    body = (
+        '<head><meta property="og:title" content="404 Not Found"/>'
+        "<title>Запрашиваемая Вами страница не найдена.</title></head>"
+    )
+    assert (
+        _vsemayki_status(default_db, body, 404, "noonewouldeverusethis77777")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_vsemayki_unrecognized_200_page_is_not_claimed(default_db):
+    """Soft 200 responses lacking the designer canonical link must not read as
+    found accounts (#3266)."""
+    body = "<!DOCTYPE html><html lang='ru'><head><title>Vsemayki</title></head><body></body></html>"
+    assert _vsemayki_status(default_db, body, 200, "zq8xk2vb91") == MaigretCheckStatus.AVAILABLE
