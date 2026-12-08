@@ -288,6 +288,20 @@ class Submitter:
         )
         self.logger.debug(second_html_response)
 
+        # Older Cloudflare challenge pages carry a tab-indented "now: <ts>"
+        # line and no challenge-platform script path at all. The line shows up
+        # on normal pages too (arstechnica, PCGamer), so it stays a
+        # submit-only marker instead of living in the shared COMMON_ERRORS.
+        if '\t\t\t\tnow: ' in first_html_response:
+            self.logger.info("Bot protection (Cloudflare challenge page), skipping")
+            return (
+                None,
+                None,
+                "Bot protection detected (Cloudflare challenge page), skipping",
+                random_username,
+                first_status,
+                second_status,
+            )
         # Anti-bot / block pages (Cloudflare, Incapsula, DDoS-Guard, ...)
         # are detected through the shared errors.detect machinery so every
         # vendor is handled uniformly (issue #2668).

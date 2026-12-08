@@ -334,3 +334,29 @@ def test_non_dns_errors_still_fire_at_3_percent():
         }
     notifications = notify_about_errors(results, query_notify=None)
     assert any('Captcha' in n[0] for n in notifications)
+
+
+def test_detect_flags_real_cloudflare_challenge_platform_paths():
+    from maigret.errors import detect
+
+    for marker in ('/cdn-cgi/challenge-platform/h/b/', '/cdn-cgi/challenge-platform/h/g/'):
+        page = f'<html><script src="{marker}scripts/turnstile.js"></script></html>'
+        err = detect(page)
+        assert err is not None, marker
+        assert err.type == 'Just a moment: bot redirect challenge'
+
+
+def test_detect_ignores_the_cloudflare_jsd_beacon_on_normal_pages():
+    from maigret.errors import detect
+
+    # Cloudflare serves this beacon on ordinary 200 pages (Replit, GreasyFork).
+    page = '<html><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script></html>'
+    assert detect(page) is None
+
+
+def test_detect_ignores_the_tab_indented_now_line():
+    from maigret.errors import detect
+
+    # Shows up on normal pages (arstechnica, PCGamer); submit-only marker now.
+    page = '<html>\n\t\t\t\tnow: 1700000000\n</html>'
+    assert detect(page) is None
