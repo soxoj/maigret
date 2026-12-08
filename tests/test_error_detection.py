@@ -130,3 +130,16 @@ def test_ordinary_page_mentioning_browser_check_is_not_an_error():
         )
         is None
     )
+
+
+def test_proxy_auth_required_is_a_proxy_error_not_an_absence():
+    err = detect_error_page("", 407, {}, ignore_403=False)
+    assert err is not None and err.type == "Proxy"
+
+
+def test_451_is_an_error_not_an_absence():
+    err = detect_error_page("", 451, {}, ignore_403=False)
+    assert err is not None and err.type == "Access denied"
+    # ignore403 is about 403 only
+    assert detect_error_page("", 451, {}, ignore_403=True) is not None
+    assert detect_error_page("", 404, {}, ignore_403=False) is None
