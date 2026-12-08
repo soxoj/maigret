@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16660 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16679 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16660 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15682/16660 = 94.13%
-- **Check types:** message 9640 (61.47%), status_code 5970 (38.07%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11843 sites (71.09%) have no country tag
+- **Enabled sites:** 15701/16679 = 94.14%
+- **Check types:** message 9642 (61.41%), status_code 5987 (38.13%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11855 sites (71.08%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7342/15682 = 46.82% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5970/15682 = 38.07% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15682 = 8.75% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15682 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7361/15701 = 46.88% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5987/15701 = 38.13% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1374/15701 = 8.75% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15701 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,8 +38,8 @@ The file was updated on 2026-12-08. Maigret currently supports 16660 sites.
 
 ### Top 15 countries
 
-- (1620)	`ru`
-- (618)	`de`
+- (1621)	`ru`
+- (619)	`de`
 - (345)	`fr`
 - (231)	`nl`
 - (174)	`pl`
@@ -51,7 +51,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16660 sites.
 - (100)	`it`
 - (100)	`br`
 - (92)	`tr`
-- (89)	`es`
+- (90)	`es`
 - (70)	`ca`
 
 
@@ -124,22 +124,22 @@ The file was updated on 2026-12-08. Maigret currently supports 16660 sites.
 - (5854)	`discussion`
 - (1745)	`social`
 - (1726)	`tech`
-- (1583)	`coding`
+- (1584)	`coding`
 - (1352)	`wiki`
 - (852)	`gaming`
 - (561)	`video`
-- (444)	`hobby`
-- (390)	`education`
+- (445)	`hobby`
+- (391)	`education`
 - (311)	`business`
-- (304)	`NO_TAGS` (non-standard)
-- (231)	`music`
-- (202)	`blog`
+- (305)	`NO_TAGS` (non-standard)
+- (232)	`music`
+- (206)	`blog`
 - (191)	`auto`
 - (175)	`apps`
 - (172)	`science`
+- (171)	`news`
 - (170)	`sport`
-- (169)	`news`
-- (158)	`art`
+- (160)	`art`
 
 
 
@@ -16807,3 +16807,22 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://blogs.mediapart.fr) [blogs.mediapart.fr (https://blogs.mediapart.fr)](https://blogs.mediapart.fr)*: top 100M, blog, fr, news*
 1. ![](https://www.google.com/s2/favicons?domain=https://nebula.tv) [nebula.tv (https://nebula.tv)](https://nebula.tv)*: top 100M, streaming, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://torial.com) [torial.com (https://torial.com)](https://torial.com)*: top 100M, news, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://fireside.fm) [fireside.fm (https://fireside.fm)](https://fireside.fm)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://blogia.com) [blogia.com (https://blogia.com)](https://blogia.com)*: top 100M, blog, es*
+1. ![](https://www.google.com/s2/favicons?domain=https://estranky.cz) [estranky.cz (https://estranky.cz)](https://estranky.cz)*: top 100M, cz*
+1. ![](https://www.google.com/s2/favicons?domain=https://hotglue.me) [hotglue.me (https://hotglue.me)](https://hotglue.me)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://hpage.com) [hpage.com (https://hpage.com)](https://hpage.com)*: top 100M, de*
+1. ![](https://www.google.com/s2/favicons?domain=https://violet.vn) [violet.vn (https://violet.vn)](https://violet.vn)*: top 100M, education, vn*
+1. ![](https://www.google.com/s2/favicons?domain=https://bearblog.dev) [bearblog.dev (https://bearblog.dev)](https://bearblog.dev)*: top 100M, blog*
+1. ![](https://www.google.com/s2/favicons?domain=https://beehiiv.com) [beehiiv.com (https://beehiiv.com)](https://beehiiv.com)*: top 100M, blog, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://bigcartel.com) [bigcartel.com (https://bigcartel.com)](https://bigcartel.com)*: top 100M, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://clientsecure.me) [clientsecure.me (https://clientsecure.me)](https://clientsecure.me)*: top 100M, medicine*
+1. ![](https://www.google.com/s2/favicons?domain=https://codeberg.page) [codeberg.page (https://codeberg.page)](https://codeberg.page)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://fanbox.cc) [fanbox.cc (https://fanbox.cc)](https://fanbox.cc)*: top 100M, art, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://hearnow.com) [hearnow.com (https://hearnow.com)](https://hearnow.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://journoportfolio.com) [journoportfolio.com (https://journoportfolio.com)](https://journoportfolio.com)*: top 100M, news, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://livedoor.blog) [livedoor.blog (https://livedoor.blog)](https://livedoor.blog)*: top 100M, blog, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://newsblur.com) [newsblur.com (https://newsblur.com)](https://newsblur.com)*: top 100M, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://stampinup.net) [stampinup.net (https://stampinup.net)](https://stampinup.net)*: top 100M, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://taplink.ws) [taplink.ws (https://taplink.ws)](https://taplink.ws)*: top 100M, links, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://zenfolio.com) [zenfolio.com (https://zenfolio.com)](https://zenfolio.com)*: top 100M, photo*
