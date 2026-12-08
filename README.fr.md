@@ -75,16 +75,23 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt">
-    <img src="https://github.com/user-attachments/assets/6d92bda0-c953-49b5-ab7e-73b0e67f17e2" width="350" alt="Thordata">
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
   </a>
 </p>
 
 <p>
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt"><b>ThorData</b></a> fournit des proxys résidentiels et des API de données web pour la recherche OSINT, la recherche de noms d'utilisateur et la reconnaissance via les moteurs de recherche.
-Accédez à <b>plus de 100 millions d'IP résidentielles</b> dans <b>plus de 190 pays</b> pour réduire les requêtes échouées, les erreurs 403 et les restrictions géographiques. Utilisez SERP API pour obtenir des résultats de recherche structurés, ou Web Scraper API pour collecter des données web publiques.
-<br>
-<b>Offre spéciale :</b> 3 jours d'essai gratuit et <b>10 % de réduction</b> avec le code <b>SOXOJ10</b>.
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> propose plus de 90 millions d’adresses IP résidentielles de qualité dans plus de 220 emplacements, avec des proxys rotatifs et statiques pour les recherches OSINT internationales et les recherches de noms d’utilisateur sur plusieurs sites. Essai gratuit et 10 % de réduction avec le code <b>PROXY90</b>.
+</p>
+
+<p align="center">
+  <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
+    <img src="https://github.com/user-attachments/assets/82f995d6-b564-4444-bc06-f0995614ce56" width="500" alt="User Scanner">
+  </a>
+</p>
+
+<p>
+  <strong>User Scanner :</strong> recherche par e-mail et par opérateur téléphonique, données sur les fuites et activité Google Maps. <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">Commencer gratuitement →</a>
 </p>
 
 ## Sommaire

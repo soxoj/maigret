@@ -596,3 +596,46 @@ async def test_submitter_site_self_check_dns_resolver_forwarded(test_db):
         mock_ssc.assert_awaited_once()
         _, kwargs = mock_ssc.call_args
         assert kwargs.get('dns_resolver') == 'threaded'
+
+
+@pytest.mark.asyncio
+async def test_dialog_aborts_on_no_at_existing_site_prompt(tmp_path, monkeypatch):
+    """Answering "no" to "Sites with domain already exists... continue? [yN]"
+    must abort the submit dialog. The old check `answer in "n"` only caught
+    exactly "n" (and Enter), so an explicit "no" proceeded with overwriting.
+    """
+    import builtins
+    import json
+
+    db_data = {
+        "engines": {},
+        "sites": {
+            "example": {
+                "urlMain": "https://example.com",
+                "url": "https://example.com/{username}",
+                "usernameClaimed": "alice",
+                "usernameUnclaimed": "noonewouldeverusethis7",
+            }
+        },
+    }
+    p = tmp_path / "db.json"
+    p.write_text(json.dumps(db_data))
+    db = MaigretDatabase().load_from_path(str(p))
+    args = MagicMock()
+    args.proxy = None
+    args.cookie_file = ""
+    submitter = Submitter(db, MagicMock(), logging.getLogger("test-submit"), args)
+
+    def fake_input(prompt=""):
+        if "Do you want to continue?" in prompt:
+            return "no"
+        raise AssertionError(f"unexpected prompt after decline: {prompt!r}")
+
+    monkeypatch.setattr(builtins, "input", fake_input)
+
+    try:
+        result = await submitter.dialog("https://example.com/alice", cookie_file="")
+    finally:
+        await submitter.close()
+
+    assert result is False
