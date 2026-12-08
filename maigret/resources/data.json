@@ -2301,7 +2301,6 @@
             "checkType": "message",
             "presenseStrs": [
                 "content=\"profile\" property=\"og:type\"",
-                "og:type\" content=\"profile\"",
                 "data-qa=\"xing-id-container\""
             ],
             "absenceStrs": [
@@ -42901,32 +42900,6 @@
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "OP.GG LoL Singapore": {
-            "tags": [
-                "gaming",
-                "sg"
-            ],
-            "engine": "op.gg",
-            "presenseStrs": [
-                "href=\"/lol/summoners/sg/"
-            ],
-            "url": "https://op.gg/lol/summoners/search?q={username}&region=sg",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "OP.GG LoL Phillippines": {
-            "tags": [
-                "gaming",
-                "ph"
-            ],
-            "engine": "op.gg",
-            "presenseStrs": [
-                "href=\"/lol/summoners/ph/"
-            ],
-            "url": "https://op.gg/lol/summoners/search?q={username}&region=ph",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "OP.GG LoL Taiwan": {
             "tags": [
                 "gaming",
@@ -42950,19 +42923,6 @@
                 "href=\"/lol/summoners/vn/"
             ],
             "url": "https://op.gg/lol/summoners/search?q={username}&region=vn",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "OP.GG LoL Thailand": {
-            "tags": [
-                "gaming",
-                "th"
-            ],
-            "engine": "op.gg",
-            "presenseStrs": [
-                "href=\"/lol/summoners/th/"
-            ],
-            "url": "https://op.gg/lol/summoners/search?q={username}&region=th",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -183054,6 +183014,18 @@
             "absenceStrs": [
                 "errorCode\":"
             ],
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "OP.GG LoL Southeast Asia": {
+            "tags": [
+                "gaming"
+            ],
+            "engine": "op.gg",
+            "presenseStrs": [
+                "href=\"/lol/summoners/sea/"
+            ],
+            "url": "https://op.gg/lol/summoners/search?q={username}&region=sea",
+            "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },

@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16654 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15678/16656 = 94.13%
-- **Check types:** message 9641 (61.49%), status_code 5965 (38.05%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11837 sites (71.07%) have no country tag
+- **Enabled sites:** 15676/16654 = 94.13%
+- **Check types:** message 9639 (61.49%), status_code 5965 (38.05%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11838 sites (71.08%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7336/15678 = 46.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5965/15678 = 38.05% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1371/15678 = 8.74% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15678 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7336/15676 = 46.8% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5965/15676 = 38.05% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1371/15676 = 8.75% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15676 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -110,7 +110,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 - `engine404`: 18/23 (78.3%)
 - `Chevereto`: 20/21 (95.2%)
 - `Vanilla`: 20/20 (100.0%)
-- `op.gg`: 17/17 (100.0%)
+- `op.gg`: 15/15 (100.0%)
 - `MediaWikiJson/mediawiki`: 15/15 (100.0%)
 - `Wordpress/Author`: 4/8 (50.0%)
 - `engineRedirect`: 3/4 (75.0%)
@@ -126,7 +126,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 - (1726)	`tech`
 - (1583)	`coding`
 - (1352)	`wiki`
-- (854)	`gaming`
+- (852)	`gaming`
 - (560)	`video`
 - (444)	`hobby`
 - (390)	`education`
@@ -244,11 +244,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL LAN (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, mx*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Russia (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Turkey (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, tr*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Singapore (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, sg*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Phillippines (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, ph*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Taiwan (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, tw*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Vietnam (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, vn*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Thailand (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming, th*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.op.gg/) [OP.GG LoL Southeast Asia (https://www.op.gg/)](https://www.op.gg/)*: top 500, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.xing.com/) [Xing (https://www.xing.com/)](https://www.xing.com/)*: top 500, de*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.patreon.com/) [Patreon (https://www.patreon.com/)](https://www.patreon.com/)*: top 500, business, finance, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://deviantart.com) [DeviantART (https://deviantart.com)](https://deviantart.com)*: top 500, art, photo*
