@@ -84,6 +84,16 @@
   <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code <b>PROXY90</b>.
 </p>
 
+<p align="center">
+  <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
+    <img src="https://github.com/user-attachments/assets/82f995d6-b564-4444-bc06-f0995614ce56" width="500" alt="User Scanner">
+  </a>
+</p>
+
+<p>
+  <strong>User Scanner:</strong> Email & phone carrier lookups, data breach intel, and Google Maps activity. <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">Get Started Free →</a>
+</p>
+
 ## Contents
 
 - [In one minute](#in-one-minute)
