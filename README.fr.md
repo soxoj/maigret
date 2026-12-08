@@ -84,6 +84,16 @@
   <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> propose plus de 90 millions d’adresses IP résidentielles de qualité dans plus de 220 emplacements, avec des proxys rotatifs et statiques pour les recherches OSINT internationales et les recherches de noms d’utilisateur sur plusieurs sites. Essai gratuit et 10 % de réduction avec le code <b>PROXY90</b>.
 </p>
 
+<p align="center">
+  <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
+    <img src="__USER_SCANNER_BANNER__" width="500" alt="User Scanner">
+  </a>
+</p>
+
+<p>
+  <strong>User Scanner :</strong> recherche par e-mail et par opérateur téléphonique, données sur les fuites et activité Google Maps. <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">Commencer gratuitement →</a>
+</p>
+
 ## Sommaire
 
 - [En une minute](#one-minute)
