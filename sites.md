@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15686/16656 = 94.18%
-- **Check types:** message 9639 (61.45%), status_code 5973 (38.08%), response_url 74 (0.47%)
+- **Enabled sites:** 15685/16656 = 94.17%
+- **Check types:** message 9638 (61.45%), status_code 5973 (38.08%), response_url 74 (0.47%)
 - **Countries:** 81 tagged, 11837 sites (71.07%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7340/15686 = 46.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5973/15686 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1367/15686 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 246/15686 = 1.57% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7339/15685 = 46.79% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5973/15685 = 38.08% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1366/15685 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15685 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -99,7 +99,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 - `SMF`: 227/235 (96.6%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `Invision`: 176/183 (96.2%)
-- `vBulletin`: 70/161 (43.5%)
+- `vBulletin`: 69/161 (42.9%)
 - `Lemmy`: 142/144 (98.6%)
 - `MyBB`: 139/139 (100.0%)
 - `MediaWiki`: 93/94 (98.9%)
@@ -1348,7 +1348,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://ruxpert.ru) [ruxpert.ru (https://ruxpert.ru)](https://ruxpert.ru)*: top 10M, ru, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.newschoolers.com) [newschoolers.com (https://www.newschoolers.com)](https://www.newschoolers.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://hcommons.social) [hcommons.social (https://hcommons.social)](https://hcommons.social)*: top 10M, mastodon, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://compcar.ru) [compcar.ru (https://compcar.ru)](https://compcar.ru)*: top 10M, auto, discussion, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://compcar.ru) [compcar.ru (https://compcar.ru)](https://compcar.ru)*: top 10M, auto, discussion, forum, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=http://www.beerintheevening.com) [Beerintheevening (http://www.beerintheevening.com)](http://www.beerintheevening.com)*: top 10M, gb, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://jenesaispop.com/foros) [jenesaispop.com/foros (https://jenesaispop.com/foros)](https://jenesaispop.com/foros)*: top 10M, discussion, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://friendica.world) [friendica.world (https://friendica.world)](https://friendica.world)*: top 10M, social*

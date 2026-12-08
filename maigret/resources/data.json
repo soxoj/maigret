@@ -73087,6 +73087,7 @@
             "checkType": "status_code"
         },
         "compcar.ru": {
+            "disabled": true,
             "tags": [
                 "auto",
                 "discussion",
