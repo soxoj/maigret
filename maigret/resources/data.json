@@ -14542,7 +14542,8 @@
             "urlMain": "http://www.mobypicture.com",
             "url": "http://www.mobypicture.com/user/{username}",
             "usernameClaimed": "green",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Cont": {
             "protection": [
@@ -17167,7 +17168,8 @@
             "urlMain": "https://publiclab.org",
             "url": "https://publiclab.org/profile/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "smart-lab.ru": {
             "tags": [
@@ -69858,7 +69860,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://coinfolk.net/user/{username}",
             "checkType": "status_code",
-            "alexaRank": 55315
+            "alexaRank": 55315,
+            "disabled": true
         },
         "combineoverwiki.net": {
             "urlSubpath": "/wiki",
