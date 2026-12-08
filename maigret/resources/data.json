@@ -7828,7 +7828,7 @@
             "urlMain": "https://hackmd.io/",
             "checkType": "message",
             "presenseStrs": [
-                " - HackMD</title>"
+                "｜HackMD</title>"
             ],
             "absenceStrs": [
                 "<title>404 Not Found - HackMD</title>"
