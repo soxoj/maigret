@@ -86,7 +86,7 @@
 
 <p align="center">
   <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
-    <img src="https://github.com/user-attachments/assets/b2940a97-4278-4ce7-a450-2e332f8dbb90" width="500" alt="User Scanner">
+    <img src="https://github.com/user-attachments/assets/82f995d6-b564-4444-bc06-f0995614ce56" width="500" alt="User Scanner">
   </a>
 </p>
 
