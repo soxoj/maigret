@@ -84,6 +84,16 @@
   <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> 提供覆盖全球 220 多个地区的 9000 万+ 优质住宅 IP，支持动态和静态住宅代理，帮助用户进行跨地区 OSINT 调查和多站点用户名搜索。提供免费测试，使用优惠码 <b>PROXY90</b> 可享 9 折优惠。
 </p>
 
+<p align="center">
+  <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
+    <img src="https://github.com/user-attachments/assets/82f995d6-b564-4444-bc06-f0995614ce56" width="500" alt="User Scanner">
+  </a>
+</p>
+
+<p>
+  <strong>User Scanner：</strong>邮箱与手机运营商查询、数据泄露情报以及 Google Maps 活动。<a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">免费开始 →</a>
+</p>
+
 ## 目录
 
 - [一分钟上手](#one-minute)
