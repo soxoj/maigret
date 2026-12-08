@@ -2,6 +2,7 @@
 import ast
 import asyncio
 import logging
+import math
 import os
 import random
 import re
@@ -287,7 +288,11 @@ class SimpleAiohttpChecker(CheckerBase):
                         continue
                     response_content = await response.content.read()
                     charset = self.encoding or response.charset or "utf-8"
-                    decoded_content = response_content.decode(charset, "ignore")
+                    try:
+                        decoded_content = response_content.decode(charset, "ignore")
+                    except LookupError:
+                        # a bogus charset label in Content-Type must not hide the page
+                        decoded_content = response_content.decode("utf-8", "ignore")
 
                     error = CheckError("Connection lost") if status_code == 0 else None
                     logger.debug(decoded_content)
@@ -1522,6 +1527,8 @@ def timeout_check(value):
         timeout = float(value)
     except ValueError:
         raise ArgumentTypeError(f"Timeout '{value}' must be a number.")
+    if not math.isfinite(timeout):
+        raise ArgumentTypeError(f"Timeout '{value}' must be a finite number.")
     if timeout <= 0:
         raise ArgumentTypeError(f"Timeout '{value}' must be greater than 0.0s.")
     return timeout
@@ -2040,6 +2047,10 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
             except Exception as e:
                 logger.warning(e)
         elif k in SUPPORTED_IDS:
+            # an extractor field that is present but empty is not a target
+            if v is None or (isinstance(v, str) and not v.strip()):
+                logger.debug(f"Skipped empty value extracted under key {k!r}")
+                continue
             new_usernames[v] = k
     return new_usernames
 
@@ -2047,7 +2058,15 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
 def update_results_info(results_info, extracted_ids_data, new_usernames):
     results_info["ids_usernames"] = new_usernames
     links = ascii_data_display(extracted_ids_data.get("links", "[]"))
-    if "website" in extracted_ids_data:
-        links.append(extracted_ids_data["website"])
+    if isinstance(links, (list, tuple, set)):
+        links = list(links)
+    elif isinstance(links, str) and links.strip():
+        # a single link that is not a serialized list
+        links = [links.strip()]
+    else:
+        links = []
+    website = extracted_ids_data.get("website")
+    if isinstance(website, str) and website.strip() and website not in links:
+        links.append(website)
     results_info["ids_links"] = links
     return results_info
