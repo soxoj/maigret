@@ -53,8 +53,19 @@ def web_app(tmp_path):
 
 
 @pytest.fixture
-def client(web_app):
+def raw_client(web_app):
+    """A client with no CSRF token, like a page on another site would be."""
     return web_app.app.test_client()
+
+
+@pytest.fixture
+def client(web_app):
+    """A client that already holds a session token and sends it on every request."""
+    c = web_app.app.test_client()
+    with c.session_transaction() as sess:
+        sess['csrf_token'] = 'test-token'
+    c.environ_base['HTTP_X_CSRF_TOKEN'] = 'test-token'
+    return c
 
 
 def test_index_renders(client):
@@ -725,6 +736,21 @@ def test_load_settings_defaults_when_no_file(web_app):
     assert settings['permute'] is False
 
 
+def test_parse_settings_form_rejects_non_positive_numbers(web_app):
+    from werkzeug.datastructures import MultiDict
+
+    settings = web_app.parse_settings_form(MultiDict({'timeout': '-5', 'top_sites': '0'}))
+
+    assert settings['timeout'] == web_app.DEFAULT_SETTINGS['timeout']
+    assert settings['top_sites'] == web_app.DEFAULT_SETTINGS['top_sites']
+@pytest.mark.parametrize('content', ['null', '[1]', '"text"'])
+def test_load_settings_ignores_a_file_that_is_not_a_json_object(web_app, content):
+    with open(web_app.app.config['SETTINGS_FILE'], 'w', encoding='utf-8') as f:
+        f.write(content)
+
+    assert web_app.load_settings() == web_app.DEFAULT_SETTINGS
+
+
 def test_save_settings_persists_to_file_and_reloads(web_app):
     web_app.save_settings(
         {**web_app.DEFAULT_SETTINGS, 'timeout': 42, 'proxy': '127.0.0.1:9999'}
@@ -819,3 +845,164 @@ def test_settings_modal_present_on_every_page(client, web_app):
     resp = client.get('/history')
     body = resp.get_data(as_text=True)
     assert 'id="settingsModal"' in body
+
+
+def test_process_search_task_closes_its_event_loop(web_app, monkeypatch):
+    """Each background search builds its own event loop; it must not leak."""
+    used_loops = []
+
+    async def fake_search_multi(usernames, options):
+        used_loops.append(asyncio.get_event_loop())
+        return []
+
+    monkeypatch.setattr(web_app, 'search_multiple_usernames', fake_search_multi)
+    monkeypatch.setattr(
+        web_app,
+        'build_reports',
+        lambda *a, **kw: {
+            'status': 'completed',
+            'session_folder': 'x',
+            'graph_file': 'x',
+            'usernames': [],
+            'individual_reports': [],
+            'found_count': 0,
+        },
+    )
+    web_app.background_jobs['ts_loop'] = {'completed': False, 'thread': None}
+
+    web_app.process_search_task(['soxoj'], {}, 'ts_loop')
+
+    assert len(used_loops) == 1
+    assert used_loops[0].is_closed()
+
+
+def test_process_search_task_closes_its_event_loop_on_failure(web_app, monkeypatch):
+    used_loops = []
+
+    async def failing_search_multi(usernames, options):
+        used_loops.append(asyncio.get_event_loop())
+        raise RuntimeError('boom')
+
+    monkeypatch.setattr(web_app, 'search_multiple_usernames', failing_search_multi)
+    web_app.background_jobs['ts_loop_fail'] = {'completed': False, 'thread': None}
+
+    web_app.process_search_task(['soxoj'], {}, 'ts_loop_fail')
+
+    assert web_app.job_results['ts_loop_fail']['status'] == 'failed'
+    assert used_loops[0].is_closed()
+def test_permute_setting_expands_web_search(monkeypatch):
+    """The Permute checkbox must reach the engine, like --permute does in the CLI."""
+    searched = []
+
+    async def fake_maigret_search(username, options, query_notify=None):
+        searched.append(username)
+        return {}
+
+    monkeypatch.setattr(web_app_module, 'maigret_search', fake_maigret_search)
+
+    asyncio.run(web_app_module.search_multiple_usernames(['john', 'doe'], {'permute': True}))
+
+    assert 'johndoe' in searched, f'no permutations searched: {searched}'
+    assert 'john.doe' in searched
+    assert 'john' in searched and 'doe' in searched
+
+
+def test_permute_needs_two_usernames(monkeypatch):
+    """A single username has nothing to permute, same as the CLI requirement."""
+    searched = []
+
+    async def fake_maigret_search(username, options, query_notify=None):
+        searched.append(username)
+        return {}
+
+    monkeypatch.setattr(web_app_module, 'maigret_search', fake_maigret_search)
+
+    asyncio.run(web_app_module.search_multiple_usernames(['solo'], {'permute': True}))
+
+    assert searched == ['solo']
+def test_report_context_only_contains_own_username(client, web_app, monkeypatch):
+    """Each per-username report must be built from that username's results.
+
+    build_reports() used to call generate_report_context(general_results) inside
+    its loop, so with several usernames every report showed the others' hits.
+    """
+    calls = []
+
+    async def fake_search(username, *args, **kwargs):
+        return {f'site-{username}': {}}
+
+    def fake_context(username_results):
+        calls.append([entry[0] for entry in username_results])
+        return {}
+
+    monkeypatch.setattr(maigret, 'search', fake_search)
+    monkeypatch.setattr(maigret.report, 'save_csv_report', lambda *a, **kw: None)
+    monkeypatch.setattr(maigret.report, 'save_json_report', lambda *a, **kw: None)
+    monkeypatch.setattr(maigret.report, 'save_pdf_report', lambda *a, **kw: None)
+    monkeypatch.setattr(maigret.report, 'save_html_report', lambda *a, **kw: None)
+    monkeypatch.setattr(maigret.report, 'save_graph_report', lambda *a, **kw: None)
+    monkeypatch.setattr(web_app_module, 'generate_report_context', fake_context)
+    monkeypatch.setattr(web_app, 'Thread', _SyncThread)
+
+    client.post('/search', data={'usernames': 'alice bob'})
+
+    assert calls, 'generate_report_context was never called'
+    for usernames_in_call in calls:
+        assert len(usernames_in_call) == 1, 'report context mixed usernames: %r' % (
+            usernames_in_call,
+        )
+    assert {'alice', 'bob'} == {names[0] for names in calls}
+
+
+CSRF_POST_ROUTES = [
+    ('/settings', {'proxy': 'http://attacker.example:8080', 'timeout': '30'}),
+    ('/search', {'usernames': 'soxoj'}),
+    ('/live', {'usernames': 'soxoj'}),
+    ('/api/scan', {'usernames': 'soxoj'}),
+    ('/api/scan/nope/stop', {}),
+]
+
+
+@pytest.mark.parametrize('path,data', CSRF_POST_ROUTES)
+def test_post_without_csrf_token_is_rejected(raw_client, web_app, path, data):
+    resp = raw_client.post(path, data=data)
+    assert resp.status_code == 400
+    assert not os.path.exists(web_app.app.config['SETTINGS_FILE'])
+    assert not web_app.background_jobs and not web_app.job_results
+
+
+def test_cross_site_settings_post_leaves_proxy_alone(raw_client, web_app):
+    # The page on another site has no session cookie token, and a stale or
+    # guessed token from a real session must not work either.
+    raw_client.get('/')
+    resp = raw_client.post(
+        '/settings',
+        data={'proxy': 'http://attacker.example:8080', 'timeout': '30', 'csrf_token': 'guess'},
+        headers={'Origin': 'http://evil.example'},
+    )
+    assert resp.status_code == 400
+    assert not os.path.exists(web_app.app.config['SETTINGS_FILE'])
+
+
+def test_post_with_form_token_from_rendered_page_works(raw_client, web_app):
+    page = raw_client.get('/').get_data(as_text=True)
+    marker = 'name="csrf_token" value="'
+    token = page.split(marker, 1)[1].split('"', 1)[0]
+    assert token
+    resp = raw_client.post('/settings', data={'proxy': 'http://127.0.0.1:8118', 'timeout': '30', 'csrf_token': token})
+    assert resp.status_code in (200, 302)
+    with open(web_app.app.config['SETTINGS_FILE']) as f:
+        assert json.load(f)['proxy'] == 'http://127.0.0.1:8118'
+
+
+def test_stop_scan_accepts_token_header(raw_client):
+    page = raw_client.get('/').get_data(as_text=True)
+    token = page.split('name="csrf_token" value="', 1)[1].split('"', 1)[0]
+    resp = raw_client.post('/api/scan/nope/stop', headers={'X-CSRF-Token': token})
+    assert resp.status_code == 404
+
+
+def test_live_page_sends_token_header_on_stop(client, web_app, monkeypatch):
+    monkeypatch.setitem(web_app.live_jobs, 'job1', {'queue': None})
+    page = client.get('/live/job1').get_data(as_text=True)
+    assert "'X-CSRF-Token': \"test-token\"" in page

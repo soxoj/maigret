@@ -52,15 +52,14 @@
 
 ## Sponsors
 
-<p align="center">
-  <a href="https://noimosiny.com/?utm_campaign=maigret&utm_source=github">
-    <img width="600" alt="Noimosiny" src="https://github.com/user-attachments/assets/cef16613-4337-47a3-9105-2621197b17d1" />
-  </a>
-</p>
-
-<p>
-  <a href="https://noimosiny.com/?utm_campaign=maigret&utm_source=github"><b>Noimosiny</b></a> is a comprehensive OSINT platform for professional investigators and analysts. Reverse email, phone number, and username search across 250+ modules. Automate your intelligence gathering with our powerful tools.
-</p>
+<div align="center">
+<a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret1">
+<img src="https://github.com/user-attachments/assets/f7f0a27f-ed81-4f86-a3af-cbea7837b4cb" alt="WebVetted OSINT" width="500">
+</a>
+<br><br>
+<i><b>Go beyond account enumeration.</b> WebVetted turns an email or username into a complete identity investigation with deep OSINT enrichment, breach intel, AI analysis, and an interactive identity graph.</i><br>
+<a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret"><b>Start an Investigation →</b></a>
+</div>
 
 <br>
 
@@ -76,18 +75,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt">
-    <img src="https://github.com/user-attachments/assets/6d92bda0-c953-49b5-ab7e-73b0e67f17e2" width="350" alt="Thordata">
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
   </a>
 </p>
 
 <p>
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt"><b>Thordata</b></a>
-</a> provides reliable residential proxies for OSINT research, username lookup, and public data collection workflows.
-Access <b>100M+ real residential IPs</b> across <b>195+ countries</b>  <b>unlimited concurrent connections</b>with 99.99% uptime and stable connections, Rotating + Sticky Sessions, and high success rates.
-<br>
-<b>Special Offer:</b> Free 3-day trial + <b>10% OFF</b> with code <b>SOXOJ10</b>.
-
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code <b>PROXY90</b>.
 </p>
 
 ## Contents
@@ -119,7 +113,7 @@ See also: [Quick start](https://maigret.readthedocs.io/en/latest/quick-start.htm
 
 ## Main features
 
-- Supports 5,900 sites ([see full list](https://github.com/soxoj/maigret/blob/main/sites.md)). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.
+- Supports 10,000+ sites ([see full list](https://github.com/soxoj/maigret/blob/main/sites.md)). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.
 - Embeddable in Python projects — import `maigret` and run searches programmatically (see [library usage](https://maigret.readthedocs.io/en/latest/library-usage.html)).
 - [Extracts](https://github.com/soxoj/socid_extractor) all available information about the account owner from profile pages and site APIs, including links to other accounts.
 - Performs recursive search using discovered usernames and other IDs.
@@ -132,20 +126,25 @@ See also: [Quick start](https://maigret.readthedocs.io/en/latest/quick-start.htm
 
 For the complete feature list, see the [features documentation](https://maigret.readthedocs.io/en/latest/features.html).
 
-### Used by
+### Trusted by
 
-Professional OSINT and social-media analysis tools built on Maigret:
+Maigret is a command-line tool you can run by hand, and also a building block inside many other open-source and commercial OSINT tools:
 
-<a href="https://github.com/SocialLinks-IO/sociallinks-api"><img height="60" alt="Social Links API" src="https://github.com/user-attachments/assets/789747b2-d7a0-4d4e-8868-ffc4427df660"></a>
-<a href="https://sociallinks.io/products/sl-crimewall"><img height="60" alt="Social Links Crimewall" src="https://github.com/user-attachments/assets/0b18f06c-2f38-477b-b946-1be1a632a9d1"></a>
-<a href="https://usersearch.ai/"><img height="60" alt="UserSearch" src="https://github.com/user-attachments/assets/66daa213-cf7d-40cf-9267-42f97cf77580"></a>
+- **75,000+ installs a month** of the Python library from PyPI, by CLI users and developers
+- **100+ public open-source projects** on GitHub depend on Maigret, among them [Flowsint](https://github.com/reconurge/flowsint), [Emploleaks](https://github.com/infobyte/emploleaks) by Infobyte and [InfoHound](https://github.com/Fundacio-i2CAT/InfoHound) by Fundació i2CAT
+- **15+ OSINT services and tools** run on Maigret's site database and checking engine, such as [Social Links](https://sociallinks.io/), [Noimosiny](https://noimosiny.com/), [WhatsMyName.io](https://whatsmyname.io/), [FreeUsername](https://freeusername.com/) and others:
+  - online APIs on Apify and other platforms
+  - Telegram and Discord bots
+  - mobile applications
+
+*Maigret is MIT-licensed. We don't maintain or vouch for third-party tools built on it.*
 
 ## Demo
 
 ### Video
 
 <a href="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ">
-  <img src="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ.svg" alt="asciicast" width="600">
+  <img src="https://raw.githubusercontent.com/soxoj/maigret/main/static/demo_asciicast.svg" alt="asciicast" width="600">
 </a>
 
 ### Reports
@@ -322,6 +321,16 @@ maigret --web 5000
 
 Open http://127.0.0.1:5000, enter a username, and view results.
 
+### Scripts and AI agents
+
+**For a program or an AI agent, ask for a machine-readable report and read the file, not the terminal:**
+
+```bash
+maigret user -J ndjson -fo ./out --no-color --no-progressbar
+```
+
+The username is positional (there is no `--username`), the default scan covers the top 500 sites, and `--print-errors` tells a blocked check from a real miss. To test a result for a false positive, search the same site for a name that cannot exist: `maigret qzxvw93kfpl2 --site SiteName`. Details: [running Maigret from a script or an AI agent](https://maigret.readthedocs.io/en/latest/ai-agents.html).
+
 ### Python library
 
 **Maigret can be embedded in your own Python projects.** The CLI is a thin wrapper around an async function you can call directly — build custom pipelines, feed results into your own tooling, or run it inside a larger OSINT workflow.
@@ -338,7 +347,7 @@ See the full [library usage guide](https://maigret.readthedocs.io/en/latest/libr
 <a id="ai-analysis"></a>
 ### AI analysis
 
-[![asciicast](https://asciinema.org/a/979404.svg)](https://asciinema.org/a/979404)
+[![asciicast](https://raw.githubusercontent.com/soxoj/maigret/main/static/ai_analysis_asciicast.svg)](https://asciinema.org/a/979404)
 
 `--ai` collects the search results, builds an internal Markdown report, and sends it to an OpenAI-compatible chat completion endpoint to produce a short, neutral investigation summary (likely real name, location, occupation, interests, languages, confidence, follow-up leads). Per-site progress is suppressed and the model's output is streamed to stdout.
 

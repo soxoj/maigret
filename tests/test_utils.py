@@ -152,8 +152,39 @@ def test_url_make_profile_url_regexp():
         # ensure all combinations match pattern
         assert (
             URLMatcher.make_profile_url_regexp(url).pattern
-            == r'^https?://(www\.|m\.)?flickr\.com/photos/(.+?)$'
+            == r'^https?://(www\.|m\.)?flickr\.com/photos/(?P<_maigret_username>.+?)/?(?:[?#].*)?$'
         )
+
+
+def test_url_make_profile_url_regexp_allows_slash_query_and_fragment():
+    # With a username regexp, a trailing slash or a query string used to make
+    # the profile link not match at all; without one, the query string ended
+    # up in the extracted username.
+    strict = URLMatcher.make_profile_url_regexp(
+        'https://github.com/{username}', '^[a-zA-Z0-9-]+$'
+    )
+    loose = URLMatcher.make_profile_url_regexp('https://site.com/u/{username}')
+
+    for url in [
+        'https://github.com/soxoj',
+        'https://github.com/soxoj/',
+        'https://github.com/soxoj?tab=repositories',
+        'https://www.github.com/soxoj/#readme',
+    ]:
+        match = strict.match(url)
+        assert match is not None, url
+        assert match.group(URLMatcher.USERNAME_GROUP) == 'soxoj'
+
+    for url in [
+        'https://site.com/u/bob',
+        'https://site.com/u/bob?ref=share',
+        'https://site.com/u/bob#posts',
+    ]:
+        match = loose.match(url)
+        assert match.group(URLMatcher.USERNAME_GROUP) == 'bob', url
+
+    # characters the username regexp rejects still do not match
+    assert strict.match('https://github.com/so_xoj') is None
 
 
 def test_get_dict_ascii_tree():
@@ -314,3 +345,56 @@ def test_read_input_file_stdin(monkeypatch):
     monkeypatch.setattr("sys.stdin", io.StringIO("john\n# skip\nvk_id:1\n"))
 
     assert read_input_file("-", SUPPORTED_IDS) == [("john", None), ("1", "vk_id")]
+
+
+def test_read_input_file_does_not_warn_on_empty_value_for_known_id_type(tmp_path, capsys):
+    names = tmp_path / "ids.txt"
+    names.write_text("vk_id:\n", encoding="utf-8")
+
+    assert read_input_file(str(names), SUPPORTED_IDS) == [("vk_id:", None)]
+    assert capsys.readouterr().err == ""
+
+
+def test_url_regexp_prefix_style_username_regexp():
+    """regexCheck is applied with re.search, so '^[^0-9]' only constrains the first
+    character. Detecting a username from a link must not cut it down to that one."""
+    regexp = URLMatcher.make_profile_url_regexp(
+        'http://www.example.ru/forum/user/{username}/', '^[^0-9]'
+    )
+    match = regexp.match('http://www.example.ru/forum/user/lisa/')
+    assert match and match.group(URLMatcher.USERNAME_GROUP) == 'lisa'
+    assert not regexp.match('http://www.example.ru/forum/user/9lisa/')
+    # the username still stops at the next path part, query or fragment
+    match = regexp.match('http://www.example.ru/forum/user/lisa?tab=1')
+    assert match and match.group(URLMatcher.USERNAME_GROUP) == 'lisa'
+    assert not regexp.match('http://www.example.ru/forum/user/lisa/posts')
+
+
+def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
+    regexp = URLMatcher.make_profile_url_regexp(
+        'https://example.com/{username}', '^[a-z]{3}$'
+    )
+    assert regexp.match('https://example.com/abc')
+    assert not regexp.match('https://example.com/abcd')
+
+
+def test_report_filename_part_replaces_unsafe_characters():
+    from maigret.utils import report_filename_part
+
+    assert report_filename_part('alice') == 'alice'
+    assert report_filename_part('a/b\\c') == 'a_b_c'
+    assert report_filename_part('a:b*c?d"e<f>g|h') == 'a_b_c_d_e_f_g_h'
+    assert report_filename_part('a\x00b\nc') == 'a_b_c'
+    assert report_filename_part('..') == '..'
+
+
+def test_report_filename_part_shortens_long_names_without_collisions():
+    from maigret.utils import report_filename_part
+
+    first = report_filename_part('a' * 300)
+    second = report_filename_part('a' * 299 + 'b')
+    assert len(first.encode()) <= 100 and len(second.encode()) <= 100
+    assert first != second
+    assert first == report_filename_part('a' * 300)
+    # multi-byte characters are cut on a character boundary
+    assert len(report_filename_part('ж' * 300).encode()) <= 100

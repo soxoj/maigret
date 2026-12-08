@@ -10,7 +10,6 @@ import aiohttp
 import pytest
 from unittest.mock import Mock
 
-from tests.conftest import LOCAL_SERVER_PORT
 from maigret import activation as activation_cache
 from maigret.activation import (
     ParsingActivator,
@@ -50,13 +49,15 @@ async def test_vimeo_activation(default_db):
 
 @pytest.mark.slow
 @pytest.mark.asyncio
-async def test_import_aiohttp_cookies(cookie_test_server):
-    cookies_filename = 'cookies_test.txt'
+async def test_import_aiohttp_cookies(cookie_test_server_url, tmp_path):
+    # A fixed file name in the shared working directory makes two parallel
+    # test runs overwrite each other's input.
+    cookies_filename = str(tmp_path / 'cookies_test.txt')
     with open(cookies_filename, 'w') as f:
         f.write(COOKIES_TXT)
 
     cookie_jar = import_aiohttp_cookies(cookies_filename)
-    url = f'http://localhost:{LOCAL_SERVER_PORT}/cookies'
+    url = cookie_test_server_url
 
     cookies = cookie_jar.filter_cookies(yarl.URL(url))
     assert cookies['a'].value == 'b'
@@ -580,6 +581,21 @@ def test_activation_cache_is_not_world_readable(activation_db):
     """The cache holds session credentials, so the umask must not decide."""
     logger = Mock()
     baseline = load_activation_cache(activation_db, logger)
+    activation_db.sites_dict['Twitter'].headers['x-guest-token'] = 'minted'
+
+    save_activation_cache(activation_db, baseline, logger)
+
+    mode = os.stat(activation_cache.ACTIVATION_CACHE_PATH).st_mode & 0o777
+    assert mode == 0o600, f"expected 0600, got {mode:o}"
+
+
+@pytest.mark.skipif(not hasattr(os, 'fchmod'), reason='POSIX permissions only')
+def test_activation_cache_tightens_an_existing_world_readable_file(activation_db):
+    logger = Mock()
+    baseline = load_activation_cache(activation_db, logger)
+    with open(activation_cache.ACTIVATION_CACHE_PATH, 'w') as f:
+        f.write('{}')
+    os.chmod(activation_cache.ACTIVATION_CACHE_PATH, 0o644)
     activation_db.sites_dict['Twitter'].headers['x-guest-token'] = 'minted'
 
     save_activation_cache(activation_db, baseline, logger)

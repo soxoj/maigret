@@ -52,15 +52,14 @@
 
 ## 赞助商
 
-<p align="center">
-  <a href="https://noimosiny.com/?utm_campaign=maigret&utm_source=github">
-    <img width="600" alt="Noimosiny" src="https://github.com/user-attachments/assets/cef16613-4337-47a3-9105-2621197b17d1" />
-  </a>
-</p>
-
-<p>
-  <a href="https://noimosiny.com/?utm_campaign=maigret&utm_source=github"><b>Noimosiny</b></a> 是一个面向专业调查员和分析师的综合 OSINT 平台。支持在 250 多个模块中对电子邮件、电话号码和用户名执行反向检索，并可借助强大的工具自动化情报收集流程。
-</p>
+<div align="center">
+<a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret1">
+<img src="https://github.com/user-attachments/assets/f7f0a27f-ed81-4f86-a3af-cbea7837b4cb" alt="WebVetted OSINT" width="500">
+</a>
+<br><br>
+<i><b>不止于账号枚举。</b>WebVetted 可将一个电子邮件地址或用户名转化为完整的身份调查，提供深度 OSINT 信息补全、数据泄露情报、AI 分析和交互式身份关系图。</i><br>
+<a href="https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret"><b>开始调查 →</b></a>
+</div>
 
 <br>
 
@@ -76,15 +75,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt">
-    <img src="https://github.com/user-attachments/assets/6d92bda0-c953-49b5-ab7e-73b0e67f17e2" width="350" alt="Thordata">
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
   </a>
 </p>
 
 <p>
-  <a href="https://www.thordata.com/?ls=dmt&lk=dmt"><b>Thordata</b></a> 提供可靠的住宅代理，适用于 OSINT 研究、用户名检索和公开数据收集工作流。<br>
-  覆盖 <b>195+ 个国家</b> 的 <b>1 亿+ 真实住宅 IP</b>，支持 <b>无限并发连接</b>，具备 99.99% 在线率、稳定连接，以及轮换/粘性会话和高成功率。<br>
-  <b>特别优惠</b>：免费 3 天试用，使用优惠码 <b>SOXOJ10</b> 享 9 折优惠。
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> 提供覆盖全球 220 多个地区的 9000 万+ 优质住宅 IP，支持动态和静态住宅代理，帮助用户进行跨地区 OSINT 调查和多站点用户名搜索。提供免费测试，使用优惠码 <b>PROXY90</b> 可享 9 折优惠。
 </p>
 
 ## 目录
@@ -117,7 +114,7 @@ maigret YOUR_USERNAME
 <a id="main-features"></a>
 ## 核心特性
 
-- 支持 5900 站点(完整列表见 [sites.md](https://github.com/soxoj/maigret/blob/main/sites.md))。默认仅检查访问量排名前 500 的站点;加上 `-a` 可全量扫描,或使用 `--tags` 按分类/国家筛选。
+- 支持 10000+ 站点(完整列表见 [sites.md](https://github.com/soxoj/maigret/blob/main/sites.md))。默认仅检查访问量排名前 500 的站点;加上 `-a` 可全量扫描,或使用 `--tags` 按分类/国家筛选。
 - 可作为 Python 库嵌入到自己的项目中——直接 `import maigret` 即可在代码里发起搜索(参见[库使用文档](https://maigret.readthedocs.io/en/latest/library-usage.html))。
 - 通过 [socid_extractor](https://github.com/soxoj/socid_extractor) 从个人主页和站点 API 中[提取](https://github.com/soxoj/socid_extractor)账号所有者的所有可获取信息,包括指向其他账号的链接。
 - 基于已发现的用户名和其他 ID,执行递归搜索。
