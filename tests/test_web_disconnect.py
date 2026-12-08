@@ -24,6 +24,12 @@ def seed_job(key='local') -> dict[str, Any]:
     return job
 
 
+def stop(client, key):
+    with client.session_transaction() as sess:
+        sess['csrf_token'] = 'test-token'
+    return client.post(f'/api/scan/{key}/stop', headers={'X-CSRF-Token': 'test-token'})
+
+
 def disconnect(client, key, job):
     job['queue'].put({'type': 'progress', 'checked': 1, 'total': 2})
     response = client.get(f'/api/scan/{key}/stream', buffered=False)
@@ -38,7 +44,7 @@ def test_disconnect_keeps_active_scan_controllable(isolated_jobs):
         disconnect(client, 'local', job)
         assert web.live_jobs.get('local') is job
         assert client.get('/live/local').status_code == 200
-        assert client.post('/api/scan/local/stop').status_code == 200
+        assert stop(client, 'local').status_code == 200
         assert job['cancelled'] is True
 
 
@@ -170,7 +176,7 @@ def test_stop_after_disconnect_cancels_actual_worker(isolated_jobs, monkeypatch)
             response = client.get('/api/scan/local/stream', buffered=False)
             assert b'progress' in next(iter(response.response))
             response.close()
-            assert client.post('/api/scan/local/stop').status_code == 200
+            assert stop(client, 'local').status_code == 200
         assert cancelled.wait(3)
         worker.join(3)
         assert not worker.is_alive()

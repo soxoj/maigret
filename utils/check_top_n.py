@@ -95,13 +95,19 @@ async def check_url(url: str, headers: dict, timeout: int = 15) -> dict:
         connector = aiohttp.TCPConnector(ssl=False)
         timeout_obj = aiohttp.ClientTimeout(total=timeout)
 
-        async with aiohttp.ClientSession(connector=connector, timeout=timeout_obj) as session:
+        async with aiohttp.ClientSession(
+            connector=connector,
+            timeout=timeout_obj,
+            # Same limits as the checker: some sites send CSP headers over 8190 bytes
+            max_line_size=65536,
+            max_field_size=65536,
+        ) as session:
             async with session.get(url, headers=headers, allow_redirects=True) as resp:
                 result["status"] = resp.status
                 result["final_url"] = str(resp.url)
 
                 try:
-                    text = await resp.text()
+                    text = await resp.text(errors="replace")
                     result["content_length"] = len(text)
                     result["content"] = text
 

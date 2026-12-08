@@ -117,7 +117,7 @@
     }
 
     function stopScan() {
-        fetch('/api/scan/' + jobId + '/stop', { method: 'POST' });
+        fetch('/api/scan/' + jobId + '/stop', { method: 'POST', headers: { 'X-CSRF-Token': {{ csrf_token|tojson }} } });
         document.getElementById('live-status').textContent = 'Stopping…';
         document.getElementById('stopBtn').disabled = true;
     }
