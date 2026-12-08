@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16681 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16696 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16681 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15703/16681 = 94.14%
-- **Check types:** message 9642 (61.4%), status_code 5989 (38.14%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11857 sites (71.08%) have no country tag
+- **Enabled sites:** 15718/16696 = 94.14%
+- **Check types:** message 9649 (61.39%), status_code 5997 (38.15%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11872 sites (71.11%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7363/15703 = 46.89% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5989/15703 = 38.14% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1374/15703 = 8.75% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15703 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7371/15718 = 46.9% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5997/15718 = 38.15% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1374/15718 = 8.74% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15718 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -132,14 +132,14 @@ The file was updated on 2026-12-08. Maigret currently supports 16681 sites.
 - (391)	`education`
 - (311)	`business`
 - (305)	`NO_TAGS` (non-standard)
-- (232)	`music`
+- (233)	`music`
 - (206)	`blog`
 - (191)	`auto`
 - (175)	`apps`
 - (172)	`science`
 - (171)	`news`
 - (170)	`sport`
-- (160)	`art`
+- (167)	`crypto`
 
 
 
@@ -16828,3 +16828,18 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://zenfolio.com) [zenfolio.com (https://zenfolio.com)](https://zenfolio.com)*: top 100M, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://askmen.com) [askmen.com (https://askmen.com)](https://askmen.com)*: top 100M, dating*
 1. ![](https://www.google.com/s2/favicons?domain=https://code.golf) [code.golf (https://code.golf)](https://code.golf)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://bipa.app) [bipa.app (https://bipa.app)](https://bipa.app)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://breez.tips) [breez.tips (https://breez.tips)](https://breez.tips)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://btc.mybuho.de) [btc.mybuho.de (https://btc.mybuho.de)](https://btc.mybuho.de)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://cake.cash) [cake.cash (https://cake.cash)](https://cake.cash)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://noahwallet.io) [noahwallet.io (https://noahwallet.io)](https://noahwallet.io)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://nostrich.org) [nostrich.org (https://nostrich.org)](https://nostrich.org)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://npub.cash) [npub.cash (https://npub.cash)](https://npub.cash)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://pay.nostr.wine) [pay.nostr.wine (https://pay.nostr.wine)](https://pay.nostr.wine)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://sats.zap.cooking) [sats.zap.cooking (https://sats.zap.cooking)](https://sats.zap.cooking)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://shockwallet.app) [shockwallet.app (https://shockwallet.app)](https://shockwallet.app)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://speed.app) [speed.app (https://speed.app)](https://speed.app)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://strike.me) [strike.me (https://strike.me)](https://strike.me)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://walletofsatoshi.com) [walletofsatoshi.com (https://walletofsatoshi.com)](https://walletofsatoshi.com)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://wavlake.com) [wavlake.com (https://wavlake.com)](https://wavlake.com)*: top 100M, crypto, finance, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://zeuspay.com) [zeuspay.com (https://zeuspay.com)](https://zeuspay.com)*: top 100M, crypto, finance*
