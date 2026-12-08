@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15685/16656 = 94.17%
-- **Check types:** message 9638 (61.45%), status_code 5973 (38.08%), response_url 74 (0.47%)
+- **Enabled sites:** 15684/16656 = 94.16%
+- **Check types:** message 9638 (61.45%), status_code 5972 (38.08%), response_url 74 (0.47%)
 - **Countries:** 81 tagged, 11837 sites (71.07%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7339/15685 = 46.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5973/15685 = 38.08% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1366/15685 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15685 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7338/15684 = 46.79% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5972/15684 = 38.08% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1366/15684 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15684 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -798,7 +798,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://tolkiengateway.net) [tolkiengateway.net (https://tolkiengateway.net)](https://tolkiengateway.net)*: top 100K, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://saashub.com) [saashub.com (https://saashub.com)](https://saashub.com)*: top 100K, business, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://dumskaya.net) [dumskaya.net (https://dumskaya.net)](https://dumskaya.net)*: top 100K, news, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://wavedream.wiki) [wavedream.wiki (https://wavedream.wiki)](https://wavedream.wiki)*: top 100K, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://wavedream.wiki) [wavedream.wiki (https://wavedream.wiki)](https://wavedream.wiki)*: top 100K, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://partnerkin.com) [partnerkin.com (https://partnerkin.com)](https://partnerkin.com)*: top 100K, business, crypto, finance, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.writingforums.org/) [writingforums.org (http://www.writingforums.org/)](http://www.writingforums.org/)*: top 100K, ca, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://explainxkcd.com) [explainxkcd.com (https://explainxkcd.com)](https://explainxkcd.com)*: top 100K, hobby, science, wiki*
