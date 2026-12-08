@@ -182229,16 +182229,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Discourse"
         },
-        "forum.valbrembanaweb.com": {
-            "tags": [
-                "discussion",
-                "forum"
-            ],
-            "urlMain": "https://forum.valbrembanaweb.com",
-            "usernameClaimed": "lucaserafini",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
-        },
         "tekkenarena.com/forum": {
             "tags": [
                 "discussion",
@@ -182397,16 +182387,6 @@
             "usernameClaimed": "drstuffdbagel",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "GitLab"
-        },
-        "alphadictionary.com/bb": {
-            "tags": [
-                "discussion",
-                "forum"
-            ],
-            "urlMain": "https://alphadictionary.com/bb",
-            "usernameClaimed": "Slava",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
         },
         "arabaforum.com.tr": {
             "tags": [
@@ -182613,20 +182593,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://sosyal.petlebi.com/u/{username}",
             "checkType": "status_code"
-        },
-        "taxi-money.net": {
-            "tags": [
-                "gaming"
-            ],
-            "urlMain": "https://taxi-money.net",
-            "usernameClaimed": "dan87",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://taxi-money.net/user/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class='img-user-avatar-container'",
-                "class=\"user-aside\""
-            ]
         },
         "tgju.org": {
             "tags": [

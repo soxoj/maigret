@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-30. Maigret currently supports 16647 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16644 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-11-30. Maigret currently supports 16647 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15779/16647 = 94.79%
-- **Check types:** message 9729 (61.66%), status_code 5974 (37.86%), response_url 76 (0.48%)
-- **Countries:** 77 tagged, 11888 sites (71.41%) have no country tag
+- **Enabled sites:** 15776/16644 = 94.78%
+- **Check types:** message 9726 (61.65%), status_code 5974 (37.87%), response_url 76 (0.48%)
+- **Countries:** 77 tagged, 11885 sites (71.41%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7354/15779 = 46.61% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5974/15779 = 37.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1380/15779 = 8.75% (presence or absence strings, not both)
-- **Message checks without presence markers:** 252/15779 = 1.6% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7353/15776 = 46.61% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5974/15776 = 37.87% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1379/15776 = 8.74% (presence or absence strings, not both)
+- **Message checks without presence markers:** 252/15776 = 1.6% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -59,7 +59,7 @@ The file was updated on 2026-11-30. Maigret currently supports 16647 sites.
 
 - (2163)	`{urlMain}/u/{username}/summary (Discourse)`
 - (1504)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
-- (1367)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
+- (1365)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
@@ -68,7 +68,7 @@ The file was updated on 2026-11-30. Maigret currently supports 16647 sites.
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (505)	`/{username}`
 - (500)	`{urlMain}/{username} (GitLab)`
-- (420)	`/user/{username}`
+- (419)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (368)	`{urlMain}/@{username} (Mastodon)`
@@ -83,7 +83,7 @@ The file was updated on 2026-11-30. Maigret currently supports 16647 sites.
 
 - `Discourse`: 2148/2163 (99.3%)
 - `XenForo`: 1407/1504 (93.6%)
-- `phpBB/Search`: 1346/1367 (98.5%)
+- `phpBB/Search`: 1344/1365 (98.5%)
 - `DiscourseJson`: 1238/1252 (98.9%)
 - `Gitea`: 729/741 (98.4%)
 - `uCoz`: 632/709 (89.1%)
@@ -120,13 +120,13 @@ The file was updated on 2026-11-30. Maigret currently supports 16647 sites.
 
 ### Top 20 tags
 
-- (9872)	`forum`
-- (5876)	`discussion`
+- (9870)	`forum`
+- (5874)	`discussion`
 - (1723)	`tech`
 - (1720)	`social`
 - (1582)	`coding`
 - (1352)	`wiki`
-- (845)	`gaming`
+- (844)	`gaming`
 - (561)	`video`
 - (444)	`hobby`
 - (389)	`education`
@@ -16755,7 +16755,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://zombienet.org) [zombienet.org (https://zombienet.org)](https://zombienet.org)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.autoplus.fr) [forum.autoplus.fr (https://forum.autoplus.fr)](https://forum.autoplus.fr)*: top 100M, discussion, forum, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.slowtwitch.com) [forum.slowtwitch.com (https://forum.slowtwitch.com)](https://forum.slowtwitch.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.valbrembanaweb.com) [forum.valbrembanaweb.com (https://forum.valbrembanaweb.com)](https://forum.valbrembanaweb.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://tekkenarena.com/forum) [tekkenarena.com/forum (https://tekkenarena.com/forum)](https://tekkenarena.com/forum)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://first18.org/forum) [first18.org/forum (https://first18.org/forum)](https://first18.org/forum)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://bloggen.be/Forum) [bloggen.be/Forum (https://bloggen.be/Forum)](https://bloggen.be/Forum)*: top 100M, discussion, forum*
@@ -16771,7 +16770,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.brainwashed.me) [forum.brainwashed.me (https://forum.brainwashed.me)](https://forum.brainwashed.me)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.wow-petopia.com) [forums.wow-petopia.com (https://forums.wow-petopia.com)](https://forums.wow-petopia.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.do.srb2.org) [git.do.srb2.org (https://git.do.srb2.org)](https://git.do.srb2.org)*: top 100M, coding, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://alphadictionary.com/bb) [alphadictionary.com/bb (https://alphadictionary.com/bb)](https://alphadictionary.com/bb)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://arabaforum.com.tr) [arabaforum.com.tr (https://arabaforum.com.tr)](https://arabaforum.com.tr)*: top 100M, auto, discussion, forum, tr*
 1. ![](https://www.google.com/s2/favicons?domain=https://altacucina.co) [altacucina.co (https://altacucina.co)](https://altacucina.co)*: top 100M, cooking, it*
 1. ![](https://www.google.com/s2/favicons?domain=https://anitokyo.tv) [anitokyo.tv (https://anitokyo.tv)](https://anitokyo.tv)*: top 100M, movies*
@@ -16790,7 +16788,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://ranking.net) [ranking.net (https://ranking.net)](https://ranking.net)*: top 100M, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://senkuro.com) [senkuro.com (https://senkuro.com)](https://senkuro.com)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://sosyal.petlebi.com) [sosyal.petlebi.com (https://sosyal.petlebi.com)](https://sosyal.petlebi.com)*: top 100M, social, tr*
-1. ![](https://www.google.com/s2/favicons?domain=https://taxi-money.net) [taxi-money.net (https://taxi-money.net)](https://taxi-money.net)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://tgju.org) [tgju.org (https://tgju.org)](https://tgju.org)*: top 100M, finance, ir*
 1. ![](https://www.google.com/s2/favicons?domain=https://viverse.com) [viverse.com (https://viverse.com)](https://viverse.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://xcraft.net) [xcraft.net (https://xcraft.net)](https://xcraft.net)*: top 100M, gaming*
