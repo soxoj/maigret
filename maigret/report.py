@@ -6,11 +6,12 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import socket
 import tempfile
 import zipfile
-from datetime import datetime
-from typing import Dict, Any
+from datetime import datetime, timezone
+from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
@@ -167,13 +168,18 @@ def save_pdf_report(filename: str, context: dict):
     template, css = generate_report_template(is_pdf=True)
     filled_template = template.render(**context)
 
-    with open(filename, "w+b") as f:
-        pisa.pisaDocument(
-            io.StringIO(filled_template),
-            dest=f,
-            default_css=css,
-            link_callback=_pdf_report_link_callback,
-        )
+    # Render in memory first: opening the target before rendering would
+    # truncate an existing report when rendering fails.
+    buffer = io.BytesIO()
+    pisa.pisaDocument(
+        io.StringIO(filled_template),
+        dest=buffer,
+        default_css=css,
+        link_callback=_pdf_report_link_callback,
+    )
+
+    with open(filename, "wb") as f:
+        f.write(buffer.getvalue())
 
 
 def save_json_report(filename: str, username: str, results: dict, report_type: str):
@@ -505,14 +511,29 @@ def get_plaintext_report(context: dict) -> str:
     return output.strip()
 
 
+_MD_TEXT_ESCAPE = re.compile(r"([\\`\[\]<])")
+_MD_URL_ENCODE = {
+    " ": "%20", "(": "%28", ")": "%29", "[": "%5B", "]": "%5D",
+    "<": "%3C", ">": "%3E", "`": "%60", "\\": "%5C",
+}
+
+
 def _md_format_value(value) -> str:
-    """Format a value for Markdown output, detecting links."""
+    """Format a value for Markdown output, detecting links.
+
+    Values come from remote profile pages, so they are untrusted: a line
+    break would start a new Markdown block, and brackets, parentheses or
+    backticks would change how the rest of the line renders. Links keep
+    working, with the characters that end a link destination encoded.
+    """
     if isinstance(value, list):
-        return ", ".join(str(v) for v in value)
-    s = str(value)
-    if s.startswith("http://") or s.startswith("https://"):
-        return f"[{s}]({s})"
-    return s
+        return ", ".join(_md_format_value(v) for v in value)
+    s = " ".join(str(value).split())
+    text = _MD_TEXT_ESCAPE.sub(r"\\\1", s)
+    if re.match(r"^https?://", s):
+        dest = "".join(_MD_URL_ENCODE.get(c, c) for c in s)
+        return f"[{text}]({dest})"
+    return text
 
 
 def generate_markdown_report(context: dict, run_info: dict = None) -> str:
@@ -576,7 +597,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
         lines.append("**Information extracted from accounts:**\n")
         for field, values in all_fields.items():
             title = CaseConverter.snake_to_title(field)
-            lines.append(f"- {title}: {'; '.join(values)}")
+            lines.append(f"- {title}: {'; '.join(_md_format_value(v) for v in values)}")
         lines.append("")
 
     if countries:
@@ -590,7 +611,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     if first_seen:
         lines.append(f"**First seen:** {first_seen}")
     if last_seen:
-        lines.append(f"**Last seen:** {last_seen}")
+        lines.append(f"**Last seen:** {_md_format_value(last_seen)}")
     if first_seen or last_seen:
         lines.append("")
 
@@ -680,6 +701,35 @@ def generate_report_template(is_pdf: bool):
     return template, css_content
 
 
+COUNTRY_FIELDS = ("country", "country_code", "locale")
+
+
+def _country_tag(pycountry, value) -> Optional[str]:
+    """Lowercase ISO 3166 alpha-2 code for an extracted country-like value.
+
+    Accepts a country name, a two-letter code or a locale such as "en_US" or
+    "pt-BR" (the region part is used). Returns None when nothing matches.
+    """
+    if isinstance(value, (list, tuple)):
+        value = value[0] if value else None
+    if not isinstance(value, str) or not value.strip():
+        return None
+    value = value.strip()
+
+    try:
+        locale_match = re.fullmatch(r"[a-zA-Z]{2,3}[_-]([a-zA-Z]{2})", value)
+        if locale_match:
+            value = locale_match.group(1)
+        if is_country_tag(value):
+            country = pycountry.countries.get(alpha_2=value)
+        else:
+            country = pycountry.countries.search_fuzzy(value)[0]
+        return country.alpha_2.lower() if country else None
+    except Exception as e:
+        logging.debug("Pycountry exception: %s", str(e), exc_info=True)
+        return None
+
+
 def generate_report_context(username_results: list):
     brief_text = []
     usernames = {}
@@ -722,6 +772,10 @@ def generate_report_context(username_results: list):
                         new_time = parse_datetime_str(
                             created_at, tzinfos=ADDITIONAL_TZINFO
                         )
+                        # A date without a timezone cannot be ordered against
+                        # one with a timezone, so read it as UTC.
+                        if new_time.tzinfo is None:
+                            new_time = new_time.replace(tzinfo=timezone.utc)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at
@@ -740,20 +794,10 @@ def generate_report_context(username_results: list):
                         supposed_data[field] = []
                     supposed_data[field].append(v)
                     # suppose country
-                    if k in ["country", "locale"]:
-                        try:
-                            if is_country_tag(v):
-                                country = pycountry.countries.get(alpha_2=v)
-                                tag = country.alpha_2.lower()  # type: ignore[union-attr]
-                            else:
-                                tag = pycountry.countries.search_fuzzy(v)[
-                                    0
-                                ].alpha_2.lower()  # type: ignore[attr-defined]
+                    if k in COUNTRY_FIELDS:
+                        tag = _country_tag(pycountry, v)
+                        if tag:
                             tags[tag] = tags.get(tag, 0) + 1
-                        except Exception as e:
-                            logging.debug(
-                                "Pycountry exception: %s", str(e), exc_info=True
-                            )
 
             new_usernames = dictionary.get("ids_usernames")
             if new_usernames:

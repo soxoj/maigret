@@ -278,6 +278,10 @@ def save_activation_cache(db, baseline: Dict[str, Dict[str, str]], logger) -> No
             ACTIVATION_CACHE_PATH, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600
         )
         with os.fdopen(fd, "w", encoding="utf-8") as f:
+            # The mode above only applies when the file is created; one left
+            # behind with wider permissions has to be tightened as well.
+            if hasattr(os, "fchmod"):
+                os.fchmod(f.fileno(), 0o600)
             json.dump(cache, f, indent=2, ensure_ascii=False)
     except OSError as e:
         logger.debug(f"Could not write the activation cache: {e}")
