@@ -2418,3 +2418,51 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+def test_parse_usernames_accepts_real_list_value():
+    logger = Mock()
+    result = parse_usernames({"other_usernames": ["alice", "bob@example.com"]}, logger)
+    assert result == {"alice": "username"}
+
+
+@pytest.mark.asyncio
+async def test_run_url_mutations_keeps_data_when_links_is_a_bare_string(monkeypatch):
+    """A mutation whose links field is a single URL used to raise on append and
+    throw away everything else it had extracted."""
+    from maigret import checking as checking_mod
+
+    site = _make_site()
+    checker = _MutationChecker([("api-body", 200, None)])
+    result = MaigretCheckResult("alice", "TestSite", "https://x/alice", MaigretCheckStatus.CLAIMED)
+    result.ids_data = {}
+    results_info = {"status": result, "url_user": "https://x/alice"}
+
+    monkeypatch.setattr(
+        checking_mod,
+        "mutate_url",
+        lambda url: [("https://api.example.com/u/alice", {})],
+    )
+    monkeypatch.setattr(
+        checking_mod,
+        "extract",
+        lambda html: {
+            "uid": "42",
+            "links": "https://mut.example/a",
+            "website": "https://alice.example",
+        },
+    )
+
+    await run_url_mutations(
+        checker=checker,
+        site=site,
+        results_info=results_info,
+        options={"enrich": True},
+        logger=Mock(),
+    )
+
+    assert result.ids_data["uid"] == "42"
+    assert results_info["ids_links"] == [
+        "https://mut.example/a",
+        "https://alice.example",
+    ]
