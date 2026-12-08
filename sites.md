@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15683/16656 = 94.16%
-- **Check types:** message 9638 (61.46%), status_code 5971 (38.07%), response_url 74 (0.47%)
+- **Enabled sites:** 15681/16656 = 94.15%
+- **Check types:** message 9637 (61.46%), status_code 5971 (38.08%), response_url 73 (0.47%)
 - **Countries:** 81 tagged, 11837 sites (71.07%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7337/15683 = 46.78% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5971/15683 = 38.07% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1366/15683 = 8.71% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15683 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7337/15681 = 46.79% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5971/15681 = 38.08% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1366/15681 = 8.71% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15681 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -83,7 +83,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16656 sites.
 
 - `Discourse`: 2135/2161 (98.8%)
 - `XenForo`: 1395/1501 (92.9%)
-- `phpBB/Search`: 1329/1354 (98.2%)
+- `phpBB/Search`: 1328/1354 (98.1%)
 - `DiscourseJson`: 1230/1252 (98.2%)
 - `Gitea`: 717/740 (96.9%)
 - `uCoz`: 597/709 (84.2%)
@@ -1014,7 +1014,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://VJudge.net/) [Vjudge (https://VJudge.net/)](https://VJudge.net/)*: top 100K, coding, education*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.phpbbguru.net/community) [phpbbguru.net (https://www.phpbbguru.net/community)](https://www.phpbbguru.net/community)*: top 100K, coding, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.historisches-lexikon-bayerns.de) [historisches-lexikon-bayerns.de/Lexikon (https://www.historisches-lexikon-bayerns.de)](https://www.historisches-lexikon-bayerns.de)*: top 100K, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://wigle.net) [Wigle (https://wigle.net)](https://wigle.net)*: top 100K, forum, networking, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://wigle.net) [Wigle (https://wigle.net)](https://wigle.net)*: top 100K, forum, networking, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.trainsim.com/) [Trainsim (https://www.trainsim.com/)](https://www.trainsim.com/)*: top 100K, forum, gaming, hobby*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://genglobal.org) [genglobal.org (https://genglobal.org)](https://genglobal.org)*: top 100K, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.valinor.com.br/forum/) [valinor.com.br (https://www.valinor.com.br/forum/)](https://www.valinor.com.br/forum/)*: top 100K, br, discussion, forum*
@@ -1139,7 +1139,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://newdayrp.com) [newdayrp.com (https://newdayrp.com)](https://newdayrp.com)*: top 100K, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://laravel.io/forum) [laravel.io/forum (https://laravel.io/forum)](https://laravel.io/forum)*: top 100K*
 1. ![](https://www.google.com/s2/favicons?domain=https://halopedia.org) [halopedia.org (https://halopedia.org)](https://halopedia.org)*: top 100K, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.euro-football.ru) [EuroFootball (https://www.euro-football.ru)](https://www.euro-football.ru)*: top 100K, ru, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.euro-football.ru) [EuroFootball (https://www.euro-football.ru)](https://www.euro-football.ru)*: top 100K, ru, sport*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.baby.ru/) [Baby.ru (https://www.baby.ru/)](https://www.baby.ru/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://vozer.net) [vozer.net (https://vozer.net)](https://vozer.net)*: top 100K, discussion, forum, tech, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.truelancer.com) [Truelancer (https://www.truelancer.com)](https://www.truelancer.com)*: top 100K, in*
