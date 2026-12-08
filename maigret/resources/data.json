@@ -151093,17 +151093,6 @@
             "url": "https://altern.ai/@{username}",
             "checkType": "status_code"
         },
-        "aiovideo.com": {
-            "urlMain": "https://aiovideo.com",
-            "usernameClaimed": "aiovideo",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.aiovideo.com/@{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"profile-container\"",
-                "class=\"yp_profile\""
-            ]
-        },
         "app.thelysts.com": {
             "urlMain": "https://app.thelysts.com",
             "usernameClaimed": "Ajoker",
@@ -151297,16 +151286,6 @@
             "usernameClaimed": "xzan",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://bagla.app/@{username}",
-            "checkType": "status_code"
-        },
-        "bopdrop.com": {
-            "tags": [
-                "music"
-            ],
-            "urlMain": "https://bopdrop.com",
-            "usernameClaimed": "autism",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://bopdrop.com/@{username}",
             "checkType": "status_code"
         },
         "buuyers.com": {
@@ -151580,16 +151559,6 @@
                 "class=\"form-control js-user-search\""
             ]
         },
-        "designpub.ru": {
-            "tags": [
-                "ru"
-            ],
-            "urlMain": "https://designpub.ru",
-            "usernameClaimed": "skipdesign",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://designpub.ru/@{username}",
-            "checkType": "status_code"
-        },
         "devhunt.org": {
             "tags": [
                 "tech"
@@ -151773,13 +151742,6 @@
             "url": "https://favr.town/@{username}",
             "checkType": "status_code"
         },
-        "fiddl.art": {
-            "urlMain": "https://fiddl.art",
-            "usernameClaimed": "eternalsparrowdusk85",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://fiddl.art/@{username}",
-            "checkType": "status_code"
-        },
         "fivem.social": {
             "urlMain": "https://fivem.social",
             "usernameClaimed": "grandmp",
@@ -151804,17 +151766,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://flexfitnessapp.com/@{username}",
             "checkType": "status_code"
-        },
-        "flirta.online": {
-            "urlMain": "https://flirta.online",
-            "usernameClaimed": "beulah69l01667",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://flirta.online/@{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"dt_profile_info\"",
-                "class=\"profile-page\""
-            ]
         },
         "fr-fr.bepuppy.com": {
             "urlMain": "https://fr-fr.bepuppy.com",
@@ -151996,13 +151947,6 @@
             "url": "https://histre.com/@{username}",
             "checkType": "status_code"
         },
-        "hkese.net": {
-            "urlMain": "https://hkese.net",
-            "usernameClaimed": "loksuet",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://hkese.net/@{username}",
-            "checkType": "status_code"
-        },
         "humtog.com": {
             "urlMain": "https://humtog.com",
             "usernameClaimed": "dukegabon",
@@ -152028,30 +151972,6 @@
             "usernameClaimed": "nativeapps",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://indieascent.com/@{username}",
-            "checkType": "status_code"
-        },
-        "iamtube.jp": {
-            "tags": [
-                "jp"
-            ],
-            "urlMain": "https://iamtube.jp",
-            "usernameClaimed": "cathleenfreed",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://iamtube.jp/@{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"profile-container\"",
-                "class=\"yp_profile\""
-            ]
-        },
-        "infl.cz": {
-            "tags": [
-                "cz"
-            ],
-            "urlMain": "https://infl.cz",
-            "usernameClaimed": "ang3lpr1nc3",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://infl.cz/@{username}",
             "checkType": "status_code"
         },
         "influentially.co": {
@@ -152137,13 +152057,6 @@
             "usernameClaimed": "abscambai",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.jammable.com/@{username}",
-            "checkType": "status_code"
-        },
-        "hive.photo": {
-            "urlMain": "https://hive.photo",
-            "usernameClaimed": "a-l-e-x",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.hive.photo/@{username}",
             "checkType": "status_code"
         },
         "kizzydance.com": {
@@ -152325,16 +152238,6 @@
             "presenseStrs": [
                 "class=\"profile\""
             ]
-        },
-        "hive.blocktunes.net": {
-            "tags": [
-                "music"
-            ],
-            "urlMain": "https://hive.blocktunes.net",
-            "usernameClaimed": "ajahsalim",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://hive.blocktunes.net/@{username}",
-            "checkType": "status_code"
         },
         "makalam.com": {
             "urlMain": "https://makalam.com",
@@ -153335,19 +153238,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://trmanga.com/@{username}",
             "checkType": "status_code"
-        },
-        "tv.hafrik.com": {
-            "tags": [
-                "travel"
-            ],
-            "urlMain": "https://tv.hafrik.com",
-            "usernameClaimed": "earnestrowell3",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://tv.hafrik.com/@{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"d-flex align-items-center py-1 tag_vid_page_sub_nav profile_nav_scroll\""
-            ]
         },
         "typelish.com": {
             "urlMain": "https://typelish.com",

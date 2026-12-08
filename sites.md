@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-11-28. Maigret currently supports 13603 sites.
+The file was updated on 2026-12-08. Maigret currently supports 13592 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-11-28. Maigret currently supports 13603 sites.
 
 ### Coverage
 
-- **Enabled sites:** 12818/13603 = 94.23%
-- **Check types:** message 8345 (65.1%), status_code 4397 (34.3%), response_url 76 (0.59%)
-- **Countries:** 77 tagged, 8831 sites (64.92%) have no country tag
+- **Enabled sites:** 12807/13592 = 94.22%
+- **Check types:** message 8341 (65.13%), status_code 4390 (34.28%), response_url 76 (0.59%)
+- **Countries:** 77 tagged, 8823 sites (64.91%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 5574/12818 = 43.49% (status code checks, plus message checks missing a string)
-- **Status code checks:** 4397/12818 = 34.3% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1177/12818 = 9.18% (presence or absence strings, not both)
-- **Message checks without presence markers:** 247/12818 = 1.93% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 5563/12807 = 43.44% (status code checks, plus message checks missing a string)
+- **Status code checks:** 4390/12807 = 34.28% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1173/12807 = 9.16% (presence or absence strings, not both)
+- **Message checks without presence markers:** 247/12807 = 1.93% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-11-28. Maigret currently supports 13603 sites.
 
 ### Top 15 countries
 
-- (1627)	`ru`
+- (1626)	`ru`
 - (615)	`de`
 - (346)	`fr`
 - (220)	`nl`
@@ -66,7 +66,7 @@ The file was updated on 2026-11-28. Maigret currently supports 13603 sites.
 - (524)	`{urlMain}/{username} (Gitea)`
 - (506)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
-- (473)	`/@{username}`
+- (462)	`/@{username}`
 - (417)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (407)	`/user/{username}`
 - (245)	`/profile/{username}`
@@ -124,8 +124,8 @@ The file was updated on 2026-11-28. Maigret currently supports 13603 sites.
 - (446)	`hobby`
 - (390)	`education`
 - (307)	`business`
-- (238)	`music`
-- (234)	`NO_TAGS` (non-standard)
+- (236)	`music`
+- (229)	`NO_TAGS` (non-standard)
 - (200)	`blog`
 - (192)	`auto`
 - (175)	`apps`
@@ -13470,7 +13470,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://apoet.co) [apoet.co (https://apoet.co)](https://apoet.co)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://annict.com) [annict.com (https://annict.com)](https://annict.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://altern.ai) [altern.ai (https://altern.ai)](https://altern.ai)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://aiovideo.com) [aiovideo.com (https://aiovideo.com)](https://aiovideo.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://app.thelysts.com) [app.thelysts.com (https://app.thelysts.com)](https://app.thelysts.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://article.pk) [article.pk (https://article.pk)](https://article.pk)*: top 100M, pk*
 1. ![](https://www.google.com/s2/favicons?domain=https://artelista.com) [artelista.com (https://artelista.com)](https://artelista.com)*: top 100M, art*
@@ -13492,7 +13491,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://bbook.ir) [bbook.ir (https://bbook.ir)](https://bbook.ir)*: top 100M, ir*
 1. ![](https://www.google.com/s2/favicons?domain=https://betalist.com) [betalist.com (https://betalist.com)](https://betalist.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://bagla.app) [bagla.app (https://bagla.app)](https://bagla.app)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://bopdrop.com) [bopdrop.com (https://bopdrop.com)](https://bopdrop.com)*: top 100M, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://buuyers.com) [buuyers.com (https://buuyers.com)](https://buuyers.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://bizbozz.com) [bizbozz.com (https://bizbozz.com)](https://bizbozz.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://calendify.com) [calendify.com (https://calendify.com)](https://calendify.com)*: top 100M, mastodon, social*
@@ -13521,7 +13519,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://datdata.com) [datdata.com (https://datdata.com)](https://datdata.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://daily-ads.com) [daily-ads.com (https://daily-ads.com)](https://daily-ads.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://de-de.bepuppy.com) [de-de.bepuppy.com (https://de-de.bepuppy.com)](https://de-de.bepuppy.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://designpub.ru) [designpub.ru (https://designpub.ru)](https://designpub.ru)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://devhunt.org) [devhunt.org (https://devhunt.org)](https://devhunt.org)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://devlogs.gg) [devlogs.gg (https://devlogs.gg)](https://devlogs.gg)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://curvit.me) [curvit.me (https://curvit.me)](https://curvit.me)*: top 100M*
@@ -13543,11 +13540,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://exec.com) [exec.com (https://exec.com)](https://exec.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://fastly.syg.ma) [fastly.syg.ma (https://fastly.syg.ma)](https://fastly.syg.ma)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://favr.town) [favr.town (https://favr.town)](https://favr.town)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://fiddl.art) [fiddl.art (https://fiddl.art)](https://fiddl.art)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://fivem.social) [fivem.social (https://fivem.social)](https://fivem.social)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://fcfv.ru) [fcfv.ru (https://fcfv.ru)](https://fcfv.ru)*: top 100M, books, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://flexfitnessapp.com) [flexfitnessapp.com (https://flexfitnessapp.com)](https://flexfitnessapp.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://flirta.online) [flirta.online (https://flirta.online)](https://flirta.online)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://fr-fr.bepuppy.com) [fr-fr.bepuppy.com (https://fr-fr.bepuppy.com)](https://fr-fr.bepuppy.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://gapp.so) [gapp.so (https://gapp.so)](https://gapp.so)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://experts.com.sa) [experts.com.sa (https://experts.com.sa)](https://experts.com.sa)*: top 100M, education, sa*
@@ -13569,12 +13564,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://hikerfeed.com) [hikerfeed.com (https://hikerfeed.com)](https://hikerfeed.com)*: top 100M, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://hipstamatic.app) [hipstamatic.app (https://hipstamatic.app)](https://hipstamatic.app)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://histre.com) [histre.com (https://histre.com)](https://histre.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://hkese.net) [hkese.net (https://hkese.net)](https://hkese.net)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://humtog.com) [humtog.com (https://humtog.com)](https://humtog.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://icefilm.ru) [icefilm.ru (https://icefilm.ru)](https://icefilm.ru)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://indieascent.com) [indieascent.com (https://indieascent.com)](https://indieascent.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://iamtube.jp) [iamtube.jp (https://iamtube.jp)](https://iamtube.jp)*: top 100M, jp*
-1. ![](https://www.google.com/s2/favicons?domain=https://infl.cz) [infl.cz (https://infl.cz)](https://infl.cz)*: top 100M, cz*
 1. ![](https://www.google.com/s2/favicons?domain=https://influentially.co) [influentially.co (https://influentially.co)](https://influentially.co)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://inspired.ch) [inspired.ch (https://inspired.ch)](https://inspired.ch)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://inkjin.com) [inkjin.com (https://inkjin.com)](https://inkjin.com)*: top 100M, books*
@@ -13585,7 +13577,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://koe.show) [koe.show (https://koe.show)](https://koe.show)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kehila.org) [kehila.org (https://kehila.org)](https://kehila.org)*: top 100M, education*
 1. ![](https://www.google.com/s2/favicons?domain=https://jammable.com) [jammable.com (https://jammable.com)](https://jammable.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://hive.photo) [hive.photo (https://hive.photo)](https://hive.photo)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kizzydance.com) [kizzydance.com (https://kizzydance.com)](https://kizzydance.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://key.ai) [key.ai (https://key.ai)](https://key.ai)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://kshackzone.com) [kshackzone.com (https://kshackzone.com)](https://kshackzone.com)*: top 100M*
@@ -13606,7 +13597,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://make.rs) [make.rs (https://make.rs)](https://make.rs)*: top 100M, rs*
 1. ![](https://www.google.com/s2/favicons?domain=https://mailclubly.com) [mailclubly.com (https://mailclubly.com)](https://mailclubly.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://linkmeow.com) [linkmeow.com (https://linkmeow.com)](https://linkmeow.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://hive.blocktunes.net) [hive.blocktunes.net (https://hive.blocktunes.net)](https://hive.blocktunes.net)*: top 100M, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://makalam.com) [makalam.com (https://makalam.com)](https://makalam.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://list.my) [list.my (https://list.my)](https://list.my)*: top 100M, my*
 1. ![](https://www.google.com/s2/favicons?domain=https://launch.j2team.dev) [launch.j2team.dev (https://launch.j2team.dev)](https://launch.j2team.dev)*: top 100M*
@@ -13719,7 +13709,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://transient.xyz) [transient.xyz (https://transient.xyz)](https://transient.xyz)*: top 100M, crypto*
 1. ![](https://www.google.com/s2/favicons?domain=https://travelmassive.com) [travelmassive.com (https://travelmassive.com)](https://travelmassive.com)*: top 100M, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://trmanga.com) [trmanga.com (https://trmanga.com)](https://trmanga.com)*: top 100M, anime*
-1. ![](https://www.google.com/s2/favicons?domain=https://tv.hafrik.com) [tv.hafrik.com (https://tv.hafrik.com)](https://tv.hafrik.com)*: top 100M, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://typelish.com) [typelish.com (https://typelish.com)](https://typelish.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://typo.blue) [typo.blue (https://typo.blue)](https://typo.blue)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://unlete.com) [unlete.com (https://unlete.com)](https://unlete.com)*: top 100M, sport*
