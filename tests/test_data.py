@@ -460,6 +460,24 @@ def test_interfaith_disabled_behind_xenforo_bot_guard(default_db):
     assert "custom_bot_protection" in site.protection
 
 
+def test_compcar_disabled_member_pages_gone(default_db):
+    """compcar.ru's member search answers nginx 410 Gone for the recorded
+    claimed username and the bot-probed random usernames, so the vBulletin
+    message check reads an error page instead of a profile (#3711); no
+    working alternative username endpoint could be confirmed, so the check
+    is disabled."""
+    site = default_db.sites_dict["compcar.ru"]
+    assert site.disabled is True
+
+
+def test_compcar_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "compcar.ru" not in default_db.ranked_sites_dict(disabled=False)
+    assert "compcar.ru" in default_db.ranked_sites_dict(disabled=True)
+
+
 def _dota2_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
