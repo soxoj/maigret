@@ -75,11 +75,13 @@
 </p>
 
 <p align="center">
-  <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>Votre logo ici</b></a>
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
+  </a>
 </p>
 
 <p>
-  <b>Cet emplacement est libre.</b> Maigret est utilisé par des chercheurs OSINT, des journalistes et des enquêteurs. Si votre produit s'adresse à eux, il pourrait figurer ici : <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship">maigret@soxoj.com</a>
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> propose plus de 90 millions d’adresses IP résidentielles de qualité dans plus de 220 emplacements, avec des proxys rotatifs et statiques pour les recherches OSINT internationales et les recherches de noms d’utilisateur sur plusieurs sites. Essai gratuit et 10 % de réduction avec le code <b>PROXY90</b>.
 </p>
 
 ## Sommaire
