@@ -21,6 +21,7 @@ from maigret.report import (
     sort_report_by_data_points,
     _md_format_value,
     generate_csv_report,
+    generate_markdown_report,
     generate_txt_report,
     save_csv_report,
     save_txt_report,
@@ -515,7 +516,7 @@ def test_build_graph_accepts_non_string_identity_values():
     assert 'age: 30' in graph
     assert 'verified: True' in graph
     assert "metadata: {'source': 'api'}" in graph
-    assert '1234: ExampleSite' in graph
+    assert 'aliases: 1234' in graph
     assert 'username: alias' in graph
     assert graph.has_edge('account: https://example.com/user', 'age: 30')
     assert not any(str(node).startswith('image:') for node in graph)
@@ -1317,6 +1318,37 @@ def test_md_format_value_url():
     assert _md_format_value('http://x.y') == '[http://x.y](http://x.y)'
 
 
+def test_md_format_value_keeps_untrusted_value_on_one_line():
+    assert _md_format_value('a\n\n# Heading') == 'a # Heading'
+    out = _md_format_value('https://x.y/a\n# H')
+    assert '\n' not in out
+    assert out == '[https://x.y/a # H](https://x.y/a%20#%20H)'
+
+
+def test_md_format_value_link_destination_cannot_end_early():
+    out = _md_format_value('https://a.com/x) [Click](https://evil.example/p')
+    # one link: text escaped, destination has no raw ")" "(" "[" "]" or space
+    dest = out[out.rindex('](') + 2:-1]
+    assert out.startswith('[') and out.endswith(')')
+    assert not any(c in dest for c in ' ()[]<>')
+    assert '\\[Click\\]' in out
+    assert _md_format_value('https://a.com/x]y') == '[https://a.com/x\\]y](https://a.com/x%5Dy)'
+
+
+def test_md_format_value_benign_parentheses_link_still_links():
+    assert _md_format_value('https://en.wikipedia.org/wiki/Foo_(bar)') == (
+        '[https://en.wikipedia.org/wiki/Foo_(bar)]'
+        '(https://en.wikipedia.org/wiki/Foo_%28bar%29)'
+    )
+
+
+def test_md_format_value_escapes_markup_in_text_and_lists():
+    assert _md_format_value(['a', '[b](c)']) == 'a, \\[b\\](c)'
+    assert _md_format_value('![i](https://e.x/i.png)') == '!\\[i\\](https://e.x/i.png)'
+    assert _md_format_value('`code` \\ x') == '\\`code\\` \\\\ x'
+    assert _md_format_value('<https://e.x>') == '\\<https://e.x>'
+
+
 def test_md_format_value_plain():
     assert _md_format_value('hello') == 'hello'
     assert _md_format_value(42) == '42'
@@ -1425,6 +1457,25 @@ def test_save_markdown_report():
     assert '[https://example.com/profile](https://example.com/profile)' in content
 
 
+def test_markdown_summary_escapes_untrusted_profile_values():
+    context = _markdown_context_with_rich_ids()
+    ids_data = context['results'][0][2]['Github']['ids_data']
+    ids_data['fullname'] = 'Alice [x](https://evil.example)'
+    ids_data['location'] = 'Berlin\n## Injected heading'
+    ids_data['bio'] = 'line one\n\n# Fake section\n`code`'
+    ids_data['last_online'] = '2024-01-02\n- injected'
+
+    out = generate_markdown_report(context)
+    summary = out[out.index('## Summary'):out.index('## Accounts found')]
+
+    assert '- Fullname: Alice \\[x\\](https://evil.example)' in summary
+    assert '- Location: Berlin ## Injected heading' in summary
+    assert '- Bio: line one # Fake section \\`code\\`' in summary
+    assert '**Last seen:** 2024-01-02 - injected' in summary
+    for line in summary.splitlines():
+        assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'
@@ -1451,3 +1502,111 @@ def test_get_plaintext_report_minimal():
     assert 'Nothing to report.' in out
     assert 'Countries:' not in out
     assert 'Interests' not in out
+
+
+def _username_results_with_created_at(*created_ats):
+    results = {}
+    for i, created_at in enumerate(created_ats):
+        result = copy.deepcopy(GOOD_RESULT)
+        result.ids_data = {"created_at": created_at}
+        results[f'Site{i}'] = {
+            'username': 'alice',
+            'parsing_enabled': True,
+            'url_main': f'https://site{i}.example/',
+            'url_user': f'https://site{i}.example/alice',
+            'status': result,
+            'http_status': 200,
+            'is_similar': False,
+            'rank': 1,
+            'site': MaigretSite(f'Site{i}', {}),
+            'found': True,
+            'ids_data': result.ids_data,
+        }
+    return [('alice', 'username', results)]
+
+
+def test_report_context_first_seen_picks_earliest_parseable_date():
+    context = generate_report_context(
+        _username_results_with_created_at('2021-03-03', 'garbage', '2019-05-05')
+    )
+    assert context['first_seen'] == '2019-05-05'
+
+
+def test_report_context_first_seen_ignores_unparseable_first_value():
+    """An unparseable first created_at must not poison every later comparison."""
+    context = generate_report_context(
+        _username_results_with_created_at('garbage', '2020-01-01', '2019-05-05')
+    )
+    assert context['first_seen'] == '2019-05-05'
+def test_save_pdf_report_keeps_previous_file_when_rendering_fails(tmp_path):
+    pytest.importorskip('xhtml2pdf')
+    from unittest import mock
+    from xhtml2pdf import pisa
+
+    target = tmp_path / 'report.pdf'
+    target.write_bytes(b'previous report')
+    context = {
+        'username': 'alice',
+        'brief': 'b',
+        'results': [],
+        'first_seen': None,
+        'interests_tuple_list': [],
+        'countries_tuple_list': [],
+        'supposed_data': {},
+        'generated_at': '2024-01-02 10:00',
+    }
+
+    with mock.patch.object(pisa, 'pisaDocument', side_effect=RuntimeError('boom')):
+        with pytest.raises(RuntimeError):
+            save_pdf_report(str(target), context)
+
+    assert target.read_bytes() == b'previous report'
+def test_report_context_first_seen_compares_naive_and_aware_dates():
+    """A date with a timezone and one without must still be ordered, in any order."""
+    for dates in (
+        ('2021-03-02', '2020-01-01T00:00:00Z'),
+        ('2020-01-01T00:00:00Z', '2021-03-02'),
+    ):
+        context = generate_report_context(_username_results_with_created_at(*dates))
+        assert context['first_seen'] == '2020-01-01T00:00:00Z', dates
+
+
+def test_graph_skips_usernames_without_claimed_accounts(default_db):
+    """A username with zero hits must not become a node.
+
+    Searching several usernames (or using --permute) brings in variants that
+    claim nothing; the graph used to give each of them a node with no edges.
+    """
+    from maigret.report import _build_maigret_graph
+
+    empty_username = (
+        'nobodyhere12345',
+        'username',
+        {
+            'GitHub': {
+                'username': 'nobodyhere12345',
+                'url_main': 'https://github.com/',
+                'url_user': 'https://github.com/nobodyhere12345',
+                'status': BAD_RESULT,
+                'http_status': 404,
+                'is_similar': False,
+            },
+        },
+    )
+
+    graph = _build_maigret_graph([empty_username], default_db)
+
+    assert 'nobodyhere12345' not in str(
+        list(graph.nodes(data=True))
+    ), 'username with no claimed accounts still got a node'
+
+
+def test_graph_keeps_usernames_with_claimed_accounts(default_db):
+    """The fix must not drop usernames that do have hits."""
+    from maigret.report import _build_maigret_graph
+
+    graph = _build_maigret_graph(TEST, default_db)
+
+    assert 'alexaimephotographycars' in str(
+        list(graph.nodes(data=True))
+    ), 'a username with claimed accounts disappeared from the graph'
