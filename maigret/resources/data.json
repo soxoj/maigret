@@ -2300,6 +2300,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
+                "content=\"profile\" property=\"og:type\"",
                 "og:type\" content=\"profile\"",
                 "data-qa=\"xing-id-container\""
             ],
