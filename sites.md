@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16696 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16709 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-08. Maigret currently supports 16696 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15718/16696 = 94.14%
-- **Check types:** message 9649 (61.39%), status_code 5997 (38.15%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11872 sites (71.11%) have no country tag
+- **Enabled sites:** 15731/16709 = 94.15%
+- **Check types:** message 9649 (61.34%), status_code 6010 (38.2%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11885 sites (71.13%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7371/15718 = 46.9% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5997/15718 = 38.15% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1374/15718 = 8.74% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15718 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7384/15731 = 46.94% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6010/15731 = 38.2% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1374/15731 = 8.73% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15731 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4016
+- **Sites with probing:** 4029
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -122,12 +122,12 @@ The file was updated on 2026-12-08. Maigret currently supports 16696 sites.
 
 - (9847)	`forum`
 - (5854)	`discussion`
-- (1745)	`social`
+- (1758)	`social`
 - (1726)	`tech`
-- (1585)	`coding`
+- (1586)	`coding`
 - (1352)	`wiki`
 - (852)	`gaming`
-- (561)	`video`
+- (562)	`video`
 - (445)	`hobby`
 - (391)	`education`
 - (311)	`business`
@@ -139,7 +139,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16696 sites.
 - (172)	`science`
 - (171)	`news`
 - (170)	`sport`
-- (167)	`crypto`
+- (168)	`crypto`
 
 
 
@@ -16843,3 +16843,16 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://walletofsatoshi.com) [walletofsatoshi.com (https://walletofsatoshi.com)](https://walletofsatoshi.com)*: top 100M, crypto, finance*
 1. ![](https://www.google.com/s2/favicons?domain=https://wavlake.com) [wavlake.com (https://wavlake.com)](https://wavlake.com)*: top 100M, crypto, finance, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://zeuspay.com) [zeuspay.com (https://zeuspay.com)](https://zeuspay.com)*: top 100M, crypto, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://mu.social) [mu.social (https://mu.social)](https://mu.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://surf.social) [surf.social (https://surf.social)](https://surf.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://skyphone.social) [skyphone.social (https://skyphone.social)](https://skyphone.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://blacksky.app) [blacksky.app (https://blacksky.app)](https://blacksky.app)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://at.app.wafrn.net) [at.app.wafrn.net (https://at.app.wafrn.net)](https://at.app.wafrn.net)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://pds.clear.community) [pds.clear.community (https://pds.clear.community)](https://pds.clear.community)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://rx-social.net) [rx-social.net (https://rx-social.net)](https://rx-social.net)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://selfhosted.social) [selfhosted.social (https://selfhosted.social)](https://selfhosted.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://sprk.so) [sprk.so (https://sprk.so)](https://sprk.so)*: top 100M, social, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tngl.sh) [tngl.sh (https://tngl.sh)](https://tngl.sh)*: top 100M, coding, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://workolio.app) [workolio.app (https://workolio.app)](https://workolio.app)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://eurosky.social) [eurosky.social (https://eurosky.social)](https://eurosky.social)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://objkt.social) [objkt.social (https://objkt.social)](https://objkt.social)*: top 100M, art, crypto, social*
