@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16679 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16681 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16679 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15701/16679 = 94.14%
-- **Check types:** message 9642 (61.41%), status_code 5987 (38.13%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11855 sites (71.08%) have no country tag
+- **Enabled sites:** 15703/16681 = 94.14%
+- **Check types:** message 9642 (61.4%), status_code 5989 (38.14%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11857 sites (71.08%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7361/15701 = 46.88% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5987/15701 = 38.13% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1374/15701 = 8.75% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15701 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7363/15703 = 46.89% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5989/15703 = 38.14% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1374/15703 = 8.75% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15703 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -124,7 +124,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16679 sites.
 - (5854)	`discussion`
 - (1745)	`social`
 - (1726)	`tech`
-- (1584)	`coding`
+- (1585)	`coding`
 - (1352)	`wiki`
 - (852)	`gaming`
 - (561)	`video`
@@ -16826,3 +16826,5 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://stampinup.net) [stampinup.net (https://stampinup.net)](https://stampinup.net)*: top 100M, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://taplink.ws) [taplink.ws (https://taplink.ws)](https://taplink.ws)*: top 100M, links, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://zenfolio.com) [zenfolio.com (https://zenfolio.com)](https://zenfolio.com)*: top 100M, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://askmen.com) [askmen.com (https://askmen.com)](https://askmen.com)*: top 100M, dating*
+1. ![](https://www.google.com/s2/favicons?domain=https://code.golf) [code.golf (https://code.golf)](https://code.golf)*: top 100M, coding*

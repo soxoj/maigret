@@ -183296,6 +183296,26 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://{username}.zenfolio.com/",
             "checkType": "status_code"
+        },
+        "askmen.com": {
+            "tags": [
+                "dating"
+            ],
+            "urlMain": "https://askmen.com",
+            "usernameClaimed": "DonnieWin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.askmen.com/u/{username}/guyq",
+            "checkType": "status_code"
+        },
+        "code.golf": {
+            "tags": [
+                "coding"
+            ],
+            "urlMain": "https://code.golf",
+            "usernameClaimed": "JayXon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://code.golf/golfers/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
