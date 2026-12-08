@@ -18458,6 +18458,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Tripster": {
+            "disabled": true,
             "tags": [
                 "de",
                 "ru",
@@ -18468,8 +18469,7 @@
             "urlMain": "https://tripster.ru",
             "url": "https://tripster.ru/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Chessclub": {
             "tags": [
