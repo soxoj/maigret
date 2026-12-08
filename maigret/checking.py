@@ -1,6 +1,7 @@
 # Standard library imports
 import ast
 import asyncio
+import html
 import logging
 import math
 import os
@@ -798,6 +799,31 @@ def _marker_in(marker, html_text, username):
     return marker in html_text
 
 
+def _username_in_page(username, html_text):
+    """Whether a page mentions a non-ASCII username, in any way a site shows it.
+
+    A plain ``username in html_text`` misses a profile that is really there:
+    the site prints the canonical spelling in another case ("Александр" vs
+    "александр"), writes the name as HTML entities (&#1040;...) or a JSON
+    \\uXXXX escape, or only puts it in a percent-encoded link. Each of those
+    is the same name, so none of them may turn a real hit into a miss.
+    """
+    candidates = [html_text]
+    unescaped = html.unescape(html_text)
+    if unescaped != html_text:
+        candidates.append(unescaped)
+    needles = {
+        username.casefold(),
+        quote(username).casefold(),
+        username.encode("ascii", "backslashreplace").decode("ascii").casefold(),
+    }
+    for text in candidates:
+        folded = text.casefold()
+        if any(needle in folded for needle in needles):
+            return True
+    return False
+
+
 def process_site_result(
     response, query_notify, logger, results_info: SiteResult, site: MaigretSite
 ):
@@ -859,7 +885,7 @@ def process_site_result(
             # a response that doesn't contain the username at all is likely
             # a generic error/default page, not a valid profile hit.
             if any(ord(c) > 127 for c in username):
-                if username not in html_text:
+                if not _username_in_page(username, html_text):
                     logger.debug(
                         "Site %s returned page without non-ASCII username '%s'; "
                         "marking as not detected to avoid false positive.",
@@ -1011,13 +1037,18 @@ def make_site_result(
     if "url" not in site.__dict__:
         logger.error("No URL for site %s", site.name)
 
+    # A retry may go through a mirror. Keep that choice local to this request:
+    # the site object is shared by every later username and is what a
+    # self-check writes back to data.json, so assigning site.url_main here
+    # would pin the site to whichever mirror happened to answer last.
+    url_main = site.url_main
     if kwargs.get('retry') and site.mirrors:
-        site.url_main = random.choice(site.mirrors)
-        logger.info(f"Use {site.url_main} as a main url of site {site}")
+        url_main = random.choice(site.mirrors)
+        logger.info(f"Use {url_main} as a main url of site {site}")
 
     # URL of user on site (if it exists)
     url = site.url.format(
-        urlMain=site.url_main, urlSubpath=site.url_subpath, username=quote(username)
+        urlMain=url_main, urlSubpath=site.url_subpath, username=quote(username)
     )
 
     # workaround to prevent slash errors
@@ -1107,7 +1138,7 @@ def make_site_result(
             # a raw "#" otherwise turns the rest of it into a fragment and the
             # probe silently lands on a different account's URL.
             url_probe = url_probe.format(
-                urlMain=site.url_main,
+                urlMain=url_main,
                 urlSubpath=site.url_subpath,
                 username=quote(username),
             )
