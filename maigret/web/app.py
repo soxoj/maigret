@@ -157,7 +157,11 @@ def load_settings():
     if os.path.exists(path):
         try:
             with open(path, encoding='utf-8') as f:
-                settings.update(json.load(f))
+                saved = json.load(f)
+            if isinstance(saved, dict):
+                settings.update(saved)
+            else:
+                logging.error(f"Ignoring settings in {path}: expected a JSON object")
         except (json.JSONDecodeError, OSError) as e:
             logging.error(f"Failed to load settings from {path}: {e}")
     return settings
@@ -169,14 +173,19 @@ def save_settings(settings):
 
 
 def parse_settings_form(form):
+    # The form asks for at least 1; a hand-made POST can send anything.
     try:
         timeout = int(form.get('timeout'))
     except (TypeError, ValueError):
+        timeout = DEFAULT_SETTINGS['timeout']
+    if timeout < 1:
         timeout = DEFAULT_SETTINGS['timeout']
 
     try:
         top_sites = int(form.get('top_sites'))
     except (TypeError, ValueError):
+        top_sites = DEFAULT_SETTINGS['top_sites']
+    if top_sites < 1:
         top_sites = DEFAULT_SETTINGS['top_sites']
 
     return {
