@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16709 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16720 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-08. Maigret currently supports 16709 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15731/16709 = 94.15%
-- **Check types:** message 9649 (61.34%), status_code 6010 (38.2%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11885 sites (71.13%) have no country tag
+- **Enabled sites:** 15742/16720 = 94.15%
+- **Check types:** message 9652 (61.31%), status_code 6018 (38.23%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11896 sites (71.15%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7384/15731 = 46.94% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6010/15731 = 38.2% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1374/15731 = 8.73% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15731 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7394/15742 = 46.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6018/15742 = 38.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1376/15742 = 8.74% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15742 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4029
+- **Sites with probing:** 4030
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -65,7 +65,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16709 sites.
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
-- (532)	`/{username}`
+- (542)	`/{username}`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (416)	`/user/{username}`
@@ -136,10 +136,10 @@ The file was updated on 2026-12-08. Maigret currently supports 16709 sites.
 - (206)	`blog`
 - (191)	`auto`
 - (175)	`apps`
+- (175)	`finance`
 - (172)	`science`
 - (171)	`news`
 - (170)	`sport`
-- (168)	`crypto`
 
 
 
@@ -16856,3 +16856,14 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://workolio.app) [workolio.app (https://workolio.app)](https://workolio.app)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://eurosky.social) [eurosky.social (https://eurosky.social)](https://eurosky.social)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://objkt.social) [objkt.social (https://objkt.social)](https://objkt.social)*: top 100M, art, crypto, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://livepix.gg) [livepix.gg (https://livepix.gg)](https://livepix.gg)*: top 100M, finance, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://afdian.com) [afdian.com (https://afdian.com)](https://afdian.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://buymemomo.com) [buymemomo.com (https://buymemomo.com)](https://buymemomo.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://ecologi.com) [ecologi.com (https://ecologi.com)](https://ecologi.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://coindrop.to) [coindrop.to (https://coindrop.to)](https://coindrop.to)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://dalink.to) [dalink.to (https://dalink.to)](https://dalink.to)*: top 100M, finance, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://donatr.ee) [donatr.ee (https://donatr.ee)](https://donatr.ee)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://karyakarsa.com) [karyakarsa.com (https://karyakarsa.com)](https://karyakarsa.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://kreosus.com) [kreosus.com (https://kreosus.com)](https://kreosus.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://tako.id) [tako.id (https://tako.id)](https://tako.id)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://en.tipeee.com) [en.tipeee.com (https://en.tipeee.com)](https://en.tipeee.com)*: top 100M, finance*

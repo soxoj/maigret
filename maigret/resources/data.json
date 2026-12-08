@@ -183671,6 +183671,133 @@
             "url": "https://bsky.app/profile/{username}.objkt.social",
             "urlProbe": "https://01.pds.objkt.network/xrpc/com.atproto.identity.resolveHandle?handle={username}.objkt.social",
             "checkType": "status_code"
+        },
+        "livepix.gg": {
+            "tags": [
+                "finance",
+                "streaming"
+            ],
+            "urlMain": "https://livepix.gg",
+            "usernameClaimed": "akaimantis",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://livepix.gg/{username}",
+            "checkType": "status_code"
+        },
+        "afdian.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://afdian.com",
+            "usernameClaimed": "devnull",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://afdian.com/a/{username}",
+            "urlProbe": "https://afdian.com/api/user/get-profile-by-slug?url_slug={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "{\"ec\":400,\"em\":\"\\u7528\\u6237\\u4e0d\\u5b58\\u5728\",\"data\":{}}"
+            ],
+            "presenseStrs": [
+                "\"ec\":200"
+            ]
+        },
+        "buymemomo.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://buymemomo.com",
+            "usernameClaimed": "achyut",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://buymemomo.com/{username}",
+            "checkType": "status_code"
+        },
+        "ecologi.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://ecologi.com",
+            "usernameClaimed": "ademtisoftware",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ecologi.com/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":",
+                "class=\"lV2gSq_profileText\""
+            ]
+        },
+        "coindrop.to": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://coindrop.to",
+            "usernameClaimed": "durcheins",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://coindrop.to/{username}",
+            "checkType": "status_code"
+        },
+        "dalink.to": {
+            "tags": [
+                "finance",
+                "streaming"
+            ],
+            "urlMain": "https://dalink.to",
+            "usernameClaimed": "aniu_ru",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://dalink.to/{username}",
+            "checkType": "status_code"
+        },
+        "donatr.ee": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://donatr.ee",
+            "usernameClaimed": "andrath",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://donatr.ee/{username}",
+            "checkType": "status_code"
+        },
+        "karyakarsa.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://karyakarsa.com",
+            "usernameClaimed": "gadingnst",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://karyakarsa.com/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "/user/login\"",
+                "\"username\":"
+            ]
+        },
+        "kreosus.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://kreosus.com",
+            "usernameClaimed": "bahram_bakhtiyar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://kreosus.com/{username}",
+            "checkType": "status_code"
+        },
+        "tako.id": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://tako.id",
+            "usernameClaimed": "DANZGAME",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://tako.id/{username}",
+            "checkType": "status_code"
+        },
+        "en.tipeee.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://en.tipeee.com",
+            "usernameClaimed": "laurentongaro",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://en.tipeee.com/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
