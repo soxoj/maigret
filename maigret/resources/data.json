@@ -183088,13 +183088,6 @@
             "url": "https://www.adventofchess.com/profile/{username}",
             "checkType": "status_code"
         },
-        "advaitaworld.com": {
-            "urlMain": "https://advaitaworld.com",
-            "usernameClaimed": "Agape",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://advaitaworld.com/profile/{username}",
-            "checkType": "status_code"
-        },
         "adjeem.com": {
             "tags": [
                 "auto"
@@ -183246,20 +183239,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://analyse-trading.com/profile/{username}",
             "checkType": "status_code"
-        },
-        "ao-journal.ru": {
-            "tags": [
-                "ru"
-            ],
-            "urlMain": "https://ao-journal.ru",
-            "usernameClaimed": "alan-bayramkulov",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://ao-journal.ru/profile/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"section section-page section-profile\"",
-                "class=\"profile-header\""
-            ]
         },
         "apocgaming.org": {
             "tags": [
@@ -184047,13 +184026,6 @@
             "url": "https://eslhq.com/member/{username}",
             "checkType": "status_code"
         },
-        "faculty.mdanderson.org": {
-            "urlMain": "https://faculty.mdanderson.org",
-            "usernameClaimed": "albert_koong.html.ht",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://faculty.mdanderson.org/profiles/{username}",
-            "checkType": "status_code"
-        },
         "fancasting.com": {
             "tags": [
                 "movies"
@@ -184174,16 +184146,6 @@
             "url": "https://fish-blog.ru/profile/{username}",
             "checkType": "status_code"
         },
-        "flycareer.ru": {
-            "tags": [
-                "ru"
-            ],
-            "urlMain": "https://flycareer.ru",
-            "usernameClaimed": "aleksandra_zhiraeva",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://flycareer.ru/profile/{username}",
-            "checkType": "status_code"
-        },
         "flirt24.nl": {
             "tags": [
                 "nl"
@@ -184213,13 +184175,6 @@
             "usernameClaimed": "akrishna",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Flarum"
-        },
-        "forum.polkaudio.com": {
-            "urlMain": "https://forum.polkaudio.com",
-            "usernameClaimed": "AirZonk",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://forum.polkaudio.com/profile/{username}",
-            "checkType": "status_code"
         },
         "forums.acdis.org": {
             "urlMain": "https://forums.acdis.org",
@@ -184398,13 +184353,6 @@
             "usernameClaimed": "angelofmercy31-resident",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.goldtokens.net/profile/{username}",
-            "checkType": "status_code"
-        },
-        "goabase.net": {
-            "urlMain": "https://goabase.net",
-            "usernameClaimed": "il9kBBTHVo",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.goabase.net/member/{username}",
             "checkType": "status_code"
         },
         "gravitycraft.ru": {
@@ -184743,20 +184691,6 @@
             "url": "https://kpopjuice.com/member/{username}",
             "checkType": "status_code"
         },
-        "kkhsoujobportal.in": {
-            "tags": [
-                "in"
-            ],
-            "urlMain": "https://kkhsoujobportal.in",
-            "usernameClaimed": "HemantaBaruah",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://kkhsoujobportal.in/profile/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"xg_module_body xg_user_generated\"",
-                "class=\"xj_user_info\""
-            ]
-        },
         "kvartirker.ru": {
             "tags": [
                 "hobby",
@@ -184783,16 +184717,6 @@
             "usernameClaimed": "echo.urban-gbr",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://kulturnetz-hamburg.de/profile/{username}",
-            "checkType": "status_code"
-        },
-        "kupilskazal.ru": {
-            "tags": [
-                "ru"
-            ],
-            "urlMain": "https://kupilskazal.ru",
-            "usernameClaimed": "benning-germanija.ht",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.kupilskazal.ru/profiles/{username}",
             "checkType": "status_code"
         },
         "kuula.co": {
@@ -185061,17 +184985,6 @@
             "url": "https://www.millersburgpaws.com/profile/{username}",
             "checkType": "status_code"
         },
-        "minekeys.minecraft2.de": {
-            "tags": [
-                "de",
-                "gaming"
-            ],
-            "urlMain": "https://minekeys.minecraft2.de",
-            "usernameClaimed": "LeonSuchtMinecraft.h",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://minekeys.minecraft2.de/profile/{username}",
-            "checkType": "status_code"
-        },
         "mindyourlogic.com": {
             "tags": [
                 "gaming"
@@ -185299,13 +185212,6 @@
             "usernameClaimed": "Alexx92",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.norgesdate.no/profile/{username}",
-            "checkType": "status_code"
-        },
-        "myworldgo.com": {
-            "urlMain": "https://myworldgo.com",
-            "usernameClaimed": "alifeplus",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://myworldgo.com/profile/{username}",
             "checkType": "status_code"
         },
         "novelo.com": {
@@ -186227,16 +186133,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://trade-groups.ru/profile/{username}",
             "checkType": "status_code"
-        },
-        "talkquesada.com": {
-            "tags": [
-                "discussion",
-                "forum"
-            ],
-            "urlMain": "https://talkquesada.com",
-            "usernameClaimed": "CandJ",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
         },
         "thevizrepublic.com": {
             "urlMain": "https://thevizrepublic.com",
