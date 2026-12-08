@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16720 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16724 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16720 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15742/16720 = 94.15%
-- **Check types:** message 9652 (61.31%), status_code 6018 (38.23%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11896 sites (71.15%) have no country tag
+- **Enabled sites:** 15746/16724 = 94.15%
+- **Check types:** message 9652 (61.3%), status_code 6022 (38.24%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11898 sites (71.14%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7394/15742 = 46.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6018/15742 = 38.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1376/15742 = 8.74% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15742 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7398/15746 = 46.98% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6022/15746 = 38.24% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1376/15746 = 8.74% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15746 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -65,7 +65,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16720 sites.
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
-- (542)	`/{username}`
+- (546)	`/{username}`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (416)	`/user/{username}`
@@ -132,8 +132,8 @@ The file was updated on 2026-12-08. Maigret currently supports 16720 sites.
 - (391)	`education`
 - (311)	`business`
 - (305)	`NO_TAGS` (non-standard)
-- (233)	`music`
-- (206)	`blog`
+- (234)	`music`
+- (208)	`blog`
 - (191)	`auto`
 - (175)	`apps`
 - (175)	`finance`
@@ -16867,3 +16867,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://kreosus.com) [kreosus.com (https://kreosus.com)](https://kreosus.com)*: top 100M, finance*
 1. ![](https://www.google.com/s2/favicons?domain=https://tako.id) [tako.id (https://tako.id)](https://tako.id)*: top 100M, finance*
 1. ![](https://www.google.com/s2/favicons?domain=https://en.tipeee.com) [en.tipeee.com (https://en.tipeee.com)](https://en.tipeee.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://artmajeur.com) [artmajeur.com (https://artmajeur.com)](https://artmajeur.com)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://unitedmasters.com) [unitedmasters.com (https://unitedmasters.com)](https://unitedmasters.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://blog.livedoor.jp) [blog.livedoor.jp (https://blog.livedoor.jp)](https://blog.livedoor.jp)*: top 100M, blog, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://plaza.rakuten.co.jp) [plaza.rakuten.co.jp (https://plaza.rakuten.co.jp)](https://plaza.rakuten.co.jp)*: top 100M, blog, jp*

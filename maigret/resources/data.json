@@ -183798,6 +183798,48 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://en.tipeee.com/{username}",
             "checkType": "status_code"
+        },
+        "artmajeur.com": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://artmajeur.com",
+            "usernameClaimed": "antoninolavela",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.artmajeur.com/{username}",
+            "checkType": "status_code"
+        },
+        "unitedmasters.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://unitedmasters.com",
+            "usernameClaimed": "3way-p-k",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://unitedmasters.com/{username}",
+            "checkType": "status_code"
+        },
+        "blog.livedoor.jp": {
+            "tags": [
+                "blog",
+                "jp"
+            ],
+            "urlMain": "https://blog.livedoor.jp",
+            "usernameClaimed": "a9iiy8",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://blog.livedoor.jp/{username}/",
+            "checkType": "status_code"
+        },
+        "plaza.rakuten.co.jp": {
+            "tags": [
+                "blog",
+                "jp"
+            ],
+            "urlMain": "https://plaza.rakuten.co.jp",
+            "usernameClaimed": "command827",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://plaza.rakuten.co.jp/{username}/",
+            "checkType": "status_code"
         }
     },
     "engines": {
