@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16724 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16739 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16724 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15746/16724 = 94.15%
-- **Check types:** message 9652 (61.3%), status_code 6022 (38.24%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11898 sites (71.14%) have no country tag
+- **Enabled sites:** 15761/16739 = 94.16%
+- **Check types:** message 9663 (61.31%), status_code 6026 (38.23%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11913 sites (71.17%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7398/15746 = 46.98% (status code checks, plus message checks missing a string)
-- **Status code checks:** 6022/15746 = 38.24% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1376/15746 = 8.74% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15746 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7402/15761 = 46.96% (status code checks, plus message checks missing a string)
+- **Status code checks:** 6026/15761 = 38.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1376/15761 = 8.73% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15761 = 1.55% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -122,7 +122,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16724 sites.
 
 - (9847)	`forum`
 - (5854)	`discussion`
-- (1758)	`social`
+- (1766)	`social`
 - (1726)	`tech`
 - (1586)	`coding`
 - (1352)	`wiki`
@@ -132,14 +132,14 @@ The file was updated on 2026-12-08. Maigret currently supports 16724 sites.
 - (391)	`education`
 - (311)	`business`
 - (305)	`NO_TAGS` (non-standard)
-- (234)	`music`
+- (235)	`music`
 - (208)	`blog`
 - (191)	`auto`
+- (177)	`crypto`
 - (175)	`apps`
 - (175)	`finance`
+- (172)	`news`
 - (172)	`science`
-- (171)	`news`
-- (170)	`sport`
 
 
 
@@ -16871,3 +16871,18 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://unitedmasters.com) [unitedmasters.com (https://unitedmasters.com)](https://unitedmasters.com)*: top 100M, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://blog.livedoor.jp) [blog.livedoor.jp (https://blog.livedoor.jp)](https://blog.livedoor.jp)*: top 100M, blog, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://plaza.rakuten.co.jp) [plaza.rakuten.co.jp (https://plaza.rakuten.co.jp)](https://plaza.rakuten.co.jp)*: top 100M, blog, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://fountain.fm) [fountain.fm (https://fountain.fm)](https://fountain.fm)*: top 100M, crypto, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://getalby.com) [getalby.com (https://getalby.com)](https://getalby.com)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://nostr.com) [nostr.com (https://nostr.com)](https://nostr.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://stacker.news) [stacker.news (https://stacker.news)](https://stacker.news)*: top 100M, crypto, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://21.gifts) [21.gifts (https://21.gifts)](https://21.gifts)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://bpay.chat) [bpay.chat (https://bpay.chat)](https://bpay.chat)*: top 100M, crypto, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://coinos.io) [coinos.io (https://coinos.io)](https://coinos.io)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://cosanostr.com) [cosanostr.com (https://cosanostr.com)](https://cosanostr.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://minibits.cash) [minibits.cash (https://minibits.cash)](https://minibits.cash)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://nostrcheck.me) [nostrcheck.me (https://nostrcheck.me)](https://nostrcheck.me)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://nostrplebs.com) [nostrplebs.com (https://nostrplebs.com)](https://nostrplebs.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://primal.net) [primal.net (https://primal.net)](https://primal.net)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://psstpsst.chat) [psstpsst.chat (https://psstpsst.chat)](https://psstpsst.chat)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://rizful.com) [rizful.com (https://rizful.com)](https://rizful.com)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://zaps.lol) [zaps.lol (https://zaps.lol)](https://zaps.lol)*: top 100M, crypto, social*
