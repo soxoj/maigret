@@ -115343,6 +115343,7 @@
             "alexaRank": 565178
         },
         "kanzenshuu.com/forum": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum"
@@ -115352,8 +115353,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.kanzenshuu.com/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
-            "alexaRank": 207708,
-            "disabled": true
+            "alexaRank": 207708
         },
         "kvraudio.com/forum": {
             "tags": [
@@ -153079,7 +153079,11 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 80690
+            "alexaRank": 80690,
+            "checkType": "message",
+            "presenseStrs": [
+                "bbp-user-profile"
+            ]
         },
         "rogerk.net/forum": {
             "urlSubpath": "/forum",
