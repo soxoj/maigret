@@ -183342,19 +183342,6 @@
                 "class=\"gravatar profile-image\""
             ]
         },
-        "app.legend.trade": {
-            "tags": [
-                "crypto"
-            ],
-            "urlMain": "https://app.legend.trade",
-            "usernameClaimed": "biggfish_",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://app.legend.trade/users/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"lucide lucide-user-round-plus\""
-            ]
-        },
         "arthub.ai": {
             "urlMain": "https://arthub.ai",
             "usernameClaimed": "auraink",
@@ -183892,16 +183879,6 @@
             "url": "https://cluster.mu/u/{username}",
             "checkType": "status_code"
         },
-        "cocktaildatenbank.de": {
-            "tags": [
-                "de"
-            ],
-            "urlMain": "https://cocktaildatenbank.de",
-            "usernameClaimed": "ancha",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.cocktaildatenbank.de/users/{username}",
-            "checkType": "status_code"
-        },
         "commons.fluenz.com": {
             "tags": [
                 "discussion",
@@ -184025,13 +184002,6 @@
             "usernameClaimed": "aidanb_2910",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://cornish.tv/user/{username}",
-            "checkType": "status_code"
-        },
-        "cosplan.app": {
-            "urlMain": "https://cosplan.app",
-            "usernameClaimed": "aelys-7170c0",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://cosplan.app/u/{username}",
             "checkType": "status_code"
         },
         "crashdex.ru": {
@@ -184244,13 +184214,6 @@
                 "class=\"userdetail\"",
                 "class=\"username\""
             ]
-        },
-        "dis11.herokuapp.com": {
-            "urlMain": "https://dis11.herokuapp.com",
-            "usernameClaimed": "alexjones",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://dis11.herokuapp.com/users/{username}",
-            "checkType": "status_code"
         },
         "discover.ua": {
             "tags": [
@@ -185858,16 +185821,6 @@
             "url": "https://lida-stan.by/user/{username}",
             "checkType": "status_code"
         },
-        "litteraction.fr": {
-            "tags": [
-                "fr"
-            ],
-            "urlMain": "https://litteraction.fr",
-            "usernameClaimed": "dagonides",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://litteraction.fr/users/{username}",
-            "checkType": "status_code"
-        },
         "listen.style": {
             "urlMain": "https://listen.style",
             "usernameClaimed": "aki_mhw",
@@ -186595,16 +186548,6 @@
             "url": "https://op1.fun/users/{username}",
             "checkType": "status_code"
         },
-        "openlearning.com": {
-            "tags": [
-                "education"
-            ],
-            "urlMain": "https://openlearning.com",
-            "usernameClaimed": "lincolnroofingguys-q",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.openlearning.com/u/{username}",
-            "checkType": "status_code"
-        },
         "openuserjs.org": {
             "urlMain": "https://openuserjs.org",
             "usernameClaimed": "adam_per",
@@ -187063,13 +187006,6 @@
                 "\"displayName\":"
             ]
         },
-        "quickjobs.app": {
-            "urlMain": "https://quickjobs.app",
-            "usernameClaimed": "anitta.gr",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://quickjobs.app/u/{username}",
-            "checkType": "status_code"
-        },
         "quyo.hatelabo.jp": {
             "tags": [
                 "jp"
@@ -187343,16 +187279,6 @@
             "url": "https://ridesims.com/user/{username}",
             "checkType": "status_code"
         },
-        "rom.by": {
-            "tags": [
-                "by"
-            ],
-            "urlMain": "https://rom.by",
-            "usernameClaimed": "Compiller",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.rom.by/user/{username}",
-            "checkType": "status_code"
-        },
         "roscripts.io": {
             "tags": [
                 "gaming"
@@ -187389,16 +187315,6 @@
             "usernameClaimed": "aeroplany",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://roombackstage.ru/u/{username}",
-            "checkType": "status_code"
-        },
-        "rusdemotivator.ru": {
-            "tags": [
-                "ru"
-            ],
-            "urlMain": "https://rusdemotivator.ru",
-            "usernameClaimed": "Am1rtaler",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://rusdemotivator.ru/user/{username}",
             "checkType": "status_code"
         },
         "samplebar.de": {
@@ -187470,13 +187386,6 @@
             "url": "https://sadpoetrys.com/user/{username}",
             "checkType": "status_code"
         },
-        "sdelay.tv": {
-            "urlMain": "https://sdelay.tv",
-            "usernameClaimed": "alla-vasileva",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://sdelay.tv/u/{username}",
-            "checkType": "status_code"
-        },
         "schoolofhaskell.com": {
             "tags": [
                 "education"
@@ -187517,13 +187426,6 @@
             "usernameClaimed": "majimelovesheavies",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://sendou.ink/u/{username}",
-            "checkType": "status_code"
-        },
-        "seeyou.dating": {
-            "urlMain": "https://seeyou.dating",
-            "usernameClaimed": "anazhtwntas",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://seeyou.dating/user/{username}",
             "checkType": "status_code"
         },
         "sharesunday.com": {
@@ -188441,16 +188343,6 @@
             "usernameClaimed": "aleksey_timofeev",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://ttrails.ru/users/{username}",
-            "checkType": "status_code"
-        },
-        "twib.my.id": {
-            "tags": [
-                "id"
-            ],
-            "urlMain": "https://twib.my.id",
-            "usernameClaimed": "guru-tik",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://twib.my.id/u/{username}",
             "checkType": "status_code"
         },
         "twoinchbrush.com": {
