@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-08. Maigret currently supports 16654 sites.
+The file was updated on 2026-12-08. Maigret currently supports 16660 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-08. Maigret currently supports 16654 sites.
 
 ### Coverage
 
-- **Enabled sites:** 15676/16654 = 94.13%
-- **Check types:** message 9640 (61.5%), status_code 5964 (38.05%), response_url 72 (0.46%)
-- **Countries:** 81 tagged, 11838 sites (71.08%) have no country tag
+- **Enabled sites:** 15682/16660 = 94.13%
+- **Check types:** message 9640 (61.47%), status_code 5970 (38.07%), response_url 72 (0.46%)
+- **Countries:** 81 tagged, 11843 sites (71.09%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 7336/15676 = 46.8% (status code checks, plus message checks missing a string)
-- **Status code checks:** 5964/15676 = 38.05% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1372/15676 = 8.75% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/15676 = 1.56% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 7342/15682 = 46.82% (status code checks, plus message checks missing a string)
+- **Status code checks:** 5970/15682 = 38.07% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1372/15682 = 8.75% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/15682 = 1.56% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -40,7 +40,7 @@ The file was updated on 2026-12-08. Maigret currently supports 16654 sites.
 
 - (1620)	`ru`
 - (618)	`de`
-- (344)	`fr`
+- (345)	`fr`
 - (231)	`nl`
 - (174)	`pl`
 - (152)	`ua`
@@ -65,8 +65,8 @@ The file was updated on 2026-12-08. Maigret currently supports 16654 sites.
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (583)	`{urlMain}/u/{username} (Flarum)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
+- (532)	`/{username}`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (526)	`/{username}`
 - (499)	`{urlMain}/{username} (GitLab)`
 - (416)	`/user/{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
@@ -122,23 +122,23 @@ The file was updated on 2026-12-08. Maigret currently supports 16654 sites.
 
 - (9847)	`forum`
 - (5854)	`discussion`
-- (1744)	`social`
+- (1745)	`social`
 - (1726)	`tech`
 - (1583)	`coding`
 - (1352)	`wiki`
 - (852)	`gaming`
-- (560)	`video`
+- (561)	`video`
 - (444)	`hobby`
 - (390)	`education`
 - (311)	`business`
 - (304)	`NO_TAGS` (non-standard)
 - (231)	`music`
-- (201)	`blog`
+- (202)	`blog`
 - (191)	`auto`
 - (175)	`apps`
-- (171)	`science`
+- (172)	`science`
 - (170)	`sport`
-- (167)	`news`
+- (169)	`news`
 - (158)	`art`
 
 
@@ -16801,3 +16801,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tipeeestream.com) [TipeeeStream (https://www.tipeeestream.com)](https://www.tipeeestream.com)*: top 100M, finance, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://streamelements.com) [StreamElements (https://streamelements.com)](https://streamelements.com)*: top 100M, finance, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://web.zepeto.me) [Zepeto (https://web.zepeto.me)](https://web.zepeto.me)*: top 100M, gaming, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://gab.com) [gab.com (https://gab.com)](https://gab.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://fanvue.com) [fanvue.com (https://fanvue.com)](https://fanvue.com)*: top 100M, porn*
+1. ![](https://www.google.com/s2/favicons?domain=https://zotero.org) [zotero.org (https://zotero.org)](https://zotero.org)*: top 100M, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://blogs.mediapart.fr) [blogs.mediapart.fr (https://blogs.mediapart.fr)](https://blogs.mediapart.fr)*: top 100M, blog, fr, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://nebula.tv) [nebula.tv (https://nebula.tv)](https://nebula.tv)*: top 100M, streaming, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://torial.com) [torial.com (https://torial.com)](https://torial.com)*: top 100M, news, writing*
