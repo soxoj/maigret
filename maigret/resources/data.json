@@ -2300,6 +2300,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
+                "content=\"profile\" property=\"og:type\"",
                 "og:type\" content=\"profile\"",
                 "data-qa=\"xing-id-container\""
             ],
@@ -3973,7 +3974,10 @@
             "presenseStrs": [
                 "Open source code hosting and collaboration - AtomGit"
             ],
-            "alexaRank": 29165
+            "alexaRank": 29165,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Yuque": {
             "tags": [
@@ -8226,7 +8230,13 @@
                 "video",
                 "webcam"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "window.initialRoomDossier"
+            ],
+            "absenceStrs": [
+                "HTTP 404 - Page Not Found"
+            ],
             "alexaRank": 3611,
             "urlMain": "https://chaturbate.com",
             "url": "https://chaturbate.com/{username}/",
@@ -14540,7 +14550,8 @@
             "urlMain": "http://www.mobypicture.com",
             "url": "http://www.mobypicture.com/user/{username}",
             "usernameClaimed": "green",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Cont": {
             "protection": [
@@ -17171,7 +17182,8 @@
             "urlMain": "https://publiclab.org",
             "url": "https://publiclab.org/profile/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "smart-lab.ru": {
             "tags": [
@@ -17604,7 +17616,7 @@
             "alexaRank": 51984,
             "urlMain": "https://www.chitalnya.ru",
             "url": "https://www.chitalnya.ru/users/{username}/",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "cup.izba",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "awd.ru": {
@@ -18355,7 +18367,8 @@
                 "networking",
                 "tech"
             ],
-            "alexaRank": 63157
+            "alexaRank": 63157,
+            "disabled": true
         },
         "Ariva": {
             "tags": [
@@ -18459,6 +18472,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Tripster": {
+            "disabled": true,
             "tags": [
                 "de",
                 "ru",
@@ -18469,8 +18483,7 @@
             "urlMain": "https://tripster.ru",
             "url": "https://tripster.ru/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Chessclub": {
             "tags": [
@@ -19203,7 +19216,8 @@
             "urlMain": "https://www.euro-football.ru",
             "url": "https://www.euro-football.ru/user/{username}",
             "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Govloop": {
             "tags": [
@@ -22494,6 +22508,9 @@
             ],
             "regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$",
             "checkType": "message",
+            "presenseStrs": [
+                "личная страница"
+            ],
             "absenceStrs": [
                 "Пользователь не найден"
             ],
@@ -47492,6 +47509,7 @@
         },
         "feddit.cl": {
             "tags": [
+                "cl",
                 "discussion",
                 "forum",
                 "lemmy",
@@ -49082,6 +49100,7 @@
         },
         "wiki.ead.pucv.cl": {
             "tags": [
+                "cl",
                 "wiki"
             ],
             "urlMain": "https://wiki.ead.pucv.cl",
@@ -50667,7 +50686,7 @@
         },
         "elgg.org": {
             "urlMain": "https://elgg.org",
-            "usernameClaimed": "InnaDubb",
+            "usernameClaimed": "jdalsem",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://elgg.org/profile/{username}",
             "checkType": "message",
@@ -50917,6 +50936,7 @@
             "checkType": "status_code"
         },
         "wavedream.wiki": {
+            "disabled": true,
             "tags": [
                 "wiki"
             ],
@@ -52139,7 +52159,8 @@
                 "discussion",
                 "finance",
                 "forum",
-                "stock"
+                "stock",
+                "uy"
             ],
             "urlMain": "https://forobolso.uy",
             "usernameClaimed": "aserrin",
@@ -60339,6 +60360,7 @@
         },
         "gamernation.org": {
             "tags": [
+                "br",
                 "discussion",
                 "forum",
                 "gaming"
@@ -60800,6 +60822,7 @@
         },
         "tainacan.discourse.group": {
             "tags": [
+                "br",
                 "discussion",
                 "forum"
             ],
@@ -69857,7 +69880,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://coinfolk.net/user/{username}",
             "checkType": "status_code",
-            "alexaRank": 55315
+            "alexaRank": 55315,
+            "disabled": true
         },
         "combineoverwiki.net": {
             "urlSubpath": "/wiki",
@@ -73089,6 +73113,7 @@
             "checkType": "status_code"
         },
         "compcar.ru": {
+            "disabled": true,
             "tags": [
                 "auto",
                 "discussion",
@@ -74059,6 +74084,7 @@
         "gitlab.espol.edu.ec": {
             "tags": [
                 "coding",
+                "ec",
                 "global",
                 "tech"
             ],
@@ -75208,6 +75234,7 @@
         },
         "git.degu.cl": {
             "tags": [
+                "cl",
                 "coding",
                 "global",
                 "tech"
@@ -80977,7 +81004,8 @@
         },
         "gitlab.fing.edu.uy": {
             "tags": [
-                "coding"
+                "coding",
+                "uy"
             ],
             "urlMain": "https://gitlab.fing.edu.uy",
             "usernameClaimed": "mateo.lopez.chavarria",
@@ -84018,6 +84046,7 @@
         },
         "discourse.forosaluddigital.cl": {
             "tags": [
+                "cl",
                 "discussion",
                 "es",
                 "forum",
@@ -91193,7 +91222,8 @@
             "tags": [
                 "discussion",
                 "es",
-                "forum"
+                "forum",
+                "uy"
             ],
             "urlMain": "https://despacho23.uy",
             "usernameClaimed": "Pata.kramer",
@@ -100685,6 +100715,7 @@
         },
         "discuss.novosga.org": {
             "tags": [
+                "br",
                 "discussion",
                 "forum"
             ],
@@ -102531,6 +102562,7 @@
         },
         "git.cromer.cl": {
             "tags": [
+                "cl",
                 "coding",
                 "tech"
             ],
@@ -106691,6 +106723,7 @@
         "enciclopediacolchaguina.cl": {
             "urlSubpath": "/wiki",
             "tags": [
+                "cl",
                 "wiki"
             ],
             "urlMain": "https://enciclopediacolchaguina.cl",
@@ -115359,7 +115392,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.kanzenshuu.com/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
-            "alexaRank": 207708
+            "alexaRank": 207708,
+            "disabled": true
         },
         "kvraudio.com/forum": {
             "tags": [
@@ -117413,6 +117447,7 @@
         },
         "foro.viajeporlasvoces.cl": {
             "tags": [
+                "cl",
                 "discussion",
                 "forum"
             ],
@@ -121143,6 +121178,7 @@
         },
         "retronia.cl/foro": {
             "tags": [
+                "cl",
                 "discussion",
                 "forum"
             ],
@@ -126200,6 +126236,7 @@
         },
         "ecidades.popsolutions.co": {
             "tags": [
+                "br",
                 "discussion",
                 "forum"
             ],
@@ -131484,7 +131521,8 @@
         "acuarios-marinos.com": {
             "tags": [
                 "discussion",
-                "forum"
+                "forum",
+                "mx"
             ],
             "urlMain": "https://acuarios-marinos.com",
             "usernameClaimed": "PanchoG",
@@ -132209,6 +132247,7 @@
         },
         "comunidad.universitarios.cl": {
             "tags": [
+                "cl",
                 "discussion",
                 "education",
                 "forum"
@@ -133534,6 +133573,7 @@
         },
         "forum.penserico.com": {
             "tags": [
+                "br",
                 "discussion",
                 "forum"
             ],
@@ -133619,6 +133659,7 @@
         },
         "forum.promocoes.pet": {
             "tags": [
+                "br",
                 "discussion",
                 "forum"
             ],
@@ -133908,7 +133949,8 @@
         "forum.visaconcours.ma": {
             "tags": [
                 "discussion",
-                "forum"
+                "forum",
+                "ma"
             ],
             "urlMain": "https://forum.visaconcours.ma",
             "usernameClaimed": "Tarik",
@@ -135280,6 +135322,7 @@
         },
         "schiller.app/forum": {
             "tags": [
+                "br",
                 "discussion",
                 "forum"
             ],
@@ -137586,7 +137629,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "erotic",
-                "forum"
+                "forum",
+                "pe"
             ]
         },
         "laestokada.cl": {
@@ -137596,6 +137640,7 @@
             "usernameClaimed": "mal",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "cl",
                 "forum"
             ]
         },
@@ -139283,6 +139328,7 @@
             "usernameClaimed": "jamsard",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "co",
                 "forum"
             ]
         },
@@ -139515,6 +139561,7 @@
             "usernameClaimed": "mikius",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -140283,6 +140330,7 @@
             "usernameClaimed": "mac",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -141073,6 +141121,7 @@
             "usernameClaimed": "AppagentixManchester",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "ar",
                 "coding"
             ]
         },
@@ -141557,6 +141606,7 @@
             "usernameClaimed": "arronlongwell",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "coding"
             ]
         },
@@ -142873,6 +142923,7 @@
             "usernameClaimed": "Richard",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -142995,6 +143046,7 @@
             "usernameClaimed": "Spartaco",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -143379,6 +143431,7 @@
             "usernameClaimed": "Vitor",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -145203,6 +145256,7 @@
             "usernameClaimed": "Akiles",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -147157,6 +147211,7 @@
             "usernameClaimed": "botallu",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -147474,6 +147529,7 @@
             "usernameClaimed": "paradisse-adm",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "cl",
                 "erotic",
                 "forum"
             ]
@@ -147578,6 +147634,7 @@
             "usernameClaimed": "FCM",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -147795,6 +147852,7 @@
             "usernameClaimed": "eduamaral",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -149721,6 +149779,7 @@
             "usernameClaimed": "ianisgreek",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -150606,6 +150665,7 @@
             "usernameClaimed": "kevin_logan",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -152125,6 +152185,7 @@
             "usernameClaimed": "ABeaton",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "cu",
                 "wiki"
             ],
             "alexaRank": 14796
@@ -152761,6 +152822,7 @@
             "usernameClaimed": "ma",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -152908,6 +152970,7 @@
             "usernameClaimed": "Ma",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -153424,6 +153487,7 @@
             "usernameClaimed": "Mau",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -153717,6 +153781,7 @@
             "usernameClaimed": "ma",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ],
             "alexaRank": 635169
@@ -153808,6 +153873,7 @@
             "usernameClaimed": "Hekamazu",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "wiki"
             ]
         },
@@ -153966,6 +154032,7 @@
             "usernameClaimed": "Mak",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -154349,6 +154416,7 @@
             "usernameClaimed": "jp.siq",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -154947,6 +155015,7 @@
             "usernameClaimed": "external_338234",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ],
             "alexaRank": 145932
@@ -155263,6 +155332,7 @@
             "usernameClaimed": "mac",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -156505,6 +156575,7 @@
             "usernameClaimed": "Animal",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "ar",
                 "forum"
             ]
         },
@@ -156622,6 +156693,7 @@
             "usernameClaimed": "mar",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -157243,6 +157315,7 @@
             "usernameClaimed": "andru",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "cl",
                 "forum"
             ]
         },
@@ -157389,6 +157462,7 @@
             "usernameClaimed": "absolutexandy",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -157398,6 +157472,7 @@
             "usernameClaimed": "May",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -158419,6 +158494,7 @@
             "usernameClaimed": "vicham",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -159725,6 +159801,7 @@
             "usernameClaimed": "Ruy",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "mx",
                 "wiki"
             ]
         },
@@ -160217,6 +160294,7 @@
             "usernameClaimed": "rfpereira",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -160347,6 +160425,7 @@
             "usernameClaimed": "Deroweb",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "ar",
                 "wiki"
             ]
         },
@@ -161804,6 +161883,7 @@
             "usernameClaimed": "nix-moira-nix",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "social"
             ]
         },
@@ -165659,6 +165739,7 @@
             "usernameClaimed": "maikon",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "forum"
             ]
         },
@@ -166021,7 +166102,8 @@
             "usernameClaimed": "adaire",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
-                "forum"
+                "forum",
+                "mx"
             ]
         },
         "forums.kublasoftware.com": {
@@ -169896,6 +169978,7 @@
             "usernameClaimed": "skillpro_admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "video"
             ]
         },
@@ -172664,6 +172747,7 @@
             "usernameClaimed": "cead",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "video"
             ]
         },
@@ -172691,6 +172775,7 @@
             "usernameClaimed": "adultsacadco",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "ve",
                 "video"
             ]
         },
@@ -174458,6 +174543,7 @@
             "usernameClaimed": "glefian",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "cl",
                 "video"
             ]
         },
@@ -176890,6 +176976,7 @@
             "usernameClaimed": "stephanosouza",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "video"
             ]
         },
@@ -177757,6 +177844,7 @@
             "usernameClaimed": "graduacaosmi",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "video"
             ]
         },
@@ -177838,6 +177926,7 @@
             "usernameClaimed": "inclusion",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "ar",
                 "video"
             ]
         },
@@ -180135,6 +180224,7 @@
             "usernameClaimed": "attacker3tzxvbf8",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
+                "br",
                 "coding"
             ]
         },
