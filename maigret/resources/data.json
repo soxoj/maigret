@@ -4071,7 +4071,11 @@
             "urlMain": "https://accounts.eclipse.org",
             "url": "https://accounts.eclipse.org/users/{username}",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "usernameClaimed": "alex"
+            "usernameClaimed": "alex",
+            "checkType": "message",
+            "presenseStrs": [
+                "eclipsefdn-user-profile"
+            ]
         },
         "VirusTotal": {
             "disabled": true,
@@ -14841,7 +14845,10 @@
         "Open Game Art": {
             "url": "https://opengameart.org/users/{username}",
             "urlMain": "https://opengameart.org",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "user-profile"
+            ],
             "usernameClaimed": "ski",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -15454,7 +15461,10 @@
                 "tech"
             ],
             "regexCheck": "[A-Za-z0-9][A-Za-z0-9_-]{0,24}",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile\""
+            ],
             "alexaRank": 18900,
             "urlMain": "https://lobste.rs/",
             "url": "https://lobste.rs/u/{username}",
@@ -22960,7 +22970,10 @@
                 "design",
                 "ru"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"userinfo_top\""
+            ],
             "alexaRank": 324339,
             "urlMain": "https://www.2d-3d.ru",
             "url": "https://www.2d-3d.ru/user/{username}/",
@@ -30702,7 +30715,10 @@
                 "coding",
                 "education"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"model\":{\"id\":"
+            ],
             "regexCheck": "^[^\\.]+$",
             "urlMain": "https://www.hackerrank.com/",
             "url": "https://www.hackerrank.com/profile/{username}",
