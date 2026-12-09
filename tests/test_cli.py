@@ -62,6 +62,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'web': None,
     'with_domains': False,
     'xmind': False,
+    'yes': False,
     'md': False,
     'ai': False,
     'ai_model': 'gpt-5.4',

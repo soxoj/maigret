@@ -325,7 +325,10 @@ verifying that the results match expectations. Individual site failures
 without stopping the overall process, so the check always runs to
 completion. After checking, Maigret reports a summary of issues found.
 If any sites were disabled (see ``--auto-disable``), Maigret asks if you
-want to save updates; answering y/Y will rewrite the local database.
+want to save updates; answering y/Y will rewrite the local database. With
+``-y`` the answer is assumed, and when stdin is not a terminal the check
+keeps its result for the current session only and says so instead of
+waiting for an answer that cannot come.
 
 ``--auto-disable`` - Used with ``--self-check``: automatically disable
 sites that fail checks (incorrect detection of claimed/unclaimed
@@ -338,10 +341,16 @@ information for each failing site, including the check type, the list
 of issues found, and recommendations (e.g. suggesting a different
 ``checkType``).
 
+``-y``, ``--yes`` - Assume the default answer for the confirmation
+questions instead of asking. Meant for scripts, CI and container runs,
+where there is no terminal to answer.
+
 ``--submit URL`` - Do an automatic analysis of the given account URL or
 site main page URL to determine the site engine and methods to check
 account presence. After checking Maigret asks if you want to add the
-site, answering y/Y will rewrite the local database.
+site, answering y/Y will rewrite the local database. The dialog needs a
+terminal; with stdin redirected Maigret says so and exits instead of
+failing on the first question.
 
 .. _markdown-report:
 
