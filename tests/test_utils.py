@@ -382,9 +382,18 @@ def test_report_filename_part_replaces_unsafe_characters():
     from maigret.utils import report_filename_part
 
     assert report_filename_part('alice') == 'alice'
-    assert report_filename_part('a/b\\c') == 'a_b_c'
-    assert report_filename_part('a:b*c?d"e<f>g|h') == 'a_b_c_d_e_f_g_h'
-    assert report_filename_part('a\x00b\nc') == 'a_b_c'
+    # A name that had to be changed also carries a short hash of the original,
+    # so it cannot collide with a username that already looked like the
+    # sanitized form ('a:b' and 'a_b' must not share a report file).
+    for username, prefix in [
+        ('a/b\\c', 'a_b_c_'),
+        ('a:b*c?d"e<f>g|h', 'a_b_c_d_e_f_g_h_'),
+        ('a\x00b\nc', 'a_b_c_'),
+    ]:
+        name = report_filename_part(username)
+        assert name.startswith(prefix), name
+        assert len(name) == len(prefix) + 8, name
+        assert not any(c in name for c in '\\/:*?"<>|'), name
     assert report_filename_part('..') == '..'
 
 
