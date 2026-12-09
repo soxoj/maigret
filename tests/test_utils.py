@@ -378,6 +378,12 @@ def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
     assert not regexp.match('https://example.com/abcd')
 
 
+def test_expand_username_wildcard():
+    from maigret.utils import expand_username_wildcard
+
+    assert expand_username_wildcard('john{?}doe') == ['john_doe', 'john-doe', 'john.doe']
+    assert expand_username_wildcard('{?}a{?}') == ['_a_', '-a-', '.a.']
+    assert expand_username_wildcard('johndoe') == ['johndoe']
 def test_report_filename_part_replaces_unsafe_characters():
     from maigret.utils import report_filename_part
 

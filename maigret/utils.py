@@ -59,6 +59,19 @@ def read_input_file(
     return entries
 
 
+USERNAME_WILDCARD = "{?}"
+USERNAME_WILDCARD_SEPARATORS = ("_", "-", ".")
+
+
+def expand_username_wildcard(username: str) -> List[str]:
+    """Replace every ``{?}`` in a username with each of ``_``, ``-`` and ``.``.
+
+    ``john{?}doe`` gives ``john_doe``, ``john-doe`` and ``john.doe``. A username
+    without the marker is returned as the only item.
+    """
+    if USERNAME_WILDCARD not in username:
+        return [username]
+    return [username.replace(USERNAME_WILDCARD, s) for s in USERNAME_WILDCARD_SEPARATORS]
 _FILENAME_UNSAFE = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
 _FILENAME_PART_MAX_BYTES = 100
 

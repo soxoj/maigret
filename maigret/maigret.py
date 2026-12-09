@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree, report_filename_part
+from .utils import expand_username_wildcard, get_dict_ascii_tree, report_filename_part
 from .settings import Settings
 from .permutator import Permute
 
@@ -718,7 +718,10 @@ async def main():
     # Usernames initial list
     usernames = {
         u: args.id_type
-        for u in args.username
+        for value in args.username
+        for u in (
+            expand_username_wildcard(value) if args.id_type == 'username' else [value]
+        )
         if u and u not in ['-'] and u not in args.ignore_ids_list
     }
     original_usernames = ""
@@ -731,9 +734,12 @@ async def main():
 
     # Added after permutation on purpose: a file can hold thousands of names and
     # ids of several types, and permuting those makes no sense.
-    for value, id_type in input_entries:
-        if value not in args.ignore_ids_list:
-            targets[(value, id_type or args.id_type)] = None
+    for entry, id_type in input_entries:
+        id_type = id_type or args.id_type
+        values = expand_username_wildcard(entry) if id_type == 'username' else [entry]
+        for value in values:
+            if value not in args.ignore_ids_list:
+                targets[(value, id_type)] = None
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
