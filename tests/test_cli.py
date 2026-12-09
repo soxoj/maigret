@@ -256,6 +256,12 @@ async def test_report_folder_with_braces(folder, tmp_path, restore_maigret_log_l
     assert (out / 'report_alice.csv').exists()
 
 
+def test_usage_names_the_program_maigret(argparser):
+    """Same usage line from `python -m maigret` and the installed command, so
+    man page generators (help2man) and docs get the right name."""
+    assert argparser.format_usage().startswith("usage: maigret ")
+
+
 # The block for scripts and AI agents: shown in --help and on a bad argument
 
 

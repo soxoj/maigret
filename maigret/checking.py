@@ -2,6 +2,7 @@
 import ast
 import asyncio
 import logging
+import math
 import os
 import random
 import re
@@ -1116,8 +1117,7 @@ def make_site_result(
                 username=quote(username),
             )
 
-        for k, v in site.get_params.items():
-            url_probe += f"&{k}={v}"
+        url_probe = _append_get_params(url_probe, site.get_params)
 
         results_site["url_probe"] = url_probe
 
@@ -1531,6 +1531,8 @@ def timeout_check(value):
         timeout = float(value)
     except ValueError:
         raise ArgumentTypeError(f"Timeout '{value}' must be a number.")
+    if not math.isfinite(timeout):
+        raise ArgumentTypeError(f"Timeout '{value}' must be a finite number.")
     if timeout <= 0:
         raise ArgumentTypeError(f"Timeout '{value}' must be greater than 0.0s.")
     return timeout
@@ -1868,6 +1870,19 @@ def _domain_tail(host: str) -> str:
 def _canonical_url(url: str) -> tuple:
     p = urlparse(url or "")
     return (p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/").lower())
+
+
+def _append_get_params(url: str, params: Dict[str, Any]) -> str:
+    """Append a site's get_params to a probe URL as a query string.
+
+    The first parameter starts the query with "?" when the URL has none yet;
+    always prefixing "&" folded the parameters into the path instead
+    (".../user/bob&a=1"), so the site never received them.
+    """
+    if not params:
+        return url
+    separator = "&" if "?" in url else "?"
+    return url + separator + "&".join(f"{k}={v}" for k, v in params.items())
 
 
 async def run_url_mutations(checker, site, results_info, options, logger, query_notify=None) -> None:

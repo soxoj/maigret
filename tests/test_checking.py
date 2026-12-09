@@ -338,6 +338,12 @@ def test_timeout_check_invalid():
         timeout_check("-1")
 
 
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf", "Infinity", "1e999"])
+def test_timeout_check_rejects_non_finite(value):
+    with pytest.raises(ArgumentTypeError, match="finite"):
+        timeout_check(value)
+
+
 def test_debug_response_logging_writes(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     debug_response_logging("https://example.com", "<html>hi</html>", 200, None)
@@ -2422,3 +2428,27 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+def test_append_get_params_starts_query_when_url_has_none():
+    from maigret.checking import _append_get_params
+
+    # A probe URL without a query must get "?", or the parameters land in the
+    # path and the site never receives them.
+    assert _append_get_params("https://x.test/user/bob", {"a": "1"}) == (
+        "https://x.test/user/bob?a=1"
+    )
+
+
+def test_append_get_params_extends_existing_query():
+    from maigret.checking import _append_get_params
+
+    assert _append_get_params("https://x.test/user/bob?b=2", {"a": "1"}) == (
+        "https://x.test/user/bob?b=2&a=1"
+    )
+
+
+def test_append_get_params_no_params_keeps_url():
+    from maigret.checking import _append_get_params
+
+    assert _append_get_params("https://x.test/user/bob", {}) == "https://x.test/user/bob"
