@@ -900,6 +900,13 @@ async def main():
     if args.stats:
         print(db.get_db_stats())
 
+    # --self-check is a mode of its own: it validates the database and stops
+    # there. Falling through used to start a full scan of the positional
+    # usernames as well, so `maigret alice --self-check` sent scan traffic to
+    # every site and wrote reports nobody asked for.
+    if args.self_check:
+        sys.exit(0)
+
     report_dir = path.join(os.getcwd(), args.folderoutput)
 
     # Make reports folder is not exists
