@@ -639,3 +639,140 @@ def test_activation_cache_does_not_leak_into_shared_headers(monkeypatch, tmp_pat
     assert db.sites_dict['NoHeaders'].headers['x-guest-token'] == 'secret'
     assert 'x-guest-token' not in db.sites_dict['Bystander'].headers
     assert 'x-guest-token' not in MaigretSite.headers
+
+
+def test_activation_cache_ignores_non_text_header_values(activation_db, tmp_path):
+    cache_file = tmp_path / 'activation.json'
+    cache_file.write_text(
+        json.dumps(
+            {'Twitter': {'x-guest-token': 'fresh', 'x-bad': 5, 'x-list': ['a'], 'x-null': None}}
+        )
+    )
+
+    load_activation_cache(activation_db, Mock())
+
+    headers = activation_db.sites_dict['Twitter'].headers
+    assert headers['x-guest-token'] == 'fresh'
+    assert headers['accept'] == 'text/html'
+    assert not {'x-bad', 'x-list', 'x-null'} & set(headers)
+
+
+class _TextResponse(_FakeResponse):
+    def __init__(self, text="", json_data=None):
+        super().__init__(json_data=json_data)
+        self._text = text
+        self._payload = json_data
+
+    async def json(self, content_type=None):
+        return self._payload
+
+    async def text(self):
+        return self._text
+
+
+def _session_returning(response):
+    class FakeSession:
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        def get(self, *args, **kwargs):
+            return response
+
+        def post(self, *args, **kwargs):
+            return response
+
+    return FakeSession
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("payload", [[1, 2], None, "oops"])
+async def test_proton_activation_survives_a_non_object_response(monkeypatch, payload):
+    site = _FakeSite(headers={}, activation={"url": "https://account.proton.me/x"})
+    monkeypatch.setattr(
+        "maigret.activation.ClientSession", _session_returning(_TextResponse(json_data=payload))
+    )
+    logger = Mock()
+
+    await ParsingActivator.proton(site, logger)
+
+    assert "Authorization" not in site.headers
+    logger.warning.assert_called_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "body",
+    [
+        "visitor_gray_callback({not json})",
+        'visitor_gray_callback({"data": null})',
+        'visitor_gray_callback({"data": [1]})',
+        'visitor_gray_callback([1])',
+        "",
+    ],
+)
+async def test_weibo_activation_survives_a_malformed_body(monkeypatch, body):
+    site = _FakeSite(headers={}, activation={"url": "https://passport.weibo.com/visitor/genvisitor2"})
+    monkeypatch.setattr(
+        "maigret.activation.ClientSession", _session_returning(_TextResponse(text=body))
+    )
+    logger = Mock()
+
+    await ParsingActivator.weibo(site, logger)
+
+    assert "Cookie" not in site.headers
+    logger.warning.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_weibo_activation_still_sets_the_visitor_cookie(monkeypatch):
+    site = _FakeSite(headers={}, activation={"url": "https://passport.weibo.com/visitor/genvisitor2"})
+    body = 'visitor_gray_callback({"retcode": 20000000, "data": {"sub": "S1", "subp": "P1"}});'
+    monkeypatch.setattr(
+        "maigret.activation.ClientSession", _session_returning(_TextResponse(text=body))
+    )
+
+    await ParsingActivator.weibo(site, Mock())
+
+    assert site.headers["Cookie"] == "SUB=S1; SUBP=P1"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("payload", [{}, {"other": 1}, [1], None])
+async def test_twitter_activation_without_a_token_warns_and_keeps_headers(monkeypatch, payload):
+    site = _FakeSite(
+        headers={"x-guest-token": "old"},
+        activation={"url": "https://api.twitter.test/activate", "src": "guest_token"},
+    )
+    monkeypatch.setattr(
+        "maigret.activation.ClientSession", _session_returning(_TextResponse(json_data=payload))
+    )
+    logger = Mock()
+
+    await ParsingActivator.twitter(site, logger)
+
+    assert site.headers == {"x-guest-token": "old"}
+    logger.warning.assert_called_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("payload", [{}, {"jwt": ""}, [1], None])
+async def test_vimeo_activation_without_a_jwt_warns_and_keeps_headers(monkeypatch, payload):
+    site = _FakeSite(
+        headers={"Authorization": "jwt old"},
+        activation={"url": "https://vimeo.test/viewer"},
+    )
+    monkeypatch.setattr(
+        "maigret.activation.ClientSession", _session_returning(_TextResponse(json_data=payload))
+    )
+    logger = Mock()
+
+    await ParsingActivator.vimeo(site, logger)
+
+    assert site.headers == {"Authorization": "jwt old"}
+    logger.warning.assert_called_once()

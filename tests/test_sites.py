@@ -864,6 +864,69 @@ def test_detect_username_keeps_query_when_the_template_uses_it():
     assert site.detect_username("https://example.com/profile.php?u=alice") == "alice"
 
 
+def test_site_does_not_equal_empty_or_blank_string():
+    site = MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'})
+
+    assert not (site == '')
+    assert not (site == '   ')
+
+
+def test_database_does_not_contain_empty_string():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'}))
+
+    assert '' not in db
+    assert 'alpha' in db
+    assert ' alpha.example ' in db
+
+
+def _filter_db():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example', 'tags': ['photo']}))
+    db.update_site(MaigretSite('Beta', {'url': 'https://beta.example/{username}', 'urlMain': 'https://beta.example', 'tags': ['music']}))
+    return db
+
+
+def test_ranked_sites_names_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(names=[' alpha '])) == ['Alpha']
+
+
+def test_ranked_sites_tags_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(tags=[' Music'])) == ['Beta']
+
+
+def test_ranked_sites_excluded_tags_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(excluded_tags=[' photo '])) == ['Beta']
+
+
+@pytest.mark.parametrize(
+    "data, message",
+    [
+        ([], "root must be an object"),
+        ({"sites": [], "engines": {}, "tags": []}, "'sites' must be an object"),
+        ({"sites": {}, "engines": [], "tags": []}, "'engines' must be an object"),
+        ({"sites": {}, "engines": {}, "tags": {}}, "'tags' must be a list"),
+        ({"sites": {"A": "x"}, "engines": {}, "tags": []}, "site A: the entry must be an object"),
+        ({"sites": {}, "engines": {"E": 5}, "tags": []}, "engine E: the entry must be an object"),
+    ],
+)
+def test_load_from_json_reports_a_wrong_shape_as_value_error(data, message):
+    db = MaigretDatabase()
+
+    with pytest.raises(ValueError, match=message):
+        db.load_from_json(data)
+
+    assert db.sites == [] and db.engines == [] and db._tags == []
+
+
+def test_load_from_json_keeps_loading_a_valid_database():
+    db = MaigretDatabase().load_from_json(
+        {"sites": {"A": {"url": "https://a.example/{username}", "urlMain": "https://a.example"}}, "engines": {}, "tags": ["x"]}
+    )
+
+    assert [s.name for s in db.sites] == ["A"]
+
+
 def test_save_to_file_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypatch):
     target = tmp_path / "data.json"
     target.write_text("old contents")
