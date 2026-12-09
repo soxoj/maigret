@@ -270,6 +270,12 @@ async def maigret_search(username, options, query_notify=None):
             id_type='username',
         )
 
+        # The Settings modal has a "Check Domains" checkbox that used to pass
+        # check_domains=True while the site list held no dns entries, so it
+        # resolved nothing. An explicit tag or site selection is left alone.
+        if options.get('with_domains') and not (tags or excluded_tags or site_list):
+            db.add_domain_check_sites(sites, 'username')
+
         logger.info(f"Found {len(sites)} sites matching the tag criteria")
 
         if query_notify is not None and hasattr(query_notify, 'set_total'):
