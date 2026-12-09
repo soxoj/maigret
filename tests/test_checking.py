@@ -2334,6 +2334,16 @@ def test_format_payload_substitutes_username_at_any_depth():
     assert payload["pointer"]["value"] == "https://example.com/{username}"
 
 
+def test_format_payload_leaves_other_braces_alone():
+    # braces that are not the {username} placeholder must not crash the
+    # substitution or be rewritten
+    assert (
+        format_payload('{"q": "{username}", "filter": "a{1,3}"}', "alice")
+        == '{"q": "alice", "filter": "a{1,3}"}'
+    )
+    assert format_payload('{"no_placeholder": true}', "alice") == '{"no_placeholder": true}'
+
+
 class _PayloadRecordingChecker(_ProbeRecordingChecker):
     """Records the payload it was asked to send."""
 
