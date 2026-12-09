@@ -272,16 +272,43 @@ class MaigretSite:
             return f"{self.name} [{self.source}]"
         return self.name
 
+    def _is_redundant_json_value(self, attr: str, field: str, value: Any) -> bool:
+        if (
+            value is None
+            or value == ""
+            or (isinstance(value, (list, dict)) and not value)
+        ):
+            return True
+        if (
+            isinstance(value, int)
+            and not isinstance(value, bool)
+            and value == sys.maxsize
+        ):
+            return True
+        if not hasattr(MaigretSite, attr):
+            return False
+
+        default = getattr(MaigretSite, attr)
+        if not (type(value) is type(default) and value == default):
+            return False
+
+        # Keep an override (e.g. False or "username") when the engine sets a
+        # different default for the same field.
+        engine_site = self.engine_obj.site if self.engine_obj else {}
+        if field in engine_site:
+            engine_val = engine_site[field]
+            return type(value) is type(engine_val) and value == engine_val
+        return True
+
     @property
     def json(self):
         result = {}
         for k, v in self.__dict__.items():
             # convert to camelCase
             field = CaseConverter.snake_to_camel(k)
-            # strip empty elements
-            if v in (False, "", [], {}, None, sys.maxsize, "username"):
-                continue
             if field in self.NOT_SERIALIZABLE_FIELDS:
+                continue
+            if self._is_redundant_json_value(k, field, v):
                 continue
             result[field] = v
 
