@@ -5,6 +5,7 @@ sanitize to the same file name, so the second report silently overwrote the
 first.
 """
 
+import logging
 import sys
 from unittest import mock
 
@@ -12,6 +13,15 @@ import pytest
 
 from maigret import maigret as maigret_module
 from maigret.utils import report_filename_part
+
+
+@pytest.fixture
+def restore_maigret_log_level():
+    # main() sets the level of the maigret logger; leave it as found for the tests that run after
+    logger = logging.getLogger('maigret')
+    level = logger.level
+    yield
+    logger.setLevel(level)
 
 
 @pytest.mark.parametrize(
@@ -43,7 +53,7 @@ def test_sanitized_name_is_filesystem_safe():
 
 
 @pytest.mark.asyncio
-async def test_two_usernames_write_two_reports(tmp_path, monkeypatch):
+async def test_two_usernames_write_two_reports(tmp_path, monkeypatch, restore_maigret_log_level):
     """End to end: both usernames keep a report of their own."""
     calls = []
 
