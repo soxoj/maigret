@@ -2,6 +2,7 @@
 import ast
 import asyncio
 import logging
+import math
 import os
 import random
 import re
@@ -972,9 +973,14 @@ def process_site_result(
 
 
 def format_payload(value: Any, username: str) -> Any:
-    """Substitute {username} in request payload strings, including nested ones."""
+    """Substitute {username} in request payload strings, including nested ones.
+
+    A plain replace, not str.format: a payload string can carry other braces
+    (raw JSON, a regex, a template for some other tool), and str.format would
+    raise on them and sink the site check.
+    """
     if isinstance(value, str):
-        return value.format(username=username)
+        return value.replace("{username}", username)
     if isinstance(value, dict):
         return {k: format_payload(v, username) for k, v in value.items()}
     if isinstance(value, list):
@@ -1111,8 +1117,7 @@ def make_site_result(
                 username=quote(username),
             )
 
-        for k, v in site.get_params.items():
-            url_probe += f"&{k}={v}"
+        url_probe = _append_get_params(url_probe, site.get_params)
 
         results_site["url_probe"] = url_probe
 
@@ -1526,6 +1531,8 @@ def timeout_check(value):
         timeout = float(value)
     except ValueError:
         raise ArgumentTypeError(f"Timeout '{value}' must be a number.")
+    if not math.isfinite(timeout):
+        raise ArgumentTypeError(f"Timeout '{value}' must be a finite number.")
     if timeout <= 0:
         raise ArgumentTypeError(f"Timeout '{value}' must be greater than 0.0s.")
     return timeout
@@ -1865,6 +1872,19 @@ def _canonical_url(url: str) -> tuple:
     return (p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/").lower())
 
 
+def _append_get_params(url: str, params: Dict[str, Any]) -> str:
+    """Append a site's get_params to a probe URL as a query string.
+
+    The first parameter starts the query with "?" when the URL has none yet;
+    always prefixing "&" folded the parameters into the path instead
+    (".../user/bob&a=1"), so the site never received them.
+    """
+    if not params:
+        return url
+    separator = "&" if "?" in url else "?"
+    return url + separator + "&".join(f"{k}={v}" for k, v in params.items())
+
+
 async def run_url_mutations(checker, site, results_info, options, logger, query_notify=None) -> None:
     """Fetch secondary URLs derived from the profile URL via socid_extractor's
     url_mutations and merge extracted fields into results_info.
@@ -2044,6 +2064,10 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
             except Exception as e:
                 logger.warning(e)
         elif k in SUPPORTED_IDS:
+            # an extractor field that is present but empty is not a target
+            if v is None or (isinstance(v, str) and not v.strip()):
+                logger.debug(f"Skipped empty value extracted under key {k!r}")
+                continue
             new_usernames[v] = k
     return new_usernames
 
@@ -2051,7 +2075,15 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
 def update_results_info(results_info, extracted_ids_data, new_usernames):
     results_info["ids_usernames"] = new_usernames
     links = ascii_data_display(extracted_ids_data.get("links", "[]"))
-    if "website" in extracted_ids_data:
-        links.append(extracted_ids_data["website"])
+    if isinstance(links, (list, tuple, set)):
+        links = list(links)
+    elif isinstance(links, str) and links.strip():
+        # a single link that is not a serialized list
+        links = [links.strip()]
+    else:
+        links = []
+    website = extracted_ids_data.get("website")
+    if isinstance(website, str) and website.strip() and website not in links:
+        links.append(website)
     results_info["ids_links"] = links
     return results_info
