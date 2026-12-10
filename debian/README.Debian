@@ -20,6 +20,17 @@ built and installed without them:
 Nothing silently pretends to work: a feature that needs one of these either
 degrades with a printed reason or refuses up front.
 
+Two version notes for Debian 13 (trixie), where this package installs:
+
+  * python3-aiohttp-socks is 0.10.1 there, and the proxy-timeout retry in the
+    checker does not happen at that version, so a proxy timeout gives up after
+    one attempt. Debian testing and Kali ship 0.12.0, which retries. The
+    upstream test that covers it is
+    test_simple_aiohttp_checker_gives_up_as_proxy_after_retry_on_proxy_timeout.
+  * The versioned Depends below are the versions upstream can be proven to run
+    on, not the newest ones; upstream's docs/dependency-minimums.md records
+    the run behind each number.
+
 debian/patches/0001-optional-runtime-dependencies.patch carries the source
 changes for this. It is the union of upstream PRs #3638, #3640 and #3734,
 which are open and forwarded, and it is dropped once they are released.
