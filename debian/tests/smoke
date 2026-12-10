@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+maigret --version
+python3 - <<'PY'
+import maigret
+import maigret.checking
+import maigret.report
+import maigret.web
+print("imports ok")
+PY

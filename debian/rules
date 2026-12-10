@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+# The upstream build backend is poetry-core; pybuild drives it through
+# pybuild-plugin-pyproject.
+export PYBUILD_NAME = maigret
+export PYBUILD_SYSTEM = pyproject
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+# The suite is offline by design: the "slow" marker is the part that talks to
+# real sites, and it is deselected. Everything else runs as a build check.
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	PYTHONPATH=$(CURDIR) python3 -m pytest -q -m "not slow" -p no:cacheprovider
+endif
