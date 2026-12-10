@@ -13,3 +13,6 @@ override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	PYTHONPATH=$(CURDIR) python3 -m pytest -q -m "not slow" -p no:cacheprovider
 endif
+
+override_dh_installman:
+	dh_installman debian/maigret.1
