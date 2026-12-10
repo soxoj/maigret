@@ -44,6 +44,9 @@ class MaigretEngine:
 
 CHECK_TYPES = ("status_code", "message", "response_url")
 
+# Check types that decide by reading the response body. A HEAD request has none.
+BODY_CHECK_TYPES = ("message", "response_url")
+
 # Fields the checker reads as a list of strings.
 LIST_FIELDS = ("tags", "presense_strs", "absence_strs", "protection", "mirrors")
 
@@ -62,6 +65,7 @@ FIELD_LABELS = {
     "mirrors": "mirrors",
     "alexa_rank": "alexaRank",
     "check_type": "checkType",
+    "request_head_only": "requestHeadOnly",
     "regex_check": "regexCheck",
 }
 
@@ -320,6 +324,16 @@ class MaigretSite:
             fail(
                 "checkType",
                 f"must be one of {', '.join(CHECK_TYPES)}, got {self.check_type!r}",
+            )
+
+        # A message or response_url check decides by reading the page. Paired
+        # with a HEAD request there is no page, so the site can only ever
+        # answer "not found".
+        if self.request_head_only and self.check_type in BODY_CHECK_TYPES:
+            fail(
+                "request_head_only",
+                f"cannot be set on a {self.check_type} check, which decides by "
+                "reading the response body; a HEAD request returns none",
             )
 
         if self.regex_check:

@@ -65,6 +65,34 @@ def test_a_broken_entry_names_the_site_and_the_field(field, value, expected):
     assert expected in message
 
 
+def test_a_message_check_cannot_ask_for_a_head_request():
+    # Photobucket paired checkType message with requestHeadOnly: a HEAD
+    # request has no body, so its check could only ever answer "not found".
+    entry = dict(GOOD_ENTRY, checkType="message", requestHeadOnly=True)
+
+    with pytest.raises(SiteEntryError) as error:
+        load(entry)
+
+    assert "requestHeadOnly" in str(error.value)
+    assert "message" in str(error.value)
+
+
+def test_a_head_request_on_a_status_code_check_is_allowed():
+    # lightstalking.com answers by status code, which a HEAD request carries.
+    entry = dict(GOOD_ENTRY, requestHeadOnly=True)
+
+    assert load(entry).sites[0].request_head_only is True
+
+
+def test_a_response_url_check_cannot_ask_for_a_head_request():
+    entry = dict(GOOD_ENTRY, checkType="response_url", requestHeadOnly=True)
+
+    with pytest.raises(SiteEntryError) as error:
+        load(entry)
+
+    assert "requestHeadOnly" in str(error.value)
+
+
 def test_a_url_probe_counts_as_a_username_placeholder():
     # Discord and the XenForo forums publish a bare profile URL and check a
     # separate probe endpoint; that is a working entry, not a broken one.

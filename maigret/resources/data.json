@@ -2586,25 +2586,6 @@
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Photobucket": {
-            "disabled": true,
-            "tags": [
-                "photo",
-                "sharing",
-                "social"
-            ],
-            "regexCheck": "\\w{4,32}",
-            "checkType": "message",
-            "requestHeadOnly": true,
-            "absenceStrs": [
-                "Found. Redirecting"
-            ],
-            "alexaRank": 549,
-            "urlMain": "https://photobucket.com/",
-            "url": "https://app.photobucket.com/u/{username}",
-            "usernameClaimed": "onlinecomicbookstore",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Udemy": {
             "disabled": true,
             "tags": [
