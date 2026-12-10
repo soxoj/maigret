@@ -1,0 +1,8 @@
+maigret (0.6.7-1) unstable; urgency=medium
+
+  * Initial packaging draft for the Kali/Debian request
+    (bugs.kali.org #9841).
+  * Carry the three upstream changes that make the five unpackaged runtime
+    dependencies optional: PRs #3638, #3640 and #3734.
+
+ -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Thu, 10 Dec 2026 10:55:00 +0530

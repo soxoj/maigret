@@ -1,0 +1,57 @@
+Source: maigret
+Section: net
+Priority: optional
+Maintainer: hakarrr <191973953+hakarrr@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+ python3-pytest <!nocheck>,
+ python3-pytest-asyncio <!nocheck>,
+ python3-pytest-httpserver <!nocheck>,
+ python3-pytest-rerunfailures <!nocheck>,
+Rules-Requires-Root: no
+Standards-Version: 4.7.0
+Homepage: https://github.com/soxoj/maigret
+Vcs-Git: https://github.com/soxoj/maigret.git
+Vcs-Browser: https://github.com/soxoj/maigret
+
+Package: maigret
+Architecture: all
+Depends:
+ ${python3:Depends},
+ ${misc:Depends},
+ python3-aiohttp (>= 3.12.14),
+ python3-aiodns (>= 3.0.0),
+ python3-aiohttp-socks (>= 0.10.1),
+ python3-certifi (>= 2025.6.15),
+ python3-colorama (>= 0.4.6),
+ python3-dateutil (>= 2.8.1),
+ python3-flask (>= 3.1.1),
+ python3-html5lib (>= 1.1),
+ python3-jinja2 (>= 3.1.6),
+ python3-lxml (>= 6.0.2),
+ python3-markupsafe (>= 3.0.2),
+ python3-networkx (>= 2.6.3),
+ python3-platformdirs (>= 4.3.8),
+ python3-pycountry (>= 24.6.1),
+ python3-reportlab (>= 4.4.3),
+ python3-requests (>= 2.32.4),
+ python3-socks (>= 1.7.1),
+ python3-soupsieve (>= 2.6),
+ python3-typing-extensions (>= 4.14.1),
+ python3-yarl (>= 1.20.1),
+Description: collect a dossier on a person by username from thousands of sites
+ Maigret collects a dossier on a person by username only, checking for
+ accounts on a large number of sites and extracting available information
+ from them: profile URLs, ids, links and, where the site exposes them,
+ personal details.
+ .
+ Reports can be written as HTML, PDF, XMind, CSV, JSON, NDJSON or a graph,
+ and a local web interface is included.
+ .
+ Five of the upstream runtime dependencies are not in Debian: alive_progress,
+ socid_extractor, curl_cffi, pyvis and XMind. The package runs without them;
+ see /usr/share/doc/maigret/README.Debian.gz for what degrades.

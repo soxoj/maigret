@@ -1,0 +1,326 @@
+Description: Make the five unpackaged runtime dependencies optional
+ alive_progress, socid_extractor, curl_cffi, pyvis and XMind are not in
+ Debian, so a build cannot install them. This is the union of the source
+ changes in upstream PRs #3638 (XMind, curl_cffi), #3640 (pyvis) and
+ #3734 (alive_progress, socid_extractor), which are open upstream and
+ forwarded there; the patch is dropped once they are released.
+Forwarded: https://github.com/soxoj/maigret/pull/3638
+Forwarded: https://github.com/soxoj/maigret/pull/3640
+Forwarded: https://github.com/soxoj/maigret/pull/3734
+Last-Update: 2026-12-10
+
+diff --git a/maigret/checking.py b/maigret/checking.py
+index 489bfdb..9e122f7 100644
+--- a/maigret/checking.py
++++ b/maigret/checking.py
+@@ -15,7 +15,6 @@ from urllib.parse import quote, urlparse
+ 
+ # Third party imports
+ import aiodns
+-from alive_progress import alive_bar
+ from aiohttp import ClientSession, TCPConnector, http_exceptions
+ from aiohttp.resolver import ThreadedResolver
+ from aiohttp.client_exceptions import (
+@@ -25,7 +24,22 @@ from aiohttp.client_exceptions import (
+     ServerDisconnectedError,
+ )
+ from aiohttp_socks import ProxyConnectionError, ProxyError, ProxyTimeoutError
+-from socid_extractor import extract, mutate_url  # type: ignore[import-not-found]
++
++# alive_progress and socid_extractor are not packaged in Debian or Kali, and a
++# search does not need either one: the progress bar is decoration, and the
++# extractor only adds ids on top of a result that already stands. Import both
++# softly so a distribution build can start without them
++# (https://bugs.kali.org/view.php?id=9841).
++try:
++    from alive_progress import alive_bar
++except ImportError:  # pragma: no cover - covered by tests/test_optional_deps.py
++    alive_bar = None
++
++try:
++    from socid_extractor import extract, mutate_url  # type: ignore[import-not-found]
++except ImportError:  # pragma: no cover - covered by tests/test_optional_deps.py
++    extract = None
++    mutate_url = None
+ 
+ # Local imports
+ from . import errors
+@@ -38,6 +52,31 @@ from .sites import MaigretDatabase, MaigretSite
+ from .utils import ascii_data_display, get_random_user_agent, is_plausible_username
+ 
+ 
++class _SilentProgress:
++    """Stand-in for an alive_progress bar when the package is not installed.
++
++    ``alive_bar()`` returns a context manager that yields a callable, and the
++    search calls that callable once per finished site. This does the same and
++    draws nothing, so the search runs unchanged without the package.
++    """
++
++    def __enter__(self):
++        return self
++
++    def __call__(self, *args, **kwargs):
++        return None
++
++    def __exit__(self, *exc_info):
++        return False
++
++
++def _progress_bar(total, **kwargs):
++    """alive_bar() when alive_progress is installed, a silent stand-in otherwise."""
++    if alive_bar is None:
++        return _SilentProgress()
++    return alive_bar(total, **kwargs)
++
++
+ _DNS_ERROR_MARKERS = (
+     "could not contact dns servers",  # aiohttp + aiodns wording
+     "name or service not known",       # glibc getaddrinfo
+@@ -429,8 +468,15 @@ class AiodnsDomainResolver(CheckerBase):
+         return text, status, error
+ 
+ 
+-from curl_cffi import CurlError
+-from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
++try:
++    from curl_cffi import CurlError
++    from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
++
++    CURL_CFFI_AVAILABLE = True
++except ImportError:  # optional: only sites with 'tls_fingerprint' protection need it
++    CurlError = Exception  # type: ignore[assignment,misc]
++    CurlCffiAsyncSession = None  # type: ignore[assignment,misc]
++    CURL_CFFI_AVAILABLE = False
+ 
+ 
+ class CurlCffiChecker(CheckerBase):
+@@ -1045,6 +1091,8 @@ def make_site_result(
+             f"Using Cloudflare webgate for {site.name} "
+             f"(protection: {list(site.protection)})"
+         )
++    elif needs_impersonation and not CURL_CFFI_AVAILABLE:
++        checker = CheckerMock()
+     elif needs_impersonation:
+         checker = CurlCffiChecker(
+             logger=logger,
+@@ -1056,13 +1104,16 @@ def make_site_result(
+         checker = make_protocol_checker(options, site.protocol)
+ 
+     if isinstance(checker, CheckerMock):
+-        protocol = site.protocol or "protocol"
++        if needs_impersonation and not CURL_CFFI_AVAILABLE:
++            reason = "curl_cffi is not installed (needed for TLS fingerprinting)"
++        else:
++            reason = f"no {site.protocol or 'protocol'} gateway configured"
+         results_site["status"] = MaigretCheckResult(
+             username,
+             site.name,
+             url,
+             MaigretCheckStatus.ILLEGAL,
+-            error=CheckError("Skipped", f"no {protocol} gateway configured"),
++            error=CheckError("Skipped", reason),
+         )
+     # site check is disabled
+     elif site.disabled and not options['forced']:
+@@ -1466,7 +1517,7 @@ async def maigret(
+         # CancelledError so the search loop falls through to report
+         # generation. See issue: "ctrl+c needs two presses + traceback".
+         try:
+-            with alive_bar(
++            with _progress_bar(
+                 len(tasks_dict), title="Searching", force_tty=True,
+                 disable=no_progressbar, ctrl_c=False, enrich_print=False,
+             ) as progress:
+@@ -1791,7 +1842,7 @@ async def self_check(
+         tasks.append((site.name, future))
+ 
+     if tasks:
+-        with alive_bar(len(tasks), title='Self-checking', force_tty=True,
++        with _progress_bar(len(tasks), title='Self-checking', force_tty=True,
+                        disable=no_progressbar, ctrl_c=False, enrich_print=False) as progress:
+             for site_name, f in tasks:
+                 try:
+@@ -1852,6 +1903,8 @@ async def self_check(
+ 
+ 
+ def extract_ids_data(html_text, logger, site) -> Dict:
++    if extract is None:
++        return {}
+     try:
+         return extract(html_text)
+     except Exception as e:
+@@ -1893,6 +1946,10 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
+     TLS impersonation). Never raises: a failing mutation must not sink the
+     primary CLAIMED result.
+     """
++    if mutate_url is None:
++        # socid_extractor is not installed: no url mutations to follow.
++        return
++
+     base_url = results_info.get("url_user")
+     if not base_url:
+         return
+diff --git a/maigret/maigret.py b/maigret/maigret.py
+index fcec0ad..9747a9a 100644
+--- a/maigret/maigret.py
++++ b/maigret/maigret.py
+@@ -3,6 +3,7 @@ Maigret main module
+ """
+ 
+ import asyncio
++import importlib.util
+ import logging
+ import os
+ import sys
+@@ -15,16 +16,14 @@ from maigret.utils import extract_usernames, read_input_file
+ 
+ try:
+     from socid_extractor import extract, parse
+-except ImportError as e:
+-    raise ImportError(
+-        "Missing dependency: socid_extractor\n\n"
+-        "If installed from PyPI:\n"
+-        "    pip install -U maigret\n\n"
+-        "If running from a cloned repository:\n"
+-        "    pip install -e .\n\n"
+-        "Then run Maigret as:\n"
+-        "    python -m maigret <username>"
+-    ) from e
++except ImportError:  # not packaged in Debian or Kali; only --parse needs it
++    extract = None
++    parse = None
++
++SOCID_EXTRACTOR_MISSING = (
++    "socid_extractor is not installed, so page parsing is unavailable.\n"
++    "Install it with: pip install socid_extractor"
++)
+ 
+ 
+ from .__version__ import __version__
+@@ -68,6 +67,9 @@ from .permutator import Permute
+ 
+ 
+ def extract_ids_from_page(url, logger, timeout=5) -> dict:
++    if parse is None or extract is None:
++        raise RuntimeError(SOCID_EXTRACTOR_MISSING)
++
+     results = {}
+     # url, headers
+     reqs: List[Tuple[str, set]] = [(url, set())]
+@@ -141,7 +143,11 @@ AGENTS_HELP = (
+ def setup_arguments_parser(settings: Settings):
+     from aiohttp import __version__ as aiohttp_version
+     from requests import __version__ as requests_version
+-    from socid_extractor import __version__ as socid_version
++
++    try:
++        from socid_extractor import __version__ as socid_version
++    except ImportError:
++        socid_version = 'not installed'
+ 
+     version_string = '\n'.join(
+         [
+@@ -647,6 +653,19 @@ def format_run_flags(args) -> List[str]:
+     return flags
+ 
+ 
++def check_optional_report_backends(args, arg_parser):
++    """Optional report backends: fail before a long search, not after it."""
++    for flag, module, package in (
++        ("xmind", "xmind", "XMind"),
++        ("graph", "pyvis", "pyvis"),
++    ):
++        if getattr(args, flag) and importlib.util.find_spec(module) is None:
++            arg_parser.error(
++                f"--{flag} needs the optional '{package}' package "
++                f"(pip install {package})"
++            )
++
++
+ async def main():
+     # Logging
+     log_level = logging.ERROR
+@@ -674,6 +693,7 @@ async def main():
+         arg_parser.error("--max-connections must be greater than zero")
+     if args.top_sites < 0:
+         arg_parser.error("--top-sites must be zero or greater")
++    check_optional_report_backends(args, arg_parser)
+     if args.permute and args.id_type == 'username':
+         permute_names = {u for u in args.username if u and u != '-'}
+         if len(permute_names) > Permute.MAX_ELEMENTS:
+@@ -744,6 +764,8 @@ async def main():
+ 
+ 
+     if args.parse_url:
++        if parse is None:
++            arg_parser.error(f"--parse: {SOCID_EXTRACTOR_MISSING}")
+         try:
+             extracted_ids = extract_ids_from_page(
+                 args.parse_url, logger, timeout=args.timeout
+diff --git a/maigret/report.py b/maigret/report.py
+index 69f6f63..61e38f8 100644
+--- a/maigret/report.py
++++ b/maigret/report.py
+@@ -15,7 +15,10 @@ from typing import Dict, Any, Optional
+ from urllib.parse import urlparse
+ from xml.etree import ElementTree
+ 
+-import xmind  # type: ignore[import-untyped]
++try:
++    import xmind  # type: ignore[import-untyped]
++except ImportError:  # optional: only the XMind report needs it
++    xmind = None
+ from dateutil.tz import gettz
+ from dateutil.parser import parse as parse_datetime_str
+ from jinja2 import Template
+@@ -1059,6 +1062,12 @@ def _normalize_xmind_archive(filename):
+ 
+ 
+ def save_xmind_report(filename, username, results):
++    if xmind is None:
++        raise RuntimeError(
++            "The XMind report needs the optional 'XMind' package "
++            "(pip install XMind); it is not installed"
++        )
++
+     # Start with a fresh workbook, but keep the previous report until the new
+     # archive has been saved, normalized and validated successfully.
+     report_path = os.path.abspath(os.fspath(filename))
+diff --git a/maigret/web/app.py b/maigret/web/app.py
+index 2905a27..e3346d9 100644
+--- a/maigret/web/app.py
++++ b/maigret/web/app.py
+@@ -350,11 +350,18 @@ def build_reports(general_results, usernames, session_key):
+     os.makedirs(session_folder, exist_ok=True)
+ 
+     graph_path = os.path.join(session_folder, "combined_graph.html")
+-    maigret.report.save_graph_report(
+-        graph_path,
+-        general_results,
+-        MaigretDatabase().load_from_path(app.config["MAIGRET_DB_FILE"]),
+-    )
++    # pyvis is optional: without it the other reports still get written and
++    # results.html simply leaves the graph out.
++    try:
++        maigret.report.save_graph_report(
++            graph_path,
++            general_results,
++            MaigretDatabase().load_from_path(app.config["MAIGRET_DB_FILE"]),
++        )
++        graph_file = os.path.join(f"search_{session_key}", "combined_graph.html")
++    except ImportError:
++        logging.warning("pyvis is not installed, skipping the combined graph")
++        graph_file = None
+ 
+     individual_reports = []
+     found_count = 0
+@@ -438,7 +445,7 @@ def build_reports(general_results, usernames, session_key):
+     return {
+         'status': 'completed',
+         'session_folder': f"search_{session_key}",
+-        'graph_file': os.path.join(f"search_{session_key}", "combined_graph.html"),
++        'graph_file': graph_file,
+         'usernames': usernames,
+         'individual_reports': individual_reports,
+         'found_count': found_count,
