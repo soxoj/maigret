@@ -715,10 +715,13 @@ async def main():
         log_level = logging.WARNING
     logger.setLevel(log_level)
 
-    # Usernames initial list
+    # Usernames initial list. Shell quoting leaves whitespace on a value
+    # easily (maigret "alice " or an empty variable expanded into an argument),
+    # and a value that is only whitespace is not a username: it used to be
+    # searched for like any other.
     usernames = {
-        u: args.id_type
-        for u in args.username
+        u.strip(): args.id_type
+        for u in (u.strip() for u in args.username)
         if u and u not in ['-'] and u not in args.ignore_ids_list
     }
     original_usernames = ""
@@ -946,9 +949,21 @@ async def main():
         return
 
     if not targets:
-        # magic params to exit after init
-        query_notify.warning('No usernames to check, exiting.')
-        sys.exit(0)
+        # Nothing to search for. Actions that only need the database (--stats,
+        # --self-check) and the '-' magic value exit quietly, as before. But
+        # when a search was asked for and nothing usable survived, exiting 0
+        # told a script that piped an empty list that the scan had succeeded.
+        asked_for_a_search = (
+            bool([u for u in args.username if u.strip() != '-'])
+            or bool(args.input_file)
+        )
+        if not asked_for_a_search:
+            query_notify.warning('No usernames to check, exiting.')
+            sys.exit(0)
+        arg_parser.error(
+            'no usernames to check: pass at least one username, or - to load '
+            'the database and exit'
+        )
 
     if len(usernames) > 1 and args.permute and args.id_type == 'username':
         query_notify.warning(
