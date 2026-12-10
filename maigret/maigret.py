@@ -80,10 +80,19 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
     except Exception as e:
         logger.warning(e)
 
-    for req in reqs:
+    for i, req in enumerate(reqs):
         url, headers = req
         print(f'Scanning webpage by URL {url}...')
-        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        try:
+            page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        except requests.exceptions.RequestException as e:
+            if i == 0:
+                # The page the user asked for: let the caller report it.
+                raise
+            # A failing mutation must not sink the IDs already extracted from
+            # the other URLs.
+            logger.warning(f'Failed to parse {url}: {e}')
+            continue
         logger.debug(page)
         info = extract(page)
         if not info:
@@ -814,6 +823,14 @@ async def main():
         db = MaigretDatabase().load_from_path(db_file, proxy=args.proxy)
         query_notify.success(f'Using sites database: {db_file} ({len(db.sites)} sites)')
     except Exception as e:
+        # Only an explicit --db should abort. The autoupdate cache
+        # (CACHED_DB_PATH from _best_local) is also not the bundled file,
+        # but a schema-broken cache must keep falling back to bundled.
+        user_passed_custom_db = args.db_file != "resources/data.json"
+        if user_passed_custom_db:
+            arg_parser.error(
+                f"Custom database could not be loaded: {db_file}: {e}"
+            )
         logger.warning(f"Failed to load database from {db_file}: {e}")
         if db_file != BUNDLED_DB_PATH:
             query_notify.warning(
