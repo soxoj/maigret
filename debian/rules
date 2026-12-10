@@ -21,5 +21,14 @@ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	  --deselect tests/test_malformed_db.py::test_cli_reports_unreadable_custom_db_and_exits
 endif
 
+# Upstream's pyproject declares the versions soxoj had installed, and dh_python3
+# copies those bounds into ${python3:Depends} from the built metadata. Debian 13
+# ships older versions of several of them and runs the suite fine (see
+# debian/tests), so the version bounds live in the explicit Depends above and
+# dh_python3 is told not to add its own. Without this the package builds on
+# testing and refuses to install on stable.
+override_dh_python3:
+	dh_python3 --no-guessing-deps
+
 override_dh_installman:
 	dh_installman debian/maigret.1

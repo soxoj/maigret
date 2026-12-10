@@ -5,9 +5,11 @@ Description: Make the five unpackaged runtime dependencies optional
  #3734 (alive_progress, socid_extractor), which are open upstream and
  forwarded there; the patch is dropped once they are released.
  .
- The tests that need one of the missing libraries skip themselves with
- pytest.importorskip instead of failing collection or an assertion, so the
- build check runs the rest of the suite in a Debian build.
+ The tests that need one of the missing libraries skip themselves with a
+ per-test skipif or importorskip instead of failing collection, so a Debian
+ build check runs the rest of each file rather than dropping whole files:
+ test_checking.py keeps 98 of its 108 tests and test_report.py keeps 56 of
+ its 67.
 Forwarded: https://github.com/soxoj/maigret/pull/3638
 Forwarded: https://github.com/soxoj/maigret/pull/3640
 Forwarded: https://github.com/soxoj/maigret/pull/3734
@@ -329,19 +331,114 @@ index 2905a27..e3346d9 100644
          'individual_reports': individual_reports,
          'found_count': found_count,
 diff --git a/tests/test_checking.py b/tests/test_checking.py
-index a0062b8..86ac300 100644
+index a0062b8..0ae6a82 100644
 --- a/tests/test_checking.py
 +++ b/tests/test_checking.py
-@@ -7,6 +7,9 @@ from argparse import ArgumentTypeError
+@@ -7,8 +7,23 @@ from argparse import ArgumentTypeError
  
  from unittest.mock import AsyncMock, Mock, patch
  import pytest
 +
-+# curl_cffi is not in Debian; the transport tests cannot run without it.
-+pytest.importorskip('curl_cffi')
++# curl_cffi is not in Debian or Kali, so the TLS-impersonation transport cannot
++# be tested there. Only the tests that drive that transport are skipped; the
++# rest of the file, which is most of it, still runs in a Debian build.
++try:
++    from curl_cffi import CurlError
++except ImportError:  # pragma: no cover - the import succeeds everywhere else
++    CurlError = Exception  # type: ignore[assignment,misc]
++    HAS_CURL_CFFI = False
++else:
++    HAS_CURL_CFFI = True
++
++requires_curl_cffi = pytest.mark.skipif(
++    not HAS_CURL_CFFI, reason="curl_cffi is not installed"
++)
++
  from aiohttp.client_exceptions import ServerDisconnectedError
- from curl_cffi import CurlError
+-from curl_cffi import CurlError
  
+ from maigret import search
+ from maigret.activation import ParsingActivator
+@@ -986,6 +1001,7 @@ def fake_curl_cffi(monkeypatch):
+     return _FakeCurlSession
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_strips_random_user_agent_to_let_impersonation_drive_ua(fake_curl_cffi):
+     """Regression: maigret used to forward `get_random_user_agent()` (often Chrome 91)
+@@ -1019,6 +1035,7 @@ async def test_curl_cffi_strips_random_user_agent_to_let_impersonation_drive_ua(
+     assert sent['headers'] is None or 'Connection' not in sent['headers']
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_preserves_site_specific_headers(fake_curl_cffi):
+     """Site-specific headers (e.g. Content-Type for POST APIs, auth tokens, cookies)
+@@ -1050,6 +1067,7 @@ async def test_curl_cffi_preserves_site_specific_headers(fake_curl_cffi):
+     assert "Connection" not in sent_headers
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_handles_empty_headers(fake_curl_cffi):
+     """No headers at all → headers kwarg is None (not an empty dict that could confuse
+@@ -1070,6 +1088,7 @@ async def test_curl_cffi_handles_empty_headers(fake_curl_cffi):
+     assert fake_curl_cffi.last_kwargs['impersonate'] == 'chrome'
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_strips_ua_for_post_too(fake_curl_cffi):
+     """The same UA-strip must apply on POST (e.g. Discord-style POST username probes
+@@ -1097,6 +1116,7 @@ async def test_curl_cffi_strips_ua_for_post_too(fake_curl_cffi):
+     assert sent['headers'].get("Content-Type") == "application/json"
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_forwards_proxy_to_async_session(fake_curl_cffi):
+     """Regression for #2648: when --proxy is set, the proxy URL must be
+@@ -1124,6 +1144,7 @@ async def test_curl_cffi_forwards_proxy_to_async_session(fake_curl_cffi):
+     assert init.get('proxies') == {'http': proxy, 'https': proxy}
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_no_proxy_omits_proxies_kwarg(fake_curl_cffi):
+     """Counterpart to the proxy-forwarding test: when no proxy is configured,
+@@ -1192,6 +1213,7 @@ class _AlwaysRaisingCurlSession:
+         )
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_retries_once_on_connection_error(monkeypatch):
+     from maigret import checking
+@@ -1216,6 +1238,7 @@ async def test_curl_cffi_retries_once_on_connection_error(monkeypatch):
+     assert text == 'ok'
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.asyncio
+ async def test_curl_cffi_gives_up_as_connecting_failure_after_retry(monkeypatch):
+     from maigret import checking
+@@ -2042,6 +2065,7 @@ def test_aiohttp_checker_normalizes_proxy_scheme(given, expected):
+     assert SimpleAiohttpChecker(logger=Mock(), proxy=given).proxy == expected
+ 
+ 
++@requires_curl_cffi
+ @pytest.mark.parametrize(
+     'given, expected',
+     [
+@@ -2067,6 +2091,7 @@ def test_proxied_aiohttp_checker_normalizes_proxy_scheme():
+     assert checker.proxy == 'socks5://127.0.0.1:9050'
+ 
+ 
++@requires_curl_cffi
+ def test_both_checkers_agree_on_proxy_side_dns():
+     """Whichever spelling the user passes, both transports end up resolving
+     at the proxy."""
 diff --git a/tests/test_curl_cookies.py b/tests/test_curl_cookies.py
 index 583771b..1b922c5 100644
 --- a/tests/test_curl_cookies.py
@@ -398,19 +495,120 @@ index 924657b..459dff5 100644
  @pytest.mark.parametrize(
      'parse_url',
 diff --git a/tests/test_report.py b/tests/test_report.py
-index 5869d11..84312c3 100644
+index 5869d11..3fe4dfe 100644
 --- a/tests/test_report.py
 +++ b/tests/test_report.py
-@@ -9,6 +9,9 @@ import sys
+@@ -9,10 +9,21 @@ import sys
  import textwrap
  import zipfile
  import pytest
 +
-+# XMind is not in Debian; the xmind report tests cannot run without it.
-+pytest.importorskip('xmind')
  from io import StringIO
  from xml.etree import ElementTree
  
+-import xmind  # type: ignore[import-untyped]
++# XMind is not in Debian or Kali, so only the tests that write an XMind report
++# are skipped there; the CSV, JSON, HTML, NDJSON and PDF tests still run.
++try:
++    import xmind  # type: ignore[import-untyped]
++except ImportError:  # pragma: no cover - the import succeeds everywhere else
++    xmind = None
++    HAS_XMIND = False
++else:
++    HAS_XMIND = True
++
++requires_xmind = pytest.mark.skipif(not HAS_XMIND, reason="XMind is not installed")
+ from jinja2 import Template
+ from markupsafe import escape
+ 
+@@ -387,6 +398,7 @@ def test_maigret_graph_preserves_connected_topology():
+ 
+ 
+ def test_save_graph_report_uses_dark_self_contained_visualization(tmp_path, default_db):
++    pytest.importorskip("pyvis")
+     filename = tmp_path / 'graph.html'
+ 
+     save_graph_report(str(filename), TEST, default_db)
+@@ -586,6 +598,7 @@ def test_generate_json_ndjson_report():
+     assert json.loads(data[0])['sitename'] == 'GitHub'
+ 
+ 
++@requires_xmind
+ def test_save_xmind_report():
+     filename = 'report_test.xmind'
+     save_xmind_report(filename, 'test', EXAMPLE_RESULTS)
+@@ -606,6 +619,7 @@ def test_save_xmind_report():
+     )
+ 
+ 
++@requires_xmind
+ def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
+     # EXAMPLE_RESULTS has a single site, so it cannot tell "filed under its tag"
+     # apart from "filed under its tag only if it was the first site to use it".
+@@ -641,6 +655,7 @@ def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
+     assert by_title['Undefined'] == []
+ 
+ 
++@requires_xmind
+ def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
+     filename = tmp_path / 'unicode-report.xmind'
+ 
+@@ -672,6 +687,7 @@ def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
+     assert data['topic']['topics'][1]['title'] == 'test_tag'
+ 
+ 
++@requires_xmind
+ def test_xmind_normalization_is_idempotent_and_preserves_members(tmp_path):
+     filename = tmp_path / 'report.xmind'
+     save_xmind_report(filename, 'test', EXAMPLE_RESULTS)
+@@ -731,6 +747,7 @@ def test_xmind_normalization_is_idempotent_and_preserves_members(tmp_path):
+     assert filename.read_bytes() == normalized_once
+ 
+ 
++@requires_xmind
+ def test_xmind_report_regeneration_drops_obsolete_archive_members(tmp_path):
+     filename = tmp_path / 'report.xmind'
+     save_xmind_report(filename, 'first', EXAMPLE_RESULTS)
+@@ -746,6 +763,7 @@ def test_xmind_report_regeneration_drops_obsolete_archive_members(tmp_path):
+     assert workbook.getPrimarySheet().getData()['topic']['title'] == 'second'
+ 
+ 
++@requires_xmind
+ def test_xmind_normalization_failure_is_atomic(tmp_path, monkeypatch):
+     filename = tmp_path / 'report.xmind'
+     save_xmind_report(filename, 'test', EXAMPLE_RESULTS)
+@@ -760,6 +778,7 @@ def test_xmind_normalization_failure_is_atomic(tmp_path, monkeypatch):
+     assert list(tmp_path.iterdir()) == [filename]
+ 
+ 
++@requires_xmind
+ def test_xmind_normalization_flushes_through_a_writable_handle(tmp_path, monkeypatch):
+     """The finished archive must be flushed through a writable handle.
+ 
+@@ -791,6 +810,7 @@ def test_xmind_normalization_flushes_through_a_writable_handle(tmp_path, monkeyp
+         assert archive.namelist().count('META-INF/manifest.xml') == 1
+ 
+ 
++@requires_xmind
+ def test_save_xmind_report_broken():
+     filename = 'report_test.xmind'
+     save_xmind_report(filename, 'test', BROKEN_RESULTS)
+@@ -807,6 +827,7 @@ def test_save_xmind_report_broken():
+     assert data['topic']['topics'][1]['topics'][0]['title'] == 'GitHub: Unknown'
+ 
+ 
++@requires_xmind
+ def test_save_xmind_report_error_reason():
+     filename = 'report_test.xmind'
+     save_xmind_report(filename, 'test', ERROR_RESULTS)
+@@ -1150,6 +1171,7 @@ def test_save_graph_report_writes_utf8(tmp_path):
+     interpreter under -X warn_default_encoding so a return to the implicit
+     locale encoding fails here too, not only on a non-utf-8 machine.
+     """
++    pytest.importorskip("pyvis")
+     target = tmp_path / "report_graph.html"
+     probe = tmp_path / "graph_probe.py"
+     code = textwrap.dedent(
 diff --git a/tests/test_typed_targets.py b/tests/test_typed_targets.py
 index ff1b6af..48acde9 100644
 --- a/tests/test_typed_targets.py
