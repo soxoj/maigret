@@ -196281,6 +196281,63 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://zonado.com/profile/{username}",
             "checkType": "status_code"
+        },
+        "camsoda.com": {
+            "tags": [
+                "webcam"
+            ],
+            "urlMain": "https://camsoda.com",
+            "usernameClaimed": "catjira",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.camsoda.com/{username}",
+            "checkType": "status_code"
+        },
+        "piapro.jp": {
+            "tags": [
+                "art",
+                "jp",
+                "music"
+            ],
+            "urlMain": "https://piapro.jp",
+            "usernameClaimed": "policep",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://piapro.jp/{username}",
+            "checkType": "status_code"
+        },
+        "profu.link": {
+            "tags": [
+                "jp",
+                "links"
+            ],
+            "urlMain": "https://profu.link",
+            "usernameClaimed": "ranran1225",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://profu.link/u/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "/user/default/",
+                "class=\"profile-img-erea\""
+            ]
+        },
+        "subscribestar.com": {
+            "tags": [
+                "finance"
+            ],
+            "urlMain": "https://subscribestar.com",
+            "usernameClaimed": "spire-of-slime-yonder",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.subscribestar.com/{username}",
+            "checkType": "status_code"
+        },
+        "vir.jp": {
+            "tags": [
+                "jp"
+            ],
+            "urlMain": "https://vir.jp",
+            "usernameClaimed": "takurou1990",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://vir.jp/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
