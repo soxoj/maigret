@@ -15,16 +15,14 @@ from maigret.utils import extract_usernames, read_input_file
 
 try:
     from socid_extractor import extract, parse
-except ImportError as e:
-    raise ImportError(
-        "Missing dependency: socid_extractor\n\n"
-        "If installed from PyPI:\n"
-        "    pip install -U maigret\n\n"
-        "If running from a cloned repository:\n"
-        "    pip install -e .\n\n"
-        "Then run Maigret as:\n"
-        "    python -m maigret <username>"
-    ) from e
+except ImportError:  # not packaged in Debian or Kali; only --parse needs it
+    extract = None
+    parse = None
+
+SOCID_EXTRACTOR_MISSING = (
+    "socid_extractor is not installed, so page parsing is unavailable.\n"
+    "Install it with: pip install socid_extractor"
+)
 
 
 from .__version__ import __version__
@@ -68,6 +66,9 @@ from .permutator import Permute
 
 
 def extract_ids_from_page(url, logger, timeout=5) -> dict:
+    if parse is None or extract is None:
+        raise RuntimeError(SOCID_EXTRACTOR_MISSING)
+
     results = {}
     # url, headers
     reqs: List[Tuple[str, set]] = [(url, set())]
@@ -141,7 +142,11 @@ AGENTS_HELP = (
 def setup_arguments_parser(settings: Settings):
     from aiohttp import __version__ as aiohttp_version
     from requests import __version__ as requests_version
-    from socid_extractor import __version__ as socid_version
+
+    try:
+        from socid_extractor import __version__ as socid_version
+    except ImportError:
+        socid_version = 'not installed'
 
     version_string = '\n'.join(
         [
@@ -744,6 +749,8 @@ async def main():
 
 
     if args.parse_url:
+        if parse is None:
+            arg_parser.error(f"--parse: {SOCID_EXTRACTOR_MISSING}")
         try:
             extracted_ids = extract_ids_from_page(
                 args.parse_url, logger, timeout=args.timeout
