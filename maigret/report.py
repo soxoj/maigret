@@ -96,6 +96,16 @@ class PdfSupportUnavailable(RuntimeError):
     """The optional PDF dependencies could not be imported."""
 
 
+GRAPH_EXTRA_HINT = (
+    "The graph report requires the optional 'graph' extra. "
+    "Install it with: pip install 'maigret[graph]'"
+)
+
+
+class GraphSupportUnavailable(RuntimeError):
+    """The optional graph dependencies could not be imported."""
+
+
 # 1x1 transparent PNG substituted for any report image URL that isn't a safe
 # public http(s) resource (see _is_safe_report_image_url).
 _BLANK_IMAGE_PATH = os.path.join(
@@ -419,10 +429,17 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
 
 
 def save_graph_report(filename: str, username_results: list, db: MaigretDatabase):
+    # Imported before any work so a missing extra fails fast and says which
+    # one to install, instead of after building the graph.
+    try:
+        from pyvis.network import Network  # type: ignore[import-untyped]
+        import networkx  # noqa: F401
+    except ImportError as e:
+        raise GraphSupportUnavailable(GRAPH_EXTRA_HINT) from e
+
     G = _build_maigret_graph(username_results, db)
 
     # Generate interactive visualization
-    from pyvis.network import Network  # type: ignore[import-untyped]
 
     # cdn_resources="in_line": self-contained HTML, no lib/ folder written
     # relative to the process cwd (pyvis's default "local" mode does that,
