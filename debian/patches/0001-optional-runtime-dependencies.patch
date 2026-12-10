@@ -1,25 +1,28 @@
-Description: Make the five unpackaged runtime dependencies optional
- alive_progress, socid_extractor, curl_cffi, pyvis and XMind are not in
- Debian, so a build cannot install them. This is the union of the source
- changes in upstream PRs #3638 (XMind, curl_cffi), #3640 (pyvis) and
- #3734 (alive_progress, socid_extractor), which are open upstream and
- forwarded there; the patch is dropped once they are released.
- .
- The tests that need one of the missing libraries skip themselves with a
- per-test skipif or importorskip instead of failing collection, so a Debian
- build check runs the rest of each file rather than dropping whole files:
- test_checking.py keeps 98 of its 108 tests and test_report.py keeps 56 of
- its 67.
-Forwarded: https://github.com/soxoj/maigret/pull/3638
-Forwarded: https://github.com/soxoj/maigret/pull/3640
-Forwarded: https://github.com/soxoj/maigret/pull/3734
-Last-Update: 2026-12-10
-
+diff --git a/maigret/__init__.py b/maigret/__init__.py
+index 8f8024c..fde82be 100644
+--- a/maigret/__init__.py
++++ b/maigret/__init__.py
+@@ -10,8 +10,14 @@ from .__version__ import __version__
+ try:
+     from .checking import maigret as search
+ except ImportError as e:
++    # Name the module that is actually missing: a distribution build has no
++    # pip, and "pip install -U maigret" does not tell anyone which library to
++    # install (https://bugs.kali.org/view.php?id=9841).
++    missing = getattr(e, 'name', None) or str(e)
+     raise ImportError(
+-        "Missing required dependency while starting Maigret.\n\n"
++        f"Maigret cannot start: the Python module {missing} is not installed.\n\n"
++        "If installed from a distribution package, install the package that "
++        "provides it.\n\n"
+         "If installed from PyPI:\n"
+         "    pip install -U maigret\n\n"
+         "If running from a cloned repository:\n"
 diff --git a/maigret/checking.py b/maigret/checking.py
-index 489bfdb..9e122f7 100644
+index dffc594..a7bf5e5 100644
 --- a/maigret/checking.py
 +++ b/maigret/checking.py
-@@ -15,7 +15,6 @@ from urllib.parse import quote, urlparse
+@@ -13,7 +13,6 @@ from urllib.parse import quote, urlparse
  
  # Third party imports
  import aiodns
@@ -27,7 +30,7 @@ index 489bfdb..9e122f7 100644
  from aiohttp import ClientSession, TCPConnector, http_exceptions
  from aiohttp.resolver import ThreadedResolver
  from aiohttp.client_exceptions import (
-@@ -25,7 +24,22 @@ from aiohttp.client_exceptions import (
+@@ -23,7 +22,22 @@ from aiohttp.client_exceptions import (
      ServerDisconnectedError,
  )
  from aiohttp_socks import ProxyConnectionError, ProxyError, ProxyTimeoutError
@@ -51,7 +54,7 @@ index 489bfdb..9e122f7 100644
  
  # Local imports
  from . import errors
-@@ -38,6 +52,31 @@ from .sites import MaigretDatabase, MaigretSite
+@@ -36,6 +50,31 @@ from .sites import MaigretDatabase, MaigretSite
  from .utils import ascii_data_display, get_random_user_agent, is_plausible_username
  
  
@@ -83,7 +86,7 @@ index 489bfdb..9e122f7 100644
  _DNS_ERROR_MARKERS = (
      "could not contact dns servers",  # aiohttp + aiodns wording
      "name or service not known",       # glibc getaddrinfo
-@@ -429,8 +468,15 @@ class AiodnsDomainResolver(CheckerBase):
+@@ -411,8 +450,15 @@ class AiodnsDomainResolver(CheckerBase):
          return text, status, error
  
  
@@ -101,7 +104,7 @@ index 489bfdb..9e122f7 100644
  
  
  class CurlCffiChecker(CheckerBase):
-@@ -1045,6 +1091,8 @@ def make_site_result(
+@@ -997,6 +1043,8 @@ def make_site_result(
              f"Using Cloudflare webgate for {site.name} "
              f"(protection: {list(site.protection)})"
          )
@@ -110,7 +113,7 @@ index 489bfdb..9e122f7 100644
      elif needs_impersonation:
          checker = CurlCffiChecker(
              logger=logger,
-@@ -1056,13 +1104,16 @@ def make_site_result(
+@@ -1007,13 +1055,16 @@ def make_site_result(
          checker = make_protocol_checker(options, site.protocol)
  
      if isinstance(checker, CheckerMock):
@@ -129,7 +132,7 @@ index 489bfdb..9e122f7 100644
          )
      # site check is disabled
      elif site.disabled and not options['forced']:
-@@ -1466,7 +1517,7 @@ async def maigret(
+@@ -1398,7 +1449,7 @@ async def maigret(
          # CancelledError so the search loop falls through to report
          # generation. See issue: "ctrl+c needs two presses + traceback".
          try:
@@ -138,7 +141,7 @@ index 489bfdb..9e122f7 100644
                  len(tasks_dict), title="Searching", force_tty=True,
                  disable=no_progressbar, ctrl_c=False, enrich_print=False,
              ) as progress:
-@@ -1791,7 +1842,7 @@ async def self_check(
+@@ -1721,7 +1772,7 @@ async def self_check(
          tasks.append((site.name, future))
  
      if tasks:
@@ -147,7 +150,7 @@ index 489bfdb..9e122f7 100644
                         disable=no_progressbar, ctrl_c=False, enrich_print=False) as progress:
              for site_name, f in tasks:
                  try:
-@@ -1852,6 +1903,8 @@ async def self_check(
+@@ -1782,6 +1833,8 @@ async def self_check(
  
  
  def extract_ids_data(html_text, logger, site) -> Dict:
@@ -156,7 +159,7 @@ index 489bfdb..9e122f7 100644
      try:
          return extract(html_text)
      except Exception as e:
-@@ -1893,6 +1946,10 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
+@@ -1810,6 +1863,10 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
      TLS impersonation). Never raises: a failing mutation must not sink the
      primary CLAIMED result.
      """
@@ -168,7 +171,9 @@ index 489bfdb..9e122f7 100644
      if not base_url:
          return
 diff --git a/maigret/maigret.py b/maigret/maigret.py
-index fcec0ad..9747a9a 100644
+old mode 100755
+new mode 100644
+index 0b7356c..bdd5327
 --- a/maigret/maigret.py
 +++ b/maigret/maigret.py
 @@ -3,6 +3,7 @@ Maigret main module
@@ -179,7 +184,7 @@ index fcec0ad..9747a9a 100644
  import logging
  import os
  import sys
-@@ -15,16 +16,14 @@ from maigret.utils import extract_usernames, read_input_file
+@@ -14,16 +15,14 @@ from maigret.utils import extract_usernames, read_input_file
  
  try:
      from socid_extractor import extract, parse
@@ -204,7 +209,7 @@ index fcec0ad..9747a9a 100644
  
  
  from .__version__ import __version__
-@@ -68,6 +67,9 @@ from .permutator import Permute
+@@ -62,6 +61,9 @@ from .permutator import Permute
  
  
  def extract_ids_from_page(url, logger, timeout=5) -> dict:
@@ -214,7 +219,7 @@ index fcec0ad..9747a9a 100644
      results = {}
      # url, headers
      reqs: List[Tuple[str, set]] = [(url, set())]
-@@ -141,7 +143,11 @@ AGENTS_HELP = (
+@@ -113,7 +115,11 @@ def extract_ids_from_results(results: Dict[str, SiteResult], db: MaigretDatabase
  def setup_arguments_parser(settings: Settings):
      from aiohttp import __version__ as aiohttp_version
      from requests import __version__ as requests_version
@@ -227,7 +232,7 @@ index fcec0ad..9747a9a 100644
  
      version_string = '\n'.join(
          [
-@@ -647,6 +653,19 @@ def format_run_flags(args) -> List[str]:
+@@ -612,6 +618,19 @@ def format_run_flags(args) -> List[str]:
      return flags
  
  
@@ -247,28 +252,29 @@ index fcec0ad..9747a9a 100644
  async def main():
      # Logging
      log_level = logging.ERROR
-@@ -674,6 +693,7 @@ async def main():
-         arg_parser.error("--max-connections must be greater than zero")
-     if args.top_sites < 0:
-         arg_parser.error("--top-sites must be zero or greater")
+@@ -634,6 +653,8 @@ async def main():
+     arg_parser = setup_arguments_parser(settings)
+     args = arg_parser.parse_args()
+ 
 +    check_optional_report_backends(args, arg_parser)
-     if args.permute and args.id_type == 'username':
-         permute_names = {u for u in args.username if u and u != '-'}
-         if len(permute_names) > Permute.MAX_ELEMENTS:
-@@ -744,6 +764,8 @@ async def main():
++
+     input_entries: List[Tuple[str, Optional[str]]] = []
+     if args.input_file:
+         try:
+@@ -690,6 +711,8 @@ async def main():
  
  
      if args.parse_url:
 +        if parse is None:
 +            arg_parser.error(f"--parse: {SOCID_EXTRACTOR_MISSING}")
-         try:
-             extracted_ids = extract_ids_from_page(
-                 args.parse_url, logger, timeout=args.timeout
+         extracted_ids = extract_ids_from_page(
+             args.parse_url, logger, timeout=args.timeout
+         )
 diff --git a/maigret/report.py b/maigret/report.py
-index 69f6f63..61e38f8 100644
+index d5d6014..f576a0c 100644
 --- a/maigret/report.py
 +++ b/maigret/report.py
-@@ -15,7 +15,10 @@ from typing import Dict, Any, Optional
+@@ -14,7 +14,10 @@ from typing import Dict, Any
  from urllib.parse import urlparse
  from xml.etree import ElementTree
  
@@ -280,7 +286,7 @@ index 69f6f63..61e38f8 100644
  from dateutil.tz import gettz
  from dateutil.parser import parse as parse_datetime_str
  from jinja2 import Template
-@@ -1059,6 +1062,12 @@ def _normalize_xmind_archive(filename):
+@@ -1010,6 +1013,12 @@ def _normalize_xmind_archive(filename):
  
  
  def save_xmind_report(filename, username, results):
@@ -290,14 +296,14 @@ index 69f6f63..61e38f8 100644
 +            "(pip install XMind); it is not installed"
 +        )
 +
-     # Start with a fresh workbook, but keep the previous report until the new
-     # archive has been saved, normalized and validated successfully.
-     report_path = os.path.abspath(os.fspath(filename))
+     if os.path.exists(filename):
+         os.remove(filename)
+     workbook = xmind.load(filename)
 diff --git a/maigret/web/app.py b/maigret/web/app.py
-index 2905a27..e3346d9 100644
+index 0002de0..7c001df 100644
 --- a/maigret/web/app.py
 +++ b/maigret/web/app.py
-@@ -350,11 +350,18 @@ def build_reports(general_results, usernames, session_key):
+@@ -315,11 +315,18 @@ def build_reports(general_results, usernames, session_key):
      os.makedirs(session_folder, exist_ok=True)
  
      graph_path = os.path.join(session_folder, "combined_graph.html")
@@ -321,7 +327,7 @@ index 2905a27..e3346d9 100644
  
      individual_reports = []
      found_count = 0
-@@ -438,7 +445,7 @@ def build_reports(general_results, usernames, session_key):
+@@ -385,7 +392,7 @@ def build_reports(general_results, usernames, session_key):
      return {
          'status': 'completed',
          'session_folder': f"search_{session_key}",
@@ -331,7 +337,7 @@ index 2905a27..e3346d9 100644
          'individual_reports': individual_reports,
          'found_count': found_count,
 diff --git a/tests/test_checking.py b/tests/test_checking.py
-index a0062b8..0ae6a82 100644
+index 0e2751e..5449593 100644
 --- a/tests/test_checking.py
 +++ b/tests/test_checking.py
 @@ -7,8 +7,23 @@ from argparse import ArgumentTypeError
@@ -359,7 +365,7 @@ index a0062b8..0ae6a82 100644
  
  from maigret import search
  from maigret.activation import ParsingActivator
-@@ -986,6 +1001,7 @@ def fake_curl_cffi(monkeypatch):
+@@ -980,6 +995,7 @@ def fake_curl_cffi(monkeypatch):
      return _FakeCurlSession
  
  
@@ -367,7 +373,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_strips_random_user_agent_to_let_impersonation_drive_ua(fake_curl_cffi):
      """Regression: maigret used to forward `get_random_user_agent()` (often Chrome 91)
-@@ -1019,6 +1035,7 @@ async def test_curl_cffi_strips_random_user_agent_to_let_impersonation_drive_ua(
+@@ -1013,6 +1029,7 @@ async def test_curl_cffi_strips_random_user_agent_to_let_impersonation_drive_ua(
      assert sent['headers'] is None or 'Connection' not in sent['headers']
  
  
@@ -375,7 +381,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_preserves_site_specific_headers(fake_curl_cffi):
      """Site-specific headers (e.g. Content-Type for POST APIs, auth tokens, cookies)
-@@ -1050,6 +1067,7 @@ async def test_curl_cffi_preserves_site_specific_headers(fake_curl_cffi):
+@@ -1044,6 +1061,7 @@ async def test_curl_cffi_preserves_site_specific_headers(fake_curl_cffi):
      assert "Connection" not in sent_headers
  
  
@@ -383,7 +389,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_handles_empty_headers(fake_curl_cffi):
      """No headers at all → headers kwarg is None (not an empty dict that could confuse
-@@ -1070,6 +1088,7 @@ async def test_curl_cffi_handles_empty_headers(fake_curl_cffi):
+@@ -1064,6 +1082,7 @@ async def test_curl_cffi_handles_empty_headers(fake_curl_cffi):
      assert fake_curl_cffi.last_kwargs['impersonate'] == 'chrome'
  
  
@@ -391,7 +397,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_strips_ua_for_post_too(fake_curl_cffi):
      """The same UA-strip must apply on POST (e.g. Discord-style POST username probes
-@@ -1097,6 +1116,7 @@ async def test_curl_cffi_strips_ua_for_post_too(fake_curl_cffi):
+@@ -1091,6 +1110,7 @@ async def test_curl_cffi_strips_ua_for_post_too(fake_curl_cffi):
      assert sent['headers'].get("Content-Type") == "application/json"
  
  
@@ -399,7 +405,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_forwards_proxy_to_async_session(fake_curl_cffi):
      """Regression for #2648: when --proxy is set, the proxy URL must be
-@@ -1124,6 +1144,7 @@ async def test_curl_cffi_forwards_proxy_to_async_session(fake_curl_cffi):
+@@ -1118,6 +1138,7 @@ async def test_curl_cffi_forwards_proxy_to_async_session(fake_curl_cffi):
      assert init.get('proxies') == {'http': proxy, 'https': proxy}
  
  
@@ -407,7 +413,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_no_proxy_omits_proxies_kwarg(fake_curl_cffi):
      """Counterpart to the proxy-forwarding test: when no proxy is configured,
-@@ -1192,6 +1213,7 @@ class _AlwaysRaisingCurlSession:
+@@ -1186,6 +1207,7 @@ class _AlwaysRaisingCurlSession:
          )
  
  
@@ -415,7 +421,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_retries_once_on_connection_error(monkeypatch):
      from maigret import checking
-@@ -1216,6 +1238,7 @@ async def test_curl_cffi_retries_once_on_connection_error(monkeypatch):
+@@ -1210,6 +1232,7 @@ async def test_curl_cffi_retries_once_on_connection_error(monkeypatch):
      assert text == 'ok'
  
  
@@ -423,7 +429,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.asyncio
  async def test_curl_cffi_gives_up_as_connecting_failure_after_retry(monkeypatch):
      from maigret import checking
-@@ -2042,6 +2065,7 @@ def test_aiohttp_checker_normalizes_proxy_scheme(given, expected):
+@@ -2036,6 +2059,7 @@ def test_aiohttp_checker_normalizes_proxy_scheme(given, expected):
      assert SimpleAiohttpChecker(logger=Mock(), proxy=given).proxy == expected
  
  
@@ -431,7 +437,7 @@ index a0062b8..0ae6a82 100644
  @pytest.mark.parametrize(
      'given, expected',
      [
-@@ -2067,6 +2091,7 @@ def test_proxied_aiohttp_checker_normalizes_proxy_scheme():
+@@ -2061,6 +2085,7 @@ def test_proxied_aiohttp_checker_normalizes_proxy_scheme():
      assert checker.proxy == 'socks5://127.0.0.1:9050'
  
  
@@ -439,63 +445,162 @@ index a0062b8..0ae6a82 100644
  def test_both_checkers_agree_on_proxy_side_dns():
      """Whichever spelling the user passes, both transports end up resolving
      at the proxy."""
-diff --git a/tests/test_curl_cookies.py b/tests/test_curl_cookies.py
-index 583771b..1b922c5 100644
---- a/tests/test_curl_cookies.py
-+++ b/tests/test_curl_cookies.py
-@@ -5,6 +5,9 @@ import logging
- from unittest.mock import Mock
- 
- import pytest
+diff --git a/tests/test_optional_deps.py b/tests/test_optional_deps.py
+new file mode 100644
+index 0000000..dcc4e85
+--- /dev/null
++++ b/tests/test_optional_deps.py
+@@ -0,0 +1,148 @@
++"""Maigret must start and run when alive_progress and socid_extractor are absent.
 +
-+# curl_cffi is not in Debian; the TLS-impersonated transport cannot be tested.
-+pytest.importorskip('curl_cffi')
- from werkzeug.wrappers import Response
- 
- from maigret.checking import maigret
-diff --git a/tests/test_graph_list_provenance.py b/tests/test_graph_list_provenance.py
-index bdead5a..c5c3bdb 100644
---- a/tests/test_graph_list_provenance.py
-+++ b/tests/test_graph_list_provenance.py
-@@ -99,6 +99,8 @@ def test_list_items_keep_their_field_and_derived_identifiers(serialized):
- 
- @pytest.mark.parametrize("output", ["html", "cypher"])
- def test_graph_exports_preserve_distinct_extracted_lists(tmp_path, output):
-+    if output == "html":
-+        pytest.importorskip("pyvis")
-     rows = make_results(
-         [
-             ("alice", "Profiles", {"links": ["https://alice.example"]}),
-diff --git a/tests/test_maigret.py b/tests/test_maigret.py
-index dc292dd..ff0b508 100644
---- a/tests/test_maigret.py
-+++ b/tests/test_maigret.py
-@@ -386,7 +386,8 @@ def test_save_db_safely_writes_when_target_is_writable(default_db, tmp_path):
- def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, capsys):
-     import requests
-     import maigret.maigret as maigret_mod
--    import socid_extractor
++Neither package is in Debian or Kali, so a distribution build ships Maigret
++without them (https://bugs.kali.org/view.php?id=9841). The progress bar and the
++id extractor are extras, not requirements, and their absence must not stop the
++package from importing or the CLI from starting.
++"""
 +
-+    socid_extractor = pytest.importorskip('socid_extractor')
- 
-     monkeypatch.setattr(
-         socid_extractor,
-diff --git a/tests/test_parse_url.py b/tests/test_parse_url.py
-index 924657b..459dff5 100644
---- a/tests/test_parse_url.py
-+++ b/tests/test_parse_url.py
-@@ -4,6 +4,9 @@ import logging
- 
- import pytest
- 
-+# --parse needs socid_extractor, which is not in Debian.
-+pytest.importorskip('socid_extractor')
++import os
++import subprocess
++import sys
 +
- 
- @pytest.mark.parametrize(
-     'parse_url',
++import pytest
++
++from maigret import checking, maigret as maigret_module
++
++REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++
++BLOCKED = ("alive_progress", "socid_extractor")
++
++
++def _run_without_packages(code: str, blocked=BLOCKED):
++    """Run `code` in a fresh interpreter where `blocked` cannot import."""
++    script = (
++        "import sys\n"
++        f"for _name in {tuple(blocked)!r}:\n"
++        "    sys.modules[_name] = None\n"
++        + code
++    )
++    return subprocess.run(
++        [sys.executable, "-c", script],
++        cwd=REPO_ROOT,
++        capture_output=True,
++        text=True,
++        timeout=120,
++    )
++
++
++def test_package_imports_without_the_two_packages():
++    result = _run_without_packages(
++        "import maigret.checking\n"
++        "import maigret.maigret\n"
++        "import maigret.report\n"
++        "import maigret.web\n"
++        "print('imported')\n"
++    )
++    assert result.returncode == 0, result.stderr
++    assert "imported" in result.stdout
++
++
++def test_cli_starts_without_the_two_packages():
++    result = _run_without_packages(
++        "from maigret.maigret import setup_arguments_parser\n"
++        "from maigret.settings import Settings\n"
++        "settings = Settings()\n"
++        "settings.load()\n"
++        "parser = setup_arguments_parser(settings)\n"
++        "print(parser.parse_args(['someuser']).username)\n"
++    )
++    assert result.returncode == 0, result.stderr
++    assert "someuser" in result.stdout
++
++
++def test_version_banner_says_socid_extractor_is_not_installed():
++    result = _run_without_packages(
++        "from maigret.maigret import setup_arguments_parser\n"
++        "from maigret.settings import Settings\n"
++        "settings = Settings()\n"
++        "settings.load()\n"
++        "parser = setup_arguments_parser(settings)\n"
++        "parser.parse_args(['--version'])\n"
++    )
++    combined = result.stdout + result.stderr
++    assert "Socid-extractor:  not installed" in combined, combined
++
++
++def test_parse_url_fails_up_front_without_socid_extractor():
++    result = _run_without_packages(
++        "import sys\n"
++        "sys.argv = ['maigret', '--parse', 'https://example.com/someuser', 'someuser']\n"
++        "import asyncio\n"
++        "from maigret.maigret import main\n"
++        "asyncio.run(main())\n"
++    )
++    assert result.returncode == 2, result.stderr
++    assert "socid_extractor is not installed" in result.stderr
++
++
++def test_extract_ids_data_is_empty_without_socid_extractor(monkeypatch):
++    monkeypatch.setattr(checking, "extract", None)
++    site = type("Site", (), {"name": "Example"})()
++    assert checking.extract_ids_data("<html></html>", _NullLogger(), site) == {}
++
++
++@pytest.mark.asyncio
++async def test_url_mutations_are_skipped_without_socid_extractor(monkeypatch):
++    monkeypatch.setattr(checking, "mutate_url", None)
++    site = type("Site", (), {"name": "Example"})()
++    results_info = {"url_user": "https://example.com/someuser"}
++    # Returns before it touches the checker or the result, so both can be None.
++    assert await checking.run_url_mutations(None, site, results_info, {}, _NullLogger()) is None
++
++
++def test_startup_error_names_the_missing_module():
++    # A distribution user has no pip: the message has to name the library.
++    result = _run_without_packages("import maigret\n", blocked=("aiodns",))
++    assert result.returncode != 0
++    # The chained traceback always mentions the module; the message itself is
++    # the last line, and that is what a user reads first.
++    message = next(
++        line for line in result.stderr.splitlines() if line.startswith("ImportError:")
++    )
++    assert "aiodns" in message, message
++    assert "pip install -U maigret" in result.stderr
++
++
++def test_progress_bar_is_silent_without_alive_progress(monkeypatch):
++    monkeypatch.setattr(checking, "alive_bar", None)
++    with checking._progress_bar(3, title="Searching", ctrl_c=False) as bar:
++        bar()
++        bar()
++
++
++def test_progress_bar_uses_alive_progress_when_installed(monkeypatch):
++    calls = []
++
++    def fake_alive_bar(total, **kwargs):
++        calls.append((total, kwargs))
++        return checking._SilentProgress()
++
++    monkeypatch.setattr(checking, "alive_bar", fake_alive_bar)
++    with checking._progress_bar(3, title="Searching", ctrl_c=False):
++        pass
++    assert calls == [(3, {"title": "Searching", "ctrl_c": False})]
++
++
++class _NullLogger:
++    def warning(self, *args, **kwargs):
++        pass
++
++    def debug(self, *args, **kwargs):
++        pass
++
++    def info(self, *args, **kwargs):
++        pass
++
++    def error(self, *args, **kwargs):
++        pass
 diff --git a/tests/test_report.py b/tests/test_report.py
-index 5869d11..3fe4dfe 100644
+index dbef018..6a4e522 100644
 --- a/tests/test_report.py
 +++ b/tests/test_report.py
 @@ -9,10 +9,21 @@ import sys
@@ -521,7 +626,7 @@ index 5869d11..3fe4dfe 100644
  from jinja2 import Template
  from markupsafe import escape
  
-@@ -387,6 +398,7 @@ def test_maigret_graph_preserves_connected_topology():
+@@ -386,6 +397,7 @@ def test_maigret_graph_preserves_connected_topology():
  
  
  def test_save_graph_report_uses_dark_self_contained_visualization(tmp_path, default_db):
@@ -529,7 +634,7 @@ index 5869d11..3fe4dfe 100644
      filename = tmp_path / 'graph.html'
  
      save_graph_report(str(filename), TEST, default_db)
-@@ -586,6 +598,7 @@ def test_generate_json_ndjson_report():
+@@ -585,6 +597,7 @@ def test_generate_json_ndjson_report():
      assert json.loads(data[0])['sitename'] == 'GitHub'
  
  
@@ -537,7 +642,7 @@ index 5869d11..3fe4dfe 100644
  def test_save_xmind_report():
      filename = 'report_test.xmind'
      save_xmind_report(filename, 'test', EXAMPLE_RESULTS)
-@@ -606,6 +619,7 @@ def test_save_xmind_report():
+@@ -605,6 +618,7 @@ def test_save_xmind_report():
      )
  
  
@@ -545,7 +650,7 @@ index 5869d11..3fe4dfe 100644
  def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
      # EXAMPLE_RESULTS has a single site, so it cannot tell "filed under its tag"
      # apart from "filed under its tag only if it was the first site to use it".
-@@ -641,6 +655,7 @@ def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
+@@ -640,6 +654,7 @@ def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
      assert by_title['Undefined'] == []
  
  
@@ -553,7 +658,7 @@ index 5869d11..3fe4dfe 100644
  def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
      filename = tmp_path / 'unicode-report.xmind'
  
-@@ -672,6 +687,7 @@ def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
+@@ -671,6 +686,7 @@ def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
      assert data['topic']['topics'][1]['title'] == 'test_tag'
  
  
@@ -561,7 +666,7 @@ index 5869d11..3fe4dfe 100644
  def test_xmind_normalization_is_idempotent_and_preserves_members(tmp_path):
      filename = tmp_path / 'report.xmind'
      save_xmind_report(filename, 'test', EXAMPLE_RESULTS)
-@@ -731,6 +747,7 @@ def test_xmind_normalization_is_idempotent_and_preserves_members(tmp_path):
+@@ -730,6 +746,7 @@ def test_xmind_normalization_is_idempotent_and_preserves_members(tmp_path):
      assert filename.read_bytes() == normalized_once
  
  
@@ -569,7 +674,7 @@ index 5869d11..3fe4dfe 100644
  def test_xmind_report_regeneration_drops_obsolete_archive_members(tmp_path):
      filename = tmp_path / 'report.xmind'
      save_xmind_report(filename, 'first', EXAMPLE_RESULTS)
-@@ -746,6 +763,7 @@ def test_xmind_report_regeneration_drops_obsolete_archive_members(tmp_path):
+@@ -745,6 +762,7 @@ def test_xmind_report_regeneration_drops_obsolete_archive_members(tmp_path):
      assert workbook.getPrimarySheet().getData()['topic']['title'] == 'second'
  
  
@@ -577,7 +682,7 @@ index 5869d11..3fe4dfe 100644
  def test_xmind_normalization_failure_is_atomic(tmp_path, monkeypatch):
      filename = tmp_path / 'report.xmind'
      save_xmind_report(filename, 'test', EXAMPLE_RESULTS)
-@@ -760,6 +778,7 @@ def test_xmind_normalization_failure_is_atomic(tmp_path, monkeypatch):
+@@ -759,6 +777,7 @@ def test_xmind_normalization_failure_is_atomic(tmp_path, monkeypatch):
      assert list(tmp_path.iterdir()) == [filename]
  
  
@@ -585,7 +690,7 @@ index 5869d11..3fe4dfe 100644
  def test_xmind_normalization_flushes_through_a_writable_handle(tmp_path, monkeypatch):
      """The finished archive must be flushed through a writable handle.
  
-@@ -791,6 +810,7 @@ def test_xmind_normalization_flushes_through_a_writable_handle(tmp_path, monkeyp
+@@ -790,6 +809,7 @@ def test_xmind_normalization_flushes_through_a_writable_handle(tmp_path, monkeyp
          assert archive.namelist().count('META-INF/manifest.xml') == 1
  
  
@@ -593,7 +698,7 @@ index 5869d11..3fe4dfe 100644
  def test_save_xmind_report_broken():
      filename = 'report_test.xmind'
      save_xmind_report(filename, 'test', BROKEN_RESULTS)
-@@ -807,6 +827,7 @@ def test_save_xmind_report_broken():
+@@ -806,6 +826,7 @@ def test_save_xmind_report_broken():
      assert data['topic']['topics'][1]['topics'][0]['title'] == 'GitHub: Unknown'
  
  
@@ -601,7 +706,7 @@ index 5869d11..3fe4dfe 100644
  def test_save_xmind_report_error_reason():
      filename = 'report_test.xmind'
      save_xmind_report(filename, 'test', ERROR_RESULTS)
-@@ -1150,6 +1171,7 @@ def test_save_graph_report_writes_utf8(tmp_path):
+@@ -1149,6 +1170,7 @@ def test_save_graph_report_writes_utf8(tmp_path):
      interpreter under -X warn_default_encoding so a return to the implicit
      locale encoding fails here too, not only on a non-utf-8 machine.
      """
@@ -609,24 +714,11 @@ index 5869d11..3fe4dfe 100644
      target = tmp_path / "report_graph.html"
      probe = tmp_path / "graph_probe.py"
      code = textwrap.dedent(
-diff --git a/tests/test_typed_targets.py b/tests/test_typed_targets.py
-index ff1b6af..48acde9 100644
---- a/tests/test_typed_targets.py
-+++ b/tests/test_typed_targets.py
-@@ -222,6 +222,8 @@ def test_public_extraction_mapping_keeps_legacy_last_value_wins():
- async def test_slash_writer_labels_keep_legacy_sanitization_without_changing_targets(
-     cli, monkeypatch, flag, writer
- ):
-+    if flag == '--xmind':
-+        pytest.importorskip('xmind')
-     run, _, reports = cli
-     saved = Mock()
-     monkeypatch.setattr(module, writer, saved)
 diff --git a/tests/test_web.py b/tests/test_web.py
-index 4c91a8c..0df8eb8 100644
+index 9a09d4c..af0df3b 100644
 --- a/tests/test_web.py
 +++ b/tests/test_web.py
-@@ -566,6 +566,7 @@ def test_live_scan_stop_mid_scan_keeps_already_found_results(
+@@ -555,6 +555,7 @@ def test_live_scan_stop_mid_scan_keeps_already_found_results(
  
  
  def test_real_report_generation_does_not_crash(client, web_app, monkeypatch):
@@ -634,41 +726,3 @@ index 4c91a8c..0df8eb8 100644
      """End-to-end with mocked maigret.search but REAL report generation.
  
      This is the regression guard for bugs inside `save_graph_report` and friends
-diff --git a/tests/test_web_optional_pdf.py b/tests/test_web_optional_pdf.py
-index 55c973f..da83cb3 100644
---- a/tests/test_web_optional_pdf.py
-+++ b/tests/test_web_optional_pdf.py
-@@ -28,6 +28,7 @@ def completed_results(*names):
- 
- 
- def test_missing_pdf_extra_keeps_other_reports(isolated_web, monkeypatch, tmp_path):
-+    pytest.importorskip("pyvis")
-     monkeypatch.setitem(sys.modules, 'xhtml2pdf', None)
-     result = web.build_reports(
-         completed_results('alice', 'bob'), ['alice', 'bob'], 'nopdf'
-diff --git a/tests/test_web_session_isolation.py b/tests/test_web_session_isolation.py
-index c6d465a..13bd4f6 100644
---- a/tests/test_web_session_isolation.py
-+++ b/tests/test_web_session_isolation.py
-@@ -62,6 +62,7 @@ def test_same_tick_searches_keep_independent_job_records(isolated_web):
- def test_same_tick_searches_keep_results_and_reports_separate(
-     isolated_web, monkeypatch, tmp_path, reverse_completion
- ):
-+    pytest.importorskip("pyvis")
-     async def local_search(username, options, query_notify=None):
-         url = f"https://profiles.example/{username}"
-         return {
-diff --git a/tests/test_xmind_transaction.py b/tests/test_xmind_transaction.py
-index dc74d4f..ff6e5cb 100644
---- a/tests/test_xmind_transaction.py
-+++ b/tests/test_xmind_transaction.py
-@@ -6,6 +6,9 @@ import pytest
- 
- from maigret import report
- 
-+# XMind is not in Debian; these tests drive report.xmind.
-+pytest.importorskip('xmind')
-+
- 
- @pytest.mark.parametrize(
-     'stage', ['design', 'save', 'partial_save', 'normalize', 'replace']

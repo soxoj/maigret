@@ -27,13 +27,24 @@ Two version notes for Debian 13 (trixie), where this package installs:
     one attempt. Debian testing and Kali ship 0.12.0, which retries. The
     upstream test that covers it is
     test_simple_aiohttp_checker_gives_up_as_proxy_after_retry_on_proxy_timeout.
-  * The versioned Depends below are the versions upstream can be proven to run
-    on, not the newest ones; upstream's docs/dependency-minimums.md records
-    the run behind each number.
+  * The versioned Depends below are the versions Debian 13 ships, which is what
+    this package is built and tested against here. Upstream's pyproject asks for
+    newer ones in a few places, which is why debian/rules runs dh_python3 with
+    --no-guessing-deps instead of copying those bounds into ${python3:Depends}.
 
 debian/patches/0001-optional-runtime-dependencies.patch carries the source
-changes for this. It is the union of upstream PRs #3638, #3640 and #3734,
-which are open and forwarded, and it is dropped once they are released.
+changes for this. It is the union of upstream PRs #3638 (XMind and curl_cffi
+optional at import time), #3640 (web reports without pyvis) and #3734 (run
+without alive_progress and socid_extractor), all open and forwarded upstream,
+and it is dropped once they are released. It is generated against the 0.6.7
+release tarball, not against upstream main, so it applies to what is packaged
+here.
+
+Upstream's 0.6.7 sdist ships maigret/maigret.py as mode 0755, and a module in
+dist-packages must not be executable; debian/rules fixes the mode in
+override_dh_fixperms, because dpkg-source applies patches with patch(1), which
+ignores a git mode change. Upstream has already fixed the mode, so that part
+goes away with the next release.
 
 The test suite is shipped in the sdist and runs offline: the "slow" marker is
 the part that contacts real sites and it is deselected in debian/rules. The
