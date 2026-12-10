@@ -920,6 +920,7 @@ def test_site_redundant_false_is_omitted():
             'Example': {
                 'engine': 'ExampleEngine',
                 'urlMain': 'https://example.com',
+                'checkType': 'status_code',
                 'ignore403': False,
             }
         },
@@ -936,6 +937,8 @@ def test_site_zero_and_non_default_values_are_preserved(tmp_path):
             'sites': {
                 'Example': {
                     'urlMain': 'https://example.com',
+                    'url': 'https://example.com/{username}',
+                    'checkType': 'status_code',
                     'rank': 0,
                     'weight': 0.0,
                     'usernameClaimed': 'username',

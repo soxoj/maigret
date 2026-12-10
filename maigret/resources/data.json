@@ -343,7 +343,6 @@
             "alexaRank": 12,
             "urlMain": "https://wordpress.org/",
             "url": "https://profiles.wordpress.org/{username}/",
-            "errorUrl": "https://wordpress.org",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -534,7 +533,6 @@
             "alexaRank": 34,
             "urlMain": "https://wordpress.com",
             "url": "https://{username}.wordpress.com/",
-            "errorUrl": "wordpress.com/typo/?subdomain=",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -970,7 +968,6 @@
             "alexaRank": 100,
             "urlMain": "https://www.researchgate.net/",
             "url": "https://www.researchgate.net/profile/{username}",
-            "errorUrl": "https://www.researchgate.net/directory/profiles",
             "usernameClaimed": "John_Smith",
             "usernameUnclaimed": "noonewould_everusethis7"
         },
@@ -2135,7 +2132,6 @@
             "alexaRank": 305,
             "urlMain": "https://www.quora.com/",
             "url": "https://www.quora.com/profile/{username}",
-            "errorUrl": "https://www.quora.com/profile/{username}",
             "usernameClaimed": "Matt-Riggsby",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -2588,25 +2584,6 @@
             "urlMain": "https://trello.com/",
             "url": "https://trello.com/{username}",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "Photobucket": {
-            "disabled": true,
-            "tags": [
-                "photo",
-                "sharing",
-                "social"
-            ],
-            "regexCheck": "\\w{4,32}",
-            "checkType": "message",
-            "requestHeadOnly": true,
-            "absenceStrs": [
-                "Found. Redirecting"
-            ],
-            "alexaRank": 549,
-            "urlMain": "https://photobucket.com/",
-            "url": "https://app.photobucket.com/u/{username}",
-            "usernameClaimed": "onlinecomicbookstore",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Udemy": {
@@ -3197,7 +3174,6 @@
             "alexaRank": 760,
             "urlMain": "https://www.fiverr.com/",
             "url": "https://www.fiverr.com/{username}",
-            "errorUrl": "https://www.fiverr.com/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis",
             "protection": [
@@ -3470,7 +3446,6 @@
             "alexaRank": 932,
             "urlMain": "https://pastebin.com/",
             "url": "https://pastebin.com/u/{username}",
-            "errorUrl": "https://pastebin.com/index",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -4058,7 +4033,6 @@
             "alexaRank": 1263,
             "urlMain": "https://imageshack.com/",
             "url": "https://imageshack.com/user/{username}",
-            "errorUrl": "https://imageshack.com/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -4281,7 +4255,6 @@
             "alexaRank": 1392,
             "urlMain": "https://packagist.org/",
             "url": "https://packagist.org/packages/{username}/",
-            "errorUrl": "https://packagist.org/search/?q={username}&reason=vendor_not_found",
             "usernameClaimed": "psr",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -4925,7 +4898,6 @@
             "alexaRank": 1911,
             "urlMain": "https://wikimapia.org",
             "url": "https://wikimapia.org/user/tools/users_rating/?username={username}",
-            "caseSentitive": true,
             "usernameClaimed": "Voronoff",
             "usernameUnclaimed": "noonewouldeverusethis77777"
         },
@@ -8724,7 +8696,6 @@
             "checkType": "response_url",
             "urlMain": "https://bodyspace.bodybuilding.com/",
             "url": "https://bodyspace.bodybuilding.com/{username}",
-            "errorUrl": "https://bodyspace.bodybuilding.com/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -9550,7 +9521,6 @@
             "alexaRank": 5687,
             "urlMain": "https://carbonmade.com/",
             "url": "https://{username}.carbonmade.com",
-            "errorUrl": "https://carbonmade.com/fourohfour?domain={username}.carbonmade.com",
             "usernameClaimed": "jenny",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -12920,7 +12890,6 @@
             "alexaRank": 9733,
             "urlMain": "https://booth.pm/",
             "url": "https://{username}.booth.pm/",
-            "errorUrl": "https://booth.pm/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -14159,7 +14128,6 @@
             "alexaRank": 15356,
             "urlMain": "https://www.meetme.com/",
             "url": "https://www.meetme.com/{username}",
-            "errorUrl": "https://www.meetme.com/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -14665,7 +14633,6 @@
             "alexaRank": 18520,
             "urlMain": "https://www.codechef.com/",
             "url": "https://www.codechef.com/users/{username}",
-            "errorUrl": "https://www.codechef.com/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -15341,7 +15308,6 @@
             "alexaRank": 23615,
             "urlMain": "https://psnprofiles.com/",
             "url": "https://psnprofiles.com/{username}",
-            "errorUrl": "https://psnprofiles.com/?psnId={username}",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis",
             "disabled": true
@@ -16029,7 +15995,6 @@
             "alexaRank": 27651,
             "urlMain": "http://samlib.ru/",
             "url": "http://samlib.ru/e/{username}",
-            "caseSentitive": true,
             "usernameClaimed": "e_melokumow",
             "usernameUnclaimed": "noonewouldeverusethis"
         },
@@ -16895,7 +16860,6 @@
             "alexaRank": 39374,
             "urlMain": "https://www.babyblog.ru/",
             "url": "https://www.babyblog.ru/user/{username}",
-            "errorUrl": "https://www.babyblog.ru/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis"
         },
@@ -18557,7 +18521,6 @@
             "alexaRank": 71769,
             "urlMain": "https://devrant.com/",
             "url": "https://devrant.com/users/{username}",
-            "errorUrl": "https://devrant.com/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -20704,7 +20667,6 @@
             "alexaRank": 186290,
             "urlMain": "https://www.avizo.cz/",
             "url": "https://www.avizo.cz/{username}/",
-            "errorUrl": "https://www.avizo.cz/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis"
         },
@@ -20763,7 +20725,6 @@
             "alexaRank": 173382,
             "urlMain": "https://imgsrc.ru/",
             "url": "https://imgsrc.ru/main/user.php?user={username}",
-            "errorUrl": "https://imgsrc.ru/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -24004,7 +23965,6 @@
             "alexaRank": 349883,
             "urlMain": "https://tamtam.chat/",
             "url": "https://tamtam.chat/{username}",
-            "errorUrl": "https://tamtam.chat/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -24052,7 +24012,6 @@
             "alexaRank": 453630,
             "urlMain": "https://facenama.com/",
             "url": "https://facenama.com/{username}",
-            "errorUrl": "https://facenama.com/404.html",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis77"
         },
@@ -28631,7 +28590,6 @@
             "checkType": "response_url",
             "urlMain": "https://www.bazar.cz/",
             "url": "https://www.bazar.cz/{username}/",
-            "errorUrl": "https://www.bazar.cz/error404.aspx",
             "usernameClaimed": "pianina",
             "usernameUnclaimed": "noonewouldeverusethis"
         },
@@ -35018,7 +34976,6 @@
             "checkType": "response_url",
             "urlMain": "https://lab.pentestit.ru/",
             "url": "https://lab.pentestit.ru/profile/{username}",
-            "errorUrl": "https://lab.pentestit.ru/{username}",
             "usernameClaimed": "CSV",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
