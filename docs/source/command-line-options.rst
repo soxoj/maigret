@@ -308,6 +308,11 @@ Output options
 ``-vvv``, ``--debug``, ``-d`` - Display debugging information and site
 responses. *(loglevel=DEBUG)*
 
+``--confidence`` - Show a confidence level before every found account:
+``[conf high]``, ``[conf medium]`` or ``[conf low]``. The level says how much
+evidence the check had, see :ref:`confidence-levels`. JSON reports carry
+it as ``status.confidence`` with or without this flag.
+
 ``--print-not-found`` - Print sites where the username was not found.
 
 ``--print-errors`` - Print errors messages: connection, captcha, site

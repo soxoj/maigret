@@ -54,10 +54,35 @@ The fields worth reading first:
 - ``status.ids``: data extracted from the profile page, such as a full name,
   an avatar or links to other accounts. An account with extracted data is
   much stronger evidence than a bare link.
+- ``status.confidence``: ``high``, ``medium`` or ``low``, how much evidence
+  stands behind the result. See below.
 - ``is_similar``: ``true`` for a similar-name guess, shown as ``[?]`` in the
   terminal. It is not a confirmed account.
 - ``http_status`` and ``site.checkType``: how the site answered and which
   kind of check produced the verdict.
+
+Confidence levels
+-----------------
+
+Every found account is graded by the evidence behind it. The level is always
+written to the report as ``status.confidence``; add ``--confidence`` to see it
+in the terminal as well:
+
+.. code-block:: console
+
+  [+] [conf high]   GitHub: https://github.com/USERNAME
+  [+] [conf medium] Codewars: https://www.codewars.com/users/USERNAME
+  [?] [conf low]    GreasyFork: https://greasyfork.org/en/users?q=USERNAME
+
+- ``high``: the page is a real profile. Report it.
+- ``medium``: most likely a real profile. Open the link before relying on it.
+- ``low``: the site answered, but nothing on the page ties it to the
+  username. Do not present it as a found account without checking it first,
+  for example with the control search below.
+
+The level says how sure Maigret is that a profile exists at that address. It
+says nothing about whether the profile belongs to the person you are looking
+for. :ref:`confidence-levels` describes what each level is based on.
 
 Checking a result for a false positive
 --------------------------------------

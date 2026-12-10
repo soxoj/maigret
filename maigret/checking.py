@@ -798,6 +798,58 @@ def _marker_in(marker, html_text, username):
     return marker in html_text
 
 
+def _page_names_user(html_text: str, username: str) -> bool:
+    """The username stands in the page title, or anywhere in a response that
+    is not an HTML page (an API answer). A page that only echoes the request
+    in its body, like a login wall with a return link, does not count."""
+    if not html_text or not username:
+        return False
+    name = re.compile(
+        r"(?<![a-z0-9])" + re.escape(username) + r"(?![a-z0-9])", re.IGNORECASE
+    )
+    title = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.S | re.I)
+    if title:
+        return bool(name.search(title.group(1)))
+    if "<html" in html_text[:2000].lower():
+        return False
+    return bool(name.search(html_text))
+
+
+def get_confidence(
+    site: MaigretSite,
+    status_code,
+    has_profile_data: bool,
+    html_text: str = "",
+    username: str = "",
+) -> str:
+    """How much evidence stands behind a claimed account.
+
+    high   -- profile data was extracted from the page, or the page passed
+              both a profile marker and a "not found" marker in a 2xx response
+    medium -- the page passed a profile marker only, or the check had no
+              marker but the response names the user (see _page_names_user)
+    low    -- a status code, a redirect or a missing "not found" text alone,
+              a similar-name search, or a page that came with an error status
+    """
+    if has_profile_data:
+        return "high"
+    is_ok = status_code is not None and 200 <= status_code < 300
+    if not is_ok or site.similar_search:
+        return "low"
+    marker_required = site.presense_strs and site.check_type in (
+        "message",
+        "response_url",
+    )
+    if marker_required:
+        # absenceStrs are consulted by the message check only
+        if site.absence_strs and site.check_type == "message":
+            return "high"
+        return "medium"
+    if _page_names_user(html_text, username):
+        return "medium"
+    return "low"
+
+
 def process_site_result(
     response, query_notify, logger, results_info: SiteResult, site: MaigretSite
 ):
@@ -960,6 +1012,11 @@ def process_site_result(
                 results_info, extracted_ids_data, new_usernames
             )
             result.ids_data = extracted_ids_data
+
+    if result.status == MaigretCheckStatus.CLAIMED:
+        result.confidence = get_confidence(
+            site, status_code, bool(extracted_ids_data), html_text, username
+        )
 
     # Save status of request
     results_info["status"] = result
