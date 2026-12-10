@@ -1,0 +1,39 @@
+maigret for Debian
+==================
+
+Five upstream runtime dependencies are not in Debian, and this package is
+built and installed without them:
+
+  alive_progress   the progress bar. Without it the search runs and prints
+                   nothing where the bar would be.
+  socid_extractor  extra ids from a profile page and the --parse feature.
+                   Without it, results keep the fields Maigret reads itself;
+                   --parse fails up front with the install line.
+  curl_cffi        TLS impersonation for sites behind a WAF. Without it those
+                   sites are reported as skipped instead of being probed with a
+                   plain client.
+  pyvis            the combined graph in the HTML report. Without it the other
+                   reports are written and the graph is left out.
+  XMind            the --xmind report format. Without it --xmind and --graph
+                   fail at argument parsing.
+
+Nothing silently pretends to work: a feature that needs one of these either
+degrades with a printed reason or refuses up front.
+
+debian/patches/0001-optional-runtime-dependencies.patch carries the source
+changes for this. It is the union of upstream PRs #3638, #3640 and #3734,
+which are open and forwarded, and it is dropped once they are released.
+
+The test suite is shipped in the sdist and runs offline: the "slow" marker is
+the part that contacts real sites and it is deselected in debian/rules.
+
+Packaging notes for whoever finishes this:
+
+  * No man page yet. help2man on the installed command is the usual route;
+    upstream's usage line already names the program "maigret" (PR #3643).
+  * The upstream build backend is poetry-core, driven through
+    pybuild-plugin-pyproject.
+  * If a later upstream release makes any of the five libraries required
+    again, this package needs a dependency or a patch, not a silent skip.
+
+ -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Thu, 10 Dec 2026 10:55:00 +0530
