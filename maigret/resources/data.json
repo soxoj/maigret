@@ -152076,7 +152076,13 @@
         "Aryion": {
             "url": "https://aryion.com/g4/user/{username}",
             "urlMain": "https://aryion.com",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "&#039;s Gallery, Art &amp; Profile"
+            ],
+            "absenceStrs": [
+                "g4 :: Error 404 NOT FOUND"
+            ],
             "usernameClaimed": "ShaboJohnson",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -196280,6 +196286,425 @@
             "usernameClaimed": "Robert-Piperni",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://zonado.com/profile/{username}",
+            "checkType": "status_code"
+        },
+        "admonymous.co": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://admonymous.co",
+            "usernameClaimed": "mb706",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://admonymous.co/{username}",
+            "checkType": "status_code"
+        },
+        "alterspring.org": {
+            "tags": [
+                "q&a",
+                "social"
+            ],
+            "urlMain": "https://alterspring.org",
+            "usernameClaimed": "ames",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://alterspring.org/@{username}",
+            "checkType": "status_code"
+        },
+        "atom.bio": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://atom.bio",
+            "usernameClaimed": "fzteis",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://atom.bio/{username}",
+            "checkType": "status_code"
+        },
+        "app.cal.com": {
+            "tags": [
+                "business"
+            ],
+            "urlMain": "https://app.cal.com",
+            "usernameClaimed": "arta-falahpoor-yt4q8i",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://app.cal.com/{username}",
+            "checkType": "status_code"
+        },
+        "ble.ir": {
+            "tags": [
+                "ir"
+            ],
+            "urlMain": "https://ble.ir",
+            "usernameClaimed": "aamin8888",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ble.ir/{username}",
+            "checkType": "status_code"
+        },
+        "datascienceportfol.io": {
+            "tags": [
+                "career"
+            ],
+            "urlMain": "https://datascienceportfol.io",
+            "usernameClaimed": "abdulwaheed",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://datascienceportfol.io/{username}",
+            "checkType": "status_code"
+        },
+        "devfolio.co": {
+            "tags": [
+                "career",
+                "coding"
+            ],
+            "urlMain": "https://devfolio.co",
+            "usernameClaimed": "abhijnangupta",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://devfolio.co/@{username}",
+            "checkType": "status_code"
+        },
+        "dinq.me": {
+            "tags": [
+                "career"
+            ],
+            "urlMain": "https://dinq.me",
+            "usernameClaimed": "abhi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://dinq.me/{username}",
+            "checkType": "status_code"
+        },
+        "e-z.bio": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://e-z.bio",
+            "usernameClaimed": "awaken",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://e-z.bio/{username}",
+            "checkType": "status_code"
+        },
+        "dvd.chat": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://dvd.chat",
+            "usernameClaimed": "laozhoubuluo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://dvd.chat/@{username}",
+            "urlProbe": "https://dvd.chat/.well-known/webfinger?resource=acct:{username}@dvd.chat",
+            "checkType": "status_code"
+        },
+        "devpost.com": {
+            "tags": [
+                "career",
+                "coding"
+            ],
+            "urlMain": "https://devpost.com",
+            "usernameClaimed": "adamkadaban",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://devpost.com/{username}",
+            "checkType": "status_code"
+        },
+        "githubcampus.expert": {
+            "tags": [
+                "career"
+            ],
+            "urlMain": "https://githubcampus.expert",
+            "usernameClaimed": "aqib-m31",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://githubcampus.expert/{username}",
+            "checkType": "status_code"
+        },
+        "gitconnected.com": {
+            "tags": [
+                "career",
+                "tech"
+            ],
+            "urlMain": "https://gitconnected.com",
+            "usernameClaimed": "bahmanshams",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://gitconnected.com/{username}",
+            "checkType": "status_code"
+        },
+        "jsr.io": {
+            "tags": [
+                "coding"
+            ],
+            "urlMain": "https://jsr.io",
+            "usernameClaimed": "muratdemirci",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://jsr.io/@{username}",
+            "checkType": "status_code"
+        },
+        "layers.to": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://layers.to",
+            "usernameClaimed": "cristhgunners",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://layers.to/{username}",
+            "checkType": "status_code"
+        },
+        "linkbio.co": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://linkbio.co",
+            "usernameClaimed": "adricoutinho",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://linkbio.co/{username}",
+            "checkType": "status_code"
+        },
+        "link3.to": {
+            "tags": [
+                "crypto",
+                "links"
+            ],
+            "urlMain": "https://link3.to",
+            "usernameClaimed": "0xician",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://link3.to/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"displayName\":"
+            ]
+        },
+        "limey.io": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://limey.io",
+            "usernameClaimed": "acidop",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://limey.io/{username}",
+            "checkType": "status_code"
+        },
+        "looking.cv": {
+            "tags": [
+                "career"
+            ],
+            "urlMain": "https://looking.cv",
+            "usernameClaimed": "liedsonfsa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://looking.cv/{username}",
+            "checkType": "status_code"
+        },
+        "misskey.id": {
+            "tags": [
+                "id",
+                "social"
+            ],
+            "urlMain": "https://misskey.id",
+            "usernameClaimed": "reinhart1010",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://misskey.id/@{username}",
+            "urlProbe": "https://misskey.id/.well-known/webfinger?resource=acct:{username}@misskey.id",
+            "checkType": "status_code"
+        },
+        "myurls.co": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://myurls.co",
+            "usernameClaimed": "bekkk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://myurls.co/{username}",
+            "checkType": "status_code"
+        },
+        "misskey.niri.la": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://misskey.niri.la",
+            "usernameClaimed": "anatawa12",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://misskey.niri.la/@{username}",
+            "urlProbe": "https://misskey.niri.la/.well-known/webfinger?resource=acct:{username}@misskey.niri.la",
+            "checkType": "status_code"
+        },
+        "onee.page": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://onee.page",
+            "usernameClaimed": "dimko",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://onee.page/{username}",
+            "checkType": "status_code"
+        },
+        "own.page": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://own.page",
+            "usernameClaimed": "gavi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://own.page/{username}",
+            "checkType": "status_code"
+        },
+        "peerlist.io": {
+            "tags": [
+                "career",
+                "tech"
+            ],
+            "urlMain": "https://peerlist.io",
+            "usernameClaimed": "abhijeetkokat07",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://peerlist.io/{username}",
+            "checkType": "status_code"
+        },
+        "passportdex.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://passportdex.com",
+            "usernameClaimed": "aksual",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://passportdex.com/{username}",
+            "checkType": "status_code"
+        },
+        "portaly.cc": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://portaly.cc",
+            "usernameClaimed": "aleha_84",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://portaly.cc/{username}",
+            "checkType": "status_code"
+        },
+        "resume.id": {
+            "tags": [
+                "career",
+                "jp"
+            ],
+            "urlMain": "https://resume.id",
+            "usernameClaimed": "haru28675",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://resume.id/{username}",
+            "checkType": "status_code"
+        },
+        "resite.link": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://resite.link",
+            "usernameClaimed": "chili",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://resite.link/{username}",
+            "checkType": "status_code"
+        },
+        "revospring.net": {
+            "tags": [
+                "q&a",
+                "social"
+            ],
+            "urlMain": "https://revospring.net",
+            "usernameClaimed": "alucetta",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://revospring.net/@{username}",
+            "checkType": "status_code"
+        },
+        "sizu.me": {
+            "tags": [
+                "blog",
+                "jp"
+            ],
+            "urlMain": "https://sizu.me",
+            "usernameClaimed": "kagayakii",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://sizu.me/{username}",
+            "checkType": "status_code"
+        },
+        "spectrum.avris.it": {
+            "tags": [
+                "social"
+            ],
+            "urlMain": "https://spectrum.avris.it",
+            "usernameClaimed": "5pc9",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://spectrum.avris.it/{username}",
+            "checkType": "status_code"
+        },
+        "taggo.one": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://taggo.one",
+            "usernameClaimed": "oliveiralucas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://taggo.one/{username}",
+            "checkType": "status_code"
+        },
+        "stackinfolio.dev": {
+            "tags": [
+                "career",
+                "tech"
+            ],
+            "urlMain": "https://stackinfolio.dev",
+            "usernameClaimed": "cliffamadeus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://stackinfolio.dev/{username}",
+            "checkType": "status_code"
+        },
+        "thegistof.me": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://thegistof.me",
+            "usernameClaimed": "adamj",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://thegistof.me/{username}",
+            "checkType": "status_code"
+        },
+        "tenchat.ru": {
+            "tags": [
+                "career",
+                "ru"
+            ],
+            "urlMain": "https://tenchat.ru",
+            "usernameClaimed": "dmitry_stupin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://tenchat.ru/{username}",
+            "checkType": "status_code"
+        },
+        "weblogs.asp.net": {
+            "tags": [
+                "blog",
+                "coding"
+            ],
+            "urlMain": "https://weblogs.asp.net",
+            "usernameClaimed": "alecwhittington",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://weblogs.asp.net/{username}",
+            "checkType": "status_code"
+        },
+        "vgen.co": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://vgen.co",
+            "usernameClaimed": "ale120x",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://vgen.co/{username}",
+            "checkType": "status_code"
+        },
+        "zaap.bio": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://zaap.bio",
+            "usernameClaimed": "abhishekpathak",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://zaap.bio/{username}",
+            "checkType": "status_code"
+        },
+        "zyo.lol": {
+            "tags": [
+                "links"
+            ],
+            "urlMain": "https://zyo.lol",
+            "usernameClaimed": "alxter",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://zyo.lol/{username}",
             "checkType": "status_code"
         },
         "camsoda.com": {
