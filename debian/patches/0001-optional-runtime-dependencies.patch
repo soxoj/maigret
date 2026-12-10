@@ -4,6 +4,10 @@ Description: Make the five unpackaged runtime dependencies optional
  changes in upstream PRs #3638 (XMind, curl_cffi), #3640 (pyvis) and
  #3734 (alive_progress, socid_extractor), which are open upstream and
  forwarded there; the patch is dropped once they are released.
+ .
+ The test files that import the missing libraries skip themselves with
+ pytest.importorskip instead of failing collection, so the build check
+ runs the rest of the suite in a Debian build.
 Forwarded: https://github.com/soxoj/maigret/pull/3638
 Forwarded: https://github.com/soxoj/maigret/pull/3640
 Forwarded: https://github.com/soxoj/maigret/pull/3734
@@ -324,3 +328,31 @@ index 2905a27..e3346d9 100644
          'usernames': usernames,
          'individual_reports': individual_reports,
          'found_count': found_count,
+diff --git a/tests/test_checking.py b/tests/test_checking.py
+index a0062b8..68afef7 100644
+--- a/tests/test_checking.py
++++ b/tests/test_checking.py
+@@ -7,6 +7,9 @@ from argparse import ArgumentTypeError
+ 
+ from unittest.mock import AsyncMock, Mock, patch
+ import pytest
++
++# curl_cffi is not in Debian or Kali; the transport tests cannot run without it.
++pytest.importorskip('curl_cffi')
+ from aiohttp.client_exceptions import ServerDisconnectedError
+ from curl_cffi import CurlError
+ 
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 5869d11..215a237 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -9,6 +9,9 @@ import sys
+ import textwrap
+ import zipfile
+ import pytest
++
++# XMind is not in Debian or Kali; the xmind report tests cannot run without it.
++pytest.importorskip('xmind')
+ from io import StringIO
+ from xml.etree import ElementTree
+ 
