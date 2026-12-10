@@ -567,6 +567,10 @@ def run_stream_job(job_id, usernames, options):
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:
             logging.error(f"Error building reports for live scan {job_id}: {str(e)}")
+            # The browser is told the scan is done either way, so without this
+            # a failed report build read as "Completed — nothing to analyze"
+            # and the results were gone with only a server-side log line.
+            done_event['error'] = str(e)
     job['done_event'] = done_event
     job['queue'].put(done_event)
     if job.get('stream_disconnected'):
