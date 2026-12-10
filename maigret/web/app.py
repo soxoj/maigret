@@ -135,6 +135,12 @@ app.config["SETTINGS_FILE"] = "web_settings.json"
 
 # Search-wide defaults, editable from the Settings modal (base.html). Persisted
 # to app.config["SETTINGS_FILE"] so they survive a process restart.
+# One search is one scan of the site database per username, and each username
+# also gets four report files written to disk. Nothing upstream of the scan
+# bounded the list a browser could send, so a single POST with a few thousand
+# names started a few thousand scans and filled the reports directory.
+MAX_USERNAMES_PER_REQUEST = 50
+
 DEFAULT_SETTINGS = {
     'timeout': 10,
     'top_sites': 500,
@@ -590,6 +596,11 @@ def scan_start():
     usernames = parse_usernames(request.form)
     if not usernames:
         return {'error': 'At least one username is required'}, 400
+    if len(usernames) > MAX_USERNAMES_PER_REQUEST:
+        return {
+            'error': f'Too many usernames: {len(usernames)} given, '
+                     f'the limit is {MAX_USERNAMES_PER_REQUEST} per search'
+        }, 400
 
     options = parse_search_options(request.form)
     job_id = start_live_job(usernames, options)
@@ -705,6 +716,13 @@ def live_start():
     if not usernames:
         flash('At least one username is required', 'danger')
         return redirect(url_for('index'))
+    if len(usernames) > MAX_USERNAMES_PER_REQUEST:
+        flash(
+            f'Too many usernames: {len(usernames)} given, '
+            f'the limit is {MAX_USERNAMES_PER_REQUEST} per search',
+            'danger',
+        )
+        return redirect(url_for('index'))
 
     options = parse_search_options(request.form)
     job_id = start_live_job(usernames, options)
@@ -731,6 +749,13 @@ def search():
     usernames = parse_usernames(request.form)
     if not usernames:
         flash('At least one username is required', 'danger')
+        return redirect(url_for('index'))
+    if len(usernames) > MAX_USERNAMES_PER_REQUEST:
+        flash(
+            f'Too many usernames: {len(usernames)} given, '
+            f'the limit is {MAX_USERNAMES_PER_REQUEST} per search',
+            'danger',
+        )
         return redirect(url_for('index'))
 
     # Use a unique key even when searches start in the same clock tick.
