@@ -1,7 +1,7 @@
 Source: maigret
 Section: net
 Priority: optional
-Maintainer: hakarrr <191973953+hakarrr@users.noreply.github.com>
+Maintainer: Debian Security Tools <team+pkg-security@tracker.debian.org>
 Build-Depends:
  debhelper-compat (= 13),
  dh-python,
