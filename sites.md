@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-10. Maigret currently supports 18047 sites.
+The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
 
 ## Contents
 
@@ -18,27 +18,27 @@ The file was updated on 2026-12-10. Maigret currently supports 18047 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17069/18047 = 94.58%
-- **Check types:** message 9908 (58.05%), status_code 7089 (41.53%), response_url 72 (0.42%)
-- **Countries:** 81 tagged, 12907 sites (71.52%) have no country tag
+- **Enabled sites:** 17109/18087 = 94.59%
+- **Check types:** message 9909 (57.92%), status_code 7128 (41.66%), response_url 72 (0.42%)
+- **Countries:** 81 tagged, 12942 sites (71.55%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8663/17069 = 50.75% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7089/17069 = 41.53% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1574/17069 = 9.22% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/17069 = 1.44% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8703/17109 = 50.87% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7128/17109 = 41.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1575/17109 = 9.21% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/17109 = 1.43% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4030
+- **Sites with probing:** 4033
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
 
-- (1697)	`ru`
+- (1698)	`ru`
 - (641)	`de`
 - (356)	`fr`
 - (240)	`nl`
@@ -52,7 +52,7 @@ The file was updated on 2026-12-10. Maigret currently supports 18047 sites.
 - (105)	`it`
 - (97)	`tr`
 - (95)	`es`
-- (82)	`jp`
+- (84)	`jp`
 
 
 ### Top 20 profile URLs
@@ -65,12 +65,12 @@ The file was updated on 2026-12-10. Maigret currently supports 18047 sites.
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (677)	`/user/{username}`
 - (606)	`{urlMain}/u/{username} (Flarum)`
+- (579)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (562)	`/profile/{username}`
-- (546)	`/{username}`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (500)	`{urlMain}/{username} (GitLab)`
-- (465)	`/@{username}`
+- (472)	`/@{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (377)	`{urlMain}/@{username} (Mastodon)`
@@ -122,23 +122,23 @@ The file was updated on 2026-12-10. Maigret currently supports 18047 sites.
 
 - (9916)	`forum`
 - (5933)	`discussion`
-- (1797)	`tech`
-- (1787)	`social`
-- (1588)	`coding`
+- (1800)	`tech`
+- (1794)	`social`
+- (1592)	`coding`
 - (1352)	`wiki`
-- (938)	`gaming`
+- (939)	`gaming`
 - (896)	`NO_TAGS` (non-standard)
 - (566)	`video`
 - (454)	`hobby`
 - (421)	`education`
-- (311)	`business`
+- (312)	`business`
 - (270)	`music`
-- (208)	`blog`
+- (210)	`blog`
 - (202)	`auto`
 - (196)	`finance`
 - (191)	`science`
-- (188)	`crypto`
-- (180)	`art`
+- (189)	`crypto`
+- (182)	`art`
 - (180)	`sport`
 
 
@@ -18194,3 +18194,43 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://znarium.com) [znarium.com (https://znarium.com)](https://znarium.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://zoki.com) [zoki.com (https://zoki.com)](https://zoki.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://zonado.com) [zonado.com (https://zonado.com)](https://zonado.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://admonymous.co) [admonymous.co (https://admonymous.co)](https://admonymous.co)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://alterspring.org) [alterspring.org (https://alterspring.org)](https://alterspring.org)*: top 100M, q&a, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://atom.bio) [atom.bio (https://atom.bio)](https://atom.bio)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://app.cal.com) [app.cal.com (https://app.cal.com)](https://app.cal.com)*: top 100M, business*
+1. ![](https://www.google.com/s2/favicons?domain=https://ble.ir) [ble.ir (https://ble.ir)](https://ble.ir)*: top 100M, ir*
+1. ![](https://www.google.com/s2/favicons?domain=https://datascienceportfol.io) [datascienceportfol.io (https://datascienceportfol.io)](https://datascienceportfol.io)*: top 100M, career*
+1. ![](https://www.google.com/s2/favicons?domain=https://devfolio.co) [devfolio.co (https://devfolio.co)](https://devfolio.co)*: top 100M, career, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://dinq.me) [dinq.me (https://dinq.me)](https://dinq.me)*: top 100M, career*
+1. ![](https://www.google.com/s2/favicons?domain=https://e-z.bio) [e-z.bio (https://e-z.bio)](https://e-z.bio)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://dvd.chat) [dvd.chat (https://dvd.chat)](https://dvd.chat)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://devpost.com) [devpost.com (https://devpost.com)](https://devpost.com)*: top 100M, career, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://githubcampus.expert) [githubcampus.expert (https://githubcampus.expert)](https://githubcampus.expert)*: top 100M, career*
+1. ![](https://www.google.com/s2/favicons?domain=https://gitconnected.com) [gitconnected.com (https://gitconnected.com)](https://gitconnected.com)*: top 100M, career, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://jsr.io) [jsr.io (https://jsr.io)](https://jsr.io)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://layers.to) [layers.to (https://layers.to)](https://layers.to)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://linkbio.co) [linkbio.co (https://linkbio.co)](https://linkbio.co)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://link3.to) [link3.to (https://link3.to)](https://link3.to)*: top 100M, crypto, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://limey.io) [limey.io (https://limey.io)](https://limey.io)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://looking.cv) [looking.cv (https://looking.cv)](https://looking.cv)*: top 100M, career*
+1. ![](https://www.google.com/s2/favicons?domain=https://misskey.id) [misskey.id (https://misskey.id)](https://misskey.id)*: top 100M, id, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://myurls.co) [myurls.co (https://myurls.co)](https://myurls.co)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://misskey.niri.la) [misskey.niri.la (https://misskey.niri.la)](https://misskey.niri.la)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://onee.page) [onee.page (https://onee.page)](https://onee.page)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://own.page) [own.page (https://own.page)](https://own.page)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://peerlist.io) [peerlist.io (https://peerlist.io)](https://peerlist.io)*: top 100M, career, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://passportdex.com) [passportdex.com (https://passportdex.com)](https://passportdex.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://portaly.cc) [portaly.cc (https://portaly.cc)](https://portaly.cc)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://resume.id) [resume.id (https://resume.id)](https://resume.id)*: top 100M, career, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://resite.link) [resite.link (https://resite.link)](https://resite.link)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://revospring.net) [revospring.net (https://revospring.net)](https://revospring.net)*: top 100M, q&a, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://sizu.me) [sizu.me (https://sizu.me)](https://sizu.me)*: top 100M, blog, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://spectrum.avris.it) [spectrum.avris.it (https://spectrum.avris.it)](https://spectrum.avris.it)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://taggo.one) [taggo.one (https://taggo.one)](https://taggo.one)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://stackinfolio.dev) [stackinfolio.dev (https://stackinfolio.dev)](https://stackinfolio.dev)*: top 100M, career, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://thegistof.me) [thegistof.me (https://thegistof.me)](https://thegistof.me)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://tenchat.ru) [tenchat.ru (https://tenchat.ru)](https://tenchat.ru)*: top 100M, career, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://weblogs.asp.net) [weblogs.asp.net (https://weblogs.asp.net)](https://weblogs.asp.net)*: top 100M, blog, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://vgen.co) [vgen.co (https://vgen.co)](https://vgen.co)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://zaap.bio) [zaap.bio (https://zaap.bio)](https://zaap.bio)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://zyo.lol) [zyo.lol (https://zyo.lol)](https://zyo.lol)*: top 100M, links*
