@@ -612,6 +612,51 @@ def setup_arguments_parser(settings: Settings):
     return parser
 
 
+def _reports_directory_problem(report_dir: str, error: OSError) -> str:
+    """Name what is actually wrong with the reports directory.
+
+    The exception text alone misleads: a path that is a regular file fails with
+    EEXIST, so the old message told the user "File exists" about a directory
+    that cannot exist.
+    """
+    if os.path.exists(report_dir) and not os.path.isdir(report_dir):
+        return 'a file with that name is in the way, not a directory'
+    if isinstance(error, PermissionError):
+        return 'permission denied'
+    return error.strerror or str(error)
+
+
+def _warn_unusable_reports_dir(query_notify, report_dir: str, problem: str) -> None:
+    query_notify.warning(
+        f'Could not use the reports directory {report_dir}: {problem}.', '!'
+    )
+    if os.environ.get('SNAP'):
+        query_notify.warning(
+            'The snap can only write under your home directory or a connected '
+            'removable drive. Run maigret from a folder under your home, '
+            'or pass -fo PATH.',
+            '!',
+        )
+    else:
+        query_notify.warning(
+            'Run maigret from a writable directory, or pass -fo PATH.', '!'
+        )
+
+
+def _reports_dir_is_writable(report_dir: str) -> bool:
+    """True when a report file can actually be created in the directory."""
+    import tempfile
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=report_dir, prefix='.maigret-write-test-', suffix='.tmp'
+        ):
+            pass
+    except OSError:
+        return False
+    return True
+
+
 def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     """Persist the sites database, tolerating a read-only installation.
 
@@ -905,25 +950,25 @@ async def main():
 
     report_dir = path.join(os.getcwd(), args.folderoutput)
 
-    # Make reports folder is not exists
+    # Make reports folder if it does not exist
     try:
         os.makedirs(report_dir, exist_ok=True)
     except OSError as e:
         logger.error(str(e))
-        query_notify.warning(
-            f'Could not create the reports directory {report_dir}: {e.strerror}.', '!'
+        _warn_unusable_reports_dir(
+            query_notify, report_dir, _reports_directory_problem(report_dir, e)
         )
-        if os.environ.get('SNAP'):
-            query_notify.warning(
-                'The snap can only write under your home directory or a connected '
-                'removable drive. Run maigret from a folder under your home, '
-                'or pass -fo PATH.',
-                '!',
-            )
-        else:
-            query_notify.warning(
-                'Run maigret from a writable directory, or pass -fo PATH.', '!'
-            )
+        sys.exit(2)
+
+    # An existing directory can still be unusable, and finding that out when
+    # the first report is written turns into a traceback after the whole scan
+    # has run. Check before the search starts.
+    if not os.path.isdir(report_dir):
+        _warn_unusable_reports_dir(query_notify, report_dir, 'it is not a directory')
+        sys.exit(2)
+
+    if not _reports_dir_is_writable(report_dir):
+        _warn_unusable_reports_dir(query_notify, report_dir, 'it is not writable')
         sys.exit(2)
 
     # Define one report filename template
