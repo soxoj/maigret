@@ -5,9 +5,9 @@ Description: Make the five unpackaged runtime dependencies optional
  #3734 (alive_progress, socid_extractor), which are open upstream and
  forwarded there; the patch is dropped once they are released.
  .
- The test files that import the missing libraries skip themselves with
- pytest.importorskip instead of failing collection, so the build check
- runs the rest of the suite in a Debian build.
+ The tests that need one of the missing libraries skip themselves with
+ pytest.importorskip instead of failing collection or an assertion, so the
+ build check runs the rest of the suite in a Debian build.
 Forwarded: https://github.com/soxoj/maigret/pull/3638
 Forwarded: https://github.com/soxoj/maigret/pull/3640
 Forwarded: https://github.com/soxoj/maigret/pull/3734
@@ -329,7 +329,7 @@ index 2905a27..e3346d9 100644
          'individual_reports': individual_reports,
          'found_count': found_count,
 diff --git a/tests/test_checking.py b/tests/test_checking.py
-index a0062b8..68afef7 100644
+index a0062b8..86ac300 100644
 --- a/tests/test_checking.py
 +++ b/tests/test_checking.py
 @@ -7,6 +7,9 @@ from argparse import ArgumentTypeError
@@ -337,13 +337,68 @@ index a0062b8..68afef7 100644
  from unittest.mock import AsyncMock, Mock, patch
  import pytest
 +
-+# curl_cffi is not in Debian or Kali; the transport tests cannot run without it.
++# curl_cffi is not in Debian; the transport tests cannot run without it.
 +pytest.importorskip('curl_cffi')
  from aiohttp.client_exceptions import ServerDisconnectedError
  from curl_cffi import CurlError
  
+diff --git a/tests/test_curl_cookies.py b/tests/test_curl_cookies.py
+index 583771b..1b922c5 100644
+--- a/tests/test_curl_cookies.py
++++ b/tests/test_curl_cookies.py
+@@ -5,6 +5,9 @@ import logging
+ from unittest.mock import Mock
+ 
+ import pytest
++
++# curl_cffi is not in Debian; the TLS-impersonated transport cannot be tested.
++pytest.importorskip('curl_cffi')
+ from werkzeug.wrappers import Response
+ 
+ from maigret.checking import maigret
+diff --git a/tests/test_graph_list_provenance.py b/tests/test_graph_list_provenance.py
+index bdead5a..c5c3bdb 100644
+--- a/tests/test_graph_list_provenance.py
++++ b/tests/test_graph_list_provenance.py
+@@ -99,6 +99,8 @@ def test_list_items_keep_their_field_and_derived_identifiers(serialized):
+ 
+ @pytest.mark.parametrize("output", ["html", "cypher"])
+ def test_graph_exports_preserve_distinct_extracted_lists(tmp_path, output):
++    if output == "html":
++        pytest.importorskip("pyvis")
+     rows = make_results(
+         [
+             ("alice", "Profiles", {"links": ["https://alice.example"]}),
+diff --git a/tests/test_maigret.py b/tests/test_maigret.py
+index dc292dd..ff0b508 100644
+--- a/tests/test_maigret.py
++++ b/tests/test_maigret.py
+@@ -386,7 +386,8 @@ def test_save_db_safely_writes_when_target_is_writable(default_db, tmp_path):
+ def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, capsys):
+     import requests
+     import maigret.maigret as maigret_mod
+-    import socid_extractor
++
++    socid_extractor = pytest.importorskip('socid_extractor')
+ 
+     monkeypatch.setattr(
+         socid_extractor,
+diff --git a/tests/test_parse_url.py b/tests/test_parse_url.py
+index 924657b..459dff5 100644
+--- a/tests/test_parse_url.py
++++ b/tests/test_parse_url.py
+@@ -4,6 +4,9 @@ import logging
+ 
+ import pytest
+ 
++# --parse needs socid_extractor, which is not in Debian.
++pytest.importorskip('socid_extractor')
++
+ 
+ @pytest.mark.parametrize(
+     'parse_url',
 diff --git a/tests/test_report.py b/tests/test_report.py
-index 5869d11..215a237 100644
+index 5869d11..84312c3 100644
 --- a/tests/test_report.py
 +++ b/tests/test_report.py
 @@ -9,6 +9,9 @@ import sys
@@ -351,8 +406,71 @@ index 5869d11..215a237 100644
  import zipfile
  import pytest
 +
-+# XMind is not in Debian or Kali; the xmind report tests cannot run without it.
++# XMind is not in Debian; the xmind report tests cannot run without it.
 +pytest.importorskip('xmind')
  from io import StringIO
  from xml.etree import ElementTree
  
+diff --git a/tests/test_typed_targets.py b/tests/test_typed_targets.py
+index ff1b6af..48acde9 100644
+--- a/tests/test_typed_targets.py
++++ b/tests/test_typed_targets.py
+@@ -222,6 +222,8 @@ def test_public_extraction_mapping_keeps_legacy_last_value_wins():
+ async def test_slash_writer_labels_keep_legacy_sanitization_without_changing_targets(
+     cli, monkeypatch, flag, writer
+ ):
++    if flag == '--xmind':
++        pytest.importorskip('xmind')
+     run, _, reports = cli
+     saved = Mock()
+     monkeypatch.setattr(module, writer, saved)
+diff --git a/tests/test_web.py b/tests/test_web.py
+index 4c91a8c..0df8eb8 100644
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -566,6 +566,7 @@ def test_live_scan_stop_mid_scan_keeps_already_found_results(
+ 
+ 
+ def test_real_report_generation_does_not_crash(client, web_app, monkeypatch):
++    pytest.importorskip("pyvis")
+     """End-to-end with mocked maigret.search but REAL report generation.
+ 
+     This is the regression guard for bugs inside `save_graph_report` and friends
+diff --git a/tests/test_web_optional_pdf.py b/tests/test_web_optional_pdf.py
+index 55c973f..da83cb3 100644
+--- a/tests/test_web_optional_pdf.py
++++ b/tests/test_web_optional_pdf.py
+@@ -28,6 +28,7 @@ def completed_results(*names):
+ 
+ 
+ def test_missing_pdf_extra_keeps_other_reports(isolated_web, monkeypatch, tmp_path):
++    pytest.importorskip("pyvis")
+     monkeypatch.setitem(sys.modules, 'xhtml2pdf', None)
+     result = web.build_reports(
+         completed_results('alice', 'bob'), ['alice', 'bob'], 'nopdf'
+diff --git a/tests/test_web_session_isolation.py b/tests/test_web_session_isolation.py
+index c6d465a..13bd4f6 100644
+--- a/tests/test_web_session_isolation.py
++++ b/tests/test_web_session_isolation.py
+@@ -62,6 +62,7 @@ def test_same_tick_searches_keep_independent_job_records(isolated_web):
+ def test_same_tick_searches_keep_results_and_reports_separate(
+     isolated_web, monkeypatch, tmp_path, reverse_completion
+ ):
++    pytest.importorskip("pyvis")
+     async def local_search(username, options, query_notify=None):
+         url = f"https://profiles.example/{username}"
+         return {
+diff --git a/tests/test_xmind_transaction.py b/tests/test_xmind_transaction.py
+index dc74d4f..ff6e5cb 100644
+--- a/tests/test_xmind_transaction.py
++++ b/tests/test_xmind_transaction.py
+@@ -6,6 +6,9 @@ import pytest
+ 
+ from maigret import report
+ 
++# XMind is not in Debian; these tests drive report.xmind.
++pytest.importorskip('xmind')
++
+ 
+ @pytest.mark.parametrize(
+     'stage', ['design', 'save', 'partial_save', 'normalize', 'replace']

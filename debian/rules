@@ -9,9 +9,16 @@ export PYBUILD_SYSTEM = pyproject
 
 # The suite is offline by design: the "slow" marker is the part that talks to
 # real sites, and it is deselected. Everything else runs as a build check.
+#
+# Tests that need a library Debian does not ship skip themselves through
+# pytest.importorskip in debian/patches/0001-optional-runtime-dependencies.patch.
+# One test is deselected by name: it makes a database file unreadable with
+# chmod 000 and asserts the CLI reports it, which cannot happen under the
+# root that builds a package. It is exercised in debian/tests/smoke instead.
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
-	PYTHONPATH=$(CURDIR) python3 -m pytest -q -m "not slow" -p no:cacheprovider
+	PYTHONPATH=$(CURDIR) python3 -m pytest -q -m "not slow" -p no:cacheprovider \
+	  --deselect tests/test_malformed_db.py::test_cli_reports_unreadable_custom_db_and_exits
 endif
 
 override_dh_installman:
