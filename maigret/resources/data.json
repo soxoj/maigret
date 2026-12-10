@@ -152076,7 +152076,13 @@
         "Aryion": {
             "url": "https://aryion.com/g4/user/{username}",
             "urlMain": "https://aryion.com",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "&#039;s Gallery, Art &amp; Profile"
+            ],
+            "absenceStrs": [
+                "g4 :: Error 404 NOT FOUND"
+            ],
             "usernameClaimed": "ShaboJohnson",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
