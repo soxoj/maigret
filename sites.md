@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
+The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17109/18087 = 94.59%
-- **Check types:** message 9909 (57.92%), status_code 7128 (41.66%), response_url 72 (0.42%)
-- **Countries:** 81 tagged, 12942 sites (71.55%) have no country tag
+- **Enabled sites:** 17114/18092 = 94.59%
+- **Check types:** message 9910 (57.91%), status_code 7132 (41.67%), response_url 72 (0.42%)
+- **Countries:** 81 tagged, 12944 sites (71.55%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8703/17109 = 50.87% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7128/17109 = 41.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1575/17109 = 9.21% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/17109 = 1.43% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8708/17114 = 50.88% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7132/17114 = 41.67% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1576/17114 = 9.21% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/17114 = 1.43% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -52,7 +52,7 @@ The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
 - (105)	`it`
 - (97)	`tr`
 - (95)	`es`
-- (84)	`jp`
+- (87)	`jp`
 
 
 ### Top 20 profile URLs
@@ -65,7 +65,7 @@ The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (677)	`/user/{username}`
 - (606)	`{urlMain}/u/{username} (Flarum)`
-- (579)	`/{username}`
+- (583)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (562)	`/profile/{username}`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -75,7 +75,7 @@ The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (377)	`{urlMain}/@{username} (Mastodon)`
 - (366)	`/users/{username}`
-- (354)	`/u/{username}`
+- (355)	`/u/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
 
 
@@ -132,13 +132,13 @@ The file was updated on 2026-12-10. Maigret currently supports 18087 sites.
 - (454)	`hobby`
 - (421)	`education`
 - (312)	`business`
-- (270)	`music`
+- (271)	`music`
 - (210)	`blog`
 - (202)	`auto`
-- (196)	`finance`
+- (197)	`finance`
 - (191)	`science`
 - (189)	`crypto`
-- (182)	`art`
+- (183)	`art`
 - (180)	`sport`
 
 
@@ -18234,3 +18234,8 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://vgen.co) [vgen.co (https://vgen.co)](https://vgen.co)*: top 100M, art*
 1. ![](https://www.google.com/s2/favicons?domain=https://zaap.bio) [zaap.bio (https://zaap.bio)](https://zaap.bio)*: top 100M, links*
 1. ![](https://www.google.com/s2/favicons?domain=https://zyo.lol) [zyo.lol (https://zyo.lol)](https://zyo.lol)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://camsoda.com) [camsoda.com (https://camsoda.com)](https://camsoda.com)*: top 100M, webcam*
+1. ![](https://www.google.com/s2/favicons?domain=https://piapro.jp) [piapro.jp (https://piapro.jp)](https://piapro.jp)*: top 100M, art, jp, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://profu.link) [profu.link (https://profu.link)](https://profu.link)*: top 100M, jp, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://subscribestar.com) [subscribestar.com (https://subscribestar.com)](https://subscribestar.com)*: top 100M, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://vir.jp) [vir.jp (https://vir.jp)](https://vir.jp)*: top 100M, jp*
