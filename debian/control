@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: hakarrr <191973953+hakarrr@users.noreply.github.com>
 Build-Depends:
  debhelper-compat (= 13),
+ help2man,
  dh-python,
  pybuild-plugin-pyproject,
  python3-all,
