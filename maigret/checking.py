@@ -980,9 +980,14 @@ def process_site_result(
 
 
 def format_payload(value: Any, username: str) -> Any:
-    """Substitute {username} in request payload strings, including nested ones."""
+    """Substitute {username} in request payload strings, including nested ones.
+
+    A plain replace, not str.format: a payload string can carry other braces
+    (raw JSON, a regex, a template for some other tool), and str.format would
+    raise on them and sink the site check.
+    """
     if isinstance(value, str):
-        return value.format(username=username)
+        return value.replace("{username}", username)
     if isinstance(value, dict):
         return {k: format_payload(v, username) for k, v in value.items()}
     if isinstance(value, list):
@@ -1124,8 +1129,7 @@ def make_site_result(
                 username=quote(username),
             )
 
-        for k, v in site.get_params.items():
-            url_probe += f"&{k}={v}"
+        url_probe = _append_get_params(url_probe, site.get_params)
 
         results_site["url_probe"] = url_probe
 
@@ -1878,6 +1882,19 @@ def _domain_tail(host: str) -> str:
 def _canonical_url(url: str) -> tuple:
     p = urlparse(url or "")
     return (p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/").lower())
+
+
+def _append_get_params(url: str, params: Dict[str, Any]) -> str:
+    """Append a site's get_params to a probe URL as a query string.
+
+    The first parameter starts the query with "?" when the URL has none yet;
+    always prefixing "&" folded the parameters into the path instead
+    (".../user/bob&a=1"), so the site never received them.
+    """
+    if not params:
+        return url
+    separator = "&" if "?" in url else "?"
+    return url + separator + "&".join(f"{k}={v}" for k, v in params.items())
 
 
 async def run_url_mutations(checker, site, results_info, options, logger, query_notify=None) -> None:
