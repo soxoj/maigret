@@ -744,3 +744,51 @@ def test_vsemayki_unrecognized_200_page_is_not_claimed(default_db):
     found accounts (#3266)."""
     body = "<!DOCTYPE html><html lang='ru'><head><title>Vsemayki</title></head><body></body></html>"
     assert _vsemayki_status(default_db, body, 200, "zq8xk2vb91") == MaigretCheckStatus.AVAILABLE
+
+
+def _aryion_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Aryion"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (site.url_probe or site.url).format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_aryion_existing_user_is_claimed(default_db):
+    """A real profile page carries the user's gallery title (#3732)."""
+    body = "<html><head><title>g4 :: ShaboJohnson&#039;s Gallery, Art &amp; Profile</title></head></html>"
+    assert _aryion_status(default_db, body, 200, "ShaboJohnson") == MaigretCheckStatus.CLAIMED
+
+
+def test_aryion_profile_marker_is_case_insensitive(default_db):
+    """The site answers the canonical spelling whatever case was searched."""
+    body = "<html><head><title>g4 :: ShaboJohnson&#039;s Gallery, Art &amp; Profile</title></head></html>"
+    assert _aryion_status(default_db, body, 200, "shabojohnson") == MaigretCheckStatus.CLAIMED
+
+
+def test_aryion_missing_user_404_page_is_available(default_db):
+    body = "<html><head><title>g4 :: Error 404 NOT FOUND</title></head></html>"
+    assert (
+        _aryion_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_aryion_datacenter_soft_200_is_not_claimed(default_db):
+    """The bot probe saw a soft 200 for random missing users; a page without
+    the profile title must not read as a found account (#3732)."""
+    body = "<html><body>Access denied. Please verify you are a human.</body></html>"
+    assert _aryion_status(default_db, body, 200, "otetddpniin") != MaigretCheckStatus.CLAIMED
