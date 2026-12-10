@@ -19,11 +19,11 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCKED = ("alive_progress", "socid_extractor")
 
 
-def _run_without_packages(code: str):
-    """Run `code` in a fresh interpreter where the two packages cannot import."""
+def _run_without_packages(code: str, blocked=BLOCKED):
+    """Run `code` in a fresh interpreter where `blocked` cannot import."""
     script = (
         "import sys\n"
-        f"for _name in {BLOCKED!r}:\n"
+        f"for _name in {tuple(blocked)!r}:\n"
         "    sys.modules[_name] = None\n"
         + code
     )
@@ -99,6 +99,19 @@ async def test_url_mutations_are_skipped_without_socid_extractor(monkeypatch):
     results_info = {"url_user": "https://example.com/someuser"}
     # Returns before it touches the checker or the result, so both can be None.
     assert await checking.run_url_mutations(None, site, results_info, {}, _NullLogger()) is None
+
+
+def test_startup_error_names_the_missing_module():
+    # A distribution user has no pip: the message has to name the library.
+    result = _run_without_packages("import maigret\n", blocked=("aiodns",))
+    assert result.returncode != 0
+    # The chained traceback always mentions the module; the message itself is
+    # the last line, and that is what a user reads first.
+    message = next(
+        line for line in result.stderr.splitlines() if line.startswith("ImportError:")
+    )
+    assert "aiodns" in message, message
+    assert "pip install -U maigret" in result.stderr
 
 
 def test_progress_bar_is_silent_without_alive_progress(monkeypatch):
