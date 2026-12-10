@@ -25,12 +25,17 @@ changes for this. It is the union of upstream PRs #3638, #3640 and #3734,
 which are open and forwarded, and it is dropped once they are released.
 
 The test suite is shipped in the sdist and runs offline: the "slow" marker is
-the part that contacts real sites and it is deselected in debian/rules.
+the part that contacts real sites and it is deselected in debian/rules. The
+tests that need one of the five libraries above skip themselves through
+pytest.importorskip, and one test is deselected by name in debian/rules: it
+makes a database file unreadable with chmod 000 and asserts the CLI reports
+it, which cannot happen under the root that builds a package. Upstream could
+fix that properly with a skip when os.geteuid() == 0.
 
 Packaging notes for whoever finishes this:
 
-  * No man page yet. help2man on the installed command is the usual route;
-    upstream's usage line already names the program "maigret" (PR #3643).
+  * The man page is hand-written in debian/maigret.1 and installed with
+    dh_installman, so the build does not need help2man.
   * The upstream build backend is poetry-core, driven through
     pybuild-plugin-pyproject.
   * If a later upstream release makes any of the five libraries required
