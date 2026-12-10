@@ -346,9 +346,10 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
                         if isinstance(v, str) and v.startswith('['):
                             try:
                                 v_data = ast.literal_eval(v)
-                            except Exception as e:
-                                logging.error(e)
-                                continue
+                            except (ValueError, SyntaxError, MemoryError, RecursionError):
+                                # Text that merely starts with "[" (a bio like
+                                # "[dev] ...") is an ordinary value, not a list.
+                                v_data = v
 
                         if isinstance(v_data, list):
                             list_node_name = graph.add_node(k, v_data)
