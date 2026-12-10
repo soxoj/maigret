@@ -2334,6 +2334,16 @@ def test_format_payload_substitutes_username_at_any_depth():
     assert payload["pointer"]["value"] == "https://example.com/{username}"
 
 
+def test_format_payload_leaves_other_braces_alone():
+    # braces that are not the {username} placeholder must not crash the
+    # substitution or be rewritten
+    assert (
+        format_payload('{"q": "{username}", "filter": "a{1,3}"}', "alice")
+        == '{"q": "alice", "filter": "a{1,3}"}'
+    )
+    assert format_payload('{"no_placeholder": true}', "alice") == '{"no_placeholder": true}'
+
+
 class _PayloadRecordingChecker(_ProbeRecordingChecker):
     """Records the payload it was asked to send."""
 
@@ -2441,3 +2451,27 @@ async def test_tls_fingerprint_site_is_skipped_when_curl_cffi_is_missing(monkeyp
     assert status.status == MaigretCheckStatus.ILLEGAL
     assert status.error.type == "Skipped"
     assert "curl_cffi" in status.error.desc
+
+
+def test_append_get_params_starts_query_when_url_has_none():
+    from maigret.checking import _append_get_params
+
+    # A probe URL without a query must get "?", or the parameters land in the
+    # path and the site never receives them.
+    assert _append_get_params("https://x.test/user/bob", {"a": "1"}) == (
+        "https://x.test/user/bob?a=1"
+    )
+
+
+def test_append_get_params_extends_existing_query():
+    from maigret.checking import _append_get_params
+
+    assert _append_get_params("https://x.test/user/bob?b=2", {"a": "1"}) == (
+        "https://x.test/user/bob?b=2&a=1"
+    )
+
+
+def test_append_get_params_no_params_keeps_url():
+    from maigret.checking import _append_get_params
+
+    assert _append_get_params("https://x.test/user/bob", {}) == "https://x.test/user/bob"
