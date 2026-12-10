@@ -555,6 +555,10 @@ class CloudflareWebgateChecker(CheckerBase):
         self._session_prefix = (
             f"{config.get('session_prefix', self.SESSION_PREFIX_DEFAULT)}-{os.getpid()}"
         )
+        # The run's --proxy, used for every module that does not name its own.
+        # Without it a site routed through the webgate would go out from the
+        # solver's address instead of the proxy the user asked for.
+        self.proxy = normalize_proxy_scheme(kwargs.get('proxy'), PYTHON_SOCKS_TRANSPORT)
         self.url = None
         self.headers = None
         self.allow_redirects = True
@@ -658,7 +662,7 @@ class CloudflareWebgateChecker(CheckerBase):
             "session": self.session_id,
         }
 
-        proxy = module.get('proxy')
+        proxy = module.get('proxy') or self.proxy
         if isinstance(proxy, str) and proxy:
             body["proxy"] = {"url": proxy}
         elif isinstance(proxy, dict) and proxy.get("url"):
@@ -1097,7 +1101,9 @@ def make_site_result(
     needs_impersonation = 'tls_fingerprint' in site.protection
 
     if needs_webgate:
-        checker = CloudflareWebgateChecker(logger=logger, config=cf_bypass)
+        checker = CloudflareWebgateChecker(
+            logger=logger, config=cf_bypass, proxy=options.get('proxy')
+        )
         logger.info(
             f"Using Cloudflare webgate for {site.name} "
             f"(protection: {list(site.protection)})"

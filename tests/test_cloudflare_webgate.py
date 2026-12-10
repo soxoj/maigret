@@ -301,3 +301,98 @@ async def test_flaresolverr_proxy_dict_with_credentials(httpserver):
     await c.check()
     proxy = captured["body"]["proxy"]
     assert proxy == {"url": "http://proxy.example:3128", "username": "u", "password": "p"}
+
+
+@pytest.mark.asyncio
+async def test_flaresolverr_uses_the_run_proxy_when_the_module_names_none(httpserver):
+    """--proxy must reach the solver for webgate sites too: the module config
+    is the only place a proxy could be set before this, so a run with --proxy
+    (or --tor-proxy) sent those checks out from the solver's own address."""
+    captured = {}
+
+    def handler(request):
+        captured["body"] = request.get_json()
+        return {"status": "ok", "solution": {"status": 200, "response": "", "url": "x"}}
+
+    httpserver.expect_request("/v1", method="POST").respond_with_handler(handler)
+    config = {"modules": [{"name": "fs", "method": "json_api", "url": httpserver.url_for("/v1")}]}
+    c = CloudflareWebgateChecker(
+        logger=Mock(), config=config, proxy="socks5h://127.0.0.1:9050"
+    )
+    c.prepare(url="https://site/page", headers={}, timeout=5)
+    await c.check()
+    # Chrome understands socks5, not the socks5h spelling aiohttp accepts.
+    assert captured["body"]["proxy"] == {"url": "socks5://127.0.0.1:9050"}
+
+
+@pytest.mark.asyncio
+async def test_module_proxy_still_wins_over_the_run_proxy(httpserver):
+    captured = {}
+
+    def handler(request):
+        captured["body"] = request.get_json()
+        return {"status": "ok", "solution": {"status": 200, "response": "", "url": "x"}}
+
+    httpserver.expect_request("/v1", method="POST").respond_with_handler(handler)
+    config = {
+        "modules": [
+            {
+                "name": "fs",
+                "method": "json_api",
+                "url": httpserver.url_for("/v1"),
+                "proxy": "http://per-module.example:3128",
+            }
+        ]
+    }
+    c = CloudflareWebgateChecker(
+        logger=Mock(), config=config, proxy="socks5://127.0.0.1:9050"
+    )
+    c.prepare(url="https://site/page", headers={}, timeout=5)
+    await c.check()
+    assert captured["body"]["proxy"] == {"url": "http://per-module.example:3128"}
+
+
+def test_webgate_checker_is_built_with_the_run_proxy():
+    """make_site_result picks the checker; it has to hand the run's proxy to
+    the webgate checker the same way it already does for the aiohttp and
+    curl_cffi ones."""
+    from types import SimpleNamespace
+
+    from maigret.checking import make_site_result
+
+    site = SimpleNamespace(
+        name="probe",
+        url="https://probe.example/{username}",
+        url_main="https://probe.example",
+        url_subpath=None,
+        url_probe=None,
+        headers={},
+        mirrors=[],
+        protection=["cf_js_challenge"],
+        protocol="https",
+        disabled=False,
+        type="username",
+        regex_check=None,
+        get_params=None,
+        request_method=None,
+        request_payload=None,
+        check_type="status_code",
+        request_head_only=False,
+        encoding=None,
+    )
+    options = {
+        "parsing": False,
+        "cookie_jar": None,
+        "curl_cookie_jar": None,
+        "forced": False,
+        "cloudflare_bypass": {
+            "trigger_protection": ["cf_js_challenge"],
+            "modules": [{"name": "fs", "method": "json_api", "url": "http://solver:8191/v1"}],
+        },
+        "proxy": "socks5h://127.0.0.1:9050",
+        "checkers": {},
+        "timeout": 5,
+        "id_type": "username",
+    }
+    result = make_site_result(site, "someone", options, Mock())
+    assert result["checker"].proxy == "socks5://127.0.0.1:9050"
