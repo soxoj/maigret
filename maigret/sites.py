@@ -4,6 +4,7 @@
 import copy
 import json
 import os
+import re
 import logging
 import sys
 from typing import Optional, List, Dict, Any, Tuple
@@ -39,6 +40,34 @@ class MaigretEngine:
     @property
     def json(self):
         return self.__dict__
+
+
+CHECK_TYPES = ("status_code", "message", "response_url")
+
+# Fields the checker reads as a list of strings.
+LIST_FIELDS = ("tags", "presense_strs", "absence_strs", "protection", "mirrors")
+
+# Either one substitutes the username into a site URL.
+USERNAME_PLACEHOLDERS = ("{}", "{username}")
+
+# Field names as they appear in data.json, for error messages people can act on.
+FIELD_LABELS = {
+    "url": "url",
+    "url_main": "urlMain",
+    "url_probe": "urlProbe",
+    "tags": "tags",
+    "presense_strs": "presenseStrs",
+    "absence_strs": "absenceStrs",
+    "protection": "protection",
+    "mirrors": "mirrors",
+    "alexa_rank": "alexaRank",
+    "check_type": "checkType",
+    "regex_check": "regexCheck",
+}
+
+
+class SiteEntryError(ValueError):
+    """A site entry cannot be used as written."""
 
 
 class MaigretSite:
@@ -216,7 +245,9 @@ class MaigretSite:
         return False
 
     def update_detectors(self):
-        if "url" in self.__dict__:
+        # A null url is reported by validate(); building a regexp from it here
+        # would raise a TypeError that names no site.
+        if "url" in self.__dict__ and isinstance(self.url, str):
             url = self.url
             for group in ["urlMain", "urlSubpath"]:
                 if group in url:
@@ -228,6 +259,74 @@ class MaigretSite:
             self.url_regexp = URLMatcher.make_profile_url_regexp(
                 url, self.regex_check or ""
             )
+
+    def validate(self) -> None:
+        """Reject an entry the checker would misuse instead of failing later.
+
+        Each rule below guards a failure that used to surface somewhere the
+        entry cannot be seen from: a null url crashed the URL regexp builder
+        with a TypeError naming no site, a string alexaRank crashed the
+        ranking sort with a comparison TypeError, a string presenseStrs made
+        the check look for single characters and report a hit for nearly
+        every page, and a misspelled checkType only failed once a scan
+        reached that site.
+        """
+
+        def fail(field: str, problem: str) -> None:
+            label = FIELD_LABELS.get(field, field)
+            raise SiteEntryError(f"Site {self.name!r}: {label} {problem}")
+
+        if not isinstance(self.url, str) or not self.url:
+            fail("url", f"must be a non-empty string, got {self.url!r}")
+
+        # An empty urlMain is tolerated elsewhere in this class; only a
+        # non-string one breaks it.
+        if not isinstance(self.url_main, str):
+            fail("url_main", f"must be a string, got {self.url_main!r}")
+
+        probe = self.url_probe
+        if probe is not None and not isinstance(probe, str):
+            fail("urlProbe", f"must be a string, got {probe!r}")
+
+        # The username can travel in the URL, the probe URL or a POST payload;
+        # Discord sends it in the payload of a fixed probe endpoint.
+        carried = [self.url, probe or ""]
+        if self.request_payload:
+            carried.append(json.dumps(self.request_payload))
+        carried += [str(value) for value in (self.get_params or {}).values()]
+        if not any(p in text for text in carried for p in USERNAME_PLACEHOLDERS):
+            fail(
+                "url",
+                "has no {} or {username} placeholder in the url, urlProbe or "
+                "requestPayload, so every username would be checked against "
+                "the same address",
+            )
+
+        for field in LIST_FIELDS:
+            value = getattr(self, field)
+            if not isinstance(value, list) or any(
+                not isinstance(item, str) for item in value
+            ):
+                fail(field, f"must be a list of strings, got {value!r}")
+
+        if not isinstance(self.alexa_rank, int) or isinstance(self.alexa_rank, bool):
+            fail(
+                "alexaRank",
+                f"must be an integer, got {self.alexa_rank!r}; a string "
+                "breaks the ranking sort",
+            )
+
+        if self.check_type not in CHECK_TYPES:
+            fail(
+                "checkType",
+                f"must be one of {', '.join(CHECK_TYPES)}, got {self.check_type!r}",
+            )
+
+        if self.regex_check:
+            try:
+                re.compile(self.regex_check)
+            except re.error as error:
+                fail("regexCheck", f"is not a valid regular expression: {error}")
 
     def detect_username(self, url: str) -> Optional[str]:
         # A username regexp that allows '?' or '#' (``^[^\.]+$`` and the like)
@@ -619,6 +718,10 @@ class MaigretDatabase:
                 engine = site_data[site_name].get("engine")
                 if engine:
                     maigret_site.update_from_engine(self.engines_dict[engine])
+
+                # Checked after the engine fills in what the entry left out,
+                # so an engine template is held to the same rules.
+                maigret_site.validate()
 
                 self._sites.append(maigret_site)
             except KeyError as error:

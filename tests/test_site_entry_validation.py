@@ -1,0 +1,113 @@
+"""A site entry the checker cannot honour is rejected when the database loads.
+
+Every case here used to load without complaint and then fail somewhere the
+entry cannot be seen from: a null url crashed the URL regexp builder with a
+TypeError naming no site, a string alexaRank crashed the ranking sort, a
+string presenseStrs made the check look for single characters, and a
+misspelled checkType only failed once a scan reached that site.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from maigret.sites import MaigretDatabase, SiteEntryError
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+BUNDLED_DB = REPO_ROOT / "maigret" / "resources" / "data.json"
+
+GOOD_ENTRY = {
+    "url": "https://example.test/users/{}",
+    "urlMain": "https://example.test",
+    "checkType": "status_code",
+    "tags": ["test"],
+    "alexaRank": 1000,
+}
+
+
+def load(entry, name="Example", engines=None):
+    payload = {"sites": {name: entry}, "engines": engines or {}}
+    return MaigretDatabase().load_from_str(json.dumps(payload))
+
+
+def test_a_good_entry_loads():
+    database = load(GOOD_ENTRY)
+
+    assert [site.name for site in database.sites] == ["Example"]
+    assert database.sites[0].check_type == "status_code"
+
+
+@pytest.mark.parametrize(
+    "field, value, expected",
+    [
+        ("url", None, "url must be a non-empty string"),
+        ("url", "https://example.test", "no {} or {username} placeholder"),
+        ("urlMain", 5, "urlMain must be a string"),
+        ("tags", "social", "tags must be a list of strings"),
+        ("tags", [1, 2], "tags must be a list of strings"),
+        ("presenseStrs", "hello", "presenseStrs must be a list of strings"),
+        ("alexaRank", "high", "alexaRank must be an integer"),
+        ("checkType", "status", "checkType must be one of"),
+        ("regexCheck", "^(abc$", "regexCheck is not a valid regular expression"),
+    ],
+)
+def test_a_broken_entry_names_the_site_and_the_field(field, value, expected):
+    entry = dict(GOOD_ENTRY)
+    entry[field] = value
+
+    with pytest.raises(SiteEntryError) as error:
+        load(entry)
+
+    message = str(error.value)
+    assert "Example" in message
+    assert expected in message
+
+
+def test_a_url_probe_counts_as_a_username_placeholder():
+    # Discord and the XenForo forums publish a bare profile URL and check a
+    # separate probe endpoint; that is a working entry, not a broken one.
+    entry = {
+        "url": "https://example.test",
+        "urlMain": "https://example.test",
+        "urlProbe": "https://example.test/api/lookup?name={username}",
+        "checkType": "status_code",
+    }
+
+    assert load(entry).sites[0].url_probe.endswith("{username}")
+
+
+def test_an_engine_field_is_held_to_the_same_rules():
+    engines = {"Engine": {"site": {"checkType": "statuss"}}}
+    entry = {"url": "https://example.test/{}", "urlMain": "https://example.test"}
+
+    with pytest.raises(SiteEntryError) as error:
+        load(dict(entry, engine="Engine"), engines=engines)
+
+    assert "checkType must be one of" in str(error.value)
+
+
+def test_a_saved_database_reloads():
+    database = load(GOOD_ENTRY)
+    saved = json.dumps(
+        {"sites": {site.name: site.json for site in database.sites}, "engines": {}}
+    )
+
+    reloaded = MaigretDatabase().load_from_str(saved)
+
+    assert reloaded.sites[0].url == GOOD_ENTRY["url"]
+
+
+def test_the_bundled_database_carries_no_fields_nothing_reads():
+    # A misspelled key is stored but never read, so a typo like
+    # presenceStrs instead of presenseStrs turns a check off in silence.
+    database = MaigretDatabase().load_from_path(str(BUNDLED_DB))
+
+    offenders = {
+        site.name: site.unknown_fields
+        for site in database.sites
+        if site.unknown_fields
+    }
+
+    assert offenders == {}
