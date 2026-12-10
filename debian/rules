@@ -32,3 +32,12 @@ override_dh_python3:
 
 override_dh_installman:
 	dh_installman debian/maigret.1
+
+# v0.6.7's sdist ships maigret/maigret.py as mode 0755. A library module in
+# dist-packages must not be executable, and lintian flags it
+# (executable-not-elf-or-script). Upstream fixed the mode after 0.6.7, so this
+# goes away with the next release. dpkg-source applies patches with patch(1),
+# which ignores a git mode change, so it is fixed here instead.
+override_dh_fixperms:
+	dh_fixperms
+	chmod 644 debian/maigret/usr/lib/python3/dist-packages/maigret/maigret.py
