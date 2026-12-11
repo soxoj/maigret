@@ -17,6 +17,7 @@ from urllib.parse import quote, urlparse
 import aiodns
 from alive_progress import alive_bar
 from aiohttp import ClientSession, TCPConnector, http_exceptions
+from yarl import URL as YarlURL
 from aiohttp.resolver import ThreadedResolver
 from aiohttp.client_exceptions import (
     ClientConnectorDNSError,
@@ -555,6 +556,14 @@ class CloudflareWebgateChecker(CheckerBase):
         self._session_prefix = (
             f"{config.get('session_prefix', self.SESSION_PREFIX_DEFAULT)}-{os.getpid()}"
         )
+        # The run's --proxy, used for every module that does not name its own.
+        # Without it a site routed through the webgate would go out from the
+        # solver's address instead of the proxy the user asked for.
+        self.proxy = normalize_proxy_scheme(kwargs.get('proxy'), PYTHON_SOCKS_TRANSPORT)
+        # The run's cookie jar (--cookies), forwarded with each solver request
+        # so a webgate site is checked with the same session the aiohttp and
+        # curl_cffi checkers use.
+        self.cookie_jar = kwargs.get('cookie_jar')
         self.url = None
         self.headers = None
         self.allow_redirects = True
@@ -570,6 +579,32 @@ class CloudflareWebgateChecker(CheckerBase):
         host = urlparse(self.url or "").hostname or "default"
         host_safe = re.sub(r"[^a-zA-Z0-9.-]", "_", host)
         return f"{self._session_prefix}-{host_safe}"
+
+    def request_cookies(self) -> List[Dict[str, str]]:
+        """Cookies from the run's --cookies jar that apply to this URL.
+
+        FlareSolverr takes them per request; without them a site behind the
+        webgate is checked anonymously even when the user passed a session,
+        which turns a logged-in profile into a false negative.
+        """
+        if self.cookie_jar is None or not self.url:
+            return []
+        try:
+            morsels = self.cookie_jar.filter_cookies(YarlURL(self.url))
+        except Exception as e:  # a malformed jar must not fail the whole check
+            self.logger.debug(f"Could not read cookies for {self.url}: {e}")
+            return []
+        cookies: List[Dict[str, str]] = []
+        for morsel in morsels.values():
+            cookie = {"name": morsel.key, "value": morsel.value}
+            domain = morsel["domain"]
+            if domain:
+                cookie["domain"] = domain
+            path = morsel["path"]
+            if path:
+                cookie["path"] = path
+            cookies.append(cookie)
+        return cookies
 
     def prepare(self, url, headers=None, allow_redirects=True, timeout=0, method='get', payload=None, encoding=None):
         self.url = url
@@ -658,11 +693,15 @@ class CloudflareWebgateChecker(CheckerBase):
             "session": self.session_id,
         }
 
-        proxy = module.get('proxy')
+        proxy = module.get('proxy') or self.proxy
         if isinstance(proxy, str) and proxy:
             body["proxy"] = {"url": proxy}
         elif isinstance(proxy, dict) and proxy.get("url"):
             body["proxy"] = {k: v for k, v in proxy.items() if k in ("url", "username", "password")}
+
+        cookies = self.request_cookies()
+        if cookies:
+            body["cookies"] = cookies
 
         if post_method and self.payload is not None:
             # FlareSolverr expects postData as urlencoded string for form data,
@@ -1058,7 +1097,7 @@ def make_site_result(
     results_site["url_main"] = site.url_main
     results_site["cookies"] = (
         options.get("cookie_jar")
-        and options["cookie_jar"].filter_cookies(site.url_main)
+        and options["cookie_jar"].filter_cookies(YarlURL(site.url_main))
         or None
     )
 
@@ -1097,7 +1136,12 @@ def make_site_result(
     needs_impersonation = 'tls_fingerprint' in site.protection
 
     if needs_webgate:
-        checker = CloudflareWebgateChecker(logger=logger, config=cf_bypass)
+        checker = CloudflareWebgateChecker(
+            logger=logger,
+            config=cf_bypass,
+            proxy=options.get('proxy'),
+            cookie_jar=options.get('cookie_jar'),
+        )
         logger.info(
             f"Using Cloudflare webgate for {site.name} "
             f"(protection: {list(site.protection)})"
