@@ -1,0 +1,43 @@
+#!/usr/bin/make -f
+# The upstream build backend is poetry-core; pybuild drives it through
+# pybuild-plugin-pyproject.
+export PYBUILD_NAME = maigret
+export PYBUILD_SYSTEM = pyproject
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+# The suite is offline by design: the "slow" marker is the part that talks to
+# real sites, and it is deselected. Everything else runs as a build check.
+#
+# Tests that need a library Debian does not ship skip themselves through
+# pytest.importorskip in debian/patches/0001-optional-runtime-dependencies.patch.
+# One test is deselected by name: it makes a database file unreadable with
+# chmod 000 and asserts the CLI reports it, which cannot happen under the
+# root that builds a package. It is exercised in debian/tests/smoke instead.
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	PYTHONPATH=$(CURDIR) python3 -m pytest -q -m "not slow" -p no:cacheprovider \
+	  --deselect tests/test_malformed_db.py::test_cli_reports_unreadable_custom_db_and_exits
+endif
+
+# Upstream's pyproject declares the versions soxoj had installed, and dh_python3
+# copies those bounds into ${python3:Depends} from the built metadata. Debian 13
+# ships older versions of several of them and runs the suite fine (see
+# debian/tests), so the version bounds live in the explicit Depends above and
+# dh_python3 is told not to add its own. Without this the package builds on
+# testing and refuses to install on stable.
+override_dh_python3:
+	dh_python3 --no-guessing-deps
+
+override_dh_installman:
+	dh_installman debian/maigret.1
+
+# v0.6.7's sdist ships maigret/maigret.py as mode 0755. A library module in
+# dist-packages must not be executable, and lintian flags it
+# (executable-not-elf-or-script). Upstream fixed the mode after 0.6.7, so this
+# goes away with the next release. dpkg-source applies patches with patch(1),
+# which ignores a git mode change, so it is fixed here instead.
+override_dh_fixperms:
+	dh_fixperms
+	chmod 644 debian/maigret/usr/lib/python3/dist-packages/maigret/maigret.py
