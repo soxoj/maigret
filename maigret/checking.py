@@ -15,7 +15,6 @@ from urllib.parse import quote, urlparse
 
 # Third party imports
 import aiodns
-from alive_progress import alive_bar
 from aiohttp import ClientSession, TCPConnector, http_exceptions
 from aiohttp.resolver import ThreadedResolver
 from aiohttp.client_exceptions import (
@@ -25,7 +24,22 @@ from aiohttp.client_exceptions import (
     ServerDisconnectedError,
 )
 from aiohttp_socks import ProxyConnectionError, ProxyError, ProxyTimeoutError
-from socid_extractor import extract, mutate_url  # type: ignore[import-not-found]
+
+# alive_progress and socid_extractor are not packaged in Debian or Kali, and a
+# search does not need either one: the progress bar is decoration, and the
+# extractor only adds ids on top of a result that already stands. Import both
+# softly so a distribution build can start without them
+# (https://bugs.kali.org/view.php?id=9841).
+try:
+    from alive_progress import alive_bar
+except ImportError:  # pragma: no cover - covered by tests/test_optional_deps.py
+    alive_bar = None
+
+try:
+    from socid_extractor import extract, mutate_url  # type: ignore[import-not-found]
+except ImportError:  # pragma: no cover - covered by tests/test_optional_deps.py
+    extract = None
+    mutate_url = None
 
 # Local imports
 from . import errors
@@ -36,6 +50,31 @@ from .executors import AsyncioQueueGeneratorExecutor
 from .result import MaigretCheckResult, MaigretCheckStatus, KeywordMatchStatus, SiteResult
 from .sites import MaigretDatabase, MaigretSite
 from .utils import ascii_data_display, get_random_user_agent, is_plausible_username
+
+
+class _SilentProgress:
+    """Stand-in for an alive_progress bar when the package is not installed.
+
+    ``alive_bar()`` returns a context manager that yields a callable, and the
+    search calls that callable once per finished site. This does the same and
+    draws nothing, so the search runs unchanged without the package.
+    """
+
+    def __enter__(self):
+        return self
+
+    def __call__(self, *args, **kwargs):
+        return None
+
+    def __exit__(self, *exc_info):
+        return False
+
+
+def _progress_bar(total, **kwargs):
+    """alive_bar() when alive_progress is installed, a silent stand-in otherwise."""
+    if alive_bar is None:
+        return _SilentProgress()
+    return alive_bar(total, **kwargs)
 
 
 _DNS_ERROR_MARKERS = (
@@ -1523,7 +1562,7 @@ async def maigret(
         # CancelledError so the search loop falls through to report
         # generation. See issue: "ctrl+c needs two presses + traceback".
         try:
-            with alive_bar(
+            with _progress_bar(
                 len(tasks_dict), title="Searching", force_tty=True,
                 disable=no_progressbar, ctrl_c=False, enrich_print=False,
             ) as progress:
@@ -1848,7 +1887,7 @@ async def self_check(
         tasks.append((site.name, future))
 
     if tasks:
-        with alive_bar(len(tasks), title='Self-checking', force_tty=True,
+        with _progress_bar(len(tasks), title='Self-checking', force_tty=True,
                        disable=no_progressbar, ctrl_c=False, enrich_print=False) as progress:
             for site_name, f in tasks:
                 try:
@@ -1909,6 +1948,8 @@ async def self_check(
 
 
 def extract_ids_data(html_text, logger, site) -> Dict:
+    if extract is None:
+        return {}
     try:
         return extract(html_text)
     except Exception as e:
@@ -1950,6 +1991,10 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
     TLS impersonation). Never raises: a failing mutation must not sink the
     primary CLAIMED result.
     """
+    if mutate_url is None:
+        # socid_extractor is not installed: no url mutations to follow.
+        return
+
     base_url = results_info.get("url_user")
     if not base_url:
         return
