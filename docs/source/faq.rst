@@ -84,14 +84,21 @@ Does Maigret check domains via DNS?
 -----------------------------------
 
 **Yes, experimentally.** With ``--with-domains`` Maigret resolves a
-small set of ``{username}.<tld>`` patterns through DNS (A-records) in
-parallel with the normal HTTP checks. The current set is
-``.ddns.net``, ``.com``, ``.pro``, ``.me``, ``.biz``, ``.email``,
+small set of ``{username}.<tld>`` patterns through DNS (A- and
+AAAA-records) in parallel with the normal HTTP checks. The current set
+is ``.ddns.net``, ``.com``, ``.pro``, ``.me``, ``.biz``, ``.email``,
 ``.guru`` — 7 entries in the database with ``protocol: dns``.
 
 .. code-block:: console
 
    maigret <username> --with-domains
+
+The DNS entries carry no Alexa rank, so they never reach a
+``--top-sites`` slice on their own; the flag adds them to the run
+anyway. A domain is reported as free only when it answers with neither
+an A nor an AAAA record, so an IPv6-only host counts as registered.
+Passing ``--site`` or ``--tags`` narrows the run to that selection and
+leaves the domain entries out.
 
 The flag is marked **experimental**: DNS-only checks can flag parking
 domains and catch-all wildcards as if the username were registered, so

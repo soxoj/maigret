@@ -71,7 +71,6 @@ async def test_resolver_failures_are_unknown_and_retryable(resolver, code):
     "code",
     [
         aiodns.error.ARES_ENOTFOUND,
-        aiodns.error.ARES_ENODATA,
         aiodns.error.ARES_EBADNAME,
     ],
 )
@@ -84,6 +83,21 @@ async def test_absent_or_invalid_name_keeps_existing_negative_result(resolver, c
     assert results["Domain"]["http_status"] == 404
     assert checking.get_failed_sites(results) == []
     assert resolver.query.await_count == 1
+
+
+async def test_name_without_any_address_record_is_available(resolver):
+    # No A record only means "ask for AAAA" now, so absence is decided by
+    # both queries answering with no data (see tests/test_with_domains.py).
+    resolver.query.side_effect = aiodns.error.DNSError(
+        aiodns.error.ARES_ENODATA, "synthetic absence"
+    )
+    results = await search(retries=2)
+    status = results["Domain"]["status"]
+    assert status.status == MaigretCheckStatus.AVAILABLE
+    assert status.error is None
+    assert results["Domain"]["http_status"] == 404
+    assert checking.get_failed_sites(results) == []
+    assert resolver.query.await_count == 2
 
 
 async def test_retry_recovers_a_domain_after_resolver_outage(resolver):

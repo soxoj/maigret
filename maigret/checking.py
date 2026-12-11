@@ -386,18 +386,49 @@ class ProxiedAiohttpChecker(SimpleAiohttpChecker):
     pass
 
 
+async def _close_dns_resolver(resolver) -> None:
+    """Release an aiodns resolver, whichever aiodns version provides it.
+
+    ``DNSResolver.close()`` is a coroutine in aiodns 4 and a plain call in
+    aiodns 3, and this package supports both.
+    """
+    if resolver is None:
+        return
+    try:
+        result = resolver.close()
+        if asyncio.iscoroutine(result):
+            await result
+    except Exception:
+        pass
+
+
 class AiodnsDomainResolver(CheckerBase):
     if sys.platform == 'win32':  # Temporary workaround for Windows
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        loop = asyncio.get_event_loop()
-        self.resolver = aiodns.DNSResolver(loop=loop)
+        # A resolver passed in is owned by the caller (maigret() shares one per
+        # search and closes it); a private one is ours to release.
+        self.resolver = kwargs.get('resolver')
+        self._owns_resolver = self.resolver is None
+        if self.resolver is None:
+            loop = asyncio.get_event_loop()
+            self.resolver = aiodns.DNSResolver(loop=loop)
 
     def prepare(self, url, headers=None, allow_redirects=True, timeout=0, method='get', payload=None, encoding=None):
         self.url = url
         return None
+
+    async def close(self):
+        """Release the resolver, if this checker created it."""
+        if not self._owns_resolver:
+            return
+        await _close_dns_resolver(self.resolver)
+
+    async def _first_host(self, record_type: str) -> str:
+        res = await self.resolver.query(self.url, record_type)
+        return str(res[0].host)
 
     async def check(self) -> Tuple[Optional[str], int, Optional[CheckError]]:
         status = 404
@@ -405,8 +436,7 @@ class AiodnsDomainResolver(CheckerBase):
         text = ''
 
         try:
-            res = await self.resolver.query(self.url, 'A')
-            text = str(res[0].host)
+            text = await self._first_host('A')
             status = 200
         except aiodns.error.DNSError as e:
             # Only an absent or locally invalid name is negative evidence. Other
@@ -415,9 +445,24 @@ class AiodnsDomainResolver(CheckerBase):
             # typed as a username, a trailing dot, a label over 63 characters)
             # with ARES_EBADNAME, which no retry will change.
             code = e.args[0] if e.args else None
-            if code not in (
+            if code == aiodns.error.ARES_ENODATA:
+                # The name exists but has no A record: an IPv6-only host is
+                # registered, and reporting it as free would be wrong. Ask for
+                # AAAA before treating the name as absent.
+                try:
+                    text = await self._first_host('AAAA')
+                    status = 200
+                except aiodns.error.DNSError as aaaa_error:
+                    aaaa_code = aaaa_error.args[0] if aaaa_error.args else None
+                    if aaaa_code not in (
+                        aiodns.error.ARES_ENOTFOUND,
+                        aiodns.error.ARES_ENODATA,
+                        aiodns.error.ARES_EBADNAME,
+                    ):
+                        status = 0
+                        error = CheckError("DNS query failed", str(aaaa_error))
+            elif code not in (
                 aiodns.error.ARES_ENOTFOUND,
-                aiodns.error.ARES_ENODATA,
                 aiodns.error.ARES_EBADNAME,
             ):
                 status = 0
@@ -1440,10 +1485,21 @@ async def maigret(
             proxy=i2p_proxy, cookie_jar=cookie_jar, logger=logger, dns_resolver=dns_resolver
         )
 
+    # One resolver for the whole search: every check used to build its own
+    # aiodns resolver, and a checker is kept on every site result, so a
+    # --with-domains run leaked a resolver (and its sockets) per site per
+    # username until the process ran out of file descriptors.
+    shared_dns_resolver = None
+
     def dns_checker():
+        nonlocal shared_dns_resolver
         if not check_domains:
             return CheckerMock()
-        return AiodnsDomainResolver(logger=logger)  # type: ignore
+        if shared_dns_resolver is None:
+            shared_dns_resolver = aiodns.DNSResolver(loop=asyncio.get_event_loop())
+        return AiodnsDomainResolver(  # type: ignore
+            logger=logger, resolver=shared_dns_resolver
+        )
 
     if logger.level == logging.DEBUG:
         await debug_ip_request(clearweb_checker(), logger)
@@ -1543,6 +1599,7 @@ async def maigret(
             # partial `all_results` is already visible to the caller via the
             # output_container kwarg.
             query_notify.finish()
+            await _close_dns_resolver(shared_dns_resolver)
             raise
 
         all_results.update(cur_results)
@@ -1558,6 +1615,8 @@ async def maigret(
             query_notify.warning(
                 f'Restarting checks for {len(sites)} sites... ({attempts} attempts left)'
             )
+
+    await _close_dns_resolver(shared_dns_resolver)
 
     # notify caller that all queries are finished
     query_notify.finish()
