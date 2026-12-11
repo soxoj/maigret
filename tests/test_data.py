@@ -478,6 +478,23 @@ def test_compcar_excluded_from_search_but_diagnosable(default_db):
     assert "compcar.ru" in default_db.ranked_sites_dict(disabled=True)
 
 
+def test_spatial_disabled_profile_urls_serve_marketing_page(default_db):
+    """Spatial answers every profile URL, the recorded controls or a random
+    name, with the marketing home page shell (HTTP 200, no profile data, no
+    username lookup request in the browser), so the status code check reads
+    any name as claimed (#3731)."""
+    site = default_db.sites_dict["Spatial"]
+    assert site.disabled is True
+
+
+def test_spatial_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "Spatial" not in default_db.ranked_sites_dict(disabled=False)
+    assert "Spatial" in default_db.ranked_sites_dict(disabled=True)
+
+
 def _dota2_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
