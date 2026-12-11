@@ -9988,7 +9988,11 @@
             "urlMain": "https://www.setlist.fm",
             "url": "https://www.setlist.fm/user/{username}",
             "usernameClaimed": "bendobrin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true,
+            "protection": [
+                "aws_waf_js_challenge"
+            ]
         },
         "boards.straightdope.com": {
             "urlMain": "https://boards.straightdope.com",
@@ -10405,7 +10409,11 @@
             "urlMain": "https://www.gaiaonline.com/",
             "url": "https://www.gaiaonline.com/profiles/{username}",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true,
+            "protection": [
+                "aws_waf_js_challenge"
+            ]
         },
         "0k.clan.su": {
             "tags": [
@@ -13863,7 +13871,8 @@
             "urlMain": "https://www.redtube.com/",
             "url": "https://www.redtube.com/amateur/{username}",
             "usernameClaimed": "dollyjeey",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "N4g": {
             "tags": [
@@ -13964,7 +13973,8 @@
             "urlMain": "https://notabug.org/",
             "url": "https://notabug.org/{username}",
             "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "NN.RU": {
             "tags": [
@@ -15030,7 +15040,8 @@
             "url": "https://{username}.portfoliobox.net",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "red",
-            "alexaRank": 20421
+            "alexaRank": 20421,
+            "disabled": true
         },
         "Smule": {
             "protection": [
@@ -15612,7 +15623,8 @@
             "url": "http://uid.me/{username}",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 25561
+            "alexaRank": 25561,
+            "disabled": true
         },
         "uID.me (by uguid)": {
             "tags": [
@@ -15959,7 +15971,8 @@
             "urlMain": "https://www.datpiff.com",
             "url": "https://www.datpiff.com/profile/{username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Vxzone": {
             "disabled": true,
