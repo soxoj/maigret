@@ -14,6 +14,7 @@ import logging
 import os
 import asyncio
 import json
+import math
 import queue
 import secrets
 import uuid
@@ -151,6 +152,53 @@ DEFAULT_SETTINGS = {
 }
 
 
+def _valid_saved_settings(saved, path):
+    """Keep only the saved values that have the type the search code expects.
+
+    The file is plain JSON that people edit by hand or an older version wrote.
+    A string timeout reached int() inside every search ("Search failed" each
+    time), a string tag list was iterated character by character as tags, and
+    a stray unknown key leaked into the options. A bad entry falls back to its
+    default and is logged; the rest of the file still applies.
+    """
+    def positive_int(v):
+        # JSON has one number type: a hand-written 15.0 is fine, inf/nan/True are not
+        return (
+            isinstance(v, (int, float))
+            and not isinstance(v, bool)
+            and math.isfinite(v)
+            and v >= 1
+        )
+
+    def text_list(v):
+        return isinstance(v, list) and all(isinstance(i, str) for i in v)
+
+    checks = {
+        'timeout': positive_int,
+        'top_sites': positive_int,
+        'tags': text_list,
+        'excluded_tags': text_list,
+        'site_list': text_list,
+        'proxy': lambda v: isinstance(v, str),
+        'tor_proxy': lambda v: isinstance(v, str),
+        'i2p_proxy': lambda v: isinstance(v, str),
+        'permute': lambda v: isinstance(v, bool),
+        'disable_recursive_search': lambda v: isinstance(v, bool),
+        'disable_extracting': lambda v: isinstance(v, bool),
+        'with_domains': lambda v: isinstance(v, bool),
+    }
+    valid = {}
+    for key, value in saved.items():
+        check = checks.get(key)
+        if check is None:
+            logging.error(f"Ignoring unknown setting {key!r} in {path}")
+        elif check(value):
+            valid[key] = value
+        else:
+            logging.error(f"Ignoring setting {key!r} in {path}: unexpected value {value!r}")
+    return valid
+
+
 def load_settings():
     settings = dict(DEFAULT_SETTINGS)
     path = app.config["SETTINGS_FILE"]
@@ -159,7 +207,7 @@ def load_settings():
             with open(path, encoding='utf-8') as f:
                 saved = json.load(f)
             if isinstance(saved, dict):
-                settings.update(saved)
+                settings.update(_valid_saved_settings(saved, path))
             else:
                 logging.error(f"Ignoring settings in {path}: expected a JSON object")
         except (json.JSONDecodeError, OSError) as e:
