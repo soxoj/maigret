@@ -10905,7 +10905,7 @@
             "checkType": "status_code",
             "alexaRank": 7331,
             "urlMain": "https://www.memrise.com/",
-            "url": "https://www.memrise.com/user/{username}/",
+            "url": "https://community-courses.memrise.com/user/{username}/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },

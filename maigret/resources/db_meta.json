@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "updated_at": "2026-12-11T08:51:44Z",
+    "updated_at": "2026-12-11T15:36:09Z",
     "sites_count": 18117,
     "min_maigret_version": "0.5.0",
-    "data_sha256": "7d0cbdf039ab6064f9619dc0d3f8f273757555e961808ffed7b6696276f16e83",
+    "data_sha256": "bf569b3731e4557d1b12bcc5781ac7f70422a58fd559659968cb406a02246d88",
     "data_url": "https://raw.githubusercontent.com/soxoj/maigret/main/maigret/resources/data.json"
 }
