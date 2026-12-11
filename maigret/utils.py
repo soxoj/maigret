@@ -277,3 +277,16 @@ def extract_usernames(info, logger):
                 logger.warning(e)
 
     return results
+
+
+def close_name_matches(
+    name: str, known: List[str], n: int = 3, cutoff: float = 0.6
+) -> List[str]:
+    """Return up to ``n`` close matches, keeping the original spelling of each."""
+    lower_to_canonical: dict[str, str] = {}
+    for item in known:
+        lower_to_canonical.setdefault(item.lower(), item)
+    matches = difflib.get_close_matches(
+        name.lower(), list(lower_to_canonical.keys()), n=n, cutoff=cutoff
+    )
+    return [lower_to_canonical[match] for match in matches]
