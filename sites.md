@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
+The file was updated on 2026-12-11. Maigret currently supports 18117 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17114/18092 = 94.59%
-- **Check types:** message 9910 (57.91%), status_code 7132 (41.67%), response_url 72 (0.42%)
-- **Countries:** 81 tagged, 12944 sites (71.55%) have no country tag
+- **Enabled sites:** 17139/18117 = 94.6%
+- **Check types:** message 9925 (57.91%), status_code 7142 (41.67%), response_url 72 (0.42%)
+- **Countries:** 81 tagged, 12955 sites (71.51%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8708/17114 = 50.88% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7132/17114 = 41.67% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1576/17114 = 9.21% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/17114 = 1.43% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8726/17139 = 50.91% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7142/17139 = 41.67% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1584/17139 = 9.24% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/17139 = 1.43% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,14 +38,14 @@ The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
 
 ### Top 15 countries
 
-- (1698)	`ru`
-- (641)	`de`
+- (1704)	`ru`
+- (643)	`de`
 - (356)	`fr`
 - (240)	`nl`
-- (195)	`pl`
-- (159)	`ua`
+- (196)	`pl`
+- (160)	`ua`
 - (154)	`gb`
-- (144)	`cn`
+- (146)	`cn`
 - (137)	`global`
 - (118)	`us`
 - (112)	`br`
@@ -57,32 +57,32 @@ The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
 
 ### Top 20 profile URLs
 
-- (2168)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1503)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (2170)	`{urlMain}/u/{username}/summary (Discourse)`
+- (1508)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1365)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (677)	`/user/{username}`
+- (681)	`/user/{username}`
 - (606)	`{urlMain}/u/{username} (Flarum)`
 - (583)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
-- (562)	`/profile/{username}`
+- (563)	`/profile/{username}`
 - (527)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (500)	`{urlMain}/{username} (GitLab)`
+- (503)	`{urlMain}/{username} (GitLab)`
 - (472)	`/@{username}`
 - (402)	`{urlMain}/a/{username} (PeerTube)`
 - (382)	`{urlMain}/@{username} (Misskey)`
 - (377)	`{urlMain}/@{username} (Mastodon)`
 - (366)	`/users/{username}`
-- (355)	`/u/{username}`
+- (356)	`/u/{username}`
 - (252)	`{urlMain}{urlSubpath}/users/{username}/ (bbPress)`
 
 
 ### Sites by engine
 
-- `Discourse`: 2142/2168 (98.8%)
-- `XenForo`: 1397/1503 (92.9%)
+- `Discourse`: 2144/2170 (98.8%)
+- `XenForo`: 1402/1508 (93.0%)
 - `phpBB/Search`: 1339/1365 (98.1%)
 - `DiscourseJson`: 1230/1252 (98.2%)
 - `Gitea`: 718/741 (96.9%)
@@ -90,7 +90,7 @@ The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
 - `Flarum`: 602/606 (99.3%)
 - `MediaWikiJson`: 556/565 (98.4%)
 - `Discuz`: 522/527 (99.1%)
-- `GitLab`: 498/500 (99.6%)
+- `GitLab`: 501/503 (99.6%)
 - `PeerTube`: 400/402 (99.5%)
 - `Misskey`: 382/382 (100.0%)
 - `Mastodon`: 374/377 (99.2%)
@@ -120,26 +120,26 @@ The file was updated on 2026-12-10. Maigret currently supports 18092 sites.
 
 ### Top 20 tags
 
-- (9916)	`forum`
-- (5933)	`discussion`
-- (1800)	`tech`
+- (9928)	`forum`
+- (5943)	`discussion`
+- (1805)	`tech`
 - (1794)	`social`
 - (1592)	`coding`
 - (1352)	`wiki`
-- (939)	`gaming`
+- (941)	`gaming`
 - (896)	`NO_TAGS` (non-standard)
 - (566)	`video`
-- (454)	`hobby`
+- (455)	`hobby`
 - (421)	`education`
 - (312)	`business`
-- (271)	`music`
-- (210)	`blog`
+- (272)	`music`
+- (211)	`blog`
 - (202)	`auto`
 - (197)	`finance`
 - (191)	`science`
-- (189)	`crypto`
+- (190)	`crypto`
 - (183)	`art`
-- (180)	`sport`
+- (181)	`sport`
 
 
 
@@ -18239,3 +18239,28 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://profu.link) [profu.link (https://profu.link)](https://profu.link)*: top 100M, jp, links*
 1. ![](https://www.google.com/s2/favicons?domain=https://subscribestar.com) [subscribestar.com (https://subscribestar.com)](https://subscribestar.com)*: top 100M, finance*
 1. ![](https://www.google.com/s2/favicons?domain=https://vir.jp) [vir.jp (https://vir.jp)](https://vir.jp)*: top 100M, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.twinkstar.com) [bbs.twinkstar.com (https://bbs.twinkstar.com)](https://bbs.twinkstar.com)*: top 100M, cn, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://chobaolam.vn) [chobaolam.vn (https://chobaolam.vn)](https://chobaolam.vn)*: top 100M, discussion, forum, vn*
+1. ![](https://www.google.com/s2/favicons?domain=https://construct101.com) [construct101.com (https://construct101.com)](https://construct101.com)*: top 100M, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://collaborating.tuhh.de) [collaborating.tuhh.de (https://collaborating.tuhh.de)](https://collaborating.tuhh.de)*: top 100M, de, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://cookorama.net) [cookorama.net (https://cookorama.net)](https://cookorama.net)*: top 100M, cooking*
+1. ![](https://www.google.com/s2/favicons?domain=https://cinemabreve.org) [cinemabreve.org (https://cinemabreve.org)](https://cinemabreve.org)*: top 100M, movies*
+1. ![](https://www.google.com/s2/favicons?domain=https://es.virtualdj.com) [es.virtualdj.com (https://es.virtualdj.com)](https://es.virtualdj.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://diablo2.io) [diablo2.io (https://diablo2.io)](https://diablo2.io)*: top 100M, discussion, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.wacken.com) [forum.wacken.com (https://forum.wacken.com)](https://forum.wacken.com)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.lexpunk.army) [forum.lexpunk.army (https://forum.lexpunk.army)](https://forum.lexpunk.army)*: top 100M, discussion, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://freelancer.com.ua) [freelancer.com.ua (https://freelancer.com.ua)](https://freelancer.com.ua)*: top 100M, freelance, ua*
+1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.pcss.pl) [gitlab.pcss.pl (https://gitlab.pcss.pl)](https://gitlab.pcss.pl)*: top 100M, pl, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://homestyler.com) [homestyler.com (https://homestyler.com)](https://homestyler.com)*: top 100M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://hx3.de) [hx3.de (https://hx3.de)](https://hx3.de)*: top 100M, de, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://kakprosto.ru) [kakprosto.ru (https://kakprosto.ru)](https://kakprosto.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://kriptokulis.com) [kriptokulis.com (https://kriptokulis.com)](https://kriptokulis.com)*: top 100M, crypto, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://lab.compute.dtu.dk) [lab.compute.dtu.dk (https://lab.compute.dtu.dk)](https://lab.compute.dtu.dk)*: top 100M, dk, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://liveactiongolf.com) [liveactiongolf.com (https://liveactiongolf.com)](https://liveactiongolf.com)*: top 100M, forum, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://mark2-toyota.ru) [mark2-toyota.ru (https://mark2-toyota.ru)](https://mark2-toyota.ru)*: top 100M, discussion, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://my-infiniti.ru) [my-infiniti.ru (https://my-infiniti.ru)](https://my-infiniti.ru)*: top 100M, discussion, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://otzyv.pro) [otzyv.pro (https://otzyv.pro)](https://otzyv.pro)*: top 100M, review, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://polosedan.ru) [polosedan.ru (https://polosedan.ru)](https://polosedan.ru)*: top 100M, discussion, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://rozamira.us) [rozamira.us (https://rozamira.us)](https://rozamira.us)*: top 100M, discussion, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://scoopdev.org) [scoopdev.org (https://scoopdev.org)](https://scoopdev.org)*: top 100M, blog*
+1. ![](https://www.google.com/s2/favicons?domain=https://starwarschina.com) [starwarschina.com (https://starwarschina.com)](https://starwarschina.com)*: top 100M, cn, forum, movies*
