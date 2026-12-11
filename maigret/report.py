@@ -15,7 +15,10 @@ from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
-import xmind  # type: ignore[import-untyped]
+try:
+    import xmind  # type: ignore[import-untyped]
+except ImportError:  # optional: only the XMind report needs it
+    xmind = None
 from dateutil.tz import gettz
 from dateutil.parser import parse as parse_datetime_str
 from jinja2 import Template
@@ -1059,6 +1062,12 @@ def _normalize_xmind_archive(filename):
 
 
 def save_xmind_report(filename, username, results):
+    if xmind is None:
+        raise RuntimeError(
+            "The XMind report needs the optional 'XMind' package "
+            "(pip install XMind); it is not installed"
+        )
+
     # Start with a fresh workbook, but keep the previous report until the new
     # archive has been saved, normalized and validated successfully.
     report_path = os.path.abspath(os.fspath(filename))
