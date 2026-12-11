@@ -277,3 +277,59 @@ def extract_usernames(info, logger):
                 logger.warning(e)
 
     return results
+
+
+SUPPORTED_PROXY_SCHEMES = (
+    "http",
+    "https",
+    "socks4",
+    "socks4a",
+    "socks5",
+    "socks5h",
+)
+
+
+def redact_proxy_url(proxy: str) -> str:
+    """Hide userinfo in a proxy URL so logs and errors never show credentials."""
+    if not proxy:
+        return proxy
+    if "://" in proxy:
+        scheme, _, rest = proxy.partition("://")
+        if "@" not in rest:
+            return proxy
+        userinfo, _, hostport = rest.rpartition("@")
+        redacted = "***:***@" if ":" in userinfo else "***@"
+        return f"{scheme}://{redacted}{hostport}"
+    if "@" not in proxy:
+        return proxy
+    userinfo, _, hostport = proxy.rpartition("@")
+    redacted = "***:***@" if ":" in userinfo else "***@"
+    return f"{redacted}{hostport}"
+
+
+def validate_proxy_url(proxy: str) -> Optional[str]:
+    """Return a one-line error if ``proxy`` is unusable, else None.
+
+    A valid value needs a supported scheme and a host. The returned message
+    uses ``redact_proxy_url`` so a typo in a credentialed URL cannot leak
+    the password.
+    """
+    from urllib.parse import urlparse
+
+    shown = redact_proxy_url(proxy)
+    schemes = ", ".join(SUPPORTED_PROXY_SCHEMES)
+    if "://" not in proxy:
+        return (
+            f"invalid --proxy URL {shown!r}: must include a supported scheme "
+            f"({schemes}) and a host"
+        )
+    parsed = urlparse(proxy)
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in SUPPORTED_PROXY_SCHEMES:
+        return (
+            f"invalid --proxy URL {shown!r}: scheme {parsed.scheme!r} is not "
+            f"supported (use {schemes})"
+        )
+    if not parsed.hostname:
+        return f"invalid --proxy URL {shown!r}: URL must include a host"
+    return None
