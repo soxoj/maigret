@@ -243,6 +243,8 @@ async def test_long_and_unsafe_usernames_still_get_reports(cli, tmp_path):
     long_name = 'a' * 300
     await run(['-T', long_name, 'x:y'])
     names = sorted(p.name for p in tmp_path.glob('report_*.txt'))
-    assert 'report_x_y.txt' in names
+    # An unsafe name carries a hash of the original, so it cannot collide with
+    # a username that already looked like the sanitized form.
+    assert any(n.startswith('report_x_y_') for n in names), names
     assert len(names) == 2
     assert all(len(n.encode()) < 255 for n in names)

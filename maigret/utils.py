@@ -67,11 +67,17 @@ def report_filename_part(username: str) -> str:
     """Make a username safe to put inside a report file name.
 
     Path separators and the characters Windows forbids in file names become
-    ``_``. A name that would still be too long for a file system (a username
-    pulled from a profile page can be anything) is cut and given a short hash so
-    that two long names that start alike keep different files.
+    ``_``. When that substitution changes the name, a short hash of the
+    original is appended: without it ``a:b`` and ``a_b`` both write
+    ``report_a_b.csv``, and the second report silently overwrites the first.
+    A name that would still be too long for a file system (a username pulled
+    from a profile page can be anything) is cut and given a short hash so that
+    two long names that start alike keep different files.
     """
     safe = _FILENAME_UNSAFE.sub("_", username)
+    if safe != username:
+        digest = hashlib.sha1(username.encode("utf-8")).hexdigest()[:8]
+        safe = f"{safe}_{digest}"
     encoded = safe.encode("utf-8")
     if len(encoded) <= _FILENAME_PART_MAX_BYTES:
         return safe
