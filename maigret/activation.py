@@ -4,11 +4,27 @@ import os.path as path
 import re
 from http.cookiejar import MozillaCookieJar
 from http.cookies import Morsel
-from typing import Dict
+from typing import Dict, Optional
 
 from aiohttp import ClientSession, CookieJar
 
 from .db_updater import MAIGRET_HOME
+
+
+def _make_session(proxy: Optional[str] = None) -> ClientSession:
+    """Build the session for an activation request.
+
+    An explicit proxy is the route the scan's profile checks are using, so
+    it must win over the environment: with trust_env the session would read
+    HTTP(S)_PROXY and could send the request - and the caller's IP - through
+    a different exit than the checks these tokens are minted for. Without an
+    explicit proxy the environment stays in charge, as before.
+    """
+    if proxy:
+        from aiohttp_socks import ProxyConnector
+
+        return ClientSession(connector=ProxyConnector.from_url(proxy))
+    return ClientSession(trust_env=True)
 
 
 class ParsingActivator:
@@ -17,7 +33,7 @@ class ParsingActivator:
         headers = dict(site.headers)
         headers.pop("x-guest-token", None)
 
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.post(
                 site.activation["url"],
                 headers=headers,
@@ -33,7 +49,7 @@ class ParsingActivator:
         headers = dict(site.headers)
         headers.pop("Authorization", None)
 
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.get(
                 site.activation["url"],
                 headers=headers,
@@ -105,7 +121,7 @@ class ParsingActivator:
             hdrs["time"] = t
             hdrs["sign"] = sg
             hdrs.pop("cookie", None)
-            async with ClientSession(trust_env=True) as session:
+            async with _make_session(kwargs.get("proxy")) as session:
                 async with session.get(
                     init_url,
                     headers=hdrs,
@@ -136,7 +152,7 @@ class ParsingActivator:
             k: v for k, v in site.headers.items()
             if k.lower() not in ("authorization", "x-pm-uid")
         }
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.post(
                 site.activation["url"],
                 headers=headers,
@@ -165,7 +181,7 @@ class ParsingActivator:
         headers.pop("Cookie", None)
         timeout = kwargs.get("timeout")
 
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.post(
                 site.activation["url"],
                 headers=headers,
