@@ -11,6 +11,7 @@ import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
+from maigret.prompts import ask, stdin_is_interactive
 from maigret.utils import extract_usernames, read_input_file
 
 try:
@@ -436,6 +437,14 @@ def setup_arguments_parser(settings: Settings):
         help="With --self-check: print detailed diagnosis for each failing site.",
     )
     modes_group.add_argument(
+        "-y",
+        "--yes",
+        action="store_true",
+        dest="yes",
+        default=False,
+        help="Answer yes to the confirmation questions instead of asking, for scripts and CI.",
+    )
+    modes_group.add_argument(
         "--stats",
         action="store_true",
         default=False,
@@ -851,6 +860,16 @@ async def main():
     site_data = get_top_sites_for_id(args.id_type)
 
     if args.new_site_to_submit:
+        # The submit dialog is a conversation: it asks for the fields to add and
+        # confirms each one. With stdin redirected there is nobody to answer, and
+        # the run used to die on the first question with an EOFError traceback.
+        if not stdin_is_interactive():
+            query_notify.warning(
+                '--submit asks questions about the new site and stdin is not a '
+                'terminal, so there is nobody to answer them. Run it from an '
+                'interactive shell.'
+            )
+            sys.exit(2)
         submitter = Submitter(db=db, logger=logger, settings=settings, args=args)
         is_submitted = await submitter.dialog(args.new_site_to_submit, args.cookie_file)
         if is_submitted and not save_db_safely(db, db_file, logger):
@@ -889,10 +908,24 @@ async def main():
         is_need_update = check_result.get('needs_update', False)
 
         if is_need_update:
-            if input('Do you want to save changes permanently? [Yn]\n').lower() in (
-                'y',
-                '',
-            ):
+            # The check has already run and its result is only in memory, so the
+            # question must never be the thing that ends the run: -y answers it,
+            # a piped answer is read as usual, and a stream with nothing to say
+            # keeps the result for this session only.
+            if args.yes:
+                save_answer = 'y'
+            else:
+                interactive = stdin_is_interactive()
+                save_answer = ask(
+                    'Do you want to save changes permanently? [Yn]\n',
+                    default='y' if interactive else 'n',
+                )
+                if not interactive and save_answer.lower() not in ('y', 'yes'):
+                    print(
+                        'Not saving the self-check result: stdin is not a terminal. '
+                        'Run with -y to save it, or run interactively.'
+                    )
+            if save_answer.lower() in ('y', 'yes'):
                 if save_db_safely(db, db_file, logger):
                     print('Database was successfully updated.')
                 else:
@@ -1279,6 +1312,22 @@ async def main():
     save_activation_cache(db, activation_baseline, logger)
 
 
+def debug_requested() -> bool:
+    """True when the run asked for developer output.
+
+    A traceback helps a developer and confuses most other users, so it is
+    kept behind these flags.
+    """
+    return bool({'-d', '-vvv', '--debug'} & set(sys.argv))
+
+
+def print_crash_message(error: BaseException) -> None:
+    """Tell the user a run died, and how to get the details."""
+    print(f'\nMaigret {__version__} crashed: {type(error).__name__}: {error}')
+    print('Run the same command with -d to get the full traceback,')
+    print('and please report it: https://github.com/soxoj/maigret/issues/new')
+
+
 def run():
     try:
         if sys.version_info.minor >= 10:
@@ -1290,13 +1339,9 @@ def run():
         print('Maigret is interrupted.')
         sys.exit(1)
     except Exception as e:
-        # A traceback helps a developer and confuses most other users,
-        # so keep it behind -d.
-        if {'-d', '-vvv', '--debug'} & set(sys.argv):
+        if debug_requested():
             raise
-        print(f'\nMaigret {__version__} crashed: {type(e).__name__}: {e}')
-        print('Run the same command with -d to get the full traceback,')
-        print('and please report it: https://github.com/soxoj/maigret/issues/new')
+        print_crash_message(e)
         sys.exit(1)
 
 
