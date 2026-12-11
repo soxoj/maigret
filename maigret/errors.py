@@ -100,6 +100,14 @@ COMMON_ERRORS = {
     # ("Checking your browser"), turning blocked probes into false CLAIMED
     # hits on absence-only message checks (3dcadforums.com -> eng-tips.com).
     '/.stile/challenge': CheckError('Bot protection', 'Stile challenge'),
+    # A lapsed or suspended site: the host answers HTTP 200 on every path with
+    # the same page, so a status_code check reads every username as claimed
+    # (wavedream.wiki: "Account Suspended" page, unshittified.club: Sedo
+    # for-sale page after the domain expired).
+    '<title>Account Suspended': CheckError('Site-specific', 'Hosting account suspended'),
+    'cdn.sedo.com/c7r/domain-details/': CheckError(
+        'Site-specific', 'Domain is parked for sale (Sedo)'
+    ),
 }
 
 PROXY_RECOMMENDATION = (
