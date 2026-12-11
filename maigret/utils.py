@@ -7,6 +7,7 @@ import random
 import string
 import sys
 from typing import Any, List, Optional, Tuple
+from urllib.parse import quote, unquote
 
 from markupsafe import Markup, escape
 
@@ -224,6 +225,56 @@ def generate_random_username():
     return ''.join(random.choices(string.ascii_lowercase, k=10))
 
 
+_PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def quote_username(username: str) -> str:
+    """Percent-encode a username for a site URL, keeping its "/" separators.
+
+    A few entries put a path in the name on purpose (XShaker's claimed
+    account is "tube/lily89", requested as /tube/lily89.html), so "/" stays.
+
+    Dot segments are deliberately not encoded here. Encoding them does not
+    survive the wire: yarl and libcurl treat "%2E" as an unreserved
+    character, decode it and then resolve the segment, so "%2E%2E" still
+    climbs out of the profile path. A name carrying a "." or ".." segment is
+    refused before any request instead, see has_dot_segment().
+    """
+    return quote(username)
+
+
+def has_dot_segment(username: str) -> bool:
+    """True when a "/"-separated part of the name is "." or "..".
+
+    Every HTTP client resolves such a part as a path step before it sends, so
+    the request goes to a page the name does not describe: ".." arrives at
+    the site root and "a/../b" at the parent's "/b". No account name is "."
+    or "..", so a name with one of those segments is skipped before any
+    request is made.
+    """
+    return any(part in (".", "..") for part in username.split("/"))
+
+
+def decode_percent_username(username: str) -> str:
+    """Turn a username pasted in its URL-encoded form back into the real name.
+
+    "%D0%90%D0%BB%D0%B5%D0%BA%D1%81" would otherwise be encoded a second time
+    ("%25D0%2590...") and every site would be asked about a different, bogus
+    account (#459). Only a value whose every "%" starts a valid escape that
+    decodes to UTF-8 is touched, so a name that merely contains a lone "%"
+    is left as typed.
+    """
+    if "%" not in username:
+        return username
+    if len(_PERCENT_ENCODED_RE.findall(username)) != username.count("%"):
+        return username
+    try:
+        decoded = unquote(username, errors="strict")
+    except UnicodeDecodeError:
+        return username
+    return decoded if decoded.strip() else username
+
+
 def is_plausible_username(value: Any) -> bool:
     """Reject obviously non-username strings extracted from sites' identity data.
 
@@ -241,7 +292,10 @@ def is_plausible_username(value: Any) -> bool:
         return False
     if "://" in s or s.startswith(("http://", "https://", "www.", "//")):
         return False
-    if "/" in s:
+    if "/" in s or "\\" in s:
+        return False
+    if not s.strip("."):
+        # "." and ".." are path segments, not names
         return False
     if any(c.isspace() for c in s):
         return False
