@@ -430,6 +430,7 @@ class AiodnsDomainResolver(CheckerBase):
 
 
 from curl_cffi import CurlError
+from curl_cffi.requests.exceptions import Timeout as CurlTimeout
 from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
 
 
@@ -488,7 +489,11 @@ class CurlCffiChecker(CheckerBase):
                         'impersonate': self.browser_emulate,
                     }
                     if self.payload and self.method.lower() == 'post':
-                        kwargs['json'] = self.payload
+                        # same body encoding as SimpleAiohttpChecker
+                        if headers.get('Content-Type') == 'application/x-www-form-urlencoded':
+                            kwargs['data'] = self.payload
+                        else:
+                            kwargs['json'] = self.payload
 
                     if self.method.lower() == 'post':
                         response = await session.post(**kwargs)
@@ -512,6 +517,10 @@ class CurlCffiChecker(CheckerBase):
             except KeyboardInterrupt:
                 return None, 0, CheckError("Interrupted")
             except CurlError as e:
+                # libcurl error 28 (operation timed out) is a timeout, not a
+                # connection failure, and a retry would only double the wait
+                if isinstance(e, CurlTimeout) or getattr(e, 'code', None) == 28:
+                    return None, 0, CheckError("Request timeout", str(e))
                 if attempt < connect_retries:
                     self.logger.debug(f"curl_cffi connection error, retrying: {e}")
                     continue
