@@ -346,9 +346,10 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
                         if isinstance(v, str) and v.startswith('['):
                             try:
                                 v_data = ast.literal_eval(v)
-                            except Exception as e:
-                                logging.error(e)
-                                continue
+                            except (ValueError, SyntaxError, MemoryError, RecursionError):
+                                # Text that merely starts with "[" (a bio like
+                                # "[dev] ...") is an ordinary value, not a list.
+                                v_data = v
 
                         if isinstance(v_data, list):
                             list_node_name = graph.add_node(k, v_data)
@@ -1074,22 +1075,35 @@ def save_xmind_report(filename, username, results):
         os.replace(staging_path, report_path)
 
 
+_XML_ILLEGAL_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xmind_text(value) -> str:
+    """Text for an XMind title or label.
+
+    XMind stores them in XML, which cannot carry most control characters. A
+    scraped bio with one in it left content.xml not well-formed and the whole
+    .xmind file unreadable, so they are dropped.
+    """
+    return _XML_ILLEGAL_CHARS.sub("", str(value))
+
+
 def add_xmind_subtopic(userlink, k, v, supposed_data):
     currentsublabel = userlink.addSubTopic()
     field = "fullname" if k == "name" else k
     if field not in supposed_data:
         supposed_data[field] = []
     supposed_data[field].append(v)
-    currentsublabel.setTitle("%s: %s" % (k, v))
+    currentsublabel.setTitle(_xmind_text("%s: %s" % (k, v)))
 
 
 def design_xmind_sheet(sheet, username, results):
     alltags: Dict[str, Any] = {}
     supposed_data: Dict[str, Any] = {}
 
-    sheet.setTitle("%s Analysis" % (username))
+    sheet.setTitle(_xmind_text("%s Analysis" % (username)))
     root_topic1 = sheet.getRootTopic()
-    root_topic1.setTitle("%s" % (username))
+    root_topic1.setTitle(_xmind_text(username))
 
     undefinedsection = root_topic1.addSubTopic()
     undefinedsection.setTitle("Undefined")
@@ -1109,9 +1123,9 @@ def design_xmind_sheet(sheet, username, results):
                 error_section.setTitle("Errors")
 
             userlink = error_section.addSubTopic()
-            userlink.setTitle(f"{website_name}: {error_reason}")
+            userlink.setTitle(_xmind_text(f"{website_name}: {error_reason}"))
             if dictionary.get("url_user"):
-                userlink.addLabel(dictionary["url_user"])
+                userlink.addLabel(_xmind_text(dictionary["url_user"]))
             continue
 
         stripped_tags = list(map(lambda x: x.strip(), result_status.tags))
@@ -1123,7 +1137,7 @@ def design_xmind_sheet(sheet, username, results):
         for tag in normalized_tags:
             if tag not in alltags:
                 tagsection = root_topic1.addSubTopic()
-                tagsection.setTitle(tag)
+                tagsection.setTitle(_xmind_text(tag))
                 alltags[tag] = tagsection
             # A section created for an earlier site is still this site's section.
             # Setting the category only when a section was created filed every
@@ -1132,7 +1146,7 @@ def design_xmind_sheet(sheet, username, results):
 
         section = alltags[category] if category else undefinedsection
         userlink = section.addSubTopic()
-        userlink.addLabel(result_status.site_url_user)
+        userlink.addLabel(_xmind_text(result_status.site_url_user))
 
         ids_data = result_status.ids_data or {}
         for k, v in ids_data.items():
@@ -1150,4 +1164,4 @@ def design_xmind_sheet(sheet, username, results):
         undefinedsection.setTitle("SUPPOSED DATA")
         for k, v in filtered_supposed_data.items():
             currentsublabel = undefinedsection.addSubTopic()
-            currentsublabel.setTitle("%s: %s" % (k, v))
+            currentsublabel.setTitle(_xmind_text("%s: %s" % (k, v)))
