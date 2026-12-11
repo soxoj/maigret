@@ -42685,6 +42685,7 @@
             ]
         },
         "Spatial": {
+            "disabled": true,
             "url": "https://www.spatial.io/@{username}",
             "urlMain": "https://www.spatial.io",
             "checkType": "status_code",

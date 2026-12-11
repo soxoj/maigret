@@ -18,16 +18,16 @@ The file was updated on 2026-12-11. Maigret currently supports 18117 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17139/18117 = 94.6%
-- **Check types:** message 9925 (57.91%), status_code 7142 (41.67%), response_url 72 (0.42%)
+- **Enabled sites:** 17138/18117 = 94.6%
+- **Check types:** message 9925 (57.91%), status_code 7141 (41.67%), response_url 72 (0.42%)
 - **Countries:** 81 tagged, 12955 sites (71.51%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8726/17139 = 50.91% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7142/17139 = 41.67% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1584/17139 = 9.24% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/17139 = 1.43% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8725/17138 = 50.91% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7141/17138 = 41.67% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1584/17138 = 9.24% (presence or absence strings, not both)
+- **Message checks without presence markers:** 245/17138 = 1.43% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -627,7 +627,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://listal.com/) [Listal (https://listal.com/)](https://listal.com/)*: top 100K, books, movies, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://bukkit.org/) [Bukkit (https://bukkit.org/)](https://bukkit.org/)*: top 100K, forum, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.sparkpeople.com) [SparkPeople (https://www.sparkpeople.com)](https://www.sparkpeople.com)*: top 100K, hobby, us*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://www.spatial.io) [Spatial (https://www.spatial.io)](https://www.spatial.io)*: top 100K, crypto, education, gaming, social, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.spatial.io) [Spatial (https://www.spatial.io)](https://www.spatial.io)*: top 100K, crypto, education, gaming, social, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nn.ru/) [NN.RU (https://www.nn.ru/)](https://www.nn.ru/)*: top 100K, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://paragraph.com) [Paragraph (https://paragraph.com)](https://paragraph.com)*: top 100K, blog, business, crypto*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.huntingnet.com) [Huntingnet (https://www.huntingnet.com)](https://www.huntingnet.com)*: top 100K, us*
