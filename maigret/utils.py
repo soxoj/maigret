@@ -226,16 +226,26 @@ def quote_username(username: str) -> str:
 
     A few entries put a path in the name on purpose (XShaker's claimed
     account is "tube/lily89", requested as /tube/lily89.html), so "/" stays.
-    What must not survive is a "." or ".." segment: servers resolve it as a
-    path step, so ".." or "../x" climbs out of the profile path and answers
-    for another page, usually with a 200. Those segments get their dots
-    encoded; everything else is quoted as before.
+
+    Dot segments are deliberately not encoded here. Encoding them does not
+    survive the wire: yarl and libcurl treat "%2E" as an unreserved
+    character, decode it and then resolve the segment, so "%2E%2E" still
+    climbs out of the profile path. A name carrying a "." or ".." segment is
+    refused before any request instead, see has_dot_segment().
     """
-    parts = quote(username).split("/")
-    return "/".join(
-        part.replace(".", "%2E") if part and not part.strip(".") else part
-        for part in parts
-    )
+    return quote(username)
+
+
+def has_dot_segment(username: str) -> bool:
+    """True when a "/"-separated part of the name is "." or "..".
+
+    Every HTTP client resolves such a part as a path step before it sends, so
+    the request goes to a page the name does not describe: ".." arrives at
+    the site root and "a/../b" at the parent's "/b". No account name is "."
+    or "..", so a name with one of those segments is skipped before any
+    request is made.
+    """
+    return any(part in (".", "..") for part in username.split("/"))
 
 
 def decode_percent_username(username: str) -> str:

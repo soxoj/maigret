@@ -28,7 +28,7 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
-from maigret.utils import decode_percent_username
+from maigret.utils import decode_percent_username, has_dot_segment
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -479,6 +479,11 @@ def parse_usernames(form):
         for u in usernames_input.replace(',', ' ').split()
         if u.strip()
     ]
+    # A name with a "." or ".." segment is resolved as a path step by the HTTP
+    # client, so the request would leave the site's profile path; no account is
+    # named that, so it is dropped before the scan. The %-decode above runs
+    # first, so a pasted "%2E%2E" is caught here too.
+    usernames = [u for u in usernames if not has_dot_segment(u)]
     # the same name twice would be searched twice and listed twice in the results
     return list(dict.fromkeys(usernames))
 

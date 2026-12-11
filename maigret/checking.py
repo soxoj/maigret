@@ -38,6 +38,7 @@ from .sites import MaigretDatabase, MaigretSite
 from .utils import (
     ascii_data_display,
     get_random_user_agent,
+    has_dot_segment,
     is_plausible_username,
     quote_username,
 )
@@ -1354,6 +1355,19 @@ async def maigret(
         query_notify = Mock()
 
     query_notify.start(username, id_type)
+
+    # A name with a "." or ".." segment cannot be asked about: every HTTP
+    # client resolves the segment as a path step, so ".." reaches the site
+    # root and "a/../b" reaches "/b" while the report still prints the name's
+    # own URL. No account is named that, so refuse it before any request. This
+    # is the entry point the CLI, the web app and --submit all go through.
+    if id_type == "username" and has_dot_segment(username):
+        logger.warning(
+            f'Skip a search by username "{username}": a "." or ".." path '
+            'segment is resolved as a path step, so the request would leave '
+            'the profile path. Nothing was requested.'
+        )
+        return {}
 
     cookie_jar = None
     curl_cookie_jar = None

@@ -62,7 +62,12 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import decode_percent_username, get_dict_ascii_tree, report_filename_part
+from .utils import (
+    decode_percent_username,
+    get_dict_ascii_tree,
+    has_dot_segment,
+    report_filename_part,
+)
 from .settings import Settings
 from .permutator import Permute
 
@@ -1039,6 +1044,18 @@ async def main():
             )
             query_notify.warning(
                 f'Found unsupported URL characters: {pretty_chars_str}, skip search by username "{username}"'
+            )
+            continue
+
+        # A name with a "." or ".." segment is resolved as a path step by every
+        # HTTP client, so the request would leave the profile path the site
+        # template asks for: ".." lands on the site root, "a/../b" on "/b".
+        # The %-decode above runs first, so a pasted "%2E%2E" is caught here.
+        if id_type == 'username' and has_dot_segment(username):
+            query_notify.warning(
+                f'Skip a search by username "{username}": a "." or ".." path '
+                'segment is resolved as a path step, so the request would leave '
+                'the profile path.'
             )
             continue
 
