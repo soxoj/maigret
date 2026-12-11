@@ -143,7 +143,9 @@
         } else if (ev.type === 'error') {
             statusEl.textContent = 'Error: ' + ev.message;
         } else if (ev.type === 'done') {
-            const text = ev.redirect
+            const text = ev.error
+                ? 'Report generation failed: ' + ev.error
+                : ev.redirect
                 ? 'Completed — ' + foundCount + ' accounts found.'
                 : 'Completed — nothing to analyze.';
             finish(text, ev.redirect);
