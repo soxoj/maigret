@@ -2429,6 +2429,44 @@ def test_update_results_info_does_not_repeat_website():
     )
     assert info["ids_links"] == ["https://a.example"]
 
+# ---- certificate verification on the proxy path ----
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('dns_resolver', [None, 'threaded'])
+async def test_aiohttp_proxy_connector_gets_the_unverified_ssl_context(monkeypatch, dns_resolver):
+    """ProxyConnector.from_url fell back to default verification because the
+    SSL context only went to TCPConnector. It must get the same context, a real
+    one with CERT_NONE and not ssl=False (which changes the handshake)."""
+    import ssl
+    import aiohttp_socks
+    from maigret.checking import SimpleAiohttpChecker
+
+    seen = {}
+
+    class _Stop(Exception):
+        pass
+
+    def fake_from_url(url, **kwargs):
+        seen['url'] = url
+        seen['kwargs'] = kwargs
+        raise _Stop
+
+    monkeypatch.setattr(aiohttp_socks.ProxyConnector, 'from_url', staticmethod(fake_from_url))
+
+    kwargs = {'logger': Mock(), 'proxy': 'http://127.0.0.1:8118'}
+    if dns_resolver:
+        kwargs['dns_resolver'] = dns_resolver
+    checker = SimpleAiohttpChecker(**kwargs)
+    checker.prepare(url='https://expired.badssl.com/', headers={})
+    with pytest.raises(_Stop):
+        await checker.check()
+
+    ctx = seen['kwargs']['ssl']
+    assert isinstance(ctx, ssl.SSLContext)
+    assert ctx.verify_mode == ssl.CERT_NONE
+    assert ctx.check_hostname is False
+    assert ('resolver' in seen['kwargs']) == bool(dns_resolver)
 
 def test_append_get_params_starts_query_when_url_has_none():
     from maigret.checking import _append_get_params

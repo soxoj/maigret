@@ -350,7 +350,11 @@ class SimpleAiohttpChecker(CheckerBase):
         # the same setting on both code paths.
         resolver = ThreadedResolver() if self.dns_resolver == 'threaded' else None
         if self.proxy:
-            connector = ProxyConnector.from_url(self.proxy, resolver=resolver) if resolver else ProxyConnector.from_url(self.proxy)
+            connector = (
+                ProxyConnector.from_url(self.proxy, ssl=ssl_context, resolver=resolver)
+                if resolver
+                else ProxyConnector.from_url(self.proxy, ssl=ssl_context)
+            )
         else:
             connector = TCPConnector(ssl=ssl_context, resolver=resolver) if resolver else TCPConnector(ssl=ssl_context)
 
