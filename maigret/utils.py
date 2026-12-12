@@ -108,7 +108,14 @@ def is_country_tag(tag: str) -> bool:
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
 
 
-def enrich_link_str(link: str) -> str:
+def enrich_link_str(link) -> str:
+    # Extracted profile values are not always strings (counters, flags,
+    # nested objects, None). Rendering one used to raise AttributeError on
+    # .strip() and abort the whole HTML/PDF report.
+    if link is None:
+        return ""
+    if not isinstance(link, str):
+        link = str(link)
     link = link.strip()
     if link.startswith("www.") or (link.startswith("http") and "//" in link):
         # escape the link to avoid XSS; Markup keeps the <a> tag itself intact

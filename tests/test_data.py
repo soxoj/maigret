@@ -460,6 +460,41 @@ def test_interfaith_disabled_behind_xenforo_bot_guard(default_db):
     assert "custom_bot_protection" in site.protection
 
 
+def test_compcar_disabled_member_pages_gone(default_db):
+    """compcar.ru's member search answers nginx 410 Gone for the recorded
+    claimed username and the bot-probed random usernames, so the vBulletin
+    message check reads an error page instead of a profile (#3711); no
+    working alternative username endpoint could be confirmed, so the check
+    is disabled."""
+    site = default_db.sites_dict["compcar.ru"]
+    assert site.disabled is True
+
+
+def test_compcar_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "compcar.ru" not in default_db.ranked_sites_dict(disabled=False)
+    assert "compcar.ru" in default_db.ranked_sites_dict(disabled=True)
+
+
+def test_spatial_disabled_profile_urls_serve_marketing_page(default_db):
+    """Spatial answers every profile URL, the recorded controls or a random
+    name, with the marketing home page shell (HTTP 200, no profile data, no
+    username lookup request in the browser), so the status code check reads
+    any name as claimed (#3731)."""
+    site = default_db.sites_dict["Spatial"]
+    assert site.disabled is True
+
+
+def test_spatial_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "Spatial" not in default_db.ranked_sites_dict(disabled=False)
+    assert "Spatial" in default_db.ranked_sites_dict(disabled=True)
+
+
 def _dota2_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
@@ -726,3 +761,51 @@ def test_vsemayki_unrecognized_200_page_is_not_claimed(default_db):
     found accounts (#3266)."""
     body = "<!DOCTYPE html><html lang='ru'><head><title>Vsemayki</title></head><body></body></html>"
     assert _vsemayki_status(default_db, body, 200, "zq8xk2vb91") == MaigretCheckStatus.AVAILABLE
+
+
+def _aryion_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Aryion"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (site.url_probe or site.url).format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_aryion_existing_user_is_claimed(default_db):
+    """A real profile page carries the user's gallery title (#3732)."""
+    body = "<html><head><title>g4 :: ShaboJohnson&#039;s Gallery, Art &amp; Profile</title></head></html>"
+    assert _aryion_status(default_db, body, 200, "ShaboJohnson") == MaigretCheckStatus.CLAIMED
+
+
+def test_aryion_profile_marker_is_case_insensitive(default_db):
+    """The site answers the canonical spelling whatever case was searched."""
+    body = "<html><head><title>g4 :: ShaboJohnson&#039;s Gallery, Art &amp; Profile</title></head></html>"
+    assert _aryion_status(default_db, body, 200, "shabojohnson") == MaigretCheckStatus.CLAIMED
+
+
+def test_aryion_missing_user_404_page_is_available(default_db):
+    body = "<html><head><title>g4 :: Error 404 NOT FOUND</title></head></html>"
+    assert (
+        _aryion_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_aryion_datacenter_soft_200_is_not_claimed(default_db):
+    """The bot probe saw a soft 200 for random missing users; a page without
+    the profile title must not read as a found account (#3732)."""
+    body = "<html><body>Access denied. Please verify you are a human.</body></html>"
+    assert _aryion_status(default_db, body, 200, "otetddpniin") != MaigretCheckStatus.CLAIMED
