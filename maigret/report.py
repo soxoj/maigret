@@ -8,9 +8,10 @@ import logging
 import os
 import re
 import socket
+import sys
 import tempfile
 import zipfile
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -37,19 +38,33 @@ UTILS
 """
 
 
+def _is_blank(value) -> bool:
+    return value is None or (
+        isinstance(value, (str, list, tuple, dict, set)) and not value
+    )
+
+
 def filter_supposed_data(data):
     allowed_fields = ["fullname", "gender", "location", "age"]
 
     def _first(v):
         if isinstance(v, (list, tuple)):
-            return v[0] if v else ""
+            for item in v:
+                if not _is_blank(item):
+                    return item
+            return None
         return v
 
-    return {
-        CaseConverter.snake_to_title(k): _first(v)
-        for k, v in data.items()
-        if k in allowed_fields
-    }
+    result = {}
+    for k, v in data.items():
+        if k not in allowed_fields:
+            continue
+        value = _first(v)
+        # Fields the site returned empty carry no information; "Gender: None"
+        # and a bare "Location:" only add noise to the report.
+        if not _is_blank(value):
+            result[CaseConverter.snake_to_title(k)] = value
+    return result
 
 
 def sort_report_by_data_points(results):
@@ -168,13 +183,18 @@ def save_pdf_report(filename: str, context: dict):
     template, css = generate_report_template(is_pdf=True)
     filled_template = template.render(**context)
 
-    with open(filename, "w+b") as f:
-        pisa.pisaDocument(
-            io.StringIO(filled_template),
-            dest=f,
-            default_css=css,
-            link_callback=_pdf_report_link_callback,
-        )
+    # Render in memory first: opening the target before rendering would
+    # truncate an existing report when rendering fails.
+    buffer = io.BytesIO()
+    pisa.pisaDocument(
+        io.StringIO(filled_template),
+        dest=buffer,
+        default_css=css,
+        link_callback=_pdf_report_link_callback,
+    )
+
+    with open(filename, "wb") as f:
+        f.write(buffer.getvalue())
 
 
 def save_json_report(filename: str, username: str, results: dict, report_type: str):
@@ -560,9 +580,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
                     val = ids_data.get(src)
                     if val:
                         all_fields.setdefault(out_field, [])
-                        val_str = str(val)
-                        if val_str not in all_fields[out_field]:
-                            all_fields[out_field].append(val_str)
+                        # A list value is several values, not one "['a', 'b']"
+                        for item in val if isinstance(val, list) else [val]:
+                            val_str = str(item)
+                            if not _is_blank(item) and val_str not in all_fields[out_field]:
+                                all_fields[out_field].append(val_str)
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
@@ -629,7 +651,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             ids_data = v.get("ids_data", {})
             if ids_data:
                 for field, value in ids_data.items():
-                    if field == "image":
+                    if field == "image" or _is_blank(value):
                         continue
                     title = CaseConverter.snake_to_title(field)
                     lines.append(f"- {title}: {_md_format_value(value)}")
@@ -767,6 +789,10 @@ def generate_report_context(username_results: list):
                         new_time = parse_datetime_str(
                             created_at, tzinfos=ADDITIONAL_TZINFO
                         )
+                        # A date without a timezone cannot be ordered against
+                        # one with a timezone, so read it as UTC.
+                        if new_time.tzinfo is None:
+                            new_time = new_time.replace(tzinfo=timezone.utc)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at
@@ -909,6 +935,41 @@ def generate_txt_report(username: str, results: dict, file):
     file.write(f"Total Websites Username Detected On : {exists_counter}")
 
 
+# Keys of a per-site result that exist only while the scan runs. They are not
+# part of a report, and one of them cannot be serialized at all: `cookies`
+# holds the aiohttp CookieJar of the run, so with --cookies-jar-file and a
+# cookie matching the site, json.dumps raised
+# "TypeError: Object of type CookieJar is not JSON serializable" and the whole
+# report was lost after the scan had finished.
+_INTERNAL_RESULT_FIELDS = ("cookies", "future", "checker")
+
+
+def _result_for_json(site_result: dict) -> dict:
+    """The reportable part of one per-site result, ready for json.dumps."""
+    data = {
+        key: value
+        for key, value in site_result.items()
+        if key not in _INTERNAL_RESULT_FIELDS
+    }
+
+    data["status"] = data["status"].json()
+
+    # A result built by the web interface's streaming notifier carries the site
+    # object only when the site is known to it; a missing entry is not a reason
+    # to lose the whole report.
+    site = data.get("site")
+    if site is not None:
+        data["site"] = site.json
+
+    # An unranked site is given sys.maxsize so it sorts last (see
+    # MaigretSite.__init__). That is a sort key, not a popularity rank, and
+    # reporting it made every such account claim a rank of 9223372036854775807.
+    if data.get("rank") == sys.maxsize:
+        data["rank"] = None
+
+    return data
+
+
 def generate_json_report(username: str, results: dict, file, report_type):
     is_report_per_line = report_type.startswith("ndjson")
     all_json = {}
@@ -921,12 +982,7 @@ def generate_json_report(username: str, results: dict, file, report_type):
         if site_result["status"].status != MaigretCheckStatus.CLAIMED:
             continue
 
-        data = dict(site_result)
-        data["status"] = data["status"].json()
-        data["site"] = data["site"].json
-        for field in ["future", "checker"]:
-            if field in data:
-                del data[field]
+        data = _result_for_json(site_result)
 
         if is_report_per_line:
             data["sitename"] = sitename

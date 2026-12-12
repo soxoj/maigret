@@ -115,6 +115,8 @@ class MaigretCheckResult:
         self.tags = tags
         self.error = error
         self.keywords = keywords or []
+        # "high" / "medium" / "low" for a claimed account, see get_confidence()
+        self.confidence = None
         self.keyword_match_status = keyword_match_status or KeywordMatchStatus.NO_KEYWORDS
 
     def json(self):
@@ -124,6 +126,7 @@ class MaigretCheckResult:
             "url": self.site_url_user,
             "status": str(self.status),
             "ids": self.ids_data or {},
+            "confidence": self.confidence,
             "tags": self.tags,
             "keywords": self.keywords,
             "keyword_match_status": str(self.keyword_match_status)

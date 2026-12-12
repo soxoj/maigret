@@ -75,11 +75,23 @@
 </p>
 
 <p align="center">
-  <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship"><b>Your logo here</b></a>
+  <a href="https://www.swiftproxy.net/?ref=maigret">
+    <img src="https://i.imgur.com/ujp5EKA.png" width="500" alt="Swiftproxy">
+  </a>
 </p>
 
 <p>
-  <b>This spot is open.</b> Maigret is used by OSINT researchers, journalists and investigators. If your product is made for them, it could be here: <a href="mailto:maigret@soxoj.com?subject=Maigret%20sponsorship">maigret@soxoj.com</a>
+  <a href="https://www.swiftproxy.net/?ref=maigret"><b>Swiftproxy</b></a> provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code <b>PROXY90</b>.
+</p>
+
+<p align="center">
+  <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">
+    <img src="https://github.com/user-attachments/assets/82f995d6-b564-4444-bc06-f0995614ce56" width="500" alt="User Scanner">
+  </a>
+</p>
+
+<p>
+  <strong>User Scanner:</strong> Email & phone carrier lookups, data breach intel, and Google Maps activity. <a href="https://user-scanner.app/?utm_source=github&utm_medium=promo_banner&utm_campaign=maigret_promo&ref=github">Get Started Free →</a>
 </p>
 
 ## Contents
@@ -339,6 +351,7 @@ See the full [library usage guide](https://maigret.readthedocs.io/en/latest/libr
 
 - `--parse URL` — parse a profile page, extract IDs/usernames, and use them to kick off a recursive search.
 - `--permute` — generate likely username variants from two or more inputs (e.g. `john doe` → `johndoe`, `j.doe`, …) and search for all of them.
+- `--confidence` — label every found account `high`, `medium` or `low` by the evidence behind it: extracted profile data or both page markers, a single marker or a page that names the user, or just a status code. See [confidence levels](https://maigret.readthedocs.io/en/latest/features.html#confidence-levels).
 - `--self-check [--auto-disable]` — verify `usernameClaimed` / `usernameUnclaimed` pairs against live sites for maintainers auditing the database.
 - `--ai` / `--ai-model` — run the [AI analysis](#ai-analysis) over the search results and stream a short investigation summary to the terminal.
 

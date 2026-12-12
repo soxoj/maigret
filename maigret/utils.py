@@ -1,6 +1,7 @@
 # coding: utf8
 import ast
 import difflib
+import hashlib
 import re
 import random
 import string
@@ -58,6 +59,27 @@ def read_input_file(
     return entries
 
 
+_FILENAME_UNSAFE = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
+_FILENAME_PART_MAX_BYTES = 100
+
+
+def report_filename_part(username: str) -> str:
+    """Make a username safe to put inside a report file name.
+
+    Path separators and the characters Windows forbids in file names become
+    ``_``. A name that would still be too long for a file system (a username
+    pulled from a profile page can be anything) is cut and given a short hash so
+    that two long names that start alike keep different files.
+    """
+    safe = _FILENAME_UNSAFE.sub("_", username)
+    encoded = safe.encode("utf-8")
+    if len(encoded) <= _FILENAME_PART_MAX_BYTES:
+        return safe
+    digest = hashlib.sha1(encoded).hexdigest()[:8]
+    head = encoded[: _FILENAME_PART_MAX_BYTES - 9].decode("utf-8", errors="ignore")
+    return f"{head}_{digest}"
+
+
 DEFAULT_USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
 ]
@@ -86,7 +108,14 @@ def is_country_tag(tag: str) -> bool:
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
 
 
-def enrich_link_str(link: str) -> str:
+def enrich_link_str(link) -> str:
+    # Extracted profile values are not always strings (counters, flags,
+    # nested objects, None). Rendering one used to raise AttributeError on
+    # .strip() and abort the whole HTML/PDF report.
+    if link is None:
+        return ""
+    if not isinstance(link, str):
+        link = str(link)
     link = link.strip()
     if link.startswith("www.") or (link.startswith("http") and "//" in link):
         # escape the link to avoid XSS; Markup keeps the <a> tag itself intact

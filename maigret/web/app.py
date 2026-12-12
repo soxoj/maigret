@@ -157,7 +157,11 @@ def load_settings():
     if os.path.exists(path):
         try:
             with open(path, encoding='utf-8') as f:
-                settings.update(json.load(f))
+                saved = json.load(f)
+            if isinstance(saved, dict):
+                settings.update(saved)
+            else:
+                logging.error(f"Ignoring settings in {path}: expected a JSON object")
         except (json.JSONDecodeError, OSError) as e:
             logging.error(f"Failed to load settings from {path}: {e}")
     return settings
@@ -169,14 +173,19 @@ def save_settings(settings):
 
 
 def parse_settings_form(form):
+    # The form asks for at least 1; a hand-made POST can send anything.
     try:
         timeout = int(form.get('timeout'))
     except (TypeError, ValueError):
+        timeout = DEFAULT_SETTINGS['timeout']
+    if timeout < 1:
         timeout = DEFAULT_SETTINGS['timeout']
 
     try:
         top_sites = int(form.get('top_sites'))
     except (TypeError, ValueError):
+        top_sites = DEFAULT_SETTINGS['top_sites']
+    if top_sites < 1:
         top_sites = DEFAULT_SETTINGS['top_sites']
 
     return {
@@ -209,7 +218,13 @@ def check_csrf_token():
         return None
     expected = session.get('csrf_token')
     sent = request.form.get('csrf_token') or request.headers.get('X-CSRF-Token')
-    if not expected or not sent or not secrets.compare_digest(expected, sent):
+    # compare_digest raises TypeError on a str with non-ASCII characters, which
+    # turned a bad token into a 500 instead of the 400 below. Compare bytes.
+    if (
+        not expected
+        or not sent
+        or not secrets.compare_digest(expected.encode(), sent.encode())
+    ):
         return {'error': 'Missing or invalid CSRF token'}, 400
     return None
 
@@ -494,6 +509,11 @@ def parse_search_options(form):
 async def _stream_search(job, usernames, options):
     q = job['queue']
     general_results = []
+    # The Permute setting applies to the live scan too (the default flow from
+    # the main page), not only to the classic /search job.
+    if options.get('permute') and len(usernames) > 1:
+        variants = Permute({u: 'username' for u in usernames}).gather(method='strict')
+        usernames = list(usernames) + [u for u in variants if u not in usernames]
     for username in usernames:
         if job['cancelled']:
             break
@@ -641,12 +661,14 @@ def api_sites():
     """Site names/URLs for the Filters site-picker datalist, fetched lazily
     from the Settings modal instead of loading the DB on every page render."""
     db = MaigretDatabase().load_from_path(app.config["MAIGRET_DB_FILE"])
-    site_options = []
+    # A set: with 18k sites a list membership test made this endpoint
+    # quadratic and took several seconds.
+    site_options = set()
     for site in db.sites:
-        site_options.append(site.name)
-        if site.url_main and site.url_main not in site_options:
-            site_options.append(site.url_main)
-    return {'sites': sorted(set(site_options))}
+        site_options.add(site.name)
+        if site.url_main:
+            site_options.add(site.url_main)
+    return {'sites': sorted(site_options)}
 
 
 @app.route('/settings', methods=['POST'])

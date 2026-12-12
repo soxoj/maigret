@@ -62,7 +62,7 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree
+from .utils import get_dict_ascii_tree, report_filename_part
 from .settings import Settings
 from .permutator import Permute
 
@@ -79,10 +79,19 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
     except Exception as e:
         logger.warning(e)
 
-    for req in reqs:
+    for i, req in enumerate(reqs):
         url, headers = req
         print(f'Scanning webpage by URL {url}...')
-        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        try:
+            page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        except requests.exceptions.RequestException as e:
+            if i == 0:
+                # The page the user asked for: let the caller report it.
+                raise
+            # A failing mutation must not sink the IDs already extracted from
+            # the other URLs.
+            logger.warning(f'Failed to parse {url}: {e}')
+            continue
         logger.debug(page)
         info = extract(page)
         if not info:
@@ -122,6 +131,7 @@ AGENTS_HELP = (
     "  USERNAME is positional, there is no --username flag.\n"
     "  --print-errors tells a blocked or failed check from a real miss.\n"
     "  [?] results are similar-name guesses, not confirmed accounts.\n"
+    "  --confidence tags each account high, medium or low; check low ones.\n"
     "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
     "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
     "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
@@ -150,6 +160,7 @@ def setup_arguments_parser(settings: Settings):
             super().error(f"{message}\n\n{AGENTS_HELP}")
 
     parser = Parser(
+        prog="maigret",
         formatter_class=RawDescriptionHelpFormatter,
         description=f"Maigret v{__version__}\n"
         "Documentation: https://maigret.readthedocs.io/\n"
@@ -458,6 +469,13 @@ def setup_arguments_parser(settings: Settings):
         help="Print errors messages: connection, captcha, site country ban, etc.",
     )
     output_group.add_argument(
+        "--confidence",
+        action="store_true",
+        default=False,
+        help="Show a confidence level (high, medium, low) for every found "
+        "account. The level is always written to JSON reports.",
+    )
+    output_group.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -664,6 +682,13 @@ async def main():
         arg_parser.error("--max-connections must be greater than zero")
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
+    if args.permute and args.id_type == 'username':
+        permute_names = {u for u in args.username if u and u != '-'}
+        if len(permute_names) > Permute.MAX_ELEMENTS:
+            arg_parser.error(
+                f"--permute accepts at most {Permute.MAX_ELEMENTS} usernames, "
+                f"got {len(permute_names)}"
+            )
 
     input_entries: List[Tuple[str, Optional[str]]] = []
     if args.input_file:
@@ -776,6 +801,7 @@ async def main():
         skip_check_errors=not args.print_check_errors,
         color=not args.no_color,
         silent=args.ai,
+        show_confidence=args.confidence,
     )
 
     if args.enrich:
@@ -791,6 +817,14 @@ async def main():
         db = MaigretDatabase().load_from_path(db_file, proxy=args.proxy)
         query_notify.success(f'Using sites database: {db_file} ({len(db.sites)} sites)')
     except Exception as e:
+        # Only an explicit --db should abort. The autoupdate cache
+        # (CACHED_DB_PATH from _best_local) is also not the bundled file,
+        # but a schema-broken cache must keep falling back to bundled.
+        user_passed_custom_db = args.db_file != "resources/data.json"
+        if user_passed_custom_db:
+            arg_parser.error(
+                f"Custom database could not be loaded: {db_file}: {e}"
+            )
         logger.warning(f"Failed to load database from {db_file}: {e}")
         if db_file != BUNDLED_DB_PATH:
             query_notify.warning(
@@ -1108,26 +1142,30 @@ async def main():
         # reporting for a one username
         if args.xmind:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.xmind')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.xmind')
             save_xmind_report(filename, username, results)
             query_notify.warning(f'XMind report for {username} saved in {filename}')
 
         if args.csv:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.csv')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.csv')
             save_csv_report(filename, username, results)
             query_notify.warning(f'CSV report for {username} saved in {filename}')
 
         if args.txt:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.txt')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.txt')
             save_txt_report(filename, username, results)
             query_notify.warning(f'TXT report for {username} saved in {filename}')
 
         if args.json:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix=f'_{args.json}.json'
+                username=file_username, postfix=f'_{args.json}.json'
             )
             save_json_report(filename, username, results, report_type=args.json)
             query_notify.warning(
@@ -1156,15 +1194,17 @@ async def main():
 
         if args.html:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_plain.html'
+                username=file_username, postfix='_plain.html'
             )
             save_html_report(filename, report_context)
             query_notify.warning(f'HTML report on all usernames saved in {filename}')
 
         if args.pdf:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.pdf')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.pdf')
             try:
                 save_pdf_report(filename, report_context)
             except RuntimeError as e:
@@ -1176,7 +1216,8 @@ async def main():
 
         if args.md:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.md')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.md')
             run_flags = format_run_flags(args)
             run_info = {
                 "sites_count": sum(len(d) for _, _, d in general_results),
@@ -1187,16 +1228,18 @@ async def main():
 
         if args.graph:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_graph.html'
+                username=file_username, postfix='_graph.html'
             )
             save_graph_report(filename, general_results, db)
             query_notify.warning(f'Graph report on all usernames saved in {filename}')
 
         if args.neo4j:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_neo4j.cypher'
+                username=file_username, postfix='_neo4j.cypher'
             )
             save_neo4j_report(filename, general_results, db)
             query_notify.warning(f'Neo4j report on all usernames saved in {filename}')

@@ -1274,9 +1274,10 @@ def test_filter_supposed_data_scalar_values():
     }
 
 
-def test_filter_supposed_data_empty_list_yields_empty_string():
-    # Edge case: list value present but empty should not crash with IndexError.
-    assert filter_supposed_data({'fullname': []}) == {'Fullname': ''}
+def test_filter_supposed_data_empty_list_is_dropped():
+    # Edge case: list value present but empty should not crash with IndexError,
+    # and carries no information, so it is left out of the report.
+    assert filter_supposed_data({'fullname': []}) == {}
 
 
 def test_filter_supposed_data_mixed_values():
@@ -1538,6 +1539,39 @@ def test_report_context_first_seen_ignores_unparseable_first_value():
         _username_results_with_created_at('garbage', '2020-01-01', '2019-05-05')
     )
     assert context['first_seen'] == '2019-05-05'
+def test_save_pdf_report_keeps_previous_file_when_rendering_fails(tmp_path):
+    pytest.importorskip('xhtml2pdf')
+    from unittest import mock
+    from xhtml2pdf import pisa
+
+    target = tmp_path / 'report.pdf'
+    target.write_bytes(b'previous report')
+    context = {
+        'username': 'alice',
+        'brief': 'b',
+        'results': [],
+        'first_seen': None,
+        'interests_tuple_list': [],
+        'countries_tuple_list': [],
+        'supposed_data': {},
+        'generated_at': '2024-01-02 10:00',
+    }
+
+    with mock.patch.object(pisa, 'pisaDocument', side_effect=RuntimeError('boom')):
+        with pytest.raises(RuntimeError):
+            save_pdf_report(str(target), context)
+
+    assert target.read_bytes() == b'previous report'
+def test_report_context_first_seen_compares_naive_and_aware_dates():
+    """A date with a timezone and one without must still be ordered, in any order."""
+    for dates in (
+        ('2021-03-02', '2020-01-01T00:00:00Z'),
+        ('2020-01-01T00:00:00Z', '2021-03-02'),
+    ):
+        context = generate_report_context(_username_results_with_created_at(*dates))
+        assert context['first_seen'] == '2020-01-01T00:00:00Z', dates
+
+
 def test_graph_skips_usernames_without_claimed_accounts(default_db):
     """A username with zero hits must not become a node.
 
