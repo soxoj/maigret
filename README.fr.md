@@ -137,13 +137,18 @@ Vous préférez une interface web ? Voir [comment la lancer](#web-interface).
 
 Pour la liste complète des fonctionnalités, voir la [documentation des fonctionnalités](https://maigret.readthedocs.io/en/latest/features.html).
 
-### Ils utilisent Maigret
+### Ils font confiance à Maigret
 
-Des outils professionnels d'OSINT et d'analyse des réseaux sociaux construits sur Maigret :
+Maigret est un outil en ligne de commande que l'on peut lancer à la main, mais aussi une brique de base de nombreux autres outils OSINT, open source comme commerciaux :
 
-<a href="https://github.com/SocialLinks-IO/sociallinks-api"><img height="60" alt="Social Links API" src="https://github.com/user-attachments/assets/789747b2-d7a0-4d4e-8868-ffc4427df660"></a>
-<a href="https://sociallinks.io/products/sl-crimewall"><img height="60" alt="Social Links Crimewall" src="https://github.com/user-attachments/assets/0b18f06c-2f38-477b-b946-1be1a632a9d1"></a>
-<a href="https://usersearch.ai/"><img height="60" alt="UserSearch" src="https://github.com/user-attachments/assets/66daa213-cf7d-40cf-9267-42f97cf77580"></a>
+- **Plus de 75 000 installations par mois** de la bibliothèque Python depuis PyPI, par des utilisateurs de la CLI et des développeurs
+- **Plus de 100 projets open source publics** sur GitHub dépendent de Maigret, parmi lesquels [Flowsint](https://github.com/reconurge/flowsint), [Emploleaks](https://github.com/infobyte/emploleaks) d'Infobyte et [InfoHound](https://github.com/Fundacio-i2CAT/InfoHound) de la Fundació i2CAT
+- **Plus de 15 services et outils OSINT** s'appuient sur la base de sites et le moteur de vérification de Maigret, comme [Social Links](https://sociallinks.io/), [Noimosiny](https://noimosiny.com/), [WhatsMyName.io](https://whatsmyname.io/), [FreeUsername](https://freeusername.com/) et d'autres :
+  - des API en ligne sur Apify et d'autres plateformes
+  - des bots Telegram et Discord
+  - des applications mobiles
+
+*Maigret est sous licence MIT. Nous ne maintenons pas les outils tiers construits sur Maigret et ne nous en portons pas garants.*
 
 <a id="demo"></a>
 ## Démo
@@ -151,7 +156,7 @@ Des outils professionnels d'OSINT et d'analyse des réseaux sociaux construits s
 ### Vidéo
 
 <a href="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ">
-  <img src="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ.svg" alt="asciicast" width="600">
+  <img src="https://raw.githubusercontent.com/soxoj/maigret/main/static/demo_asciicast.svg" alt="asciicast" width="600">
 </a>
 
 ### Rapports
@@ -330,6 +335,16 @@ maigret --web 5000
 
 Ouvrez http://127.0.0.1:5000, saisissez un nom d'utilisateur et consultez les résultats.
 
+### Scripts et agents IA
+
+**Pour un programme ou un agent IA, demandez un rapport lisible par une machine et lisez le fichier, pas le terminal :**
+
+```bash
+maigret user -J ndjson -fo ./out --no-color --no-progressbar
+```
+
+Le nom d'utilisateur est un argument positionnel (il n'y a pas de `--username`), la recherche par défaut couvre les 500 sites les plus populaires, et `--print-errors` permet de distinguer une vérification bloquée d'une vraie absence. Pour tester un résultat face à un faux positif, cherchez sur le même site un nom qui ne peut pas exister : `maigret qzxvw93kfpl2 --site SiteName`. Détails : [utiliser Maigret depuis un script ou un agent IA](https://maigret.readthedocs.io/en/latest/ai-agents.html).
+
 ### Bibliothèque Python
 
 **Maigret peut être intégré à vos propres projets Python.** La ligne de commande n'est qu'une fine couche au-dessus d'une fonction asynchrone que vous pouvez appeler directement : construisez vos propres chaînes de traitement, alimentez vos outils avec les résultats, ou faites tourner Maigret au sein d'un workflow OSINT plus large.
@@ -340,13 +355,14 @@ Voir le [guide d'utilisation en tant que bibliothèque](https://maigret.readthed
 
 - `--parse URL` — analyse une page de profil, en extrait les identifiants et noms d'utilisateur, puis s'en sert pour lancer une recherche récursive.
 - `--permute` — génère les variantes probables d'un nom d'utilisateur à partir de deux entrées ou plus (par exemple `john doe` → `johndoe`, `j.doe`, etc.) et les recherche toutes.
+- `--confidence` — attribue à chaque compte trouvé le niveau `high`, `medium` ou `low` selon les preuves qui l'appuient : données de profil extraites ou les deux marqueurs de page, un seul marqueur ou une page qui nomme l'utilisateur, ou seulement un code de statut. Voir les [niveaux de confiance](https://maigret.readthedocs.io/en/latest/features.html#confidence-levels).
 - `--self-check [--auto-disable]` — vérifie les paires `usernameClaimed` / `usernameUnclaimed` sur les sites réels, pour les mainteneurs qui auditent la base.
 - `--ai` / `--ai-model` — lance l'[analyse par IA](#ai-analysis) sur les résultats et diffuse une courte synthèse d'enquête dans le terminal.
 
 <a id="ai-analysis"></a>
 ### Analyse par IA
 
-[![asciicast](https://asciinema.org/a/979404.svg)](https://asciinema.org/a/979404)
+[![asciicast](https://raw.githubusercontent.com/soxoj/maigret/main/static/ai_analysis_asciicast.svg)](https://asciinema.org/a/979404)
 
 `--ai` rassemble les résultats de la recherche, construit un rapport Markdown interne et l'envoie à un point d'entrée de complétion de conversation compatible OpenAI, afin de produire une courte synthèse d'enquête neutre (nom réel probable, localisation, profession, centres d'intérêt, langues, indice de confiance, pistes à creuser). La progression site par site est masquée et la réponse du modèle est diffusée sur la sortie standard.
 
