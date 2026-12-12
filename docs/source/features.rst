@@ -205,6 +205,75 @@ Tags markup allows selecting a subset of sites by interests (photo, messaging, f
 
 See full description :doc:`in the Tags Wiki page <tags>`.
 
+.. _confidence-levels:
+
+Confidence levels
+-----------------
+
+Not every "found" is equally well founded. Some sites are checked by looking
+for a marker of a profile page, others only by the HTTP status code, and a
+site that answers ``200 OK`` to any address then reports every username as
+found. Maigret grades each found account by the evidence behind it:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 12 48 40
+
+   * - Level
+     - What the check had
+     - How to treat it
+   * - ``high``
+     - Profile data was extracted from the page (a name, an avatar, an
+       internal ID, links to other accounts), **or** the site answered with
+       a 2xx status and the page passed both markers of the check: it
+       contained a text that only profile pages have (``presenseStrs``) and
+       none of the "no such user" texts (``absenceStrs``).
+     - The page is a real profile. Whether it belongs to *your* person is
+       still a question, compare the extracted data.
+   * - ``medium``
+     - The site answered with a 2xx status and either the page contained a
+       profile marker but the site has no "no such user" text to check
+       against, or the check had no marker at all but the response names
+       the user: the username stands in the page title, or in an API answer.
+     - Most likely a real profile. Open the link before relying on it.
+   * - ``low``
+     - Everything else: a 2xx status or a redirect alone, on a page that
+       does not name the user (a login wall and a "soft 404" look exactly
+       like this), a similar-name search (shown as ``[?]``), or a marker
+       found on a page that came with an error status.
+     - Unverified. Check it by hand, or search the same site for a name that
+       cannot exist and see whether it is "found" too.
+
+Show the levels in the terminal with ``--confidence``:
+
+.. code-block:: console
+
+  $ maigret soxoj --confidence
+  [+] [conf high]   GitHub: https://github.com/soxoj
+  [+] [conf high]   Tumblr: https://www.tumblr.com/soxoj
+  [+] [conf medium] Codewars: https://www.codewars.com/users/soxoj
+  [+] [conf low]    Replit: https://replit.com/@soxoj
+
+In the JSON reports (``-J simple``, ``-J ndjson``) the level is always
+present as ``status.confidence``, so a script can filter on it without
+parsing the terminal output.
+
+The level describes the evidence, not a probability, and it has limits:
+
+- More than half of the sites have both markers and can give ``high``
+  without extracted data. The sites checked by the status code only give
+  ``high`` only when profile data is extracted, and
+  ``--no-extracting`` turns that off.
+- ``low`` does not mean "false": a real profile that is private or
+  rendered by JavaScript gives the check nothing to hold on to.
+- A level is about the page, not about the person: a ``high`` account of a
+  namesake is still a namesake.
+
+In a full scan for a random name that cannot exist, every false account
+came out ``low``. In a full scan for a real name most of the ``low`` accounts
+were not profiles either, and the real ones among them were profiles that
+show nothing but a login page to a visitor.
+
 Censorship and captcha detection
 --------------------------------
 
