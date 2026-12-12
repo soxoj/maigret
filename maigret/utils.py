@@ -93,12 +93,18 @@ class CaseConverter:
     @staticmethod
     def snake_to_camel(snakecased_string: str) -> str:
         formatted = "".join(word.title() for word in snakecased_string.split("_"))
+        # A field name with no word characters ('' or '_') has nothing to
+        # capitalize, and indexing the empty result used to raise IndexError.
+        if not formatted:
+            return ""
         result = formatted[0].lower() + formatted[1:]
         return result
 
     @staticmethod
     def snake_to_title(snakecased_string: str) -> str:
-        words = snakecased_string.split("_")
+        words = [word for word in snakecased_string.split("_") if word]
+        if not words:
+            return ""
         words[0] = words[0].title()
         return " ".join(words)
 
