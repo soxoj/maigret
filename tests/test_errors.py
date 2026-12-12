@@ -1,4 +1,8 @@
+from unittest.mock import Mock
+
 import pytest
+
+from maigret import search
 from maigret.checking import _is_dns_error
 from maigret.errors import notify_about_errors, CheckError, solution_of, threshold_for, THRESHOLD
 from maigret.result import MaigretCheckResult, MaigretCheckStatus
@@ -360,3 +364,53 @@ def test_detect_ignores_the_tab_indented_now_line():
     # Shows up on normal pages (arstechnica, PCGamer); submit-only marker now.
     page = '<html>\n\t\t\t\tnow: 1700000000\n</html>'
     assert detect(page) is None
+
+
+@pytest.mark.asyncio
+async def test_cloudflare_jsd_beacon_on_a_200_page_still_counts_as_found(
+    httpserver, local_test_db
+):
+    """A normal 200 page carrying the jsd beacon must not read as a challenge.
+
+    Cloudflare serves /cdn-cgi/challenge-platform/scripts/jsd/main.js on
+    ordinary pages (Replit and GreasyFork both do), so the bare
+    challenge-platform prefix as a key flipped working sites to UNKNOWN. The
+    narrowed /h/ key leaves the beacon alone.
+    """
+    beacon = (
+        '<html><head><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js">'
+        '</script></head><body>profile</body></html>'
+    )
+    httpserver.expect_request('/url', query_string='id=claimed').respond_with_data(
+        beacon, status=200
+    )
+    httpserver.expect_request('/url', query_string='id=unclaimed').respond_with_data(
+        '', status=404
+    )
+
+    result = await search('claimed', site_dict=local_test_db.sites_dict, logger=Mock())
+
+    status = result['StatusCode']['status']
+    assert status.error is None
+    assert status.is_found() is True
+
+
+@pytest.mark.asyncio
+async def test_cloudflare_challenge_page_on_a_200_page_is_still_an_error(
+    httpserver, local_test_db
+):
+    """The narrowed key still catches a real challenge page served with a 200."""
+    challenge = (
+        '<html><script src="/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1">'
+        '</script></html>'
+    )
+    httpserver.expect_request('/url', query_string='id=claimed').respond_with_data(
+        challenge, status=200
+    )
+
+    result = await search('claimed', site_dict=local_test_db.sites_dict, logger=Mock())
+
+    status = result['StatusCode']['status']
+    assert status.error is not None
+    assert status.error.type == 'Just a moment: bot redirect challenge'
+    assert status.is_found() is False
