@@ -95,7 +95,13 @@ async def check_url_aiohttp(url: str, headers: dict = None, follow_redirects: bo
         connector = aiohttp.TCPConnector(ssl=ssl_verify)
         timeout_obj = aiohttp.ClientTimeout(total=timeout)
 
-        async with aiohttp.ClientSession(connector=connector, timeout=timeout_obj) as session:
+        async with aiohttp.ClientSession(
+            connector=connector,
+            timeout=timeout_obj,
+            # Same limits as the checker: some sites send CSP headers over 8190 bytes
+            max_line_size=65536,
+            max_field_size=65536,
+        ) as session:
             # Use encoded=True if URL contains percent-encoded chars to prevent double-encoding
             request_url = YarlURL(url, encoded=True) if '%' in url else url
             request_kwargs = dict(headers=headers, allow_redirects=follow_redirects)
@@ -113,7 +119,7 @@ async def check_url_aiohttp(url: str, headers: dict = None, follow_redirects: bo
 
                 # Read content
                 try:
-                    text = await resp.text()
+                    text = await resp.text(errors="replace")
                     result["content_length"] = len(text)
                     result["content"] = text
 

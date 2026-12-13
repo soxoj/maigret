@@ -31,6 +31,7 @@ You may be interested in:
 - :doc:`Command line options <command-line-options>`
 - :doc:`Features list <features>`
 - :doc:`Library usage <library-usage>`
+- :doc:`Running from a script or an AI agent <ai-agents>`
 - :doc:`Tor, I2P, and proxies <tor-and-proxies>`
 - `Run it online without installing <https://maigret.app/docs-en>`_
 
@@ -56,6 +57,7 @@ You may be interested in:
    :caption: Advanced usage
 
    library-usage
+   ai-agents
    settings
    tor-and-proxies
 

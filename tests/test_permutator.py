@@ -48,3 +48,14 @@ def test_gather_all():
         'ba_': 2,
     }
     assert result == expected
+
+
+def test_gather_rejects_too_many_elements():
+    elements = {str(i): i for i in range(Permute.MAX_ELEMENTS + 1)}
+    with pytest.raises(ValueError, match="limit is"):
+        Permute(elements).gather(method="strict")
+
+
+def test_gather_accepts_the_maximum_number_of_elements():
+    elements = {str(i): i for i in range(Permute.MAX_ELEMENTS)}
+    assert len(Permute(elements).gather(method="strict")) == 11700
