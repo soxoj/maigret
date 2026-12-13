@@ -136337,7 +136337,13 @@
             "usernameClaimed": "deepimpact6680",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://numer.ai/~{username}/",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                " - Numerai Account</title>"
+            ],
+            "absenceStrs": [
+                "Page Not Found - Numerai"
+            ],
             "alexaRank": 61066
         },
         "omniscia.org": {

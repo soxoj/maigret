@@ -19,13 +19,13 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 ### Coverage
 
 - **Enabled sites:** 17138/18117 = 94.6%
-- **Check types:** message 9926 (57.92%), status_code 7140 (41.66%), response_url 72 (0.42%)
+- **Check types:** message 9927 (57.92%), status_code 7139 (41.66%), response_url 72 (0.42%)
 - **Countries:** 81 tagged, 12955 sites (71.51%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8724/17138 = 50.9% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7140/17138 = 41.66% (existence inferred from the HTTP code alone)
+- **Weak-signal checks:** 8723/17138 = 50.9% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7139/17138 = 41.66% (existence inferred from the HTTP code alone)
 - **Message checks missing a string:** 1584/17138 = 9.24% (presence or absence strings, not both)
 - **Message checks without presence markers:** 245/17138 = 1.43% (subset of the line above, absence strings are the only signal)
 
@@ -140,6 +140,7 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 - (190)	`crypto`
 - (183)	`art`
 - (181)	`sport`
+
 
 
 ## List of supported sites (search methods)
