@@ -18,16 +18,16 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17138/18117 = 94.6%
-- **Check types:** message 9927 (57.92%), status_code 7139 (41.66%), response_url 72 (0.42%)
+- **Enabled sites:** 17132/18117 = 94.56%
+- **Check types:** message 9925 (57.93%), status_code 7136 (41.65%), response_url 71 (0.41%)
 - **Countries:** 81 tagged, 12955 sites (71.51%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8723/17138 = 50.9% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7139/17138 = 41.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1584/17138 = 9.24% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/17138 = 1.43% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8719/17132 = 50.89% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7136/17132 = 41.65% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1583/17132 = 9.24% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/17132 = 1.42% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -107,7 +107,7 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 - `BuddyPress`: 73/75 (97.3%)
 - `phpBB`: 65/73 (89.0%)
 - `MediaWikiJson/wiki`: 29/30 (96.7%)
-- `engine404`: 18/23 (78.3%)
+- `engine404`: 17/23 (73.9%)
 - `Vanilla`: 23/23 (100.0%)
 - `Chevereto`: 20/21 (95.2%)
 - `op.gg`: 15/15 (100.0%)
@@ -493,7 +493,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://greasyfork.org) [GreasyFork (https://greasyfork.org)](https://greasyfork.org)*: top 10K, apps, coding, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://noblogs.org/) [Noblogs (https://noblogs.org/)](https://noblogs.org/)*: top 10K, blog, discussion, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.com.ph) [lazada.com.ph (https://lazada.com.ph)](https://lazada.com.ph)*: top 10K, ph, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.setlist.fm) [Setlist (https://www.setlist.fm)](https://www.setlist.fm)*: top 10K, forum, music, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.setlist.fm) [Setlist (https://www.setlist.fm)](https://www.setlist.fm)*: top 10K, forum, music, sharing*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://steamdb.info) [steamdb.info (https://steamdb.info)](https://steamdb.info)*: top 10K, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.co.th) [lazada.co.th (https://lazada.co.th)](https://lazada.co.th)*: top 10K, shopping, th*
 1. ![](https://www.google.com/s2/favicons?domain=https://robertsspaceindustries.com/) [Star Citizen (https://robertsspaceindustries.com/)](https://robertsspaceindustries.com/)*: top 10K, gaming*
@@ -505,7 +505,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.jigsawplanet.com) [Jigsawplanet (https://www.jigsawplanet.com)](https://www.jigsawplanet.com)*: top 10K, gaming, hobby, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.co.id) [lazada.co.id (https://lazada.co.id)](https://lazada.co.id)*: top 10K, id, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://namu.wiki/) [Namuwiki (https://namu.wiki/)](https://namu.wiki/)*: top 10K, kr, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.gaiaonline.com/) [GaiaOnline (https://www.gaiaonline.com/)](https://www.gaiaonline.com/)*: top 10K, gaming, ro, social, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.gaiaonline.com/) [GaiaOnline (https://www.gaiaonline.com/)](https://www.gaiaonline.com/)*: top 10K, gaming, ro, social, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://sr.ht) [sr.ht (https://sr.ht)](https://sr.ht)*: top 10K, coding, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://lnk.bio) [lnk.bio (https://lnk.bio)](https://lnk.bio)*: top 10K, links, sharing, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://ask.fm/) [AskFM (https://ask.fm/)](https://ask.fm/)*: top 10K, eg, in, ru, social*, search is disabled
@@ -635,7 +635,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://chaos.social) [chaos.social (https://chaos.social)](https://chaos.social)*: top 100K, forum, geosocial, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.social) [mastodon.social (https://mastodon.social)](https://mastodon.social)*: top 100K, forum, geosocial, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://theyeshivaworld.com) [theyeshivaworld.com (https://theyeshivaworld.com)](https://theyeshivaworld.com)*: top 100K*
-1. ![](https://www.google.com/s2/favicons?domain=https://notabug.org/) [notabug.org (https://notabug.org/)](https://notabug.org/)*: top 100K, archive, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://notabug.org/) [notabug.org (https://notabug.org/)](https://notabug.org/)*: top 100K, archive, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.world) [mastodon.world (https://mastodon.world)](https://mastodon.world)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.livemaster.ru) [Livemaster (https://www.livemaster.ru)](https://www.livemaster.ru)*: top 100K, hobby, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.joomlart.com) [Joomlart (https://www.joomlart.com)](https://www.joomlart.com)*: top 100K, apps, coding, design, tech*, search is disabled
@@ -696,7 +696,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.codewars.com) [Codewars (https://www.codewars.com)](https://www.codewars.com)*: top 100K, coding, education, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://davesgarden.com) [Davesgarden (https://davesgarden.com)](https://davesgarden.com)*: top 100K, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tiendanube.com/) [Tiendanube (https://www.tiendanube.com/)](https://www.tiendanube.com/)*: top 100K, ar, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://portfoliobox.net) [{username}.portfoliobox.net (https://portfoliobox.net)](https://portfoliobox.net)*: top 100K, apps, design*
+1. ![](https://www.google.com/s2/favicons?domain=https://portfoliobox.net) [{username}.portfoliobox.net (https://portfoliobox.net)](https://portfoliobox.net)*: top 100K, apps, design*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dcinside.com/) [Dcinside (https://www.dcinside.com/)](https://www.dcinside.com/)*: top 100K, forum, kr*
 1. ![](https://www.google.com/s2/favicons?domain=https://mathstodon.xyz) [mathstodon.xyz (https://mathstodon.xyz)](https://mathstodon.xyz)*: top 100K, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://mariowiki.com) [mariowiki.com (https://mariowiki.com)](https://mariowiki.com)*: top 100K, wiki*
@@ -737,7 +737,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wishlistr.com) [Wishlistr (https://www.wishlistr.com)](https://www.wishlistr.com)*: top 100K, apps, shopping, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.travelblog.org) [Travelblog (https://www.travelblog.org)](https://www.travelblog.org)*: top 100K, blog, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fatsecret.com) [Fatsecret (https://www.fatsecret.com)](https://www.fatsecret.com)*: top 100K, au*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by uguid) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.play56.net) [play56.net (https://www.play56.net)](https://www.play56.net)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hardwareluxx.de) [hardwareluxx.de (https://www.hardwareluxx.de)](https://www.hardwareluxx.de)*: top 100K, forum, tech*
@@ -754,7 +754,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://datacite.org/) [DataCite (https://datacite.org/)](https://datacite.org/)*: top 100K, education, research*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.pokecommunity.com) [Pokecommunity (https://www.pokecommunity.com)](https://www.pokecommunity.com)*: top 100K, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://eintracht.de) [Eintracht (https://eintracht.de)](https://eintracht.de)*: top 100K, sport, tr*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.datpiff.com) [Datpiff (https://www.datpiff.com)](https://www.datpiff.com)*: top 100K, music, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.datpiff.com) [Datpiff (https://www.datpiff.com)](https://www.datpiff.com)*: top 100K, music, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://techhub.social) [techhub.social (https://techhub.social)](https://techhub.social)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://samlib.ru/) [Samlib (http://samlib.ru/)](http://samlib.ru/)*: top 100K, gb, ru, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://goodgame.ru) [goodgame.ru (https://goodgame.ru)](https://goodgame.ru)*: top 100K, ru, streaming*

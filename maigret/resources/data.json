@@ -8060,7 +8060,7 @@
             "checkType": "message",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{{ matchedUser(username: \"{username}\") {{ username profile {{ realName aboutMe userAvatar countryName company school ranking }} }} }}"
+                "query": "{ matchedUser(username: \"{username}\") { username profile { realName aboutMe userAvatar countryName company school ranking } } }"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -21418,7 +21418,7 @@
             "alexaRank": 200403,
             "urlMain": "https://allhockey.ru/",
             "url": "https://allhockey.ru/blog/{username}",
-            "usernameClaimed": "Dmitri%20Nikulin",
+            "usernameClaimed": "Dmitri Nikulin",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "the-mainboard.com": {
@@ -30315,7 +30315,7 @@
             "checkType": "status_code",
             "urlMain": "https://fozo.info/",
             "url": "https://fozo.info/user/{username}/",
-            "usernameClaimed": "%D0%A8%D0%98%D0%9A",
+            "usernameClaimed": "ШИК",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Free-lance.ua": {
@@ -33939,7 +33939,7 @@
             "checkType": "message",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "query {{ User(name: \"{username}\") {{ id name }} }}"
+                "query": "query { User(name: \"{username}\") { id name } }"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -34487,7 +34487,7 @@
             ],
             "urlMain": "http://www.yalta-info.net",
             "url": "http://www.yalta-info.net/search.php?keywords=&terms=all&author={username}",
-            "usernameClaimed": "%D0%96%D1%83%D0%BA%D0%BE%D0%B2",
+            "usernameClaimed": "Жуков",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Yapisal": {
@@ -43178,7 +43178,7 @@
             "urlProbe": "https://api.lens.xyz/graphql",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{{ account(request: {{ username: {{ localName: \"{username}\" }} }}) {{ address username {{ localName namespace }} metadata {{ name bio picture coverPicture attributes {{ key value }} }} createdAt }} }}"
+                "query": "{ account(request: { username: { localName: \"{username}\" } }) { address username { localName namespace } metadata { name bio picture coverPicture attributes { key value } } createdAt } }"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -43510,7 +43510,7 @@
             "urlProbe": "https://api.ybox.vn/graphql",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{{ user(username: \"{username}\") {{ username fullName }} }}"
+                "query": "{ user(username: \"{username}\") { username fullName } }"
             },
             "headers": {
                 "Content-Type": "application/json"
