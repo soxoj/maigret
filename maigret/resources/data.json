@@ -25868,7 +25868,8 @@
             "engine": "XenForo",
             "urlMain": "https://forum.rudtp.ru",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Prokoni": {
             "tags": [
@@ -26403,7 +26404,8 @@
             "checkType": "response_url",
             "errors": {
                 "<title>А не робот ли Вы?</title>": "Bot protection (DDoS-Guard)",
-                "document.cookie='beget=begetok'": "Hosting cookie check (Beget)"
+                "document.cookie='beget=begetok'": "Hosting cookie check (Beget)",
+                "document.cookie=\"bga=": "Hosting cookie check (Beget)"
             },
             "alexaRank": 693923,
             "urlMain": "https://qna.center",
@@ -27887,13 +27889,16 @@
             ],
             "checkType": "status_code",
             "headers": {
-                "Cookie": "hc=1"
+                "Cookie": "fte=7"
             },
             "alexaRank": 945331,
             "urlMain": "https://yapishu.net",
             "url": "https://yapishu.net/user/{username}",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "location.replace(location.href)": "Cookie check"
+            }
         },
         "Parkrocker": {
             "tags": [
@@ -28742,12 +28747,9 @@
                 "military",
                 "ru"
             ],
-            "checkType": "message",
-            "absenceStrs": [
-                "</script><br><table class='border-blog'><tr><td><div class='avatar'"
-            ],
-            "urlMain": "https://bestweapon.ru",
-            "url": "https://bestweapon.ru/author.php?author={username}",
+            "checkType": "status_code",
+            "urlMain": "https://bestweapon.net",
+            "url": "https://bestweapon.net/author.php?author={username}",
             "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -31994,7 +31996,8 @@
             "engine": "vBulletin",
             "urlMain": "http://music-rock.ru/",
             "usernameClaimed": "green",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "My-question": {
             "tags": [
@@ -45528,7 +45531,8 @@
             "usernameClaimed": "Jord",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Vanilla",
-            "alexaRank": 53434
+            "alexaRank": 53434,
+            "disabled": true
         },
         "meta.akkoma.dev": {
             "tags": [
@@ -48113,7 +48117,8 @@
             "usernameClaimed": "edum_roironc",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://inspeer.eduge.ch/a/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "lemmy.dorfrollenspiel.de": {
             "tags": [
@@ -57901,7 +57906,8 @@
             "urlMain": "https://community.rapyd.net",
             "usernameClaimed": "drew.harris",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "community.revolutionarygamesstudio.com": {
             "tags": [
@@ -73691,7 +73697,8 @@
             "urlMain": "https://forgejo.thomasboom.com",
             "usernameClaimed": "forgejo-admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "gitea.amine-bouabdallaoui.fr": {
             "tags": [
@@ -76531,7 +76538,8 @@
             "usernameClaimed": "alucard",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.sat-support.tv/forum/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "www.setegalo.com.br": {
             "tags": [
@@ -90486,7 +90494,8 @@
             "usernameClaimed": "cryptomosin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://ativosdigitais.com/social/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "ats.community": {
             "tags": [
@@ -94100,7 +94109,8 @@
             "urlMain": "https://worstgen.alwaysdata.net/forum",
             "usernameClaimed": "Flower",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "writtent.com/forum": {
             "tags": [
@@ -114842,7 +114852,8 @@
             "usernameClaimed": "Infarinato",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.achyra.org/cruscate/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "achyra.org/francais": {
             "tags": [
@@ -145460,7 +145471,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "community-dev.apguild.org": {
             "engine": "Discourse",
@@ -170501,7 +170513,10 @@
             "engine": "DLE",
             "urlMain": "https://bazaknig.info",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<button id=\"bgc\"": "Bot check"
+            }
         },
         "bellamy.video": {
             "engine": "PeerTube",
@@ -179974,7 +179989,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.devxsupport.com": {
             "engine": "Gitea",
@@ -181249,7 +181265,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "gitlab.ugr-24.de": {
             "engine": "Gitea",
