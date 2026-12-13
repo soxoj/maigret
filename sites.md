@@ -18,22 +18,22 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17138/18117 = 94.6%
-- **Check types:** message 9927 (57.92%), status_code 7139 (41.66%), response_url 72 (0.42%)
+- **Enabled sites:** 17115/18117 = 94.47%
+- **Check types:** message 9916 (57.94%), status_code 7128 (41.65%), response_url 71 (0.41%)
 - **Countries:** 81 tagged, 12955 sites (71.51%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8723/17138 = 50.9% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7139/17138 = 41.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1584/17138 = 9.24% (presence or absence strings, not both)
-- **Message checks without presence markers:** 245/17138 = 1.43% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8712/17115 = 50.9% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7128/17115 = 41.65% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1584/17115 = 9.26% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/17115 = 1.43% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4033
+- **Sites with probing:** 4032
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
+- **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -82,10 +82,10 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 ### Sites by engine
 
 - `Discourse`: 2144/2170 (98.8%)
-- `XenForo`: 1402/1508 (93.0%)
+- `XenForo`: 1394/1508 (92.4%)
 - `phpBB/Search`: 1339/1365 (98.1%)
-- `DiscourseJson`: 1230/1252 (98.2%)
-- `Gitea`: 718/741 (96.9%)
+- `DiscourseJson`: 1228/1252 (98.1%)
+- `Gitea`: 713/741 (96.2%)
 - `uCoz`: 597/709 (84.2%)
 - `Flarum`: 602/606 (99.3%)
 - `MediaWikiJson`: 556/565 (98.4%)
@@ -96,7 +96,7 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 - `Mastodon`: 374/377 (99.2%)
 - `bbPress`: 246/252 (97.6%)
 - `DLE`: 242/246 (98.4%)
-- `SMF`: 227/235 (96.6%)
+- `SMF`: 226/235 (96.2%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `Invision`: 176/183 (96.2%)
 - `vBulletin`: 69/161 (42.9%)
@@ -107,7 +107,7 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 - `BuddyPress`: 73/75 (97.3%)
 - `phpBB`: 65/73 (89.0%)
 - `MediaWikiJson/wiki`: 29/30 (96.7%)
-- `engine404`: 18/23 (78.3%)
+- `engine404`: 17/23 (73.9%)
 - `Vanilla`: 23/23 (100.0%)
 - `Chevereto`: 20/21 (95.2%)
 - `op.gg`: 15/15 (100.0%)
@@ -493,7 +493,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://greasyfork.org) [GreasyFork (https://greasyfork.org)](https://greasyfork.org)*: top 10K, apps, coding, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://noblogs.org/) [Noblogs (https://noblogs.org/)](https://noblogs.org/)*: top 10K, blog, discussion, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.com.ph) [lazada.com.ph (https://lazada.com.ph)](https://lazada.com.ph)*: top 10K, ph, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.setlist.fm) [Setlist (https://www.setlist.fm)](https://www.setlist.fm)*: top 10K, forum, music, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.setlist.fm) [Setlist (https://www.setlist.fm)](https://www.setlist.fm)*: top 10K, forum, music, sharing*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://steamdb.info) [steamdb.info (https://steamdb.info)](https://steamdb.info)*: top 10K, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.co.th) [lazada.co.th (https://lazada.co.th)](https://lazada.co.th)*: top 10K, shopping, th*
 1. ![](https://www.google.com/s2/favicons?domain=https://robertsspaceindustries.com/) [Star Citizen (https://robertsspaceindustries.com/)](https://robertsspaceindustries.com/)*: top 10K, gaming*
@@ -505,7 +505,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.jigsawplanet.com) [Jigsawplanet (https://www.jigsawplanet.com)](https://www.jigsawplanet.com)*: top 10K, gaming, hobby, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.co.id) [lazada.co.id (https://lazada.co.id)](https://lazada.co.id)*: top 10K, id, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://namu.wiki/) [Namuwiki (https://namu.wiki/)](https://namu.wiki/)*: top 10K, kr, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.gaiaonline.com/) [GaiaOnline (https://www.gaiaonline.com/)](https://www.gaiaonline.com/)*: top 10K, gaming, ro, social, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.gaiaonline.com/) [GaiaOnline (https://www.gaiaonline.com/)](https://www.gaiaonline.com/)*: top 10K, gaming, ro, social, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://sr.ht) [sr.ht (https://sr.ht)](https://sr.ht)*: top 10K, coding, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://lnk.bio) [lnk.bio (https://lnk.bio)](https://lnk.bio)*: top 10K, links, sharing, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://ask.fm/) [AskFM (https://ask.fm/)](https://ask.fm/)*: top 10K, eg, in, ru, social*, search is disabled
@@ -635,7 +635,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://chaos.social) [chaos.social (https://chaos.social)](https://chaos.social)*: top 100K, forum, geosocial, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.social) [mastodon.social (https://mastodon.social)](https://mastodon.social)*: top 100K, forum, geosocial, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://theyeshivaworld.com) [theyeshivaworld.com (https://theyeshivaworld.com)](https://theyeshivaworld.com)*: top 100K*
-1. ![](https://www.google.com/s2/favicons?domain=https://notabug.org/) [notabug.org (https://notabug.org/)](https://notabug.org/)*: top 100K, archive, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://notabug.org/) [notabug.org (https://notabug.org/)](https://notabug.org/)*: top 100K, archive, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.world) [mastodon.world (https://mastodon.world)](https://mastodon.world)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.livemaster.ru) [Livemaster (https://www.livemaster.ru)](https://www.livemaster.ru)*: top 100K, hobby, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.joomlart.com) [Joomlart (https://www.joomlart.com)](https://www.joomlart.com)*: top 100K, apps, coding, design, tech*, search is disabled
@@ -696,7 +696,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.codewars.com) [Codewars (https://www.codewars.com)](https://www.codewars.com)*: top 100K, coding, education, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://davesgarden.com) [Davesgarden (https://davesgarden.com)](https://davesgarden.com)*: top 100K, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tiendanube.com/) [Tiendanube (https://www.tiendanube.com/)](https://www.tiendanube.com/)*: top 100K, ar, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://portfoliobox.net) [{username}.portfoliobox.net (https://portfoliobox.net)](https://portfoliobox.net)*: top 100K, apps, design*
+1. ![](https://www.google.com/s2/favicons?domain=https://portfoliobox.net) [{username}.portfoliobox.net (https://portfoliobox.net)](https://portfoliobox.net)*: top 100K, apps, design*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dcinside.com/) [Dcinside (https://www.dcinside.com/)](https://www.dcinside.com/)*: top 100K, forum, kr*
 1. ![](https://www.google.com/s2/favicons?domain=https://mathstodon.xyz) [mathstodon.xyz (https://mathstodon.xyz)](https://mathstodon.xyz)*: top 100K, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://mariowiki.com) [mariowiki.com (https://mariowiki.com)](https://mariowiki.com)*: top 100K, wiki*
@@ -737,7 +737,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wishlistr.com) [Wishlistr (https://www.wishlistr.com)](https://www.wishlistr.com)*: top 100K, apps, shopping, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.travelblog.org) [Travelblog (https://www.travelblog.org)](https://www.travelblog.org)*: top 100K, blog, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fatsecret.com) [Fatsecret (https://www.fatsecret.com)](https://www.fatsecret.com)*: top 100K, au*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by uguid) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.play56.net) [play56.net (https://www.play56.net)](https://www.play56.net)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hardwareluxx.de) [hardwareluxx.de (https://www.hardwareluxx.de)](https://www.hardwareluxx.de)*: top 100K, forum, tech*
@@ -754,7 +754,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://datacite.org/) [DataCite (https://datacite.org/)](https://datacite.org/)*: top 100K, education, research*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.pokecommunity.com) [Pokecommunity (https://www.pokecommunity.com)](https://www.pokecommunity.com)*: top 100K, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://eintracht.de) [Eintracht (https://eintracht.de)](https://eintracht.de)*: top 100K, sport, tr*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.datpiff.com) [Datpiff (https://www.datpiff.com)](https://www.datpiff.com)*: top 100K, music, us*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.datpiff.com) [Datpiff (https://www.datpiff.com)](https://www.datpiff.com)*: top 100K, music, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://techhub.social) [techhub.social (https://techhub.social)](https://techhub.social)*: top 100K, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://samlib.ru/) [Samlib (http://samlib.ru/)](http://samlib.ru/)*: top 100K, gb, ru, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://goodgame.ru) [goodgame.ru (https://goodgame.ru)](https://goodgame.ru)*: top 100K, ru, streaming*
@@ -1323,7 +1323,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://taittsuu.com) [taittsuu.com (https://taittsuu.com)](https://taittsuu.com)*: top 10M, jp, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://muabanvn.net) [muabanvn.net (https://muabanvn.net)](https://muabanvn.net)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumodua.com) [ForumOdUa (https://forumodua.com)](https://forumodua.com)*: top 10M, forum, ro, ua*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.arrse.co.uk/) [Arrse (https://www.arrse.co.uk/)](https://www.arrse.co.uk/)*: top 10M, ca, forum, gb, pk*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.arrse.co.uk/) [Arrse (https://www.arrse.co.uk/)](https://www.arrse.co.uk/)*: top 10M, ca, forum, gb, pk*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://adfam.org.uk) [adfam.org.uk/forums (https://adfam.org.uk)](https://adfam.org.uk)*: top 10M, forum, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://180degreehealth.com) [180degreehealth.com/180forums (https://180degreehealth.com)](https://180degreehealth.com)*: top 10M, forum, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hackthissite.org) [Hackthissite (https://www.hackthissite.org)](https://www.hackthissite.org)*: top 10M, education, forum, hacking*
@@ -2426,7 +2426,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nikoncafe.com/) [nikoncafe.com (https://www.nikoncafe.com/)](https://www.nikoncafe.com/)*: top 10M, forum, hobby, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://tvsbook.com) [tvsbook.com (https://tvsbook.com)](https://tvsbook.com)*: top 10M, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://crafta.ua) [crafta.ua (https://crafta.ua)](https://crafta.ua)*: top 10M, shopping, ua*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.navy-net.co.uk) [navy-net.co.uk/community (https://www.navy-net.co.uk)](https://www.navy-net.co.uk)*: top 10M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.navy-net.co.uk) [navy-net.co.uk/community (https://www.navy-net.co.uk)](https://www.navy-net.co.uk)*: top 10M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.psxhax.com) [psxhax.com (https://www.psxhax.com)](https://www.psxhax.com)*: top 10M, forum, gaming, hacking*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.scaleforum.ru) [scaleforum.ru (http://www.scaleforum.ru)](http://www.scaleforum.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://cowboyszone.com) [cowboyszone.com (https://cowboyszone.com)](https://cowboyszone.com)*: top 10M, discussion, forum, us*
@@ -2464,7 +2464,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://anonymcheats.ru) [anonymcheats.ru (https://anonymcheats.ru)](https://anonymcheats.ru)*: top 10M, discussion, forum, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://computerfairi.es) [computerfairi.es (https://computerfairi.es)](https://computerfairi.es)*: top 10M, es, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://sprashivai.ru) [Sprashivai (http://sprashivai.ru)](http://sprashivai.ru)*: top 10M, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://dumpor.com) [Dumpor (https://dumpor.com)](https://dumpor.com)*: top 10M, apps, photo, social, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://dumpor.io) [Dumpor (https://dumpor.io)](https://dumpor.io)*: top 10M, apps, photo, social, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://aw-wiki.de) [aw-wiki.de (https://aw-wiki.de)](https://aw-wiki.de)*: top 10M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumprosport.ru) [ForumProSport (https://forumprosport.ru)](https://forumprosport.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://stargate-wiki.de) [stargate-wiki.de/wiki (https://stargate-wiki.de)](https://stargate-wiki.de)*: top 10M, wiki*
@@ -2713,7 +2713,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://shadowlack.com) [shadowlack.com (https://shadowlack.com)](https://shadowlack.com)*: top 10M, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://car-seat.org) [car-seat.org (https://car-seat.org)](https://car-seat.org)*: top 10M, auto, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://dflund.se) [dflund.se (https://dflund.se)](https://dflund.se)*: top 10M, blog, se*
-1. ![](https://www.google.com/s2/favicons?domain=https://serversupportforum.de) [serversupportforum.de (https://serversupportforum.de)](https://serversupportforum.de)*: top 10M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://serversupportforum.de) [serversupportforum.de (https://serversupportforum.de)](https://serversupportforum.de)*: top 10M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://bolha.forum) [bolha.forum (https://bolha.forum)](https://bolha.forum)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://laowang.vip) [laowang.vip (https://laowang.vip)](https://laowang.vip)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://scout-o-wiki.de) [scout-o-wiki.de (https://scout-o-wiki.de)](https://scout-o-wiki.de)*: top 10M, de, hobby, wiki*
@@ -5253,7 +5253,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://community.bloomreach.com) [community.bloomreach.com (https://community.bloomreach.com)](https://community.bloomreach.com)*: top 100M, coding, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.brevo.com) [community.brevo.com (https://community.brevo.com)](https://community.brevo.com)*: top 100M, business, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.cambiumnetworks.com) [community.cambiumnetworks.com (https://community.cambiumnetworks.com)](https://community.cambiumnetworks.com)*: top 100M, discussion, forum, networking, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://community.deriv.com) [community.deriv.com (https://community.deriv.com)](https://community.deriv.com)*: top 100M, discussion, finance, forum, trading*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.deriv.com) [community.deriv.com (https://community.deriv.com)](https://community.deriv.com)*: top 100M, discussion, finance, forum, trading*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://community.dropbox.com) [community.dropbox.com (https://community.dropbox.com)](https://community.dropbox.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.elfsight.com) [community.elfsight.com (https://community.elfsight.com)](https://community.elfsight.com)*: top 100M, coding, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.eufy.com) [community.eufy.com (https://community.eufy.com)](https://community.eufy.com)*: top 100M, discussion, forum, tech*
@@ -5700,7 +5700,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://community.puzzlequest3.com) [community.puzzlequest3.com (https://community.puzzlequest3.com)](https://community.puzzlequest3.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.rapyd.net) [community.rapyd.net (https://community.rapyd.net)](https://community.rapyd.net)*: top 100M, discussion, finance, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.revolutionarygamesstudio.com) [community.revolutionarygamesstudio.com (https://community.revolutionarygamesstudio.com)](https://community.revolutionarygamesstudio.com)*: top 100M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://community.robotime.com) [community.robotime.com (https://community.robotime.com)](https://community.robotime.com)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.robotime.com) [community.robotime.com (https://community.robotime.com)](https://community.robotime.com)*: top 100M, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://community.rootsmagic.com) [community.rootsmagic.com (https://community.rootsmagic.com)](https://community.rootsmagic.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.sat4all.com) [community.sat4all.com (https://community.sat4all.com)](https://community.sat4all.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.shiphero.com) [community.shiphero.com (https://community.shiphero.com)](https://community.shiphero.com)*: top 100M, discussion, forum*
@@ -6453,7 +6453,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.yunohost.org) [forum.yunohost.org (https://forum.yunohost.org)](https://forum.yunohost.org)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.zeroqode.com) [forum.zeroqode.com (https://forum.zeroqode.com)](https://forum.zeroqode.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.zknation.io) [forum.zknation.io (https://forum.zknation.io)](https://forum.zknation.io)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forumes.asustor.com) [forumes.asustor.com (https://forumes.asustor.com)](https://forumes.asustor.com)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://talk.asustor.com) [forumes.asustor.com (https://talk.asustor.com)](https://talk.asustor.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumosa-12829.kxcdn.com) [forumosa-12829.kxcdn.com (https://forumosa-12829.kxcdn.com)](https://forumosa-12829.kxcdn.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.29th.org) [forums.29th.org (https://forums.29th.org)](https://forums.29th.org)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.allen-heath.com) [forums.allen-heath.com (https://forums.allen-heath.com)](https://forums.allen-heath.com)*: top 100M, discussion, forum*
@@ -6972,7 +6972,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forgejo.thomasboom.com) [forgejo.thomasboom.com (https://forgejo.thomasboom.com)](https://forgejo.thomasboom.com)*: top 100M, coding, global, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitea.amine-bouabdallaoui.fr) [gitea.amine-bouabdallaoui.fr (https://gitea.amine-bouabdallaoui.fr)](https://gitea.amine-bouabdallaoui.fr)*: top 100M, coding, fr, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitea.angry.im) [gitea.angry.im (https://gitea.angry.im)](https://gitea.angry.im)*: top 100M, coding, global, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://gitea.astrid-klipfel.fr) [gitea.astrid-klipfel.fr (https://gitea.astrid-klipfel.fr)](https://gitea.astrid-klipfel.fr)*: top 100M, coding, fr, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://gitea.astrid-klipfel.fr) [gitea.astrid-klipfel.fr (https://gitea.astrid-klipfel.fr)](https://gitea.astrid-klipfel.fr)*: top 100M, coding, fr, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://gitea.bydata.com) [gitea.bydata.com (https://gitea.bydata.com)](https://gitea.bydata.com)*: top 100M, coding, global, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitea.catppuccin.com) [gitea.catppuccin.com (https://gitea.catppuccin.com)](https://gitea.catppuccin.com)*: top 100M, coding, global, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitea.d-robotics.cc) [gitea.d-robotics.cc (https://gitea.d-robotics.cc)](https://gitea.d-robotics.cc)*: top 100M, coding, global, tech*
@@ -7564,7 +7564,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.xn--h0tz3pbwicp3b.com) [git.xn--h0tz3pbwicp3b.com (https://git.xn--h0tz3pbwicp3b.com)](https://git.xn--h0tz3pbwicp3b.com)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.yuanzoo.cn) [git.yuanzoo.cn (https://git.yuanzoo.cn)](https://git.yuanzoo.cn)*: top 100M, cn, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.zc0901.com) [git.zc0901.com (https://git.zc0901.com)](https://git.zc0901.com)*: top 100M, coding*
-1. ![](https://www.google.com/s2/favicons?domain=https://gitbase.de) [gitbase.de (https://gitbase.de)](https://gitbase.de)*: top 100M, coding, de*
+1. ![](https://www.google.com/s2/favicons?domain=https://gitbase.de) [gitbase.de (https://gitbase.de)](https://gitbase.de)*: top 100M, coding, de*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://git.zio.sh) [git.zio.sh (https://git.zio.sh)](https://git.zio.sh)*: top 100M, coding, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.zeroonesoft.cn) [git.zeroonesoft.cn (https://git.zeroonesoft.cn)](https://git.zeroonesoft.cn)*: top 100M, cn, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.zgwit.com) [git.zgwit.com (https://git.zgwit.com)](https://git.zgwit.com)*: top 100M, coding*
@@ -8523,7 +8523,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://extralicense.com) [extralicense.com (https://extralicense.com)](https://extralicense.com)*: top 100M, business, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://f.prodelali.by) [f.prodelali.by (https://f.prodelali.by)](https://f.prodelali.by)*: top 100M, by, discussion, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://farmafir.net/phpBB3) [farmafir.net/phpBB3 (https://farmafir.net/phpBB3)](https://farmafir.net/phpBB3)*: top 100M, discussion, es, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://feminismus.jeannette-hollmann.de) [feminismus.jeannette-hollmann.de (https://feminismus.jeannette-hollmann.de)](https://feminismus.jeannette-hollmann.de)*: top 100M, de, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://feminismus.jeannette-hollmann.de) [feminismus.jeannette-hollmann.de (https://feminismus.jeannette-hollmann.de)](https://feminismus.jeannette-hollmann.de)*: top 100M, de, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://fersoy.com.tr) [fersoy.com.tr (https://fersoy.com.tr)](https://fersoy.com.tr)*: top 100M, discussion, forum, tr*
 1. ![](https://www.google.com/s2/favicons?domain=https://ffrtt.ru/forum) [ffrtt.ru/forum (https://ffrtt.ru/forum)](https://ffrtt.ru/forum)*: top 100M, discussion, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ffxivpro.com/forum) [ffxivpro.com/forum (https://ffxivpro.com/forum)](https://ffxivpro.com/forum)*: top 100M, gaming*
@@ -8988,7 +8988,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.customgm.com) [forum.customgm.com (https://forum.customgm.com)](https://forum.customgm.com)*: top 100M, auto, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.denizenscript.com) [forum.denizenscript.com (https://forum.denizenscript.com)](https://forum.denizenscript.com)*: top 100M, coding, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.dionicsoftware.com) [forum.dionicsoftware.com (https://forum.dionicsoftware.com)](https://forum.dionicsoftware.com)*: top 100M, discussion, forum, gaming, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.eircooled.com) [forum.eircooled.com (https://forum.eircooled.com)](https://forum.eircooled.com)*: top 100M, auto, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.eircooled.com) [forum.eircooled.com (https://forum.eircooled.com)](https://forum.eircooled.com)*: top 100M, auto, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.elixirforum.com) [forum.elixirforum.com (https://forum.elixirforum.com)](https://forum.elixirforum.com)*: top 100M, coding, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.github-zh.cn) [forum.github-zh.cn (https://forum.github-zh.cn)](https://forum.github-zh.cn)*: top 100M, cn, coding, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.gizadeathstar.com) [forum.gizadeathstar.com (https://forum.gizadeathstar.com)](https://forum.gizadeathstar.com)*: top 100M, discussion, esoteric, forum*
@@ -9350,7 +9350,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://foro.autoescala.net) [foro.autoescala.net (https://foro.autoescala.net)](https://foro.autoescala.net)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forosdeia.com) [forosdeia.com (https://forosdeia.com)](https://forosdeia.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.4r3.net) [forum.4r3.net (https://forum.4r3.net)](https://forum.4r3.net)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.azeron.com) [forum.azeron.com (https://forum.azeron.com)](https://forum.azeron.com)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.azeron.com) [forum.azeron.com (https://forum.azeron.com)](https://forum.azeron.com)*: top 100M, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.plemiona.pl) [forum.plemiona.pl (https://forum.plemiona.pl)](https://forum.plemiona.pl)*: top 100M, discussion, forum, gaming, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.the-west.it) [forum.the-west.it (https://forum.the-west.it)](https://forum.the-west.it)*: top 100M, discussion, forum, it*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.the-west.hu) [forum.the-west.hu (https://forum.the-west.hu)](https://forum.the-west.hu)*: top 100M, discussion, forum, hu*
@@ -10743,7 +10743,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://profitweb.net) [profitweb.net (https://profitweb.net)](https://profitweb.net)*: top 100M, discussion, finance, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://radar.techcabal.com) [radar.techcabal.com (https://radar.techcabal.com)](https://radar.techcabal.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://rustm.pro) [rustm.pro (https://rustm.pro)](https://rustm.pro)*: top 100M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://sameteem.com) [sameteem.com (https://sameteem.com)](https://sameteem.com)*: top 100M, discussion, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://sameteem.com) [sameteem.com (https://sameteem.com)](https://sameteem.com)*: top 100M, discussion, forum, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://skybluestalk.co.uk) [skybluestalk.co.uk (https://skybluestalk.co.uk)](https://skybluestalk.co.uk)*: top 100M, discussion, forum, gb*
 1. ![](https://www.google.com/s2/favicons?domain=https://skydiopilots.com) [skydiopilots.com (https://skydiopilots.com)](https://skydiopilots.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://src.sharkdat.com) [src.sharkdat.com (https://src.sharkdat.com)](https://src.sharkdat.com)*: top 100M, coding, tech*
@@ -12641,7 +12641,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.orc87.eu) [forum.orc87.eu (https://forum.orc87.eu)](https://forum.orc87.eu)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.orderofdan.me) [forum.orderofdan.me (https://forum.orderofdan.me)](https://forum.orderofdan.me)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.patchmypc.com) [forum.patchmypc.com (https://forum.patchmypc.com)](https://forum.patchmypc.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.payday.su) [forum.payday.su (https://forum.payday.su)](https://forum.payday.su)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.payday.su) [forum.payday.su (https://forum.payday.su)](https://forum.payday.su)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.pdf-xchange.com) [forum.pdf-xchange.com (https://forum.pdf-xchange.com)](https://forum.pdf-xchange.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.piboso.com) [forum.piboso.com (https://forum.piboso.com)](https://forum.piboso.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.pistar.uk) [forum.pistar.uk (https://forum.pistar.uk)](https://forum.pistar.uk)*: top 100M, forum*
@@ -13386,7 +13386,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://femboyguide.my) [femboyguide.my (https://femboyguide.my)](https://femboyguide.my)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://festivarian.com) [festivarian.com (https://festivarian.com)](https://festivarian.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://fetish-fun.net) [fetish-fun.net (https://fetish-fun.net)](https://fetish-fun.net)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://fightclub.avfx.org) [fightclub.avfx.org (https://fightclub.avfx.org)](https://fightclub.avfx.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://fightclub.avfx.org) [fightclub.avfx.org (https://fightclub.avfx.org)](https://fightclub.avfx.org)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.filippijnen.org) [filippijnen.org (https://www.filippijnen.org)](https://www.filippijnen.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://filomat.info) [filomat.info (https://filomat.info)](https://filomat.info)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://firstcoastcobraclub.com) [firstcoastcobraclub.com (https://firstcoastcobraclub.com)](https://firstcoastcobraclub.com)*: top 100M, forum*
@@ -13764,7 +13764,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://playbb.bb.bsw-basis.de) [playbb.bb.bsw-basis.de (https://playbb.bb.bsw-basis.de)](https://playbb.bb.bsw-basis.de)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://pod.murmuran.net) [pod.murmuran.net (https://pod.murmuran.net)](https://pod.murmuran.net)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.politicaljack.com) [politicaljack.com (https://www.politicaljack.com)](https://www.politicaljack.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.potesnroll.com) [potesnroll.com (https://www.potesnroll.com)](https://www.potesnroll.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.potesnroll.com) [potesnroll.com (https://www.potesnroll.com)](https://www.potesnroll.com)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.praetorians-project.fr) [praetorians-project.fr (https://www.praetorians-project.fr)](https://www.praetorians-project.fr)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://privet.ovh) [privet.ovh (https://privet.ovh)](https://privet.ovh)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://protodrive.xyz) [protodrive.xyz (https://protodrive.xyz)](https://protodrive.xyz)*: top 100M, forum*
@@ -16408,7 +16408,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://code.game-dev.ca) [code.game-dev.ca (https://code.game-dev.ca)](https://code.game-dev.ca)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://code.hnnw.nl) [code.hnnw.nl (https://code.hnnw.nl)](https://code.hnnw.nl)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://code.learninglua.com) [code.learninglua.com (https://code.learninglua.com)](https://code.learninglua.com)*: top 100M, coding*
-1. ![](https://www.google.com/s2/favicons?domain=https://code.ppqmsoft.xyz) [code.ppqmsoft.xyz (https://code.ppqmsoft.xyz)](https://code.ppqmsoft.xyz)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://code.ppqmsoft.xyz) [code.ppqmsoft.xyz (https://code.ppqmsoft.xyz)](https://code.ppqmsoft.xyz)*: top 100M, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://codetrek.com) [codetrek.com (https://codetrek.com)](https://codetrek.com)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://coding.jacsservices.com) [coding.jacsservices.com (https://coding.jacsservices.com)](https://coding.jacsservices.com)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.rokojori.com) [community.rokojori.com (https://community.rokojori.com)](https://community.rokojori.com)*: top 100M, coding*
@@ -16544,7 +16544,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.pingtap.de) [git.pingtap.de (https://git.pingtap.de)](https://git.pingtap.de)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.placces.de) [git.placces.de (https://git.placces.de)](https://git.placces.de)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.plusdinfo.com) [git.plusdinfo.com (https://git.plusdinfo.com)](https://git.plusdinfo.com)*: top 100M, coding*
-1. ![](https://www.google.com/s2/favicons?domain=https://git.pph.sh) [git.pph.sh (https://git.pph.sh)](https://git.pph.sh)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://git.pph.sh) [git.pph.sh (https://git.pph.sh)](https://git.pph.sh)*: top 100M, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://git.private.visitor.in.ua) [git.private.visitor.in.ua (https://git.private.visitor.in.ua)](https://git.private.visitor.in.ua)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.qeetan.com) [git.qeetan.com (https://git.qeetan.com)](https://git.qeetan.com)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.quency.cn) [git.quency.cn (https://git.quency.cn)](https://git.quency.cn)*: top 100M, coding*
@@ -16561,7 +16561,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.semind.tech) [git.semind.tech (https://git.semind.tech)](https://git.semind.tech)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.senquana.fun) [git.senquana.fun (https://git.senquana.fun)](https://git.senquana.fun)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.skyxuan.cn) [git.skyxuan.cn (https://git.skyxuan.cn)](https://git.skyxuan.cn)*: top 100M, coding*
-1. ![](https://www.google.com/s2/favicons?domain=https://git.softclans.co.ke) [git.softclans.co.ke (https://git.softclans.co.ke)](https://git.softclans.co.ke)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://git.softclans.co.ke) [git.softclans.co.ke (https://git.softclans.co.ke)](https://git.softclans.co.ke)*: top 100M, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://git.spawnback.com) [git.spawnback.com (https://git.spawnback.com)](https://git.spawnback.com)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.streamgenix.cloud) [git.streamgenix.cloud (https://git.streamgenix.cloud)](https://git.streamgenix.cloud)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.studio-anjin.co.uk) [git.studio-anjin.co.uk (https://git.studio-anjin.co.uk)](https://git.studio-anjin.co.uk)*: top 100M, coding*
