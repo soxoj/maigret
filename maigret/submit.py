@@ -147,7 +147,9 @@ class Submitter:
     @staticmethod
     def extract_username_dialog(url):
         url_parts = url.rstrip("/").split("/")
-        supposed_username = url_parts[-1].strip('@')
+        # The last path segment is the supposed username; drop any query
+        # string or fragment that came along with the pasted URL.
+        supposed_username = url_parts[-1].split("?", 1)[0].split("#", 1)[0].strip('@')
         entered_username = input(
             f"{Fore.GREEN}[?] Is \"{supposed_username}\" a valid username? If not, write it manually: {Style.RESET_ALL}"
         )
@@ -185,12 +187,25 @@ class Submitter:
     ]:
 
         random_username = generate_random_username()
-        url_of_non_existing_account = url_exists.lower().replace(
-            username.lower(), random_username
+        username_in_url = re.compile(re.escape(username), re.IGNORECASE)
+        if not username or not username_in_url.search(url_exists):
+            # Without the name in the URL both requests would fetch the same
+            # page and the comparison would be of a page against itself.
+            return (
+                None,
+                None,
+                f'The username "{username}" is not in the URL {url_exists}',
+                random_username,
+                None,
+                None,
+            )
+        # Replace only the username: the rest of the URL can be case-sensitive.
+        url_of_non_existing_account = username_in_url.sub(
+            lambda _: random_username, url_exists
         )
 
+        session = session or self.session
         try:
-            session = session or self.session
             first_html_response, first_status = await self.get_html_response_to_compare(
                 url_exists, session, follow_redirects, headers
             )
@@ -199,13 +214,14 @@ class Submitter:
                     url_of_non_existing_account, session, follow_redirects, headers
                 )
             )
-            await session.close()
         except Exception as e:
             self.logger.error(
                 f"Error while getting HTTP response for username {username}: {e}",
                 exc_info=True,
             )
             return None, None, str(e), random_username, None, None
+        finally:
+            await session.close()
 
         self.logger.info(f"URL with existing account: {url_exists}")
         self.logger.info(
@@ -254,7 +270,7 @@ class Submitter:
         def filter_tokens(token: str, html_response: str) -> bool:
             is_in_html = token in html_response
             is_long_str = len(token) >= 50
-            is_number = re.match(r'^\d\.?\d+$', token) or re.match(r':^\d+$', token)
+            is_number = re.match(r'^\d\.?\d+$', token) or re.match(r'^:\d+$', token)
             is_whitelisted_number = token in ['200', '404', '403']
 
             return not (
@@ -367,8 +383,10 @@ class Submitter:
                     f"Enter new value for {field} (current: {current_value}): "
                 ).strip()
 
-                if field in ['tags', 'presense_strs', 'absence_strs']:
-                    new_value = list(map(str.strip, new_value.split(',')))  # type: ignore[assignment]
+                if new_value and field in ['tags', 'presense_strs', 'absence_strs']:
+                    new_value = [  # type: ignore[assignment]
+                        item.strip() for item in new_value.split(',') if item.strip()
+                    ]
 
                 if new_value:
                     setattr(site, field, new_value)
@@ -425,12 +443,16 @@ class Submitter:
                 )
             )
 
-            if (
+            answer = (
                 input(
                     f"{Fore.GREEN}[?] Do you want to continue? [yN] {Style.RESET_ALL}"
-                ).lower()
-                in "n"
-            ):
+                )
+                .lower()
+                .strip()
+            )
+            # Default is no; proceed only on an explicit affirmative,
+            # since continuing may overwrite an existing site entry.
+            if answer not in ('y', 'yes'):
                 return False
 
             site_names = [site.name for site in matched_sites]
@@ -492,7 +514,7 @@ class Submitter:
         try:
             sites, _ = await self.detect_known_engine(
                 url_exists,
-                url_exists,
+                url_mainpage,
                 session=None,
                 follow_redirects=redirects,
                 headers=custom_headers,
@@ -580,13 +602,16 @@ class Submitter:
             self.logger.debug(json.dumps(chosen_site.json))
             return False
         else:
-            if (
+            answer = (
                 input(
                     f"{Fore.GREEN}[?] Site {chosen_site.name} successfully checked. Do you want to save it in the Maigret DB? [Yn] {Style.RESET_ALL}"
                 )
                 .lower()
-                .strip("y")
-            ):
+                .strip()
+            )
+            # Default is yes; decline on anything that is not an explicit
+            # affirmative, since saving writes the database file.
+            if answer not in ('', 'y', 'yes'):
                 return False
 
         if self.args.verbose:
