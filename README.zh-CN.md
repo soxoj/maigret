@@ -137,13 +137,18 @@ maigret YOUR_USERNAME
 
 完整特性列表请见[特性文档](https://maigret.readthedocs.io/en/latest/features.html)。
 
-### 谁在使用
+### 谁在信赖 Maigret
 
-基于 Maigret 构建的专业 OSINT 与社交媒体分析工具:
+Maigret 既是一个可以手动运行的命令行工具,也是许多开源和商业 OSINT 工具的基础组件:
 
-<a href="https://github.com/SocialLinks-IO/sociallinks-api"><img height="60" alt="Social Links API" src="https://github.com/user-attachments/assets/789747b2-d7a0-4d4e-8868-ffc4427df660"></a>
-<a href="https://sociallinks.io/products/sl-crimewall"><img height="60" alt="Social Links Crimewall" src="https://github.com/user-attachments/assets/0b18f06c-2f38-477b-b946-1be1a632a9d1"></a>
-<a href="https://usersearch.ai/"><img height="60" alt="UserSearch" src="https://github.com/user-attachments/assets/66daa213-cf7d-40cf-9267-42f97cf77580"></a>
+- Python 库在 PyPI 上**每月安装量超过 75,000 次**,来自 CLI 用户和开发者
+- GitHub 上**超过 100 个公开开源项目**依赖 Maigret,其中包括 [Flowsint](https://github.com/reconurge/flowsint)、Infobyte 的 [Emploleaks](https://github.com/infobyte/emploleaks) 和 Fundació i2CAT 的 [InfoHound](https://github.com/Fundacio-i2CAT/InfoHound)
+- **超过 15 个 OSINT 服务和工具**基于 Maigret 的站点数据库和检测引擎运行,例如 [Social Links](https://sociallinks.io/)、[Noimosiny](https://noimosiny.com/)、[WhatsMyName.io](https://whatsmyname.io/)、[FreeUsername](https://freeusername.com/) 等:
+  - Apify 等平台上的在线 API
+  - Telegram 和 Discord 机器人
+  - 移动应用
+
+*Maigret 采用 MIT 许可证。我们不维护、也不担保基于它构建的第三方工具。*
 
 <a id="demo"></a>
 ## 演示
@@ -151,7 +156,7 @@ maigret YOUR_USERNAME
 ### 视频
 
 <a href="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ">
-  <img src="https://asciinema.org/a/Ao0y7N0TTxpS0pisoprQJdylZ.svg" alt="asciicast" width="600">
+  <img src="https://raw.githubusercontent.com/soxoj/maigret/main/static/demo_asciicast.svg" alt="asciicast" width="600">
 </a>
 
 ### 报告示例
@@ -330,6 +335,16 @@ maigret --web 5000
 
 在浏览器中打开 http://127.0.0.1:5000,输入用户名即可查看结果。
 
+### 脚本与 AI 智能体
+
+**如果由程序或 AI 智能体调用,请让它生成机器可读的报告并读取文件,而不是读取终端输出:**
+
+```bash
+maigret user -J ndjson -fo ./out --no-color --no-progressbar
+```
+
+用户名是位置参数(没有 `--username`),默认扫描排名前 500 的站点,`--print-errors` 可以区分被拦截的检查和真正的未找到。要检验某个结果是否为误报,可以在同一站点上搜索一个不可能存在的用户名:`maigret qzxvw93kfpl2 --site SiteName`。详情见[从脚本或 AI 智能体运行 Maigret](https://maigret.readthedocs.io/en/latest/ai-agents.html)。
+
 ### Python 库
 
 **Maigret 可以嵌入到你自己的 Python 项目里使用。** CLI 只是对一个异步函数的薄包装,你完全可以直接调用它——构建自定义流水线、把结果接入自家工具,或将其嵌入更大的 OSINT 工作流。
@@ -340,13 +355,14 @@ maigret --web 5000
 
 - `--parse URL` —— 解析一个个人主页,从中提取 ID/用户名,并以此为起点发起递归搜索。
 - `--permute` —— 基于两个或更多输入生成可能的用户名变体(例如 `john doe` → `johndoe`、`j.doe` …)并对其逐一搜索。
+- `--confidence` —— 根据证据为每个找到的账号标注 `high`、`medium` 或 `low`:提取到的个人资料数据或两个页面标记、单个标记或页面中出现该用户名,或者仅有状态码。详见[置信度等级](https://maigret.readthedocs.io/en/latest/features.html#confidence-levels)。
 - `--self-check [--auto-disable]` —— 维护者用于核对数据库的工具:针对线上站点验证 `usernameClaimed` / `usernameUnclaimed` 配对是否仍然有效。
 - `--ai` / `--ai-model` —— 启用 [AI 分析](#ai-analysis),将搜索结果交给 OpenAI 兼容 API,并把简短的调查摘要流式输出到终端。
 
 <a id="ai-analysis"></a>
 ### AI 分析
 
-[![asciicast](https://asciinema.org/a/979404.svg)](https://asciinema.org/a/979404)
+[![asciicast](https://raw.githubusercontent.com/soxoj/maigret/main/static/ai_analysis_asciicast.svg)](https://asciinema.org/a/979404)
 
 `--ai` 会先收集搜索结果、在内存中构建 Markdown 报告,再将其发送到一个 OpenAI 兼容的 chat completion 接口,生成一份简短、克制的调查摘要(最可能的真实姓名、所在地、职业、兴趣、语言、置信度以及后续线索)。开启该模式后,逐站点的进度输出会被静默,模型的输出会以流式方式打印到 stdout。
 
