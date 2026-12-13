@@ -24,14 +24,14 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 
 ### Check strength
 
-- **Weak-signal checks:** 8719/17132 = 50.89% (status code checks, plus message checks missing a string)
+- **Weak-signal checks:** 8720/17132 = 50.9% (status code checks, plus message checks missing a string)
 - **Status code checks:** 7136/17132 = 41.65% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1583/17132 = 9.24% (presence or absence strings, not both)
+- **Message checks missing a string:** 1584/17132 = 9.25% (presence or absence strings, not both)
 - **Message checks without presence markers:** 244/17132 = 1.42% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 4033
+- **Sites with probing:** 4032
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 250 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 45, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -2464,7 +2464,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://anonymcheats.ru) [anonymcheats.ru (https://anonymcheats.ru)](https://anonymcheats.ru)*: top 10M, discussion, forum, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://computerfairi.es) [computerfairi.es (https://computerfairi.es)](https://computerfairi.es)*: top 10M, es, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://sprashivai.ru) [Sprashivai (http://sprashivai.ru)](http://sprashivai.ru)*: top 10M, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://dumpor.com) [Dumpor (https://dumpor.com)](https://dumpor.com)*: top 10M, apps, photo, social, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://dumpor.io) [Dumpor (https://dumpor.io)](https://dumpor.io)*: top 10M, apps, photo, social, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://aw-wiki.de) [aw-wiki.de (https://aw-wiki.de)](https://aw-wiki.de)*: top 10M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumprosport.ru) [ForumProSport (https://forumprosport.ru)](https://forumprosport.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://stargate-wiki.de) [stargate-wiki.de/wiki (https://stargate-wiki.de)](https://stargate-wiki.de)*: top 10M, wiki*

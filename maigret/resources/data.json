@@ -172,13 +172,8 @@
                 "social"
             ],
             "checkType": "message",
-            "urlProbe": "https://www.instagram.com/api/v1/users/web_profile_info/?username={username}",
-            "headers": {
-                "x-ig-app-id": "936619743392459",
-                "referer": "https://www.instagram.com/"
-            },
             "presenseStrs": [
-                "\"biography\""
+                "og:type\" content=\"profile\""
             ],
             "absenceStrs": [
                 "Sorry, this page isn&#39;t available.",
@@ -187,7 +182,8 @@
             "errors": {
                 "Login • Instagram": "Login required",
                 "\"routePath\":\"\\/\"": "Login required (rate-limited or session blocked)",
-                "Please wait a few minutes before you try again.": "Rate limited"
+                "Please wait a few minutes before you try again.": "Rate limited",
+                "XPolarisLoginController": "Login required"
             },
             "alexaRank": 4,
             "urlMain": "https://www.instagram.com/",
@@ -3426,19 +3422,26 @@
                 "photo",
                 "social"
             ],
-            "urlProbe": "https://api.500px.com/graphql?query=query%28%24username%3AString%21%29%7BuserByUsername%28username%3A%24username%29%7Bid%20legacyId%20username%20displayName%20firstName%20lastName%20registeredAt%20userProfile%7Bfirstname%20lastname%20about%20country%20city%20state%7DsocialMedia%7Bwebsite%20twitter%20facebook%20instagram%7D%7D%7D&variables=%7B%22username%22%3A%22{username}%22%7D",
+            "urlProbe": "https://api-neo.500px.com/graphql",
             "checkType": "message",
             "presenseStrs": [
-                "\"legacyId\":\""
+                "\"getUser\":{"
             ],
             "absenceStrs": [
-                "\"userByUsername\":null"
+                "\"getUser\":null"
             ],
             "alexaRank": 938,
             "urlMain": "https://500px.com/",
             "url": "https://500px.com/p/{username}",
             "usernameClaimed": "iansobolev",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "requestMethod": "POST",
+            "requestPayload": {
+                "query": "{ getUser(username: \"{username}\") { id username displayName about location followersCount } }"
+            },
+            "headers": {
+                "Content-Type": "application/json"
+            }
         },
         "PyPi": {
             "disabled": true,
@@ -13766,7 +13769,10 @@
             "urlMain": "https://weedmaps.com",
             "url": "https://weedmaps.com/brands/{username}",
             "usernameClaimed": "adams",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<title>Access Denied</title>": "Access denied (Akamai)"
+            }
         },
         "Neoseeker": {
             "tags": [
@@ -26494,15 +26500,12 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Dumpor": {
-            "absenceStrs": [
-                "Profile doesn&#39;t exist"
-            ],
             "presenseStrs": [
-                "user__title"
+                "src=\"https://media"
             ],
-            "url": "https://dumpor.com/v/{username}",
-            "urlMain": "https://dumpor.com",
-            "usernameClaimed": "blue",
+            "url": "https://dumpor.io/v/{username}",
+            "urlMain": "https://dumpor.io",
+            "usernameClaimed": "nasa",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "checkType": "message",
             "source": "Instagram",
@@ -26512,7 +26515,10 @@
                 "social",
                 "tech"
             ],
-            "alexaRank": 762702
+            "alexaRank": 762702,
+            "errors": {
+                "flex min-w-0 flex-1 animate-pulse": "Profile loads over a websocket"
+            }
         },
         "prog.hu": {
             "tags": [
