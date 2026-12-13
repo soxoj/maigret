@@ -160009,6 +160009,13 @@
             "urlMain": "https://mstdn.business",
             "usernameClaimed": "cnbusinessforum",
             "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"acct\":"
+            ],
+            "absenceStrs": [
+                "\"error\":\"Record not found\""
+            ],
             "tags": [
                 "social"
             ],
