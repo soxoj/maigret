@@ -12752,7 +12752,10 @@
             "urlMain": "https://www.championat.com/",
             "url": "https://www.championat.com/user/{username}",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "/static/auth/_script.js": "SberID redirect gate"
+            }
         },
         "forums.bulbagarden.net": {
             "disabled": true,
@@ -20585,7 +20588,8 @@
             "alexaRank": 153020,
             "urlMain": "https://www.arrse.co.uk/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Forest": {
             "tags": [
@@ -26257,7 +26261,10 @@
             "tags": [
                 "forum",
                 "ru"
-            ]
+            ],
+            "errors": {
+                "/.safeline/static/": "Bot protection (SafeLine)"
+            }
         },
         "Antiwomen": {
             "tags": [
@@ -45917,7 +45924,10 @@
             "urlMain": "https://amalgama-forum.com",
             "usernameClaimed": "-Dim-",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "vBulletin"
+            "engine": "vBulletin",
+            "errors": {
+                "document.cookie='beget=begetok'": "Hosting cookie check (Beget)"
+            }
         },
         "forum.centrala-termica.ro": {
             "tags": [
@@ -51603,7 +51613,10 @@
             "usernameClaimed": "Alboin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://memory-alpha.wiki/wiki/User:{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "<title>CrowdSec Challenge</title>": "Bot protection (CrowdSec)"
+            }
         },
         "indiedev.gg": {
             "tags": [
@@ -53243,7 +53256,8 @@
             "urlMain": "https://community.deriv.com",
             "usernameClaimed": "juanjo",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "community.dropbox.com": {
             "tags": [
@@ -57908,7 +57922,8 @@
             "urlMain": "https://community.robotime.com",
             "usernameClaimed": "Nita_Davis",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "community.rootsmagic.com": {
             "tags": [
@@ -65746,7 +65761,7 @@
                 "discussion",
                 "forum"
             ],
-            "urlMain": "https://forumes.asustor.com",
+            "urlMain": "https://talk.asustor.com",
             "usernameClaimed": "kerry",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "DiscourseJson"
@@ -73004,7 +73019,10 @@
             "usernameClaimed": "mslw",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://hub.datalad.org/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "hub.jmonkeyengine.org": {
             "tags": [
@@ -73706,7 +73724,8 @@
             "urlMain": "https://gitea.astrid-klipfel.fr",
             "usernameClaimed": "Mouise",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "gitea.bydata.com": {
             "tags": [
@@ -80310,7 +80329,8 @@
             "urlMain": "https://gitbase.de",
             "usernameClaimed": "akarl",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "git.zio.sh": {
             "tags": [
@@ -91549,7 +91569,8 @@
             "usernameClaimed": "Juti888",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://feminismus.jeannette-hollmann.de/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "fersoy.com.tr": {
             "tags": [
@@ -97215,7 +97236,8 @@
             "urlMain": "https://forum.eircooled.com",
             "usernameClaimed": "Endfloat",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "forum.elixirforum.com": {
             "tags": [
@@ -101942,7 +101964,8 @@
             "urlMain": "https://forum.azeron.com",
             "usernameClaimed": "TheMailman",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "forum.plemiona.pl": {
             "tags": [
@@ -113745,7 +113768,10 @@
             "usernameClaimed": "K4sum1",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://board.eclipse.cx/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "<title>One moment...</title>": "Cookie check"
+            }
         },
         "bsdportal.ru": {
             "tags": [
@@ -118254,7 +118280,8 @@
             "urlMain": "https://sameteem.com",
             "usernameClaimed": "Laithes",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "skybluestalk.co.uk": {
             "tags": [
@@ -140261,7 +140288,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "forum.pdf-xchange.com": {
             "engine": "phpBB/Search",
@@ -147369,7 +147397,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "filippijnen.org": {
             "engine": "SMF",
@@ -150845,7 +150874,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "praetorians-project.fr": {
             "engine": "phpBB",
@@ -154647,7 +154677,8 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 987782
+            "alexaRank": 987782,
+            "disabled": true
         },
         "hellsgamers.com": {
             "engine": "Invision",
@@ -157143,7 +157174,8 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 740012
+            "alexaRank": 740012,
+            "disabled": true
         },
         "powerbase.info/index.php": {
             "urlSubpath": "/index.php",
@@ -170096,7 +170128,10 @@
             "engine": "DLE",
             "urlMain": "https://aknigi.net",
             "usernameClaimed": "Radugaraisa",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<button id=\"bgc\"": "Bot check"
+            }
         },
         "aknigimp3.net": {
             "engine": "DLE",
@@ -179281,7 +179316,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "codetrek.com": {
             "engine": "Gitea",
@@ -180507,7 +180543,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.private.visitor.in.ua": {
             "engine": "Gitea",
@@ -180660,7 +180697,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.spawnback.com": {
             "engine": "Gitea",
