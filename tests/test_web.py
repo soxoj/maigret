@@ -736,6 +736,21 @@ def test_load_settings_defaults_when_no_file(web_app):
     assert settings['permute'] is False
 
 
+def test_parse_settings_form_rejects_non_positive_numbers(web_app):
+    from werkzeug.datastructures import MultiDict
+
+    settings = web_app.parse_settings_form(MultiDict({'timeout': '-5', 'top_sites': '0'}))
+
+    assert settings['timeout'] == web_app.DEFAULT_SETTINGS['timeout']
+    assert settings['top_sites'] == web_app.DEFAULT_SETTINGS['top_sites']
+@pytest.mark.parametrize('content', ['null', '[1]', '"text"'])
+def test_load_settings_ignores_a_file_that_is_not_a_json_object(web_app, content):
+    with open(web_app.app.config['SETTINGS_FILE'], 'w', encoding='utf-8') as f:
+        f.write(content)
+
+    assert web_app.load_settings() == web_app.DEFAULT_SETTINGS
+
+
 def test_save_settings_persists_to_file_and_reloads(web_app):
     web_app.save_settings(
         {**web_app.DEFAULT_SETTINGS, 'timeout': 42, 'proxy': '127.0.0.1:9999'}
