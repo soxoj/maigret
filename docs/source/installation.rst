@@ -250,6 +250,17 @@ After installing the system dependencies, retry the maigret installation.
 If you continue to have issues, consider using Docker instead, which includes all
 necessary dependencies.
 
+**Docker: reports owned by root, or** ``PermissionError: '/.maigret'``. The
+container runs as root by default, so the reports it saves to a mounted folder
+belong to root. If you run it as your own user with ``--user``, also set
+``HOME``: that user has no home folder in the image, and Maigret needs one for
+its settings and database cache.
+
+.. code-block:: bash
+
+   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+     -v "$PWD/reports:/app/reports" soxoj/maigret username --html
+
 .. _pdf-extra:
 
 Optional: PDF reports (``maigret[pdf]``)

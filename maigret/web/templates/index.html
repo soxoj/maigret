@@ -23,6 +23,7 @@
     {% endif %}
 
     <form method="POST" action="{{ url_for('live_start') }}" class="mb-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <div class="main-search-section">
             <div class="mb-4">
                 <label for="usernames" class="form-label h5">Usernames to Search</label>

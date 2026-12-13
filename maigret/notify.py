@@ -29,6 +29,7 @@ class QueryNotifyPrint:
         skip_check_errors=False,
         color=True,
         silent=False,
+        show_confidence=False,
     ):
         """Create Query Notify Print Object.
 
@@ -56,6 +57,7 @@ class QueryNotifyPrint:
         self.skip_check_errors = skip_check_errors
         self.color = color
         self.silent = silent
+        self.show_confidence = show_confidence
 
         return
 
@@ -192,6 +194,10 @@ class QueryNotifyPrint:
 
         # Output to the terminal is desired.
         if result.status == MaigretCheckStatus.CLAIMED:
+            site_text = result.site_name
+            if self.show_confidence and result.confidence:
+                # padded to the longest tag, "[conf medium]", so site names line up
+                site_text = f"{f'[conf {result.confidence}]':<13} {site_text}"
             # Check if this is a keyword match
             if (result.keyword_match_status == KeywordMatchStatus.KEYWORD_FOUND and 
                 result.keywords):
@@ -200,7 +206,7 @@ class QueryNotifyPrint:
                 status = "++"
                 notify = self.make_terminal_notify(
                     status,
-                    result.site_name,
+                    site_text,
                     color,
                     color,
                     result.site_url_user + ids_data_text,
@@ -211,7 +217,7 @@ class QueryNotifyPrint:
                 status = "?" if is_similar else "+"
                 notify = self.make_terminal_notify(
                     status,
-                    result.site_name,
+                    site_text,
                     color,
                     color,
                     result.site_url_user + ids_data_text,
@@ -272,6 +278,7 @@ class QueryNotifyPrint:
 
 
 PATREON_URL = "https://www.patreon.com/soxoj"
+AGENTS_DOCS_URL = "https://maigret.readthedocs.io/en/latest/ai-agents.html"
 
 
 def _git_head(repo_path: str) -> str:
@@ -399,5 +406,9 @@ def _format_donate_banner(use_color: bool) -> str:
 def print_donate_banner(no_color: bool = False, silent: bool = False) -> None:
     """Print a colored donation banner. Skipped only in silent (--ai) mode."""
     if silent:
+        return
+    if not sys.stdout.isatty():
+        # piped output is read by a script or an AI agent, not by a donor
+        print(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
         return
     _print_encodable(_format_donate_banner(use_color=not no_color))

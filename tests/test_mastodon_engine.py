@@ -142,9 +142,17 @@ def test_lookalikes_and_pychess_are_not_on_the_engine(default_db):
     assert pychess.engine != "Mastodon"
     assert pychess.url == PYCHESS_URL
 
-    # unverified /api/v1/instance (TLS failure from this environment)
+
+def test_chaos_social_is_on_the_engine_with_a_user_agent(default_db):
+    """chaos.social answers 418 to the default headers, so it needs a User-Agent.
+
+    /api/v1/instance returns an instance document there, so it is Mastodon.
+    """
     chaos = default_db.sites_dict["chaos.social"]
-    assert chaos.engine != "Mastodon"
+    assert chaos.engine == "Mastodon"
+    assert chaos.url_main == "https://chaos.social"
+    assert chaos.url_probe == "{urlMain}/api/v1/accounts/lookup?acct={username}"
+    assert chaos.headers.get("User-Agent") == "Mozilla/5.0"
 
 
 # Instances whose own probe beats the engine's lookup: the eleven forks answer

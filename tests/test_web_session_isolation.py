@@ -42,7 +42,11 @@ def isolated_web(tmp_path, monkeypatch):
     monkeypatch.setattr(web, "Thread", DeferredThread)
     monkeypatch.setattr(web, "background_jobs", {})
     monkeypatch.setattr(web, "job_results", {})
-    return web.app.test_client()
+    client = web.app.test_client()
+    with client.session_transaction() as sess:
+        sess["csrf_token"] = "test-token"
+    client.environ_base["HTTP_X_CSRF_TOKEN"] = "test-token"
+    return client
 
 
 def test_same_tick_searches_keep_independent_job_records(isolated_web):

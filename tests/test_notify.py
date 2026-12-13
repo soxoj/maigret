@@ -225,7 +225,13 @@ def test_banners_survive_a_stdout_that_cannot_encode_them(tmp_path):
     probe.write_text(
         textwrap.dedent(
             """
+            import sys
+
             from maigret.notify import print_intro_banner, print_donate_banner
+
+            # a piped stdout gets the agents link instead of the donate banner;
+            # this probe is about the banner a person sees in a terminal
+            sys.stdout.isatty = lambda: True
 
             print_intro_banner(no_color=True)
             print_donate_banner(no_color=True)
@@ -319,3 +325,42 @@ def test_result_lines_survive_a_stdout_that_cannot_encode_them(tmp_path):
     assert "vk.com/tester" in result.stdout, (
         f"the result itself must still be printed: stdout={result.stdout!r}"
     )
+
+
+def test_piped_output_gets_the_agents_link_instead_of_the_donate_banner(capsys):
+    from maigret.notify import AGENTS_DOCS_URL, print_donate_banner
+
+    print_donate_banner(no_color=True)  # pytest's captured stdout is not a tty
+    out = capsys.readouterr().out
+    assert AGENTS_DOCS_URL in out and "Patreon" not in out
+    assert len(out.splitlines()) == 1
+
+
+def test_terminal_keeps_the_donate_banner(capsys, monkeypatch):
+    import sys
+
+    from maigret.notify import AGENTS_DOCS_URL, PATREON_URL, print_donate_banner
+
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    print_donate_banner(no_color=True)
+    out = capsys.readouterr().out
+    assert PATREON_URL in out and AGENTS_DOCS_URL not in out
+
+
+def test_silent_mode_prints_no_banner_at_all(capsys):
+    from maigret.notify import print_donate_banner
+
+    print_donate_banner(no_color=True, silent=True)
+    assert capsys.readouterr().out == ""
+
+
+def test_agents_docs_page_exists_in_the_docs_tree():
+    """The link in the banner and in --help must point at a page we ship."""
+    from pathlib import Path
+
+    from maigret.notify import AGENTS_DOCS_URL
+
+    page = AGENTS_DOCS_URL.rsplit("/", 1)[1].removesuffix(".html")
+    docs = Path(__file__).resolve().parent.parent / "docs" / "source"
+    assert (docs / f"{page}.rst").is_file()
+    assert f"   {page}\n" in (docs / "index.rst").read_text()

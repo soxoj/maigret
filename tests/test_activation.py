@@ -589,6 +589,21 @@ def test_activation_cache_is_not_world_readable(activation_db):
     assert mode == 0o600, f"expected 0600, got {mode:o}"
 
 
+@pytest.mark.skipif(not hasattr(os, 'fchmod'), reason='POSIX permissions only')
+def test_activation_cache_tightens_an_existing_world_readable_file(activation_db):
+    logger = Mock()
+    baseline = load_activation_cache(activation_db, logger)
+    with open(activation_cache.ACTIVATION_CACHE_PATH, 'w') as f:
+        f.write('{}')
+    os.chmod(activation_cache.ACTIVATION_CACHE_PATH, 0o644)
+    activation_db.sites_dict['Twitter'].headers['x-guest-token'] = 'minted'
+
+    save_activation_cache(activation_db, baseline, logger)
+
+    mode = os.stat(activation_cache.ACTIVATION_CACHE_PATH).st_mode & 0o777
+    assert mode == 0o600, f"expected 0600, got {mode:o}"
+
+
 def test_activation_cache_does_not_leak_into_shared_headers(monkeypatch, tmp_path):
     """MaigretSite.headers defaults to a mutable class attribute.
 
