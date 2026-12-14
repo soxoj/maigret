@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-13. Maigret currently supports 18212 sites.
+The file was updated on 2026-12-14. Maigret currently supports 18213 sites.
 
 ## Contents
 
@@ -18,22 +18,22 @@ The file was updated on 2026-12-13. Maigret currently supports 18212 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17197/18212 = 94.43%
-- **Check types:** message 10005 (58.18%), status_code 7121 (41.41%), response_url 71 (0.41%)
+- **Enabled sites:** 17198/18213 = 94.43%
+- **Check types:** message 10005 (58.18%), status_code 7122 (41.41%), response_url 71 (0.41%)
 - **Countries:** 83 tagged, 12998 sites (71.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8770/17197 = 51.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7121/17197 = 41.41% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1649/17197 = 9.59% (presence or absence strings, not both)
-- **Message checks without presence markers:** 242/17197 = 1.41% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8771/17198 = 51.0% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7122/17198 = 41.41% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1649/17198 = 9.59% (presence or absence strings, not both)
+- **Message checks without presence markers:** 242/17198 = 1.41% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
 - **Sites with probing:** 4099
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15)
+- **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -63,7 +63,7 @@ The file was updated on 2026-12-13. Maigret currently supports 18212 sites.
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (681)	`/user/{username}`
+- (682)	`/user/{username}`
 - (606)	`{urlMain}/u/{username} (Flarum)`
 - (583)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
@@ -18264,6 +18264,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://rozamira.us) [rozamira.us (https://rozamira.us)](https://rozamira.us)*: top 100M, discussion, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://scoopdev.org) [scoopdev.org (https://scoopdev.org)](https://scoopdev.org)*: top 100M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://starwarschina.com) [starwarschina.com (https://starwarschina.com)](https://starwarschina.com)*: top 100M, cn, forum, movies*
+1. ![](https://www.google.com/s2/favicons?domain=https://fastwork.id) [fastwork.id (https://fastwork.id)](https://fastwork.id)*: top 100M, freelance, id*
 1. ![](https://www.google.com/s2/favicons?domain=https://4thib.co.uk) [4thib.co.uk (https://4thib.co.uk)](https://4thib.co.uk)*: top 100M, forum, gb*
 1. ![](https://www.google.com/s2/favicons?domain=https://51-acg.com) [51-acg.com (https://51-acg.com)](https://51-acg.com)*: top 100M, cn, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.520cc.show) [520cc.show (https://www.520cc.show)](https://www.520cc.show)*: top 100M, forum, tw*
