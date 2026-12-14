@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
+The file was updated on 2026-12-14. Maigret currently supports 28407 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27398/28413 = 96.43%
-- **Check types:** message 19336 (70.57%), status_code 7991 (29.17%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17740 sites (62.44%) have no country tag
+- **Enabled sites:** 27392/28407 = 96.43%
+- **Check types:** message 19330 (70.57%), status_code 7991 (29.17%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17738 sites (62.44%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11184/27398 = 40.82% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7991/27398 = 29.17% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3193/27398 = 11.65% (presence or absence strings, not both)
-- **Message checks without presence markers:** 244/27398 = 0.89% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11184/27392 = 40.83% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7991/27392 = 29.17% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3193/27392 = 11.66% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/27392 = 0.89% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,8 +38,8 @@ The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
 
 ### Top 15 countries
 
-- (3337)	`ru`
-- (1343)	`de`
+- (3336)	`ru`
+- (1341)	`de`
 - (711)	`fr`
 - (503)	`pl`
 - (461)	`cn`
@@ -59,7 +59,7 @@ The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3455)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1773)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1767)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
 
 - `phpBB/Search`: 5258/5284 (99.5%)
 - `Discourse`: 3428/3455 (99.2%)
-- `XenForo`: 1657/1773 (93.5%)
+- `XenForo`: 1651/1767 (93.4%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -120,10 +120,10 @@ The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
 
 ### Top 20 tags
 
-- (19296)	`forum`
+- (19290)	`forum`
 - (5946)	`discussion`
-- (3428)	`tech`
-- (1962)	`gaming`
+- (3425)	`tech`
+- (1961)	`gaming`
 - (1819)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
@@ -132,7 +132,7 @@ The file was updated on 2026-12-14. Maigret currently supports 28413 sites.
 - (889)	`auto`
 - (734)	`education`
 - (686)	`video`
-- (585)	`sport`
+- (584)	`sport`
 - (558)	`music`
 - (406)	`blog`
 - (360)	`movies`
@@ -28397,7 +28397,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://dobmedia.net) [dobmedia.net (https://dobmedia.net)](https://dobmedia.net)*: top 100M, forum, pt*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dogtrickacademy.com) [dogtrickacademy.com/forum (https://www.dogtrickacademy.com)](https://www.dogtrickacademy.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://dprforum.com) [dprforum.com/community (https://dprforum.com)](https://dprforum.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.egyfixlab.com) [egyfixlab.com/hdd (https://www.egyfixlab.com)](https://www.egyfixlab.com)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://emgrand-geely.ru) [emgrand-geely.ru (https://emgrand-geely.ru)](https://emgrand-geely.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://entmnt.com) [entmnt.com (https://entmnt.com)](https://entmnt.com)*: top 100M, forum, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://enxf.cc) [enxf.cc (https://enxf.cc)](https://enxf.cc)*: top 100M, forum*
@@ -28408,7 +28407,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://f.zdravyismysl.ru) [f.zdravyismysl.ru (https://f.zdravyismysl.ru)](https://f.zdravyismysl.ru)*: top 100M, forum, medicine, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://f7-club.ru) [f7-club.ru (https://f7-club.ru)](https://f7-club.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://fcg-kall.de) [fcg-kall.de (https://fcg-kall.de)](https://fcg-kall.de)*: top 100M, de, forum, religion*
-1. ![](https://www.google.com/s2/favicons?domain=https://finexes.com) [finexes.com (https://finexes.com)](https://finexes.com)*: top 100M, de, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://finforum.info) [finforum.info (https://finforum.info)](https://finforum.info)*: top 100M, forum, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://ford-kuga-2.ru) [ford-kuga-2.ru (https://ford-kuga-2.ru)](https://ford-kuga-2.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://forddaily.net) [forddaily.net (https://forddaily.net)](https://forddaily.net)*: top 100M, auto, forum*
@@ -28420,7 +28418,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.b-mart.vn) [forum.b-mart.vn (https://forum.b-mart.vn)](https://forum.b-mart.vn)*: top 100M, forum, shopping, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.bewahrer-der-welten.de) [forum.bewahrer-der-welten.de (https://forum.bewahrer-der-welten.de)](https://forum.bewahrer-der-welten.de)*: top 100M, de, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.essaysonline.org) [forum.essaysonline.org (https://forum.essaysonline.org)](https://forum.essaysonline.org)*: top 100M, forum, writing*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.heimnetz.de) [forum.heimnetz.de (https://forum.heimnetz.de)](https://forum.heimnetz.de)*: top 100M, de, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.huwom.com) [forum.huwom.com (https://forum.huwom.com)](https://forum.huwom.com)*: top 100M, auto, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.jswelt.de) [forum.jswelt.de (https://forum.jswelt.de)](https://forum.jswelt.de)*: top 100M, de, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.la2era.com) [forum.la2era.com (https://forum.la2era.com)](https://forum.la2era.com)*: top 100M, forum, hobby, ru*
@@ -28453,7 +28450,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://hover-forum.ru) [hover-forum.ru (https://hover-forum.ru)](https://hover-forum.ru)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://hypnoponies.net) [hypnoponies.net (https://hypnoponies.net)](https://hypnoponies.net)*: top 100M, forum, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://ian-whannel.com) [ian-whannel.com (https://ian-whannel.com)](https://ian-whannel.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.integraforums.com) [integraforums.com/forum (https://www.integraforums.com)](https://www.integraforums.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://jaecoo-club.ru) [jaecoo-club.ru (https://jaecoo-club.ru)](https://jaecoo-club.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://jetour-club.ru) [jetour-club.ru (https://jetour-club.ru)](https://jetour-club.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://jetta6.ru) [jetta6.ru (https://jetta6.ru)](https://jetta6.ru)*: top 100M, auto, forum, ru*
@@ -28485,7 +28481,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://monjaro.ru) [monjaro.ru (https://monjaro.ru)](https://monjaro.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mostovskiy.com) [mostovskiy.com/forum (https://mostovskiy.com)](https://mostovskiy.com)*: top 100M, forum, medicine, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mulakhasriwaya.com) [mulakhasriwaya.com (https://mulakhasriwaya.com)](https://mulakhasriwaya.com)*: top 100M, education, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.my-fishing.ru) [my-fishing.ru (https://www.my-fishing.ru)](https://www.my-fishing.ru)*: top 100M, forum, ru, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://my.net.ru) [my.net.ru (https://my.net.ru)](https://my.net.ru)*: top 100M, forum, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://ncap.cyclechat.net) [ncap.cyclechat.net (https://ncap.cyclechat.net)](https://ncap.cyclechat.net)*: top 100M, forum, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://neosmart.net) [neosmart.net/forums (https://neosmart.net)](https://neosmart.net)*: top 100M, forum, tech*
@@ -28552,7 +28547,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://validmarket.io) [validmarket.io (https://validmarket.io)](https://validmarket.io)*: top 100M, cybercriminal, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://vietdam.one) [vietdam.one (https://vietdam.one)](https://vietdam.one)*: top 100M, erotic, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://virusphoto.com) [virusphoto.com/forum-photo (https://virusphoto.com)](https://virusphoto.com)*: top 100M, forum, fr, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://vuagai.vip) [vuagai.vip (https://vuagai.vip)](https://vuagai.vip)*: top 100M, forum, tech, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://vwforum.com.tr) [vwforum.com.tr (https://vwforum.com.tr)](https://vwforum.com.tr)*: top 100M, forum, tr*
 1. ![](https://www.google.com/s2/favicons?domain=https://wey-club.ru) [wey-club.ru (https://wey-club.ru)](https://wey-club.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.windows-forum.com) [windows-forum.com/forum (https://www.windows-forum.com)](https://www.windows-forum.com)*: top 100M, de, forum, tech*

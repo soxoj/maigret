@@ -304505,17 +304505,6 @@
                 "forum"
             ]
         },
-        "egyfixlab.com/hdd": {
-            "urlSubpath": "/hdd",
-            "engine": "XenForo",
-            "urlMain": "https://www.egyfixlab.com",
-            "usernameClaimed": "applpp22",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "tech"
-            ]
-        },
         "emgrand-geely.ru": {
             "engine": "XenForo",
             "urlMain": "https://emgrand-geely.ru",
@@ -304620,17 +304609,6 @@
                 "de",
                 "forum",
                 "religion"
-            ]
-        },
-        "finexes.com": {
-            "engine": "XenForo",
-            "urlMain": "https://finexes.com",
-            "usernameClaimed": "luwinske",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "de",
-                "forum",
-                "gaming"
             ]
         },
         "finforum.info": {
@@ -304748,17 +304726,6 @@
             "tags": [
                 "forum",
                 "writing"
-            ]
-        },
-        "forum.heimnetz.de": {
-            "engine": "XenForo",
-            "urlMain": "https://forum.heimnetz.de",
-            "usernameClaimed": "cephalopod",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "de",
-                "forum",
-                "tech"
             ]
         },
         "forum.huwom.com": {
@@ -305096,16 +305063,6 @@
                 "forum"
             ]
         },
-        "integraforums.com/forum": {
-            "urlSubpath": "/forum",
-            "engine": "XenForo",
-            "urlMain": "https://www.integraforums.com",
-            "usernameClaimed": "uwu-mancer",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "jaecoo-club.ru": {
             "engine": "XenForo",
             "urlMain": "https://jaecoo-club.ru",
@@ -305432,17 +305389,6 @@
             "tags": [
                 "education",
                 "forum"
-            ]
-        },
-        "my-fishing.ru": {
-            "engine": "XenForo",
-            "urlMain": "https://www.my-fishing.ru",
-            "usernameClaimed": "dan",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru",
-                "sport"
             ]
         },
         "my.net.ru": {
@@ -306139,17 +306085,6 @@
                 "forum",
                 "fr",
                 "tech"
-            ]
-        },
-        "vuagai.vip": {
-            "engine": "XenForo",
-            "urlMain": "https://vuagai.vip",
-            "usernameClaimed": "cskh",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "tech",
-                "vn"
             ]
         },
         "vwforum.com.tr": {
