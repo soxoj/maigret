@@ -209986,18 +209986,6 @@
                 "nl"
             ]
         },
-        "c5club.nl/c5forum": {
-            "urlSubpath": "/c5forum",
-            "engine": "phpBB/Search",
-            "urlMain": "https://www.c5club.nl",
-            "usernameClaimed": "Romani",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "nl"
-            ]
-        },
         "meganeclub.nl/fora": {
             "urlSubpath": "/fora",
             "engine": "SMF",
@@ -210006,17 +209994,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "auto",
-                "forum",
-                "nl"
-            ]
-        },
-        "vnwp.nl": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://www.vnwp.nl",
-            "usernameClaimed": "VNWPadmin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cooking",
                 "forum",
                 "nl"
             ]
@@ -210203,17 +210180,6 @@
                 "sport"
             ]
         },
-        "forum.nikon-club-nederland.nl": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://forum.nikon-club-nederland.nl",
-            "usernameClaimed": "Karina2",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "nl",
-                "photo"
-            ]
-        },
         "forum.sexbiosmaastricht.nl": {
             "engine": "phpBB/Search",
             "urlMain": "https://forum.sexbiosmaastricht.nl",
@@ -210221,16 +210187,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "erotic",
-                "forum",
-                "nl"
-            ]
-        },
-        "insectenforum.nl": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://insectenforum.nl",
-            "usernameClaimed": "Peter",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
                 "forum",
                 "nl"
             ]
@@ -210358,18 +210314,6 @@
                 "nl"
             ]
         },
-        "eigenwereld.nl/forum": {
-            "urlSubpath": "/forum",
-            "engine": "phpBB/Search",
-            "urlMain": "https://eigenwereld.nl",
-            "usernameClaimed": "RDJ134",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "movies",
-                "nl"
-            ]
-        },
         "27.be": {
             "engine": "XenForo",
             "urlMain": "https://www.27.be",
@@ -210411,16 +210355,6 @@
                 "be",
                 "forum",
                 "tech"
-            ]
-        },
-        "dutchroco.nl": {
-            "engine": "SMF",
-            "urlMain": "https://www.dutchroco.nl",
-            "usernameClaimed": "P.Heinst",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "nl"
             ]
         },
         "hetwhiskyforum.nl": {
@@ -210677,17 +210611,6 @@
                 "nl"
             ]
         },
-        "forum.pldb.nl": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://forum.pldb.nl",
-            "usernameClaimed": "Jac",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "nl",
-                "tech"
-            ]
-        },
         "ya126.nl/forum": {
             "urlSubpath": "/forum",
             "engine": "phpBB/Search",
@@ -210764,17 +210687,6 @@
             "tags": [
                 "be",
                 "forum"
-            ]
-        },
-        "casejunkie.nl": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://casejunkie.nl",
-            "usernameClaimed": "Casejunkie",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "nl",
-                "tech"
             ]
         },
         "bjdcafe.nl": {
@@ -211333,18 +211245,6 @@
                 "forum"
             ]
         },
-        "dodo-upgrades.nl/phpBB3": {
-            "urlSubpath": "/phpBB3",
-            "engine": "phpBB/Search",
-            "urlMain": "https://www.dodo-upgrades.nl",
-            "usernameClaimed": "YannR93",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "education",
-                "forum",
-                "nl"
-            ]
-        },
         "hobbybrouwen.nl/forum": {
             "urlSubpath": "/forum",
             "engine": "SMF",
@@ -211628,16 +211528,6 @@
                 "nl"
             ]
         },
-        "cognacforum.nl": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://www.cognacforum.nl",
-            "usernameClaimed": "Ton",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "nl"
-            ]
-        },
         "i.filk.nl": {
             "engine": "phpBB/Search",
             "urlMain": "https://i.filk.nl",
@@ -211719,17 +211609,6 @@
                 "religion"
             ]
         },
-        "volvo850forum.nl": {
-            "engine": "SMF",
-            "urlMain": "https://volvo850forum.nl",
-            "usernameClaimed": "Menno3274",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "nl"
-            ]
-        },
         "bmwe24.nl": {
             "engine": "phpBB/Search",
             "urlMain": "https://www.bmwe24.nl",
@@ -211737,17 +211616,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "auto",
-                "forum",
-                "nl"
-            ]
-        },
-        "znation.nl/forum": {
-            "urlSubpath": "/forum",
-            "engine": "phpBB/Search",
-            "urlMain": "https://znation.nl",
-            "usernameClaimed": "pepito",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
                 "forum",
                 "nl"
             ]
@@ -212199,17 +212067,6 @@
                 "forum",
                 "nl",
                 "sport"
-            ]
-        },
-        "planeswalkers.org": {
-            "engine": "phpBB/Search",
-            "urlMain": "https://planeswalkers.org",
-            "usernameClaimed": "yourdentist",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming",
-                "nl"
             ]
         },
         "softwareclub.live": {

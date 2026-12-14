@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
+The file was updated on 2026-12-14. Maigret currently supports 19475 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
 
 ### Coverage
 
-- **Enabled sites:** 18473/19488 = 94.79%
-- **Check types:** message 10454 (56.59%), status_code 7948 (43.02%), response_url 71 (0.38%)
-- **Countries:** 84 tagged, 13371 sites (68.61%) have no country tag
+- **Enabled sites:** 18460/19475 = 94.79%
+- **Check types:** message 10441 (56.56%), status_code 7948 (43.06%), response_url 71 (0.38%)
+- **Countries:** 84 tagged, 13371 sites (68.66%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 9665/18473 = 52.32% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7948/18473 = 43.02% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1717/18473 = 9.29% (presence or absence strings, not both)
-- **Message checks without presence markers:** 244/18473 = 1.32% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 9665/18460 = 52.36% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7948/18460 = 43.06% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1717/18460 = 9.3% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/18460 = 1.32% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -40,7 +40,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
 
 - (2216)	`ru`
 - (656)	`de`
-- (420)	`nl`
+- (407)	`nl`
 - (362)	`fr`
 - (207)	`pl`
 - (190)	`ua`
@@ -59,7 +59,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
 
 - (2184)	`{urlMain}/u/{username}/summary (Discourse)`
 - (1567)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
-- (1501)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
+- (1490)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (1253)	`{urlMain}/u/{username} (DiscourseJson)`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (820)	`/user/{username}`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
 
 - `Discourse`: 2157/2184 (98.8%)
 - `XenForo`: 1451/1567 (92.6%)
-- `phpBB/Search`: 1475/1501 (98.3%)
+- `phpBB/Search`: 1464/1490 (98.3%)
 - `DiscourseJson`: 1228/1253 (98.0%)
 - `DLE`: 824/828 (99.5%)
 - `Gitea`: 710/741 (95.8%)
@@ -95,7 +95,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
 - `PeerTube`: 400/402 (99.5%)
 - `Misskey`: 394/394 (100.0%)
 - `Mastodon`: 374/377 (99.2%)
-- `SMF`: 277/286 (96.9%)
+- `SMF`: 275/284 (96.8%)
 - `bbPress`: 246/252 (97.6%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `MyBB`: 199/199 (100.0%)
@@ -120,22 +120,22 @@ The file was updated on 2026-12-14. Maigret currently supports 19488 sites.
 
 ### Top 20 tags
 
-- (10371)	`forum`
+- (10358)	`forum`
 - (5946)	`discussion`
-- (1901)	`tech`
+- (1899)	`tech`
 - (1810)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
-- (1115)	`gaming`
+- (1114)	`gaming`
 - (896)	`NO_TAGS` (non-standard)
 - (658)	`video`
 - (512)	`hobby`
-- (468)	`education`
+- (467)	`education`
 - (383)	`music`
 - (318)	`business`
-- (295)	`movies`
+- (294)	`movies`
 - (257)	`porn`
-- (248)	`auto`
+- (246)	`auto`
 - (230)	`apps`
 - (222)	`blog`
 - (220)	`sport`
@@ -19428,9 +19428,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://talk.thepulsar.be) [talk.thepulsar.be (https://talk.thepulsar.be)](https://talk.thepulsar.be)*: top 100M, be, forum, science*
 1. ![](https://www.google.com/s2/favicons?domain=https://euroswapper.nl) [euroswapper.nl (https://euroswapper.nl)](https://euroswapper.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.scheveningen-duindorp.nl) [scheveningen-duindorp.nl/forum (https://www.scheveningen-duindorp.nl)](https://www.scheveningen-duindorp.nl)*: top 100M, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.c5club.nl) [c5club.nl/c5forum (https://www.c5club.nl)](https://www.c5club.nl)*: top 100M, auto, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.meganeclub.nl) [meganeclub.nl/fora (https://www.meganeclub.nl)](https://www.meganeclub.nl)*: top 100M, auto, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.vnwp.nl) [vnwp.nl (https://www.vnwp.nl)](https://www.vnwp.nl)*: top 100M, cooking, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://overmatigzweten.nl) [overmatigzweten.nl (https://overmatigzweten.nl)](https://overmatigzweten.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.sion-rail.nl) [sion-rail.nl (https://www.sion-rail.nl)](https://www.sion-rail.nl)*: top 100M, forum, hobby, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.rokvoormannen.nl) [rokvoormannen.nl/forum (https://www.rokvoormannen.nl)](https://www.rokvoormannen.nl)*: top 100M, fashion, forum, nl*
@@ -19447,9 +19445,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.volvoclassicclub.be) [volvoclassicclub.be/forum (https://www.volvoclassicclub.be)](https://www.volvoclassicclub.be)*: top 100M, auto, be, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.vct2.nl) [vct2.nl/forum (https://www.vct2.nl)](https://www.vct2.nl)*: top 100M, auto, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://ovnizeilers.nl) [ovnizeilers.nl/forum (https://ovnizeilers.nl)](https://ovnizeilers.nl)*: top 100M, forum, nl, sport*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.nikon-club-nederland.nl) [forum.nikon-club-nederland.nl (https://forum.nikon-club-nederland.nl)](https://forum.nikon-club-nederland.nl)*: top 100M, forum, nl, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.sexbiosmaastricht.nl) [forum.sexbiosmaastricht.nl (https://forum.sexbiosmaastricht.nl)](https://forum.sexbiosmaastricht.nl)*: top 100M, erotic, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://insectenforum.nl) [insectenforum.nl (https://insectenforum.nl)](https://insectenforum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://byd-forum.nl) [byd-forum.nl (https://byd-forum.nl)](https://byd-forum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://paraset.nl) [paraset.nl/forum (https://paraset.nl)](https://paraset.nl)*: top 100M, forum, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.cbnu.be) [cbnu.be/forum (https://www.cbnu.be)](https://www.cbnu.be)*: top 100M, be, forum, hobby*
@@ -19461,12 +19457,10 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://modelspoorforum.nl) [modelspoorforum.nl (https://modelspoorforum.nl)](https://modelspoorforum.nl)*: top 100M, forum, hobby, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.aquafora.nl) [aquafora.nl (https://www.aquafora.nl)](https://www.aquafora.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.h0modelspoor.nl) [h0modelspoor.nl (https://www.h0modelspoor.nl)](https://www.h0modelspoor.nl)*: top 100M, forum, hobby, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://eigenwereld.nl) [eigenwereld.nl/forum (https://eigenwereld.nl)](https://eigenwereld.nl)*: top 100M, forum, movies, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.27.be) [27.be (https://www.27.be)](https://www.27.be)*: top 100M, be, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.analogaudio.nl) [analogaudio.nl (https://www.analogaudio.nl)](https://www.analogaudio.nl)*: top 100M, forum, music, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://mtcn.nl) [mtcn.nl/Forum (https://mtcn.nl)](https://mtcn.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.blaatschaap.be) [forum.blaatschaap.be (https://forum.blaatschaap.be)](https://forum.blaatschaap.be)*: top 100M, be, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.dutchroco.nl) [dutchroco.nl (https://www.dutchroco.nl)](https://www.dutchroco.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hetwhiskyforum.nl) [hetwhiskyforum.nl (https://www.hetwhiskyforum.nl)](https://www.hetwhiskyforum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.miniaturenforum.nl) [miniaturenforum.nl (https://www.miniaturenforum.nl)](https://www.miniaturenforum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://pe1br.nl) [pe1br.nl (https://pe1br.nl)](https://pe1br.nl)*: top 100M, forum, nl, tech*
@@ -19490,7 +19484,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.oliversverhalen.nl) [forum.oliversverhalen.nl (https://forum.oliversverhalen.nl)](https://forum.oliversverhalen.nl)*: top 100M, blog, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://dutchsims.nl) [dutchsims.nl (https://dutchsims.nl)](https://dutchsims.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://zvmv.nl) [zvmv.nl/forum_v3 (https://zvmv.nl)](https://zvmv.nl)*: top 100M, auto, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.pldb.nl) [forum.pldb.nl (https://forum.pldb.nl)](https://forum.pldb.nl)*: top 100M, forum, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.ya126.nl) [ya126.nl/forum (https://www.ya126.nl)](https://www.ya126.nl)*: top 100M, auto, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.bimmerportal.nl) [bimmerportal.nl/forum (https://www.bimmerportal.nl)](https://www.bimmerportal.nl)*: top 100M, auto, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.phpbb.nl) [wiki.phpbb.nl/forums (https://wiki.phpbb.nl)](https://wiki.phpbb.nl)*: top 100M, forum, nl, tech*
@@ -19498,7 +19491,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://team1916vforum.nl) [team1916vforum.nl (https://team1916vforum.nl)](https://team1916vforum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.quadforumnederland.nl) [quadforumnederland.nl (https://www.quadforumnederland.nl)](https://www.quadforumnederland.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://conectr-team.be) [conectr-team.be/forum (https://conectr-team.be)](https://conectr-team.be)*: top 100M, be, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://casejunkie.nl) [casejunkie.nl (https://casejunkie.nl)](https://casejunkie.nl)*: top 100M, forum, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://bjdcafe.nl) [bjdcafe.nl (https://bjdcafe.nl)](https://bjdcafe.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://deadman.be) [deadman.be/FRL/BB (https://deadman.be)](https://deadman.be)*: top 100M, be, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dspiy.be) [dspiy.be/forum (https://www.dspiy.be)](https://www.dspiy.be)*: top 100M, be, forum, tech*
@@ -19550,7 +19542,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.acteurs-gezocht.nl) [forum.acteurs-gezocht.nl (https://forum.acteurs-gezocht.nl)](https://forum.acteurs-gezocht.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.debaldadigebij.nl) [debaldadigebij.nl/smf (https://www.debaldadigebij.nl)](https://www.debaldadigebij.nl)*: top 100M, forum, hobby, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.erotiek-en-seks.be) [erotiek-en-seks.be/forum (https://www.erotiek-en-seks.be)](https://www.erotiek-en-seks.be)*: top 100M, be, erotic, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.dodo-upgrades.nl) [dodo-upgrades.nl/phpBB3 (https://www.dodo-upgrades.nl)](https://www.dodo-upgrades.nl)*: top 100M, education, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hobbybrouwen.nl) [hobbybrouwen.nl/forum (https://www.hobbybrouwen.nl)](https://www.hobbybrouwen.nl)*: top 100M, forum, hobby, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hypotheken-forum.nl) [hypotheken-forum.nl (https://www.hypotheken-forum.nl)](https://www.hypotheken-forum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.salamanders.nl) [salamanders.nl/salamanders-2017/forum (https://www.salamanders.nl)](https://www.salamanders.nl)*: top 100M, forum, nl*
@@ -19577,7 +19568,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://cadsite.be) [cadsite.be/smf (https://cadsite.be)](https://cadsite.be)*: top 100M, be, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.xantiaforum.nl) [xantiaforum.nl (https://www.xantiaforum.nl)](https://www.xantiaforum.nl)*: top 100M, auto, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://chinaquad.nl) [chinaquad.nl (https://chinaquad.nl)](https://chinaquad.nl)*: top 100M, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.cognacforum.nl) [cognacforum.nl (https://www.cognacforum.nl)](https://www.cognacforum.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://i.filk.nl) [i.filk.nl (https://i.filk.nl)](https://i.filk.nl)*: top 100M, forum, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.amenorpg.nl) [amenorpg.nl/forum (https://www.amenorpg.nl)](https://www.amenorpg.nl)*: top 100M, forum, hobby, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.rondreizennoordamerika.nl) [rondreizennoordamerika.nl/forum (https://www.rondreizennoordamerika.nl)](https://www.rondreizennoordamerika.nl)*: top 100M, forum, nl, travel*
@@ -19585,9 +19575,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://yccnl.nl) [yccnl.nl/forum (https://yccnl.nl)](https://yccnl.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://filosofievoorhetleven.nl) [filosofievoorhetleven.nl/forum (https://filosofievoorhetleven.nl)](https://filosofievoorhetleven.nl)*: top 100M, education, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=http://forum.christophoros.be) [forum.christophoros.be (http://forum.christophoros.be)](http://forum.christophoros.be)*: top 100M, be, forum, religion*
-1. ![](https://www.google.com/s2/favicons?domain=https://volvo850forum.nl) [volvo850forum.nl (https://volvo850forum.nl)](https://volvo850forum.nl)*: top 100M, auto, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.bmwe24.nl) [bmwe24.nl (https://www.bmwe24.nl)](https://www.bmwe24.nl)*: top 100M, auto, forum, nl*
-1. ![](https://www.google.com/s2/favicons?domain=https://znation.nl) [znation.nl/forum (https://znation.nl)](https://znation.nl)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://talk.wanna-play.be) [talk.wanna-play.be (https://talk.wanna-play.be)](https://talk.wanna-play.be)*: top 100M, be, forum, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nex.be) [nex.be/forum (https://www.nex.be)](https://www.nex.be)*: top 100M, be, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://biz.be) [biz.be/forum (https://biz.be)](https://biz.be)*: top 100M, be, forum*
@@ -19629,7 +19617,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://hart-en-vaatziekten-forum.orthomoleculaire-geneeskunde.eu) [hart-en-vaatziekten-forum.orthomoleculaire-geneeskunde.eu (https://hart-en-vaatziekten-forum.orthomoleculaire-geneeskunde.eu)](https://hart-en-vaatziekten-forum.orthomoleculaire-geneeskunde.eu)*: top 100M, forum, medicine, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mobyletteforum.com) [mobyletteforum.com/phpBB3 (https://www.mobyletteforum.com)](https://www.mobyletteforum.com)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://newforum.zweeler.com) [newforum.zweeler.com (https://newforum.zweeler.com)](https://newforum.zweeler.com)*: top 100M, forum, nl, sport*
-1. ![](https://www.google.com/s2/favicons?domain=https://planeswalkers.org) [planeswalkers.org (https://planeswalkers.org)](https://planeswalkers.org)*: top 100M, forum, gaming, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://softwareclub.live) [softwareclub.live (https://softwareclub.live)](https://softwareclub.live)*: top 100M, forum, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://supereuroflash.com) [supereuroflash.com/forum (https://supereuroflash.com)](https://supereuroflash.com)*: top 100M, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://tafeltennisforum.net) [tafeltennisforum.net (https://tafeltennisforum.net)](https://tafeltennisforum.net)*: top 100M, forum, nl, sport*
