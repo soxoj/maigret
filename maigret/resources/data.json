@@ -268819,16 +268819,6 @@
                 "forum"
             ]
         },
-        "12dnmbns.com": {
-            "engine": "Discourse",
-            "urlMain": "https://12dnmbns.com",
-            "usernameClaimed": "KODBotu",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "tr"
-            ]
-        },
         "14point7.discoursehosting.net": {
             "engine": "Discourse",
             "urlMain": "https://14point7.discoursehosting.net",
@@ -268886,17 +268876,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "cn",
-                "forum"
-            ]
-        },
-        "adaptyst-forum.web.cern.ch": {
-            "engine": "Discourse",
-            "urlMain": "https://adaptyst-forum.web.cern.ch",
-            "usernameClaimed": "mgraczyk",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "ch",
-                "education",
                 "forum"
             ]
         },
@@ -270456,16 +270435,6 @@
             "engine": "Discourse",
             "urlMain": "https://community.miniprofiler.com",
             "usernameClaimed": "Yaakov_Ellis",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "tech"
-            ]
-        },
-        "community.mlverify.com": {
-            "engine": "Discourse",
-            "urlMain": "https://community.mlverify.com",
-            "usernameClaimed": "Mathew",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum",
@@ -274497,17 +274466,6 @@
                 "tech"
             ]
         },
-        "forum.domirobot.com": {
-            "engine": "Discourse",
-            "urlMain": "https://forum.domirobot.com",
-            "usernameClaimed": "DomiRobot",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "tech",
-                "tr"
-            ]
-        },
         "forum.door43.org": {
             "engine": "Discourse",
             "urlMain": "https://forum.door43.org",
@@ -274727,17 +274685,6 @@
             "tags": [
                 "forum",
                 "hacking"
-            ]
-        },
-        "forum.f4ultimate.ru": {
-            "engine": "Discourse",
-            "urlMain": "https://forum.f4ultimate.ru",
-            "usernameClaimed": "Панда",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming",
-                "ru"
             ]
         },
         "forum.fab-manager.com": {
@@ -280465,16 +280412,6 @@
                 "tech"
             ]
         },
-        "pravdakms.ru": {
-            "engine": "Discourse",
-            "urlMain": "https://www.pravdakms.ru",
-            "usernameClaimed": "KolAn",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
-            ]
-        },
         "pressbooks.community": {
             "engine": "Discourse",
             "urlMain": "https://pressbooks.community",
@@ -280636,15 +280573,6 @@
                 "in"
             ]
         },
-        "rapamycin.news": {
-            "engine": "Discourse",
-            "urlMain": "https://www.rapamycin.news",
-            "usernameClaimed": "RapAdmin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "rcbbs.top": {
             "engine": "Discourse",
             "urlMain": "https://rcbbs.top",
@@ -280741,17 +280669,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "career",
-                "forum"
-            ]
-        },
-        "research.lido.fi": {
-            "engine": "Discourse",
-            "urlMain": "https://research.lido.fi",
-            "usernameClaimed": "Izzy",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "fi",
-                "finance",
                 "forum"
             ]
         },
@@ -281693,17 +281610,6 @@
             "tags": [
                 "forum",
                 "tech"
-            ]
-        },
-        "totalfootball.co.il": {
-            "engine": "Discourse",
-            "urlMain": "https://totalfootball.co.il",
-            "usernameClaimed": "mos56",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "il",
-                "sport"
             ]
         },
         "tplinkforum.pl": {
