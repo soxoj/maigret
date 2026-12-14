@@ -301151,16 +301151,6 @@
                 "tech"
             ]
         },
-        "bunypk.top": {
-            "engine": "MyBB",
-            "urlMain": "https://bunypk.top",
-            "usernameClaimed": "Bunny",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "porn"
-            ]
-        },
         "cabinetplanner.com/forum": {
             "urlSubpath": "/forum",
             "engine": "MyBB",
@@ -301617,16 +301607,6 @@
                 "tech"
             ]
         },
-        "foro.murenacidos.com": {
-            "engine": "MyBB",
-            "urlMain": "https://foro.murenacidos.com",
-            "usernameClaimed": "likes-fraupt",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming"
-            ]
-        },
         "forodinero.net": {
             "engine": "MyBB",
             "urlMain": "https://www.forodinero.net",
@@ -301716,18 +301696,6 @@
                 "forum",
                 "ro",
                 "sport"
-            ]
-        },
-        "forum.cosmossoftware.com.np/forum": {
-            "urlSubpath": "/forum",
-            "engine": "MyBB",
-            "urlMain": "https://forum.cosmossoftware.com.np",
-            "usernameClaimed": "yueying",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "np",
-                "tech"
             ]
         },
         "forum.ddinteractive.co.uk": {
@@ -302322,15 +302290,6 @@
             "engine": "MyBB",
             "urlMain": "https://www.futanaripalace.com",
             "usernameClaimed": "ColorfulCoffee",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
-        "fuunlaap.top": {
-            "engine": "MyBB",
-            "urlMain": "https://fuunlaap.top",
-            "usernameClaimed": "FunLapp",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
@@ -303159,17 +303118,6 @@
                 "forum"
             ]
         },
-        "playbymail.net/forum": {
-            "urlSubpath": "/forum",
-            "engine": "MyBB",
-            "urlMain": "https://playbymail.net",
-            "usernameClaimed": "DrAstroman",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming"
-            ]
-        },
         "playlistmaster.online/AutoTAB/myBB": {
             "urlSubpath": "/AutoTAB/myBB",
             "engine": "MyBB",
@@ -303594,16 +303542,6 @@
             "tags": [
                 "forum",
                 "sport"
-            ]
-        },
-        "skelux.root.sx": {
-            "engine": "MyBB",
-            "urlMain": "https://skelux.root.sx",
-            "usernameClaimed": "RaymondTeevA",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "hacking"
             ]
         },
         "skunkweasel.com/forum": {
