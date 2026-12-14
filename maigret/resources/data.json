@@ -8292,7 +8292,8 @@
                 "forum",
                 "tech",
                 "video"
-            ]
+            ],
+            "disabled": true
         },
         "jAlbum.net": {
             "regexCheck": "^[^\\.]+$",
@@ -19490,7 +19491,8 @@
             "alexaRank": 99620,
             "urlMain": "https://www.bigfooty.com/forum/",
             "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "ForumHouse": {
             "disabled": true,
@@ -21864,7 +21866,8 @@
                 "shopping",
                 "social"
             ],
-            "alexaRank": 379171
+            "alexaRank": 379171,
+            "disabled": true
         },
         "Loveplanet": {
             "disabled": true,
@@ -52933,7 +52936,8 @@
             "urlMain": "https://forums.wdwmagic.com",
             "usernameClaimed": "DCLcruiser",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "forums.woot.com": {
             "tags": [
