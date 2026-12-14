@@ -304046,6 +304046,2119 @@
                 "es",
                 "forum"
             ]
+        },
+        "1bongdaso.com": {
+            "engine": "XenForo",
+            "urlMain": "https://1bongdaso.com",
+            "usernameClaimed": "dan_choi_khong_tien",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gambling",
+                "vn"
+            ]
+        },
+        "4wdtalk.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.4wdtalk.com",
+            "usernameClaimed": "lengistonjorry",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "500-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://500-club.ru",
+            "usernameClaimed": "gorec",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "7mmo.com": {
+            "engine": "XenForo",
+            "urlMain": "https://7mmo.com",
+            "usernameClaimed": "xpeed",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "adriaforum.com/kroatien": {
+            "urlSubpath": "/kroatien",
+            "engine": "XenForo",
+            "urlMain": "https://www.adriaforum.com",
+            "usernameClaimed": "claus-juergen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum"
+            ]
+        },
+        "ald-pro.com": {
+            "engine": "XenForo",
+            "urlMain": "https://ald-pro.com",
+            "usernameClaimed": "spayshiy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "ask.discovertuscany.com": {
+            "engine": "XenForo",
+            "urlMain": "https://ask.discovertuscany.com",
+            "usernameClaimed": "rickieuaaaa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "travel"
+            ]
+        },
+        "atlas-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://atlas-club.ru",
+            "usernameClaimed": "geely",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "automalyar-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://automalyar-forum.ru",
+            "usernameClaimed": "avm",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "belgee-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://belgee-club.ru",
+            "usernameClaimed": "serg3110",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "best-casino.icu": {
+            "engine": "XenForo",
+            "urlMain": "https://best-casino.icu",
+            "usernameClaimed": "atina",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "bg",
+                "forum",
+                "gaming"
+            ]
+        },
+        "bezumarb.com": {
+            "engine": "XenForo",
+            "urlMain": "https://bezumarb.com",
+            "usernameClaimed": "11and11",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "bigbrother.co.il": {
+            "engine": "XenForo",
+            "urlMain": "https://bigbrother.co.il",
+            "usernameClaimed": "idan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "il"
+            ]
+        },
+        "bleachrp.com": {
+            "engine": "XenForo",
+            "urlMain": "https://bleachrp.com",
+            "usernameClaimed": "taichou",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "bmw-f30club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://bmw-f30club.ru",
+            "usernameClaimed": "bober_tru",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "bmwclubmalaysia.com/forums": {
+            "urlSubpath": "/forums",
+            "engine": "XenForo",
+            "urlMain": "https://www.bmwclubmalaysia.com",
+            "usernameClaimed": "gardener",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum"
+            ]
+        },
+        "c5-citroen.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://c5-citroen.ru",
+            "usernameClaimed": "mastra",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "calvizie.net/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://calvizie.net",
+            "usernameClaimed": "proxy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "fashion",
+                "forum",
+                "it"
+            ]
+        },
+        "camera-info.de/fotocommunity": {
+            "urlSubpath": "/fotocommunity",
+            "engine": "XenForo",
+            "urlMain": "https://camera-info.de",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "tech"
+            ]
+        },
+        "cardersforum.ws": {
+            "engine": "XenForo",
+            "urlMain": "https://cardersforum.ws",
+            "usernameClaimed": "amhexsa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hacking"
+            ]
+        },
+        "cgalliance.org/forums": {
+            "urlSubpath": "/forums",
+            "engine": "XenForo",
+            "urlMain": "https://www.cgalliance.org",
+            "usernameClaimed": "tek7",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "changan-cs35.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://changan-cs35.ru",
+            "usernameClaimed": "scrool",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "chery-tiggo4.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://chery-tiggo4.ru",
+            "usernameClaimed": "felix20",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "chery-tiggo7pro.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://chery-tiggo7pro.ru",
+            "usernameClaimed": "annette",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "chevrolet-niva-travel.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://chevrolet-niva-travel.ru",
+            "usernameClaimed": "ispanka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "travel"
+            ]
+        },
+        "club-sandero.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://club-sandero.ru",
+            "usernameClaimed": "artserge",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "codles.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://codles.ru",
+            "usernameClaimed": "pashtet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "shopping"
+            ]
+        },
+        "corvetteclub.org.uk": {
+            "engine": "XenForo",
+            "urlMain": "https://www.corvetteclub.org.uk",
+            "usernameClaimed": "pitre",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "gb"
+            ]
+        },
+        "coupa-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://coupa-club.ru",
+            "usernameClaimed": "egor",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "crypto-forum.net": {
+            "engine": "XenForo",
+            "urlMain": "https://crypto-forum.net",
+            "usernameClaimed": "sheriff",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "crypto",
+                "forum",
+                "ru"
+            ]
+        },
+        "cx-50.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://cx-50.ru",
+            "usernameClaimed": "andrey",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "dargo-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://dargo-club.ru",
+            "usernameClaimed": "rabidrabbit",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "dashcamtalk.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://dashcamtalk.com",
+            "usernameClaimed": "kamkar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "shopping"
+            ]
+        },
+        "davidscloud.net": {
+            "engine": "XenForo",
+            "urlMain": "https://davidscloud.net",
+            "usernameClaimed": "soniabraby",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "davinciresolveforum.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://davinciresolveforum.com",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "descargasdd.eu": {
+            "engine": "XenForo",
+            "urlMain": "https://descargasdd.eu",
+            "usernameClaimed": "oficialdd",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "es",
+                "forum"
+            ]
+        },
+        "dev-community.de": {
+            "engine": "XenForo",
+            "urlMain": "https://dev-community.de",
+            "usernameClaimed": "mupfel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "devilgame.org": {
+            "engine": "XenForo",
+            "urlMain": "https://devilgame.org",
+            "usernameClaimed": "sonu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "dfsk-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://dfsk-club.ru",
+            "usernameClaimed": "dvs",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "dntrade.com.au": {
+            "engine": "XenForo",
+            "urlMain": "https://www.dntrade.com.au",
+            "usernameClaimed": "trellian",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "au",
+                "forum",
+                "shopping"
+            ]
+        },
+        "dobmedia.net": {
+            "engine": "XenForo",
+            "urlMain": "https://dobmedia.net",
+            "usernameClaimed": "animorealista",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "pt"
+            ]
+        },
+        "dogtrickacademy.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.dogtrickacademy.com",
+            "usernameClaimed": "gordykins",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "dprforum.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://dprforum.com",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "emgrand-geely.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://emgrand-geely.ru",
+            "usernameClaimed": "tonikas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "entmnt.com": {
+            "engine": "XenForo",
+            "urlMain": "https://entmnt.com",
+            "usernameClaimed": "dashmajor",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "movies"
+            ]
+        },
+        "enxf.cc": {
+            "engine": "XenForo",
+            "urlMain": "https://enxf.cc",
+            "usernameClaimed": "citizen0",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "evendim.one": {
+            "engine": "XenForo",
+            "urlMain": "https://evendim.one",
+            "usernameClaimed": "stalker",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "ex5-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://ex5-club.ru",
+            "usernameClaimed": "saldonx",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "exeed-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://exeed-club.ru",
+            "usernameClaimed": "alexander67",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "exlantix-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://exlantix-club.ru",
+            "usernameClaimed": "vam1969",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "f.zdravyismysl.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://f.zdravyismysl.ru",
+            "usernameClaimed": "anomalia",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "ru"
+            ]
+        },
+        "f7-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://f7-club.ru",
+            "usernameClaimed": "089",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "fcg-kall.de": {
+            "engine": "XenForo",
+            "urlMain": "https://fcg-kall.de",
+            "usernameClaimed": "georg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "religion"
+            ]
+        },
+        "finforum.info": {
+            "engine": "XenForo",
+            "urlMain": "https://finforum.info",
+            "usernameClaimed": "alena",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "ford-kuga-2.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://ford-kuga-2.ru",
+            "usernameClaimed": "drodra",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "forddaily.net": {
+            "engine": "XenForo",
+            "urlMain": "https://forddaily.net",
+            "usernameClaimed": "daddyoh99",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum"
+            ]
+        },
+        "forum-casino.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forum-casino.com",
+            "usernameClaimed": "bakhytzhan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.afiisha.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.afiisha.ru",
+            "usernameClaimed": "gafcohepche",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.allnet.vn": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.allnet.vn",
+            "usernameClaimed": "rootadmin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech",
+                "vn"
+            ]
+        },
+        "forum.aresearchguide.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.aresearchguide.com",
+            "usernameClaimed": "ideasynth",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "writing"
+            ]
+        },
+        "forum.avtodoc24.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.avtodoc24.ru",
+            "usernameClaimed": "avtomaster",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.b-mart.vn": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.b-mart.vn",
+            "usernameClaimed": "rootadmin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "shopping",
+                "vn"
+            ]
+        },
+        "forum.bewahrer-der-welten.de": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.bewahrer-der-welten.de",
+            "usernameClaimed": "kitara",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "gaming"
+            ]
+        },
+        "forum.essaysonline.org": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.essaysonline.org",
+            "usernameClaimed": "essaysonline",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "writing"
+            ]
+        },
+        "forum.huwom.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.huwom.com",
+            "usernameClaimed": "rootadmin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum"
+            ]
+        },
+        "forum.jswelt.de": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.jswelt.de",
+            "usernameClaimed": "liz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "tech"
+            ]
+        },
+        "forum.la2era.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.la2era.com",
+            "usernameClaimed": "st_x",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "ru"
+            ]
+        },
+        "forum.lucera2.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.lucera2.com",
+            "usernameClaimed": "deazer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "forum.prostikom.net": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.prostikom.net",
+            "usernameClaimed": "kupidonkino622",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "porn",
+                "ru"
+            ]
+        },
+        "forum.rdsic.edu.vn": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.rdsic.edu.vn",
+            "usernameClaimed": "quy14x7",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum",
+                "vn"
+            ]
+        },
+        "forum.tradersthailand.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.tradersthailand.com",
+            "usernameClaimed": "wealthup",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.vita-water.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://forum.vita-water.ru",
+            "usernameClaimed": "dimon82",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "forumdez.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://forumdez.ru",
+            "usernameClaimed": "mixalichdaceagreets",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forums.afterdawn.com": {
+            "engine": "XenForo",
+            "urlMain": "https://forums.afterdawn.com",
+            "usernameClaimed": "ketola",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "fuckseo.biz": {
+            "engine": "XenForo",
+            "urlMain": "https://fuckseo.biz",
+            "usernameClaimed": "englishbra",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "geely-atlas-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://geely-atlas-club.ru",
+            "usernameClaimed": "user111",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "genesisrussia.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://genesisrussia.ru",
+            "usernameClaimed": "lexx",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "gnz.is": {
+            "engine": "XenForo",
+            "urlMain": "https://gnz.is",
+            "usernameClaimed": "maribe44311",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "shopping"
+            ]
+        },
+        "group-buy.club": {
+            "engine": "XenForo",
+            "urlMain": "https://group-buy.club",
+            "usernameClaimed": "vunicorn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "shopping"
+            ]
+        },
+        "gsmvault.com": {
+            "engine": "XenForo",
+            "urlMain": "https://gsmvault.com",
+            "usernameClaimed": "vaultmanager",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "h6-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://h6-club.ru",
+            "usernameClaimed": "356100",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "h9-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://h9-club.ru",
+            "usernameClaimed": "kirill",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "haos.gg/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://haos.gg",
+            "usernameClaimed": "tlb3035",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ro"
+            ]
+        },
+        "hard-help.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://hard-help.ru",
+            "usernameClaimed": "qwen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "hardok.net": {
+            "engine": "XenForo",
+            "urlMain": "https://hardok.net",
+            "usernameClaimed": "djon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "haval-f7-f7x.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://haval-f7-f7x.ru",
+            "usernameClaimed": "_stif_",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "haval-pro-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://haval-pro-club.ru",
+            "usernameClaimed": "alvich_perm",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "hayagan.net": {
+            "engine": "XenForo",
+            "urlMain": "https://www.hayagan.net",
+            "usernameClaimed": "samo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "erotic",
+                "forum"
+            ]
+        },
+        "hifiundheimkino.de/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://hifiundheimkino.de",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum"
+            ]
+        },
+        "honda-crosstour.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://honda-crosstour.ru",
+            "usernameClaimed": "focus-nik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "honda-dio-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://honda-dio-club.ru",
+            "usernameClaimed": "prikcssof",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "honda-van.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://honda-van.ru",
+            "usernameClaimed": "igor2106",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "horror.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.horror.com",
+            "usernameClaimed": "deadbeatatdawn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "hover-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://hover-forum.ru",
+            "usernameClaimed": "seegter",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "hypnoponies.net": {
+            "engine": "XenForo",
+            "urlMain": "https://hypnoponies.net",
+            "usernameClaimed": "rarity",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby"
+            ]
+        },
+        "ian-whannel.com": {
+            "engine": "XenForo",
+            "urlMain": "https://ian-whannel.com",
+            "usernameClaimed": "mandelatwo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "jaecoo-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://jaecoo-club.ru",
+            "usernameClaimed": "dmik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "jetour-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://jetour-club.ru",
+            "usernameClaimed": "dsv69",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "jetta6.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://jetta6.ru",
+            "usernameClaimed": "kirill",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "kamaz-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://kamaz-forum.ru",
+            "usernameClaimed": "anatol1980",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "keskustelu.dawn.fi": {
+            "engine": "XenForo",
+            "urlMain": "https://keskustelu.dawn.fi",
+            "usernameClaimed": "trinity",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "blog",
+                "fi",
+                "forum"
+            ]
+        },
+        "kriptogelir.com": {
+            "engine": "XenForo",
+            "urlMain": "https://kriptogelir.com",
+            "usernameClaimed": "forya",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "finance",
+                "forum",
+                "tr"
+            ]
+        },
+        "kruga.net": {
+            "engine": "XenForo",
+            "urlMain": "https://kruga.net",
+            "usernameClaimed": "julia",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "l-mount-forum.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://l-mount-forum.com",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "photo"
+            ]
+        },
+        "lada-granta-fl.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://lada-granta-fl.ru",
+            "usernameClaimed": "tt4",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "lawyersforum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://lawyersforum.ru",
+            "usernameClaimed": "polina",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "lexus-org.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://lexus-org.ru",
+            "usernameClaimed": "yakokn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "lifan-x60-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://lifan-x60-forum.ru",
+            "usernameClaimed": "crash_override",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "ligadza.top": {
+            "engine": "XenForo",
+            "urlMain": "https://ligadza.top",
+            "usernameClaimed": "bear2206",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "ligalo.top": {
+            "engine": "XenForo",
+            "urlMain": "https://ligalo.top",
+            "usernameClaimed": "fgtithend",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "longrangeonly.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.longrangeonly.com",
+            "usernameClaimed": "broz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "sport"
+            ]
+        },
+        "lte-anbieter.info/lte-forum": {
+            "urlSubpath": "/lte-forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.lte-anbieter.info",
+            "usernameClaimed": "72157",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "tech"
+            ]
+        },
+        "m6-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://m6-club.ru",
+            "usernameClaimed": "friend",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "magic-taro.com": {
+            "engine": "XenForo",
+            "urlMain": "https://magic-taro.com",
+            "usernameClaimed": "cyanea",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "religion",
+                "ru"
+            ]
+        },
+        "mail.seopirat.club": {
+            "engine": "XenForo",
+            "urlMain": "https://mail.seopirat.club",
+            "usernameClaimed": "markuss",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "marketplace.allnet.vn": {
+            "engine": "XenForo",
+            "urlMain": "https://marketplace.allnet.vn",
+            "usernameClaimed": "vietnhanseo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "shopping",
+                "vn"
+            ]
+        },
+        "mazda6-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://mazda6-forum.ru",
+            "usernameClaimed": "zazaz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "mcleak.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://mcleak.ru",
+            "usernameClaimed": "dfgsdgsdg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "mebellaboratory.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://mebellaboratory.ru",
+            "usernameClaimed": "sergioleone",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "mecaulong.com": {
+            "engine": "XenForo",
+            "urlMain": "https://mecaulong.com",
+            "usernameClaimed": "nguyenac",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "vn"
+            ]
+        },
+        "mediumformatforum.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://mediumformatforum.com",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "photo"
+            ]
+        },
+        "metaforums.org": {
+            "engine": "XenForo",
+            "urlMain": "https://metaforums.org",
+            "usernameClaimed": "hkoinkume",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "mizunoforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://mizunoforum.com",
+            "usernameClaimed": "dennismiller",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "sport"
+            ]
+        },
+        "money-meadow.com": {
+            "engine": "XenForo",
+            "urlMain": "https://money-meadow.com",
+            "usernameClaimed": "delikrup",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "crypto",
+                "forum"
+            ]
+        },
+        "monjaro.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://monjaro.ru",
+            "usernameClaimed": "geely",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "mostovskiy.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://mostovskiy.com",
+            "usernameClaimed": "mark",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "ru"
+            ]
+        },
+        "mulakhasriwaya.com": {
+            "engine": "XenForo",
+            "urlMain": "https://mulakhasriwaya.com",
+            "usernameClaimed": "control",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum"
+            ]
+        },
+        "my.net.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://my.net.ru",
+            "usernameClaimed": "just",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "ncap.cyclechat.net": {
+            "engine": "XenForo",
+            "urlMain": "https://ncap.cyclechat.net",
+            "usernameClaimed": "purplepenguin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "sport"
+            ]
+        },
+        "neosmart.net/forums": {
+            "urlSubpath": "/forums",
+            "engine": "XenForo",
+            "urlMain": "https://neosmart.net",
+            "usernameClaimed": "vztwoaee",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "nexus-rp.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://nexus-rp.ru",
+            "usernameClaimed": "mcviper",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "nio-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://nio-club.ru",
+            "usernameClaimed": "nio",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "niva-4x4.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://niva-4x4.ru",
+            "usernameClaimed": "beshan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "nordcross-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://nordcross-club.ru",
+            "usernameClaimed": "focusnic",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "ntlite.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://ntlite.com",
+            "usernameClaimed": "16309",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "nulled-mirror.com": {
+            "engine": "XenForo",
+            "urlMain": "https://nulled-mirror.com",
+            "usernameClaimed": "bizon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "nulled.cc": {
+            "engine": "XenForo",
+            "urlMain": "https://nulled.cc",
+            "usernameClaimed": "bizon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "nulled.in": {
+            "engine": "XenForo",
+            "urlMain": "https://nulled.in",
+            "usernameClaimed": "bizon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "oilgas.com.vn": {
+            "engine": "XenForo",
+            "urlMain": "https://oilgas.com.vn",
+            "usernameClaimed": "hrvungtau",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "vn"
+            ]
+        },
+        "oilgas.vn": {
+            "engine": "XenForo",
+            "urlMain": "https://oilgas.vn",
+            "usernameClaimed": "hrvungtau",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "vn"
+            ]
+        },
+        "okavango.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://okavango.ru",
+            "usernameClaimed": "hook",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "outlander-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://outlander-forum.ru",
+            "usernameClaimed": "rimma",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "overallowed.com": {
+            "engine": "XenForo",
+            "urlMain": "https://www.overallowed.com",
+            "usernameClaimed": "reeffs",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "overtonfinance.com": {
+            "engine": "XenForo",
+            "urlMain": "https://overtonfinance.com",
+            "usernameClaimed": "ovefinance",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "passivka.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://passivka.ru",
+            "usernameClaimed": "dimit",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "peugeot-308.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://peugeot-308.ru",
+            "usernameClaimed": "aland",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "phpclub.ru/talk": {
+            "urlSubpath": "/talk",
+            "engine": "XenForo",
+            "urlMain": "https://phpclub.ru",
+            "usernameClaimed": "c0dex",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "pitbayk.club": {
+            "engine": "XenForo",
+            "urlMain": "https://pitbayk.club",
+            "usernameClaimed": "smoook92",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "photo",
+                "ru"
+            ]
+        },
+        "plavali.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://plavali.ru",
+            "usernameClaimed": "slava",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "playprox.com": {
+            "engine": "XenForo",
+            "urlMain": "https://playprox.com",
+            "usernameClaimed": "anthonyinson",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "es",
+                "forum",
+                "tech"
+            ]
+        },
+        "poker-forum.net": {
+            "engine": "XenForo",
+            "urlMain": "https://poker-forum.net",
+            "usernameClaimed": "maks1196",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gambling",
+                "ru"
+            ]
+        },
+        "pristavam.net/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://pristavam.net",
+            "usernameClaimed": "kseniyawvw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "protvbox.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://protvbox.ru",
+            "usernameClaimed": "garri",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "renault-arkana.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://renault-arkana.ru",
+            "usernameClaimed": "vadim_",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "revolution-ko.net": {
+            "engine": "XenForo",
+            "urlMain": "https://revolution-ko.net",
+            "usernameClaimed": "richie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "tr"
+            ]
+        },
+        "rf-novus.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://rf-novus.ru",
+            "usernameClaimed": "leonka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ru"
+            ]
+        },
+        "riseonlineworldturkiye.com": {
+            "engine": "XenForo",
+            "urlMain": "https://riseonlineworldturkiye.com",
+            "usernameClaimed": "rocketman47",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tr"
+            ]
+        },
+        "rock-forum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://www.rock-forum.com",
+            "usernameClaimed": "thomaskarne",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "music"
+            ]
+        },
+        "rowingforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://www.rowingforum.com",
+            "usernameClaimed": "carel7",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "rox-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://rox-club.ru",
+            "usernameClaimed": "rox",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "rustmods.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://rustmods.ru",
+            "usernameClaimed": "hromakiss",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "rvov.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://rvov.ru",
+            "usernameClaimed": "ser",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "sport"
+            ]
+        },
+        "s2.slivoff.info": {
+            "engine": "XenForo",
+            "urlMain": "https://s2.slivoff.info",
+            "usernameClaimed": "petrucho",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum",
+                "ru"
+            ]
+        },
+        "s24su.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.s24su.com",
+            "usernameClaimed": "yellarbellyblade",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "sport"
+            ]
+        },
+        "samzal.com": {
+            "engine": "XenForo",
+            "urlMain": "https://samzal.com",
+            "usernameClaimed": "extract",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "scania-truck.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://scania-truck.ru",
+            "usernameClaimed": "livedatesearch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "sexyegirls.net/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://sexyegirls.net",
+            "usernameClaimed": "sexyegirls",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "porn"
+            ]
+        },
+        "shavinguniverse.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://shavinguniverse.com",
+            "usernameClaimed": "dirk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "fashion",
+                "forum"
+            ]
+        },
+        "shitxxx.org": {
+            "engine": "XenForo",
+            "urlMain": "https://shitxxx.org",
+            "usernameClaimed": "shitxxx",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "porn"
+            ]
+        },
+        "shyamstudio.com": {
+            "engine": "XenForo",
+            "urlMain": "https://shyamstudio.com",
+            "usernameClaimed": "thomasbrown",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "porn"
+            ]
+        },
+        "skoda-octavia-a7-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://skoda-octavia-a7-club.ru",
+            "usernameClaimed": "yourmind",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "skydiverforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://www.skydiverforum.com",
+            "usernameClaimed": "walter",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "socialtacts.com": {
+            "engine": "XenForo",
+            "urlMain": "https://socialtacts.com",
+            "usernameClaimed": "clopez983",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "shopping"
+            ]
+        },
+        "sosyalbilgiler.net": {
+            "engine": "XenForo",
+            "urlMain": "https://sosyalbilgiler.net",
+            "usernameClaimed": "gamze001",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum",
+                "tr"
+            ]
+        },
+        "sphynxlair.com/community": {
+            "urlSubpath": "/community",
+            "engine": "XenForo",
+            "urlMain": "https://sphynxlair.com",
+            "usernameClaimed": "catzzzmeow",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby"
+            ]
+        },
+        "spielewelt-ck.de/forum2": {
+            "urlSubpath": "/forum2",
+            "engine": "XenForo",
+            "urlMain": "https://spielewelt-ck.de",
+            "usernameClaimed": "ckomet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "tech"
+            ]
+        },
+        "sport-forum.net": {
+            "engine": "XenForo",
+            "urlMain": "https://sport-forum.net",
+            "usernameClaimed": "digitalsports",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum"
+            ]
+        },
+        "sportex.su": {
+            "engine": "XenForo",
+            "urlMain": "https://sportex.su",
+            "usernameClaimed": "urfin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "sport"
+            ]
+        },
+        "ssangyong-forum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://ssangyong-forum.ru",
+            "usernameClaimed": "stepan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "studiooneforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://studiooneforum.com",
+            "usernameClaimed": "switchback",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum"
+            ]
+        },
+        "tanzforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://www.tanzforum.com",
+            "usernameClaimed": "markoflow",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "sport"
+            ]
+        },
+        "theaterforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://www.theaterforum.com",
+            "usernameClaimed": "willibald",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "music"
+            ]
+        },
+        "thovui.net": {
+            "engine": "XenForo",
+            "urlMain": "https://thovui.net",
+            "usernameClaimed": "tinhcoi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "vn"
+            ]
+        },
+        "tokenforum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://tokenforum.ru",
+            "usernameClaimed": "marmeladka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "tor4.info": {
+            "engine": "XenForo",
+            "urlMain": "https://tor4.info",
+            "usernameClaimed": "madmax",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "trangmmo.com": {
+            "engine": "XenForo",
+            "urlMain": "https://trangmmo.com",
+            "usernameClaimed": "hallowen053",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "vn"
+            ]
+        },
+        "tugella.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://tugella.ru",
+            "usernameClaimed": "lenny22",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "tuketiciyorumlari.com": {
+            "engine": "XenForo",
+            "urlMain": "https://tuketiciyorumlari.com",
+            "usernameClaimed": "aysel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tr"
+            ]
+        },
+        "uaz-off-road.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://uaz-off-road.ru",
+            "usernameClaimed": "pashoid",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "urologforum.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://urologforum.ru",
+            "usernameClaimed": "zolo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "validmarket.io": {
+            "engine": "XenForo",
+            "urlMain": "https://validmarket.io",
+            "usernameClaimed": "usernamee",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "cybercriminal",
+                "forum"
+            ]
+        },
+        "vietdam.one": {
+            "engine": "XenForo",
+            "urlMain": "https://vietdam.one",
+            "usernameClaimed": "oanhoanh",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "erotic",
+                "forum"
+            ]
+        },
+        "virusphoto.com/forum-photo": {
+            "urlSubpath": "/forum-photo",
+            "engine": "XenForo",
+            "urlMain": "https://virusphoto.com",
+            "usernameClaimed": "henri05",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "fr",
+                "tech"
+            ]
+        },
+        "vwforum.com.tr": {
+            "engine": "XenForo",
+            "urlMain": "https://vwforum.com.tr",
+            "usernameClaimed": "nyerlikaya06",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tr"
+            ]
+        },
+        "wey-club.ru": {
+            "engine": "XenForo",
+            "urlMain": "https://wey-club.ru",
+            "usernameClaimed": "mmmggg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "windows-forum.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.windows-forum.com",
+            "usernameClaimed": "farnwinkel73",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "de",
+                "forum",
+                "tech"
+            ]
+        },
+        "wm9.net": {
+            "engine": "XenForo",
+            "urlMain": "https://wm9.net",
+            "usernameClaimed": "wm9",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tr"
+            ]
+        },
+        "xn--80abefi4cplj4h2a.xn--p1ai": {
+            "engine": "XenForo",
+            "urlMain": "https://xn--80abefi4cplj4h2a.xn--p1ai",
+            "usernameClaimed": "babon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "religion",
+                "ru"
+            ]
+        },
+        "xnforo.ir": {
+            "engine": "XenForo",
+            "urlMain": "https://xnforo.ir",
+            "usernameClaimed": "xenforo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ir"
+            ]
+        },
+        "yardforum.com": {
+            "engine": "XenForo",
+            "urlMain": "https://yardforum.com",
+            "usernameClaimed": "tubhyam",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
         }
     },
     "engines": {
