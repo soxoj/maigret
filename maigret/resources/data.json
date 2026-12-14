@@ -296634,17 +296634,6 @@
                 "tech"
             ]
         },
-        "forum-china.partyanimals.com": {
-            "engine": "Flarum",
-            "urlMain": "https://forum-china.partyanimals.com",
-            "usernameClaimed": "Macchi",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cn",
-                "forum",
-                "gaming"
-            ]
-        },
         "forum-portugal.de": {
             "engine": "Flarum",
             "urlMain": "https://forum-portugal.de",
@@ -297265,15 +297254,6 @@
                 "se"
             ]
         },
-        "forum.homeluten.com": {
-            "engine": "Flarum",
-            "urlMain": "https://forum.homeluten.com",
-            "usernameClaimed": "Homeluten",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "forum.i-mio.org": {
             "engine": "Flarum",
             "urlMain": "https://forum.i-mio.org",
@@ -297695,16 +297675,6 @@
                 "forum"
             ]
         },
-        "forum.partyanimals.com": {
-            "engine": "Flarum",
-            "urlMain": "https://forum.partyanimals.com",
-            "usernameClaimed": "Macchi",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming"
-            ]
-        },
         "forum.pkmd.pl": {
             "engine": "Flarum",
             "urlMain": "https://forum.pkmd.pl",
@@ -297820,17 +297790,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum",
-                "tech"
-            ]
-        },
-        "forum.sketchub.in": {
-            "engine": "Flarum",
-            "urlMain": "https://forum.sketchub.in",
-            "usernameClaimed": "TheRandomCrafter83",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "in",
                 "tech"
             ]
         },

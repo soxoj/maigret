@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-14. Maigret currently supports 27894 sites.
+The file was updated on 2026-12-14. Maigret currently supports 27890 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-14. Maigret currently supports 27894 sites.
 
 ### Coverage
 
-- **Enabled sites:** 26879/27894 = 96.36%
-- **Check types:** message 18817 (70.01%), status_code 7991 (29.73%), response_url 71 (0.26%)
-- **Countries:** 94 tagged, 17433 sites (62.5%) have no country tag
+- **Enabled sites:** 26875/27890 = 96.36%
+- **Check types:** message 18813 (70.0%), status_code 7991 (29.73%), response_url 71 (0.26%)
+- **Countries:** 94 tagged, 17431 sites (62.5%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 10867/26879 = 40.43% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7991/26879 = 29.73% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 2876/26879 = 10.7% (presence or absence strings, not both)
-- **Message checks without presence markers:** 244/26879 = 0.91% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 10867/26875 = 40.44% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7991/26875 = 29.73% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 2876/26875 = 10.7% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/26875 = 0.91% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -42,7 +42,7 @@ The file was updated on 2026-12-14. Maigret currently supports 27894 sites.
 - (1320)	`de`
 - (709)	`fr`
 - (500)	`pl`
-- (461)	`cn`
+- (460)	`cn`
 - (408)	`nl`
 - (346)	`it`
 - (303)	`gb`
@@ -63,7 +63,7 @@ The file was updated on 2026-12-14. Maigret currently supports 27894 sites.
 - (1567)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
-- (1262)	`{urlMain}/u/{username} (Flarum)`
+- (1258)	`{urlMain}/u/{username} (Flarum)`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (820)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
@@ -87,7 +87,7 @@ The file was updated on 2026-12-14. Maigret currently supports 27894 sites.
 - `XenForo`: 1451/1567 (92.6%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
-- `Flarum`: 1258/1262 (99.7%)
+- `Flarum`: 1254/1258 (99.7%)
 - `DLE`: 824/828 (99.5%)
 - `Gitea`: 710/741 (95.8%)
 - `uCoz`: 597/709 (84.2%)
@@ -120,10 +120,10 @@ The file was updated on 2026-12-14. Maigret currently supports 27894 sites.
 
 ### Top 20 tags
 
-- (18777)	`forum`
+- (18773)	`forum`
 - (5946)	`discussion`
-- (3346)	`tech`
-- (1914)	`gaming`
+- (3345)	`tech`
+- (1912)	`gaming`
 - (1816)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
@@ -27632,7 +27632,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://foro.vozidea.com) [foro.vozidea.com (https://foro.vozidea.com)](https://foro.vozidea.com)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://foros.gaychile.com) [foros.gaychile.com (https://foros.gaychile.com)](https://foros.gaychile.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forosdelvago.com) [forosdelvago.com (https://forosdelvago.com)](https://forosdelvago.com)*: top 100M, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum-china.partyanimals.com) [forum-china.partyanimals.com (https://forum-china.partyanimals.com)](https://forum-china.partyanimals.com)*: top 100M, cn, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum-portugal.de) [forum-portugal.de (https://forum-portugal.de)](https://forum-portugal.de)*: top 100M, de, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.112log.de) [forum.112log.de (https://forum.112log.de)](https://forum.112log.de)*: top 100M, de, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.7searchppc.com) [forum.7searchppc.com (https://forum.7searchppc.com)](https://forum.7searchppc.com)*: top 100M, forum*
@@ -27694,7 +27693,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.hardwarepoint.net) [forum.hardwarepoint.net (https://forum.hardwarepoint.net)](https://forum.hardwarepoint.net)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.hatauzmani.com) [forum.hatauzmani.com (https://forum.hatauzmani.com)](https://forum.hatauzmani.com)*: top 100M, blog, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.hittakursvinnare.se) [forum.hittakursvinnare.se (https://forum.hittakursvinnare.se)](https://forum.hittakursvinnare.se)*: top 100M, forum, se*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.homeluten.com) [forum.homeluten.com (https://forum.homeluten.com)](https://forum.homeluten.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.i-mio.org) [forum.i-mio.org (https://forum.i-mio.org)](https://forum.i-mio.org)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.id-extras.com) [forum.id-extras.com (https://forum.id-extras.com)](https://forum.id-extras.com)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.infreehost.com) [forum.infreehost.com (https://forum.infreehost.com)](https://forum.infreehost.com)*: top 100M, forum, tech*
@@ -27736,7 +27734,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.orbisfabula.com) [forum.orbisfabula.com (https://forum.orbisfabula.com)](https://forum.orbisfabula.com)*: top 100M, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.osticket.com) [forum.osticket.com (https://forum.osticket.com)](https://forum.osticket.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.palikkatakomo.org) [forum.palikkatakomo.org (https://forum.palikkatakomo.org)](https://forum.palikkatakomo.org)*: top 100M, fi, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.partyanimals.com) [forum.partyanimals.com (https://forum.partyanimals.com)](https://forum.partyanimals.com)*: top 100M, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.pkmd.pl) [forum.pkmd.pl (https://forum.pkmd.pl)](https://forum.pkmd.pl)*: top 100M, blog, forum, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.pollaris.org) [forum.pollaris.org (https://forum.pollaris.org)](https://forum.pollaris.org)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.portalpi.com) [forum.portalpi.com (https://forum.portalpi.com)](https://forum.portalpi.com)*: top 100M, forum*
@@ -27749,7 +27746,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.sanskrit.today) [forum.sanskrit.today (https://forum.sanskrit.today)](https://forum.sanskrit.today)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.senpa.io) [forum.senpa.io (https://forum.senpa.io)](https://forum.senpa.io)*: top 100M, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.sharkrf.com) [forum.sharkrf.com (https://forum.sharkrf.com)](https://forum.sharkrf.com)*: top 100M, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.sketchub.in) [forum.sketchub.in (https://forum.sketchub.in)](https://forum.sketchub.in)*: top 100M, forum, in, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.skybox.xyz) [forum.skybox.xyz (https://forum.skybox.xyz)](https://forum.skybox.xyz)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.skyttekretsen.se) [forum.skyttekretsen.se (https://forum.skyttekretsen.se)](https://forum.skyttekretsen.se)*: top 100M, forum, military, se*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.spokes.sh) [forum.spokes.sh (https://forum.spokes.sh)](https://forum.spokes.sh)*: top 100M, forum, gaming*
