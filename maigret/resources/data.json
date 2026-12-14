@@ -197940,16 +197940,6 @@
                 "forum"
             ]
         },
-        "motor-forum.nl": {
-            "tags": [
-                "forum",
-                "nl"
-            ],
-            "engine": "XenForo",
-            "urlMain": "https://www.motor-forum.nl",
-            "usernameClaimed": "85hawker",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Chefadora": {
             "tags": [
                 "cooking"
@@ -197996,21 +197986,6 @@
             "urlMain": "https://netforum.nl",
             "usernameClaimed": "lichtzwaard",
             "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "vwforum.nl": {
-            "tags": [
-                "auto",
-                "forum",
-                "nl"
-            ],
-            "engine": "phpBB/Search",
-            "urlMain": "https://www.vwforum.nl",
-            "usernameClaimed": "Basw1985",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "presenseStrs": [
-                "resultaat gevonden",
-                "resultaten gevonden"
-            ]
         },
         "skodaforum.nl": {
             "urlSubpath": "/forum",
@@ -198094,22 +198069,6 @@
             "usernameClaimed": "R-Type",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "fiets.nl": {
-            "urlSubpath": "/forum",
-            "tags": [
-                "forum",
-                "nl",
-                "sport"
-            ],
-            "engine": "phpBB/Search",
-            "urlMain": "https://www.fiets.nl",
-            "usernameClaimed": "marsman",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "presenseStrs": [
-                "resultaat gevonden",
-                "resultaten gevonden"
-            ]
-        },
         "forum.festileaks.com": {
             "tags": [
                 "forum",
@@ -198119,18 +198078,6 @@
             "engine": "XenForo",
             "urlMain": "https://forum.festileaks.com",
             "usernameClaimed": "efdee",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "ajaxtotaal.nl": {
-            "urlSubpath": "/forum",
-            "tags": [
-                "forum",
-                "nl",
-                "sport"
-            ],
-            "engine": "phpBB",
-            "urlMain": "https://www.ajaxtotaal.nl",
-            "usernameClaimed": "343",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "forum.opensubtitles.com": {
