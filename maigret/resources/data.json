@@ -209921,6 +209921,2209 @@
                 "gaming",
                 "ru"
             ]
+        },
+        "forum.polenforum.nl": {
+            "engine": "SMF",
+            "urlMain": "https://forum.polenforum.nl",
+            "usernameClaimed": "Pieszyce",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "travel"
+            ]
+        },
+        "amazigh.nl/awar": {
+            "urlSubpath": "/awar",
+            "engine": "SMF",
+            "urlMain": "https://www.amazigh.nl",
+            "usernameClaimed": "Thayouth",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "meteo-service.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.meteo-service.nl",
+            "usernameClaimed": "TMCThomas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "talk.thepulsar.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://talk.thepulsar.be",
+            "usernameClaimed": "Luc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "science"
+            ]
+        },
+        "euroswapper.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://euroswapper.nl",
+            "usernameClaimed": "mirog230",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "scheveningen-duindorp.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.scheveningen-duindorp.nl",
+            "usernameClaimed": "jacobus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "meganeclub.nl/fora": {
+            "urlSubpath": "/fora",
+            "engine": "SMF",
+            "urlMain": "https://www.meganeclub.nl",
+            "usernameClaimed": "knight-rider",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "overmatigzweten.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://overmatigzweten.nl",
+            "usernameClaimed": "Thijs",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "sion-rail.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.sion-rail.nl",
+            "usernameClaimed": "DDZ7504",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "rokvoormannen.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.rokvoormannen.nl",
+            "usernameClaimed": "Kortrokje",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "fashion",
+                "forum",
+                "nl"
+            ]
+        },
+        "g40.nl/smf": {
+            "urlSubpath": "/smf",
+            "engine": "SMF",
+            "urlMain": "https://www.g40.nl",
+            "usernameClaimed": "Audioholic",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "marantzforum.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://marantzforum.nl",
+            "usernameClaimed": "dmeerpa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "barfplaats.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.barfplaats.nl",
+            "usernameClaimed": "Lizzy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "mini2.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.mini2.be",
+            "usernameClaimed": "Tom.Hiel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "smoushondenforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.smoushondenforum.nl",
+            "usernameClaimed": "Bibi2020",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "eosdigitaal.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://eosdigitaal.nl",
+            "usernameClaimed": "Hades-1",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "photo"
+            ]
+        },
+        "clubstylus.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.clubstylus.be",
+            "usernameClaimed": "se7ensport",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "vwsnoorddrenthe.nl/phpBB": {
+            "urlSubpath": "/phpBB",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.vwsnoorddrenthe.nl",
+            "usernameClaimed": "Wjdrijfhout",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "21studio.be/public": {
+            "urlSubpath": "/public",
+            "engine": "phpBB/Search",
+            "urlMain": "https://21studio.be",
+            "usernameClaimed": "Igor",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "hobby"
+            ]
+        },
+        "defrettenark.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://defrettenark.be",
+            "usernameClaimed": "PowerKe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "hobby"
+            ]
+        },
+        "volvoclassicclub.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.volvoclassicclub.be",
+            "usernameClaimed": "Youk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "be",
+                "forum"
+            ]
+        },
+        "vct2.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.vct2.nl",
+            "usernameClaimed": "Gliset",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "ovnizeilers.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB",
+            "urlMain": "https://ovnizeilers.nl",
+            "usernameClaimed": "stenfis",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "forum.sexbiosmaastricht.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.sexbiosmaastricht.nl",
+            "usernameClaimed": "23cm",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "erotic",
+                "forum",
+                "nl"
+            ]
+        },
+        "byd-forum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://byd-forum.nl",
+            "usernameClaimed": "Onasip",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "paraset.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://paraset.nl",
+            "usernameClaimed": "Parasetguy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "cbnu.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.cbnu.be",
+            "usernameClaimed": "SmokeyTux",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "hobby"
+            ]
+        },
+        "retrofe.nl/SMF": {
+            "urlSubpath": "/SMF",
+            "engine": "SMF",
+            "urlMain": "https://retrofe.nl",
+            "usernameClaimed": "RfsVieira",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "nl"
+            ]
+        },
+        "scheveningen-haven.nl/yabbse": {
+            "urlSubpath": "/yabbse",
+            "engine": "SMF",
+            "urlMain": "https://www.scheveningen-haven.nl",
+            "usernameClaimed": "Hans",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "psplessenvanlydia.tutbase.nl/ForLy": {
+            "urlSubpath": "/ForLy",
+            "engine": "phpBB/Search",
+            "urlMain": "https://psplessenvanlydia.tutbase.nl",
+            "usernameClaimed": "lydia",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "micro-magic.nl/Forum": {
+            "urlSubpath": "/Forum",
+            "engine": "phpBB",
+            "urlMain": "https://micro-magic.nl",
+            "usernameClaimed": "Geert264",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "mg-r.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "http://www.mg-r.nl",
+            "usernameClaimed": "Cypress",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "modelspoorforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://modelspoorforum.nl",
+            "usernameClaimed": "cybertinus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "aquafora.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.aquafora.nl",
+            "usernameClaimed": "amber98",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "h0modelspoor.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.h0modelspoor.nl",
+            "usernameClaimed": "Semantha",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "27.be": {
+            "engine": "XenForo",
+            "urlMain": "https://www.27.be",
+            "usernameClaimed": "upsnatch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "analogaudio.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.analogaudio.nl",
+            "usernameClaimed": "Jan75",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "music",
+                "nl"
+            ]
+        },
+        "mtcn.nl/Forum": {
+            "urlSubpath": "/Forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://mtcn.nl",
+            "usernameClaimed": "Arjan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.blaatschaap.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.blaatschaap.be",
+            "usernameClaimed": "andre",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "hetwhiskyforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.hetwhiskyforum.nl",
+            "usernameClaimed": "edwinedje",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "miniaturenforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.miniaturenforum.nl",
+            "usernameClaimed": "CornelisJ90",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "pe1br.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://pe1br.nl",
+            "usernameClaimed": "pe1br",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "rataplan-ratbikeclub.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.rataplan-ratbikeclub.nl",
+            "usernameClaimed": "Goos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "subaruforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://subaruforum.nl",
+            "usernameClaimed": "DucATIRadeon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forums.suppen.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forums.suppen.nl",
+            "usernameClaimed": "Marcel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "muziekquizzen.be/phpBB3": {
+            "urlSubpath": "/phpBB3",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.muziekquizzen.be",
+            "usernameClaimed": "Methos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "music"
+            ]
+        },
+        "vfroc.nl/forumVFR": {
+            "urlSubpath": "/forumVFR",
+            "engine": "Invision",
+            "urlMain": "https://www.vfroc.nl",
+            "usernameClaimed": "Mas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "bceikenlo.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.bceikenlo.be",
+            "usernameClaimed": "Kimmeke",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "sport"
+            ]
+        },
+        "scannerforum.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.scannerforum.nl",
+            "usernameClaimed": "bramvandersluis",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "vespaforum.be": {
+            "engine": "Invision",
+            "urlMain": "https://www.vespaforum.be",
+            "usernameClaimed": "man",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "be",
+                "forum"
+            ]
+        },
+        "boldorclub.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.boldorclub.nl",
+            "usernameClaimed": "Hansy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.visualproductions.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://forum.visualproductions.nl",
+            "usernameClaimed": "DJBlaauw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "forum.pallieters.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.pallieters.be",
+            "usernameClaimed": "Duvel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "sport"
+            ]
+        },
+        "board.zmvc.nl": {
+            "engine": "SMF",
+            "urlMain": "https://board.zmvc.nl",
+            "usernameClaimed": "Aladin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "mt01.valenkamp.nl": {
+            "engine": "SMF",
+            "urlMain": "https://mt01.valenkamp.nl",
+            "usernameClaimed": "oldfool",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "belgianhomebrewersassociation.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB",
+            "urlMain": "http://www.belgianhomebrewersassociation.be",
+            "usernameClaimed": "rhum193",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "maxloader.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://maxloader.nl",
+            "usernameClaimed": "Ace2910",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "nl"
+            ]
+        },
+        "modelautoforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://modelautoforum.nl",
+            "usernameClaimed": "BasPlankgas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.msweb.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.msweb.nl",
+            "usernameClaimed": "Qanuk00",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "nl"
+            ]
+        },
+        "forum.oliversverhalen.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.oliversverhalen.nl",
+            "usernameClaimed": "Oliver",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "blog",
+                "forum",
+                "nl"
+            ]
+        },
+        "dutchsims.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://dutchsims.nl",
+            "usernameClaimed": "Rubku_NL",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "zvmv.nl/forum_v3": {
+            "urlSubpath": "/forum_v3",
+            "engine": "phpBB/Search",
+            "urlMain": "https://zvmv.nl",
+            "usernameClaimed": "ZVMV",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "ya126.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.ya126.nl",
+            "usernameClaimed": "ruben",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "bimmerportal.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.bimmerportal.nl",
+            "usernameClaimed": "Lucky_Strike77",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "wiki.phpbb.nl/forums": {
+            "urlSubpath": "/forums",
+            "engine": "phpBB/Search",
+            "urlMain": "https://wiki.phpbb.nl",
+            "usernameClaimed": "Paul",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "stijlforum.nl/SMF": {
+            "urlSubpath": "/SMF",
+            "engine": "SMF",
+            "urlMain": "https://www.stijlforum.nl",
+            "usernameClaimed": "Sergio",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "team1916vforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://team1916vforum.nl",
+            "usernameClaimed": "larsdijkstra",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "quadforumnederland.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.quadforumnederland.nl",
+            "usernameClaimed": "Jk.026",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "conectr-team.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://conectr-team.be",
+            "usernameClaimed": "Glenn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "bjdcafe.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://bjdcafe.nl",
+            "usernameClaimed": "Gait",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "deadman.be/FRL/BB": {
+            "urlSubpath": "/FRL/BB",
+            "engine": "MyBB",
+            "urlMain": "https://deadman.be",
+            "usernameClaimed": "Tom",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "gaming"
+            ]
+        },
+        "dspiy.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.dspiy.be",
+            "usernameClaimed": "*dfer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "rsdk.be/site/forum": {
+            "urlSubpath": "/site/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.rsdk.be",
+            "usernameClaimed": "Headhunter",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "photo"
+            ]
+        },
+        "forum.vuurwerkmuseum.nl": {
+            "engine": "SMF",
+            "urlMain": "https://forum.vuurwerkmuseum.nl",
+            "usernameClaimed": "fgtiNem",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.stw-site.nl": {
+            "engine": "MyBB",
+            "urlMain": "https://forum.stw-site.nl",
+            "usernameClaimed": "Joep",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "blog",
+                "forum",
+                "nl"
+            ]
+        },
+        "wietforumonline.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://wietforumonline.nl",
+            "usernameClaimed": "BommeCali",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "elektronicaforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.elektronicaforum.nl",
+            "usernameClaimed": "HenkB1971",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "forum.abarth-gmr.be": {
+            "engine": "SMF",
+            "urlMain": "https://forum.abarth-gmr.be",
+            "usernameClaimed": "clydelarson",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "be",
+                "forum"
+            ]
+        },
+        "ikkeben.nl": {
+            "engine": "DiscourseJson",
+            "urlMain": "https://www.ikkeben.nl",
+            "usernameClaimed": "Michele1",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "hondas800club.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.hondas800club.nl",
+            "usernameClaimed": "Webmaster",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "roofviswebforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://roofviswebforum.nl",
+            "usernameClaimed": "Flow3&!",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "css-voorbeelden.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.css-voorbeelden.nl",
+            "usernameClaimed": "Goeroeboeroe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "drafenrensportforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://drafenrensportforum.nl",
+            "usernameClaimed": "LostInHarnessracing",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.chinafans.nl": {
+            "engine": "Invision",
+            "urlMain": "https://forum.chinafans.nl",
+            "usernameClaimed": "Marc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "shopping"
+            ]
+        },
+        "motorforumlimburg.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.motorforumlimburg.nl",
+            "usernameClaimed": "QuattroFrits",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "boulderdash.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://boulderdash.nl",
+            "usernameClaimed": "Arno",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "nl"
+            ]
+        },
+        "forum.modelspoormagazine.be": {
+            "engine": "SMF",
+            "urlMain": "https://forum.modelspoormagazine.be",
+            "usernameClaimed": "huub2005",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "hobby"
+            ]
+        },
+        "hondaclub-belgium.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://hondaclub-belgium.be",
+            "usernameClaimed": "Fullcartuning",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "be",
+                "forum"
+            ]
+        },
+        "forum.johanvandevelde.be": {
+            "engine": "SMF",
+            "urlMain": "https://forum.johanvandevelde.be",
+            "usernameClaimed": "Johan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "education",
+                "forum"
+            ]
+        },
+        "forum.vslcatena.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.vslcatena.nl",
+            "usernameClaimed": "netcie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "acc-community.open-wave.nl": {
+            "engine": "Discourse",
+            "urlMain": "https://acc-community.open-wave.nl",
+            "usernameClaimed": "Marcel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "mineserver.be/forums": {
+            "urlSubpath": "/forums",
+            "engine": "SMF",
+            "urlMain": "https://mineserver.be",
+            "usernameClaimed": "Fador",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "lasforum.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.lasforum.nl",
+            "usernameClaimed": "Lasbeer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "fellowshit.heutediewelt.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://fellowshit.heutediewelt.nl",
+            "usernameClaimed": "Eru",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "music",
+                "nl"
+            ]
+        },
+        "frutters.be": {
+            "engine": "SMF",
+            "urlMain": "https://www.frutters.be",
+            "usernameClaimed": "Sherlock",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "hetncf.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB",
+            "urlMain": "https://www.hetncf.nl",
+            "usernameClaimed": "FietsendeMichiel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "coleoptera-forum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.coleoptera-forum.nl",
+            "usernameClaimed": "Pim",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "vrvforum.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.vrvforum.be",
+            "usernameClaimed": "AdminLuc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "drones.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.drones.nl",
+            "usernameClaimed": "onlinecasino",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "forum.shuffleit.nl": {
+            "engine": "SMF",
+            "urlMain": "https://forum.shuffleit.nl",
+            "usernameClaimed": "Ingix",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "fjr-club.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.fjr-club.nl",
+            "usernameClaimed": "Webteam",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "jeepforum.nl": {
+            "engine": "Invision",
+            "urlMain": "https://www.jeepforum.nl",
+            "usernameClaimed": "Mav",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "dutchattraction.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.dutchattraction.nl",
+            "usernameClaimed": "karenwilson35",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "treehugs.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.treehugs.nl",
+            "usernameClaimed": "Pietje",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "art",
+                "forum",
+                "nl"
+            ]
+        },
+        "tweelingalleen.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.tweelingalleen.nl",
+            "usernameClaimed": "TomTum",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "ovdata.nl": {
+            "engine": "Flarum",
+            "urlMain": "https://ovdata.nl",
+            "usernameClaimed": "webguy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "hififreaks.nl": {
+            "engine": "SMF",
+            "urlMain": "https://www.hififreaks.nl",
+            "usernameClaimed": "henk.bouwhuis",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "dhra.nl/Forums": {
+            "urlSubpath": "/Forums",
+            "engine": "phpBB/Search",
+            "urlMain": "https://dhra.nl",
+            "usernameClaimed": "Corsa_GSi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "forum.advancedcombatclan.nl": {
+            "engine": "SMF",
+            "urlMain": "https://forum.advancedcombatclan.nl",
+            "usernameClaimed": "BlackHole",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.geas-web.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.geas-web.nl",
+            "usernameClaimed": "Daniel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "travel"
+            ]
+        },
+        "maakum.nl/forum1": {
+            "urlSubpath": "/forum1",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.maakum.nl",
+            "usernameClaimed": "maakum",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "forum.mandersonline.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.mandersonline.nl",
+            "usernameClaimed": "MandersOnline",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.r4club.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.r4club.nl",
+            "usernameClaimed": "trompjohan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "naasthetnet.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://naasthetnet.nl",
+            "usernameClaimed": "eddy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "derbi-forum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.derbi-forum.nl",
+            "usernameClaimed": "Jappiejasper",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "fazer.nl/phpBB3": {
+            "urlSubpath": "/phpBB3",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.fazer.nl",
+            "usernameClaimed": "Frans-V",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "tanganyika.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.tanganyika.nl",
+            "usernameClaimed": "harold",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.acteurs-gezocht.nl": {
+            "engine": "Flarum",
+            "urlMain": "https://forum.acteurs-gezocht.nl",
+            "usernameClaimed": "kerstmagielaarne",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "debaldadigebij.nl/smf": {
+            "urlSubpath": "/smf",
+            "engine": "SMF",
+            "urlMain": "https://www.debaldadigebij.nl",
+            "usernameClaimed": "m.kolsters",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "erotiek-en-seks.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.erotiek-en-seks.be",
+            "usernameClaimed": "Beheerder",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "erotic",
+                "forum"
+            ]
+        },
+        "hobbybrouwen.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.hobbybrouwen.nl",
+            "usernameClaimed": "Jacques",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "hypotheken-forum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.hypotheken-forum.nl",
+            "usernameClaimed": "webka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "salamanders.nl/salamanders-2017/forum": {
+            "urlSubpath": "/salamanders-2017/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.salamanders.nl",
+            "usernameClaimed": "tjvkooten",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "shoarmateam.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.shoarmateam.nl",
+            "usernameClaimed": "Ann",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "duken.nl/forums": {
+            "urlSubpath": "/forums",
+            "engine": "Invision",
+            "urlMain": "https://www.duken.nl",
+            "usernameClaimed": "Mar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum2.peregrines.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum2.peregrines.nl",
+            "usernameClaimed": "Piet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "pelletkachelvragen.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://pelletkachelvragen.nl",
+            "usernameClaimed": "Joost",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "cambuuronline.nl": {
+            "engine": "SMF",
+            "urlMain": "https://cambuuronline.nl",
+            "usernameClaimed": "CambuurArnhem",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "forum.diyreparatie.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.diyreparatie.nl",
+            "usernameClaimed": "Lampje",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "heidevlam.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://heidevlam.nl",
+            "usernameClaimed": "Kezlar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "blog",
+                "forum",
+                "nl"
+            ]
+        },
+        "hellwich.nl/shu/forums": {
+            "urlSubpath": "/shu/forums",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.hellwich.nl",
+            "usernameClaimed": "Shu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "klassieke-peugeot.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.klassieke-peugeot.nl",
+            "usernameClaimed": "sv605",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "elbacon.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.elbacon.nl",
+            "usernameClaimed": "ElBacon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "esseveeforum.be": {
+            "engine": "SMF",
+            "urlMain": "https://www.esseveeforum.be",
+            "usernameClaimed": "Frederik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "kskheistsupportersforum.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.kskheistsupportersforum.be",
+            "usernameClaimed": "eSKaa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "nozomi.nl": {
+            "engine": "XenForo",
+            "urlMain": "https://nozomi.nl",
+            "usernameClaimed": "arcadefixer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "nl"
+            ]
+        },
+        "battletanksnederland.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB",
+            "urlMain": "https://www.battletanksnederland.nl",
+            "usernameClaimed": "Michaël",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "b-m-b.be": {
+            "engine": "Invision",
+            "urlMain": "https://www.b-m-b.be",
+            "usernameClaimed": "Man",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "sport"
+            ]
+        },
+        "sankara.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://sankara.nl",
+            "usernameClaimed": "Kipepeo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "sim.bemined.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://sim.bemined.nl",
+            "usernameClaimed": "senjer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "nl"
+            ]
+        },
+        "opendata-forum.nl": {
+            "engine": "Discourse",
+            "urlMain": "https://www.opendata-forum.nl",
+            "usernameClaimed": "Weerman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "dbc-3d.nl": {
+            "engine": "SMF",
+            "urlMain": "https://dbc-3d.nl",
+            "usernameClaimed": "IJp",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "forum.fj-ownersclub.nl": {
+            "engine": "SMF",
+            "urlMain": "https://forum.fj-ownersclub.nl",
+            "usernameClaimed": "lekniGv",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "cadsite.be/smf": {
+            "urlSubpath": "/smf",
+            "engine": "SMF",
+            "urlMain": "https://cadsite.be",
+            "usernameClaimed": "julien",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "xantiaforum.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.xantiaforum.nl",
+            "usernameClaimed": "H@ns",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "chinaquad.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://chinaquad.nl",
+            "usernameClaimed": "nimda",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "i.filk.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://i.filk.nl",
+            "usernameClaimed": "Maarten",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "amenorpg.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.amenorpg.nl",
+            "usernameClaimed": "Jules",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "rondreizennoordamerika.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "XenForo",
+            "urlMain": "https://www.rondreizennoordamerika.nl",
+            "usernameClaimed": "redactie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "travel"
+            ]
+        },
+        "vakantienaarnoorwegen.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.vakantienaarnoorwegen.nl",
+            "usernameClaimed": "Erik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "travel"
+            ]
+        },
+        "yccnl.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://yccnl.nl",
+            "usernameClaimed": "rainman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "filosofievoorhetleven.nl/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://filosofievoorhetleven.nl",
+            "usernameClaimed": "Filo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.christophoros.be": {
+            "engine": "SMF",
+            "urlMain": "http://forum.christophoros.be",
+            "usernameClaimed": "Samuelhom",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "religion"
+            ]
+        },
+        "bmwe24.nl": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.bmwe24.nl",
+            "usernameClaimed": "Paul",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "talk.wanna-play.be": {
+            "engine": "Flarum",
+            "urlMain": "https://talk.wanna-play.be",
+            "usernameClaimed": "m4rrc0",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "hobby"
+            ]
+        },
+        "nex.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.nex.be",
+            "usernameClaimed": "nex",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "biz.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://biz.be",
+            "usernameClaimed": "Anono",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "forum.trains-160.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.trains-160.be",
+            "usernameClaimed": "oli55",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "mangedesfleurs.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.mangedesfleurs.be",
+            "usernameClaimed": "Zara",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "cooking",
+                "forum"
+            ]
+        },
+        "forum.trainminiaturemagazine.be": {
+            "engine": "SMF",
+            "urlMain": "https://forum.trainminiaturemagazine.be",
+            "usernameClaimed": "ph444",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "press-start.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://www.press-start.be",
+            "usernameClaimed": "bal",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "gaming"
+            ]
+        },
+        "xn--lesfilandiresdewallonie-vbc.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.xn--lesfilandiresdewallonie-vbc.be",
+            "usernameClaimed": "digitale",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "forum.tenniscoach.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.tenniscoach.be",
+            "usernameClaimed": "djbauris",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "sport"
+            ]
+        },
+        "gdfl.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.gdfl.be",
+            "usernameClaimed": "pierjac",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "hobby"
+            ]
+        },
+        "chiens-chats.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.chiens-chats.be",
+            "usernameClaimed": "Vince",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "retrohardware-belgique.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.retrohardware-belgique.be",
+            "usernameClaimed": "eviledeath",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "activdog.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://activdog.be",
+            "usernameClaimed": "Marie-Paule",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "laszlo.be/phpBB3": {
+            "urlSubpath": "/phpBB3",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.laszlo.be",
+            "usernameClaimed": "phil",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "shopping"
+            ]
+        },
+        "tdch.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.tdch.be",
+            "usernameClaimed": "PABECK",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "empereur-sith.be/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://empereur-sith.be",
+            "usernameClaimed": "xzbeckxz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum"
+            ]
+        },
+        "forum.caliban.be": {
+            "engine": "Flarum",
+            "urlMain": "https://forum.caliban.be",
+            "usernameClaimed": "Fred",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "tech"
+            ]
+        },
+        "crpc-asbl.be/agora": {
+            "urlSubpath": "/agora",
+            "engine": "phpBB",
+            "urlMain": "https://crpc-asbl.be",
+            "usernameClaimed": "admin-crpc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "photo"
+            ]
+        },
+        "forum-filles.be": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.forum-filles.be",
+            "usernameClaimed": "Rebecca86",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "medicine"
+            ]
+        },
+        "4takt.net": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.4takt.net",
+            "usernameClaimed": "René",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "nl"
+            ]
+        },
+        "belstadions.net/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.belstadions.net",
+            "usernameClaimed": "Chimaera",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "be",
+                "forum",
+                "sport"
+            ]
+        },
+        "clarify.net": {
+            "engine": "Invision",
+            "urlMain": "https://www.clarify.net",
+            "usernameClaimed": "Max",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "computerclub.forum": {
+            "engine": "Discourse",
+            "urlMain": "https://computerclub.forum",
+            "usernameClaimed": "Freddy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "cop.nutri-know.eu": {
+            "engine": "Flarum",
+            "urlMain": "https://cop.nutri-know.eu",
+            "usernameClaimed": "daniel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "diabetes-forum.orthomoleculaire-geneeskunde.eu": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://diabetes-forum.orthomoleculaire-geneeskunde.eu",
+            "usernameClaimed": "Willy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "nl"
+            ]
+        },
+        "floraenfauna.com": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://floraenfauna.com",
+            "usernameClaimed": "Bart",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.ballooning.nu": {
+            "engine": "phpBB",
+            "urlMain": "https://forum.ballooning.nu",
+            "usernameClaimed": "LucVG",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.egulden.org": {
+            "engine": "SMF",
+            "urlMain": "https://forum.egulden.org",
+            "usernameClaimed": "bitwise-shifted",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "crypto",
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.fsbenelux.com": {
+            "engine": "SMF",
+            "urlMain": "https://forum.fsbenelux.com",
+            "usernameClaimed": "AndriiMelEn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.kralen.com": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.kralen.com",
+            "usernameClaimed": "Pimky",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.me-gids.net": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.me-gids.net",
+            "usernameClaimed": "Zuiderzon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "nl"
+            ]
+        },
+        "forum.meldpuntklachtensiliconen.com": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.forum.meldpuntklachtensiliconen.com",
+            "usernameClaimed": "Ilja",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "nl"
+            ]
+        },
+        "forum.oeralinda.org": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.oeralinda.org",
+            "usernameClaimed": "ott",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.pc-freakz.com": {
+            "engine": "Invision",
+            "urlMain": "https://forum.pc-freakz.com",
+            "usernameClaimed": "Mak",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "forum.sexslavinnen.vip": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.sexslavinnen.vip",
+            "usernameClaimed": "Matty",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "erotic",
+                "forum",
+                "nl"
+            ]
+        },
+        "forum.songteksten.net": {
+            "engine": "SMF",
+            "urlMain": "https://forum.songteksten.net",
+            "usernameClaimed": "Websmurf",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "music",
+                "nl"
+            ]
+        },
+        "forum.spiderpiggy.com": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://forum.spiderpiggy.com",
+            "usernameClaimed": "SpIdErPiGgY",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "nl"
+            ]
+        },
+        "gpforum.eu": {
+            "engine": "SMF",
+            "urlMain": "https://gpforum.eu",
+            "usernameClaimed": "Zeeuw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "hart-en-vaatziekten-forum.orthomoleculaire-geneeskunde.eu": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://hart-en-vaatziekten-forum.orthomoleculaire-geneeskunde.eu",
+            "usernameClaimed": "RoyB",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "nl"
+            ]
+        },
+        "mobyletteforum.com/phpBB3": {
+            "urlSubpath": "/phpBB3",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.mobyletteforum.com",
+            "usernameClaimed": "MobyJet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "newforum.zweeler.com": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://newforum.zweeler.com",
+            "usernameClaimed": "paultje",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "softwareclub.live": {
+            "engine": "Invision",
+            "urlMain": "https://softwareclub.live",
+            "usernameClaimed": "Mamo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "tech"
+            ]
+        },
+        "supereuroflash.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "SMF",
+            "urlMain": "https://supereuroflash.com",
+            "usernameClaimed": "Bloodlust",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
+        },
+        "tafeltennisforum.net": {
+            "engine": "phpBB/Search",
+            "urlMain": "https://tafeltennisforum.net",
+            "usernameClaimed": "TomC88",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl",
+                "sport"
+            ]
+        },
+        "vegatopia.com/smf": {
+            "urlSubpath": "/smf",
+            "engine": "SMF",
+            "urlMain": "https://www.vegatopia.com",
+            "usernameClaimed": "Eelco",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "cooking",
+                "forum",
+                "nl"
+            ]
+        },
+        "veterpro.net/forum": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.veterpro.net",
+            "usernameClaimed": "Wouter",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "nl"
+            ]
         }
     },
     "engines": {
