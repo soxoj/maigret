@@ -306181,18 +306181,6 @@
                 "ru"
             ]
         },
-        "autozvuk.org/forum2": {
-            "urlSubpath": "/forum2",
-            "engine": "vBulletin",
-            "urlMain": "https://autozvuk.org",
-            "usernameClaimed": "DDMi",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "ru"
-            ]
-        },
         "bestgothic.ru": {
             "engine": "vBulletin",
             "urlMain": "https://bestgothic.ru",
@@ -306221,18 +306209,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum",
-                "tech"
-            ]
-        },
-        "cableforum.uk/board": {
-            "urlSubpath": "/board",
-            "engine": "vBulletin",
-            "urlMain": "https://www.cableforum.uk",
-            "usernameClaimed": "paulflight",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gb",
                 "tech"
             ]
         },
@@ -306268,16 +306244,6 @@
                 "forum",
                 "medicine",
                 "ru"
-            ]
-        },
-        "dvtester.com/ForumX": {
-            "urlSubpath": "/ForumX",
-            "engine": "vBulletin",
-            "urlMain": "https://www.dvtester.com",
-            "usernameClaimed": "glitchd",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
             ]
         },
         "eastsiberian.ru/forum": {
@@ -306420,27 +306386,6 @@
                 "ru"
             ]
         },
-        "forum.overlords.ru": {
-            "engine": "vBulletin",
-            "urlMain": "https://forum.overlords.ru",
-            "usernameClaimed": "Gnuum",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming",
-                "ru"
-            ]
-        },
-        "forum.pimpandhost.com": {
-            "engine": "vBulletin",
-            "urlMain": "https://forum.pimpandhost.com",
-            "usernameClaimed": "Fredd9",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "porn"
-            ]
-        },
         "forum.rgreat.ru": {
             "engine": "vBulletin",
             "urlMain": "http://www.forum.rgreat.ru",
@@ -306481,49 +306426,6 @@
                 "auto",
                 "forum",
                 "ua"
-            ]
-        },
-        "forum.transladyboy.com": {
-            "engine": "vBulletin",
-            "urlMain": "https://forum.transladyboy.com",
-            "usernameClaimed": "ChristelI2",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "porn"
-            ]
-        },
-        "forums.buyscripts.in": {
-            "engine": "vBulletin",
-            "urlMain": "https://forums.buyscripts.in",
-            "usernameClaimed": "buyscripts",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "in",
-                "shopping"
-            ]
-        },
-        "forums.sv650.org": {
-            "engine": "vBulletin",
-            "urlMain": "https://forums.sv650.org",
-            "usernameClaimed": "asheyjunioroz99",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum"
-            ]
-        },
-        "games.abcd.bz/forum": {
-            "urlSubpath": "/forum",
-            "engine": "vBulletin",
-            "urlMain": "https://games.abcd.bz",
-            "usernameClaimed": "n1!!!",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming",
-                "ru"
             ]
         },
         "gear-monkey.com/forum": {
@@ -306572,17 +306474,6 @@
                 "tech"
             ]
         },
-        "greenguysboard.com/board": {
-            "urlSubpath": "/board",
-            "engine": "vBulletin",
-            "urlMain": "https://www.greenguysboard.com",
-            "usernameClaimed": "AlanEager283",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "porn"
-            ]
-        },
         "hotboat.com/frm": {
             "urlSubpath": "/frm",
             "engine": "vBulletin",
@@ -306615,16 +306506,6 @@
             "tags": [
                 "forum",
                 "ru"
-            ]
-        },
-        "irandelphi.ir": {
-            "engine": "vBulletin",
-            "urlMain": "https://irandelphi.ir",
-            "usernameClaimed": "irandelphi",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ir"
             ]
         },
         "jazz2online.com/jcf": {
@@ -306672,17 +306553,6 @@
                 "ru"
             ]
         },
-        "lotros.ru": {
-            "engine": "vBulletin",
-            "urlMain": "https://lotros.ru",
-            "usernameClaimed": "Brianwaw",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming",
-                "ru"
-            ]
-        },
         "mafia-game.ru/forum": {
             "urlSubpath": "/forum",
             "engine": "vBulletin",
@@ -306693,18 +306563,6 @@
                 "forum",
                 "gaming",
                 "ru"
-            ]
-        },
-        "musach.co.il/forum": {
-            "urlSubpath": "/forum",
-            "engine": "vBulletin",
-            "urlMain": "https://musach.co.il",
-            "usernameClaimed": "Daviiidhap",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "il"
             ]
         },
         "ndfr.net/forums": {
@@ -306727,17 +306585,6 @@
                 "forum",
                 "ir",
                 "tech"
-            ]
-        },
-        "puzyaka.ru/forum": {
-            "urlSubpath": "/forum",
-            "engine": "vBulletin",
-            "urlMain": "https://puzyaka.ru",
-            "usernameClaimed": "antonsimonfv",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
             ]
         },
         "rf-cheats.ru/forum": {
