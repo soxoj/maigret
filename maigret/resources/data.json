@@ -306159,6 +306159,561 @@
             "tags": [
                 "forum"
             ]
+        },
+        "122qh.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "http://122qh.com",
+            "usernameClaimed": "Dũng",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "astarta.su/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://astarta.su",
+            "usernameClaimed": "KeromajGew",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "bestgothic.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://bestgothic.ru",
+            "usernameClaimed": "Kor.Angar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ru"
+            ]
+        },
+        "blackfoxes.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://blackfoxes.ru",
+            "usernameClaimed": "ARIECz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "bzupages.com": {
+            "engine": "vBulletin",
+            "urlMain": "https://bzupages.com",
+            "usernameClaimed": "Afeef",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "club-nissan.ru/forums": {
+            "urlSubpath": "/forums",
+            "engine": "vBulletin",
+            "urlMain": "http://club-nissan.ru",
+            "usernameClaimed": "KDA58",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "copy-club.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://copy-club.ru",
+            "usernameClaimed": "911",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "dieta.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://dieta.ru",
+            "usernameClaimed": "krostmangus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "ru"
+            ]
+        },
+        "eastsiberian.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://eastsiberian.ru",
+            "usernameClaimed": "Alex12031959",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "elektroclub.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://www.elektroclub.ru",
+            "usernameClaimed": "vv54",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "formula1.itcgames.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://formula1.itcgames.ru",
+            "usernameClaimed": "WillisSchn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "ru"
+            ]
+        },
+        "forum.1stklassburatin.net": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.1stklassburatin.net",
+            "usernameClaimed": "Piterboypin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "education",
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.altaron.pl": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.altaron.pl",
+            "usernameClaimed": "mexiunio",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hobby",
+                "pl"
+            ]
+        },
+        "forum.asechka.pro": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.asechka.pro",
+            "usernameClaimed": "Bobbi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.asechka.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.asechka.ru",
+            "usernameClaimed": "Bobbi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.auto-class.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.auto-class.ru",
+            "usernameClaimed": "Izzi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.dejkoob.ir": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.dejkoob.ir",
+            "usernameClaimed": "Omid",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ir"
+            ]
+        },
+        "forum.enes26.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.enes26.ru",
+            "usernameClaimed": "CarlaVep",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.familyclub.in.ua": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.familyclub.in.ua",
+            "usernameClaimed": "mvmetalrivne333",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ua"
+            ]
+        },
+        "forum.ggbest.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.ggbest.ru",
+            "usernameClaimed": "GIN",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ru"
+            ]
+        },
+        "forum.kob.su": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.kob.su",
+            "usernameClaimed": "promity",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.rgreat.ru": {
+            "engine": "vBulletin",
+            "urlMain": "http://www.forum.rgreat.ru",
+            "usernameClaimed": "rgreat",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.roerich.info": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.roerich.info",
+            "usernameClaimed": "Diotima",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "ru"
+            ]
+        },
+        "forum.sarmaye.com": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.sarmaye.com",
+            "usernameClaimed": "Analliepe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ir"
+            ]
+        },
+        "forum.tavria.org.ua": {
+            "engine": "vBulletin",
+            "urlMain": "https://forum.tavria.org.ua",
+            "usernameClaimed": "Вик",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum",
+                "ua"
+            ]
+        },
+        "gear-monkey.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://gear-monkey.com",
+            "usernameClaimed": "utxaifiga",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "music"
+            ]
+        },
+        "gigglenuts.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://gigglenuts.com",
+            "usernameClaimed": "NinjaLord",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "blog",
+                "forum"
+            ]
+        },
+        "globalhalflife.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://globalhalflife.ru",
+            "usernameClaimed": "Shadow762",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ru"
+            ]
+        },
+        "green-field.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://green-field.ru",
+            "usernameClaimed": "shpedr",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "hotboat.com/frm": {
+            "urlSubpath": "/frm",
+            "engine": "vBulletin",
+            "urlMain": "https://www.hotboat.com",
+            "usernameClaimed": "Singleton",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "auto",
+                "forum"
+            ]
+        },
+        "hunt63.ru/forums": {
+            "urlSubpath": "/forums",
+            "engine": "vBulletin",
+            "urlMain": "https://hunt63.ru",
+            "usernameClaimed": "vova16309",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "sport"
+            ]
+        },
+        "incred.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://www.incred.ru",
+            "usernameClaimed": "LavillWaigh",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "jazz2online.com/jcf": {
+            "urlSubpath": "/jcf",
+            "engine": "vBulletin",
+            "urlMain": "https://www.jazz2online.com",
+            "usernameClaimed": "JoelStrachan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming"
+            ]
+        },
+        "journeying.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://journeying.ru",
+            "usernameClaimed": "marishasdr",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "kroi.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://www.kroi.ru",
+            "usernameClaimed": "Swordw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "legscorrection.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://legscorrection.ru",
+            "usernameClaimed": "Konfeti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "medicine",
+                "ru"
+            ]
+        },
+        "mafia-game.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://mafia-game.ru",
+            "usernameClaimed": "ZUPAhmad19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "gaming",
+                "ru"
+            ]
+        },
+        "ndfr.net/forums": {
+            "urlSubpath": "/forums",
+            "engine": "vBulletin",
+            "urlMain": "https://www.ndfr.net",
+            "usernameClaimed": "joerivardh0",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "tech"
+            ]
+        },
+        "p30city.net": {
+            "engine": "vBulletin",
+            "urlMain": "https://p30city.net",
+            "usernameClaimed": "فرانک",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ir",
+                "tech"
+            ]
+        },
+        "rf-cheats.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://www.rf-cheats.ru",
+            "usernameClaimed": "mozzila",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "hacking",
+                "ru"
+            ]
+        },
+        "russianwill.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://russianwill.ru",
+            "usernameClaimed": "vKzyWCMjBB",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "samarahunter.ru/forums": {
+            "urlSubpath": "/forums",
+            "engine": "vBulletin",
+            "urlMain": "https://samarahunter.ru",
+            "usernameClaimed": "vova16309",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "sport"
+            ]
+        },
+        "siambrandname.com/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://siambrandname.com",
+            "usernameClaimed": "siambrandname",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "support.quantummagic.org": {
+            "engine": "vBulletin",
+            "urlMain": "https://support.quantummagic.org",
+            "usernameClaimed": "AlekcGreen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "tolyatti.incred.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://tolyatti.incred.ru",
+            "usernameClaimed": "LavillWaigh",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "trifiveowner.com/forums": {
+            "urlSubpath": "/forums",
+            "engine": "vBulletin",
+            "urlMain": "https://www.trifiveowner.com",
+            "usernameClaimed": "Jason",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "tusach.vietnhim.com": {
+            "engine": "vBulletin",
+            "urlMain": "http://tusach.vietnhim.com",
+            "usernameClaimed": "VietLang",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "music"
+            ]
+        },
+        "vb.taii.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://vb.taii.ru",
+            "usernameClaimed": "Hohol",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "vb3.vbsupport.ru": {
+            "engine": "vBulletin",
+            "urlMain": "https://vb3.vbsupport.ru",
+            "usernameClaimed": "Stephenwar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru",
+                "tech"
+            ]
+        },
+        "vnphoto.net/forums": {
+            "urlSubpath": "/forums",
+            "engine": "vBulletin",
+            "urlMain": "https://www.vnphoto.net",
+            "usernameClaimed": "mtphan94",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "photo"
+            ]
+        },
+        "womanbum.ru/forum": {
+            "urlSubpath": "/forum",
+            "engine": "vBulletin",
+            "urlMain": "https://womanbum.ru",
+            "usernameClaimed": "dopuski78",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "ru"
+            ]
         }
     },
     "engines": {

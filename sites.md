@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-14. Maigret currently supports 28407 sites.
+The file was updated on 2026-12-14. Maigret currently supports 28458 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-14. Maigret currently supports 28407 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27392/28407 = 96.43%
-- **Check types:** message 19330 (70.57%), status_code 7991 (29.17%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17738 sites (62.44%) have no country tag
+- **Enabled sites:** 27443/28458 = 96.43%
+- **Check types:** message 19381 (70.62%), status_code 7991 (29.12%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17749 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11184/27392 = 40.83% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7991/27392 = 29.17% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3193/27392 = 11.66% (presence or absence strings, not both)
-- **Message checks without presence markers:** 244/27392 = 0.89% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11235/27443 = 40.94% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7991/27443 = 29.12% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3244/27443 = 11.82% (presence or absence strings, not both)
+- **Message checks without presence markers:** 295/27443 = 1.07% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,15 +38,15 @@ The file was updated on 2026-12-14. Maigret currently supports 28407 sites.
 
 ### Top 15 countries
 
-- (3336)	`ru`
+- (3370)	`ru`
 - (1341)	`de`
 - (711)	`fr`
-- (503)	`pl`
+- (504)	`pl`
 - (461)	`cn`
 - (408)	`nl`
 - (349)	`it`
 - (315)	`gb`
-- (249)	`ua`
+- (251)	`ua`
 - (222)	`cz`
 - (201)	`es`
 - (178)	`tr`
@@ -100,8 +100,8 @@ The file was updated on 2026-12-14. Maigret currently supports 28407 sites.
 - `Mastodon`: 374/377 (99.2%)
 - `bbPress`: 246/252 (97.6%)
 - `phpBB`: 239/247 (96.8%)
+- `vBulletin`: 120/213 (56.3%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
-- `vBulletin`: 69/162 (42.6%)
 - `Lemmy`: 142/144 (98.6%)
 - `MediaWiki`: 93/94 (98.9%)
 - `NodeBB`: 77/78 (98.7%)
@@ -120,21 +120,21 @@ The file was updated on 2026-12-14. Maigret currently supports 28407 sites.
 
 ### Top 20 tags
 
-- (19290)	`forum`
+- (19341)	`forum`
 - (5946)	`discussion`
-- (3425)	`tech`
-- (1961)	`gaming`
+- (3430)	`tech`
+- (1967)	`gaming`
 - (1819)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
-- (964)	`hobby`
+- (966)	`hobby`
 - (896)	`NO_TAGS` (non-standard)
-- (889)	`auto`
-- (734)	`education`
+- (894)	`auto`
+- (735)	`education`
 - (686)	`video`
-- (584)	`sport`
-- (558)	`music`
-- (406)	`blog`
+- (586)	`sport`
+- (560)	`music`
+- (407)	`blog`
 - (360)	`movies`
 - (325)	`shopping`
 - (318)	`business`
@@ -28554,3 +28554,54 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://xn--80abefi4cplj4h2a.xn--p1ai) [xn--80abefi4cplj4h2a.xn--p1ai (https://xn--80abefi4cplj4h2a.xn--p1ai)](https://xn--80abefi4cplj4h2a.xn--p1ai)*: top 100M, forum, religion, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://xnforo.ir) [xnforo.ir (https://xnforo.ir)](https://xnforo.ir)*: top 100M, forum, ir*
 1. ![](https://www.google.com/s2/favicons?domain=https://yardforum.com) [yardforum.com (https://yardforum.com)](https://yardforum.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=http://122qh.com) [122qh.com/forum (http://122qh.com)](http://122qh.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://astarta.su) [astarta.su/forum (https://astarta.su)](https://astarta.su)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://bestgothic.ru) [bestgothic.ru (https://bestgothic.ru)](https://bestgothic.ru)*: top 100M, forum, gaming, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://blackfoxes.ru) [blackfoxes.ru (https://blackfoxes.ru)](https://blackfoxes.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://bzupages.com) [bzupages.com (https://bzupages.com)](https://bzupages.com)*: top 100M, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=http://club-nissan.ru) [club-nissan.ru/forums (http://club-nissan.ru)](http://club-nissan.ru)*: top 100M, auto, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://copy-club.ru) [copy-club.ru (https://copy-club.ru)](https://copy-club.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://dieta.ru) [dieta.ru/forum (https://dieta.ru)](https://dieta.ru)*: top 100M, forum, medicine, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://eastsiberian.ru) [eastsiberian.ru/forum (https://eastsiberian.ru)](https://eastsiberian.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.elektroclub.ru) [elektroclub.ru/forum (https://www.elektroclub.ru)](https://www.elektroclub.ru)*: top 100M, auto, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://formula1.itcgames.ru) [formula1.itcgames.ru/forum (https://formula1.itcgames.ru)](https://formula1.itcgames.ru)*: top 100M, forum, hobby, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.1stklassburatin.net) [forum.1stklassburatin.net (https://forum.1stklassburatin.net)](https://forum.1stklassburatin.net)*: top 100M, education, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.altaron.pl) [forum.altaron.pl (https://forum.altaron.pl)](https://forum.altaron.pl)*: top 100M, forum, hobby, pl*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.asechka.pro) [forum.asechka.pro (https://forum.asechka.pro)](https://forum.asechka.pro)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.asechka.ru) [forum.asechka.ru (https://forum.asechka.ru)](https://forum.asechka.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.auto-class.ru) [forum.auto-class.ru (https://forum.auto-class.ru)](https://forum.auto-class.ru)*: top 100M, auto, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.dejkoob.ir) [forum.dejkoob.ir (https://forum.dejkoob.ir)](https://forum.dejkoob.ir)*: top 100M, forum, gaming, ir*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.enes26.ru) [forum.enes26.ru (https://forum.enes26.ru)](https://forum.enes26.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.familyclub.in.ua) [forum.familyclub.in.ua (https://forum.familyclub.in.ua)](https://forum.familyclub.in.ua)*: top 100M, forum, ua*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.ggbest.ru) [forum.ggbest.ru (https://forum.ggbest.ru)](https://forum.ggbest.ru)*: top 100M, forum, gaming, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.kob.su) [forum.kob.su (https://forum.kob.su)](https://forum.kob.su)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=http://www.forum.rgreat.ru) [forum.rgreat.ru (http://www.forum.rgreat.ru)](http://www.forum.rgreat.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.roerich.info) [forum.roerich.info (https://forum.roerich.info)](https://forum.roerich.info)*: top 100M, forum, medicine, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.sarmaye.com) [forum.sarmaye.com (https://forum.sarmaye.com)](https://forum.sarmaye.com)*: top 100M, forum, ir*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.tavria.org.ua) [forum.tavria.org.ua (https://forum.tavria.org.ua)](https://forum.tavria.org.ua)*: top 100M, auto, forum, ua*
+1. ![](https://www.google.com/s2/favicons?domain=https://gear-monkey.com) [gear-monkey.com/forum (https://gear-monkey.com)](https://gear-monkey.com)*: top 100M, forum, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://gigglenuts.com) [gigglenuts.com/forum (https://gigglenuts.com)](https://gigglenuts.com)*: top 100M, blog, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://globalhalflife.ru) [globalhalflife.ru/forum (https://globalhalflife.ru)](https://globalhalflife.ru)*: top 100M, forum, gaming, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://green-field.ru) [green-field.ru/forum (https://green-field.ru)](https://green-field.ru)*: top 100M, forum, ru, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.hotboat.com) [hotboat.com/frm (https://www.hotboat.com)](https://www.hotboat.com)*: top 100M, auto, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://hunt63.ru) [hunt63.ru/forums (https://hunt63.ru)](https://hunt63.ru)*: top 100M, forum, ru, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.incred.ru) [incred.ru/forum (https://www.incred.ru)](https://www.incred.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.jazz2online.com) [jazz2online.com/jcf (https://www.jazz2online.com)](https://www.jazz2online.com)*: top 100M, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://journeying.ru) [journeying.ru/forum (https://journeying.ru)](https://journeying.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.kroi.ru) [kroi.ru/forum (https://www.kroi.ru)](https://www.kroi.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://legscorrection.ru) [legscorrection.ru/forum (https://legscorrection.ru)](https://legscorrection.ru)*: top 100M, forum, medicine, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://mafia-game.ru) [mafia-game.ru/forum (https://mafia-game.ru)](https://mafia-game.ru)*: top 100M, forum, gaming, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ndfr.net) [ndfr.net/forums (https://www.ndfr.net)](https://www.ndfr.net)*: top 100M, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://p30city.net) [p30city.net (https://p30city.net)](https://p30city.net)*: top 100M, forum, ir, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.rf-cheats.ru) [rf-cheats.ru/forum (https://www.rf-cheats.ru)](https://www.rf-cheats.ru)*: top 100M, forum, hacking, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://russianwill.ru) [russianwill.ru (https://russianwill.ru)](https://russianwill.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://samarahunter.ru) [samarahunter.ru/forums (https://samarahunter.ru)](https://samarahunter.ru)*: top 100M, forum, ru, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://siambrandname.com) [siambrandname.com/forum (https://siambrandname.com)](https://siambrandname.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://support.quantummagic.org) [support.quantummagic.org (https://support.quantummagic.org)](https://support.quantummagic.org)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://tolyatti.incred.ru) [tolyatti.incred.ru/forum (https://tolyatti.incred.ru)](https://tolyatti.incred.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.trifiveowner.com) [trifiveowner.com/forums (https://www.trifiveowner.com)](https://www.trifiveowner.com)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=http://tusach.vietnhim.com) [tusach.vietnhim.com (http://tusach.vietnhim.com)](http://tusach.vietnhim.com)*: top 100M, forum, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://vb.taii.ru) [vb.taii.ru (https://vb.taii.ru)](https://vb.taii.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://vb3.vbsupport.ru) [vb3.vbsupport.ru (https://vb3.vbsupport.ru)](https://vb3.vbsupport.ru)*: top 100M, forum, ru, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vnphoto.net) [vnphoto.net/forums (https://www.vnphoto.net)](https://www.vnphoto.net)*: top 100M, forum, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://womanbum.ru) [womanbum.ru/forum (https://womanbum.ru)](https://womanbum.ru)*: top 100M, forum, ru*
