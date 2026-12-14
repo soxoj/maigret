@@ -53,7 +53,9 @@ aiohttp-socks = ">=0.10.1,<0.13.0"
 arabic-reshaper = {version = "^3.0.0", optional = true}
 certifi = ">=2025.6.15,<2027.0.0"
 colorama = "^0.4.6"
-html5lib = "^1.1"
+# Report back end only: nothing in the maigret package imports html5lib,
+# and the PDF extra pulls it in through xhtml2pdf.
+html5lib = {version = "^1.1", optional = true}
 Jinja2 = "^3.1.6"
 lxml = ">=6.0.2,<7.0"
 MarkupSafe = "^3.0.2"
@@ -74,9 +76,16 @@ XMind = "^1.2.0"
 yarl = "^1.20.1"
 networkx = ">=2.6.3,<4"
 pyvis = "^0.3.2"
-reportlab = ">=4.4.3,<6.0.0"
+# Nothing in the maigret package imports reportlab; xhtml2pdf does. Keeping
+# it in the PDF extra keeps its Pillow requirement out of default installs.
+reportlab = {version = ">=4.4.9,<6.0.0", optional = true}
+# Pillow 12.x carried 62 advisories that 13.0.0 fixes (OSV, 2026-12-10), but
+# 13.0.0 needs Python >=3.11, so the floor only applies where it can be met.
+pillow = [
+ {version = ">=13.0.0", optional = true, python = ">=3.11"},
+ {version = ">=12.3.0", optional = true, python = "<3.11"},
+]
 flask = {extras = ["async"], version = "^3.1.1"}
-platformdirs = "^4.3.8"
 curl-cffi = ">=0.14,<1.0"
 
 
@@ -88,7 +97,7 @@ curl-cffi = ">=0.14,<1.0"
 # by xhtml2pdf (RTL text shaping in PDFs), nothing in maigret core touches
 # them, and python-bidi v0.5+ is a Rust binding that can need cargo on
 # niche platforms.
-pdf = ["xhtml2pdf", "arabic-reshaper", "python-bidi"]
+pdf = ["xhtml2pdf", "arabic-reshaper", "python-bidi", "reportlab", "html5lib", "pillow"]
 
 
 [tool.poetry.group.dev.dependencies]
