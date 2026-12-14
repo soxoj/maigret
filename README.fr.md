@@ -20,8 +20,13 @@
     <a href="https://github.com/soxoj/maigret/blob/main/LICENSE">
         <img alt="Licence de Maigret" src="https://img.shields.io/github/license/soxoj/maigret?style=flat-square" />
     </a>
-    <a href="https://maigret.readthedocs.io/">
+    <a href="https://maigret.readthedocs.io/fr/latest/">
         <img alt="Documentation de Maigret" src="https://img.shields.io/readthedocs/maigret?style=flat-square&label=docs" />
+    </a>
+  </div>
+  <div>
+    <a href="https://trendshift.io/repositories/12333">
+        <img alt="Maigret sur Trendshift : dépôt n°1 du jour" src="https://trendshift.io/api/badge/repositories/12333" width="182" height="40" />
     </a>
   </div>
   <br>
@@ -43,7 +48,7 @@
   </div>
   <br>
   <div>
-    📖 <a href="https://maigret.readthedocs.io/"><b>Documentation</b></a>
+    📖 <a href="https://maigret.readthedocs.io/fr/latest/"><b>Documentation</b></a>
   </div>
   <br>
 </div>

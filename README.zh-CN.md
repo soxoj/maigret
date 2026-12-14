@@ -20,8 +20,13 @@
     <a href="https://github.com/soxoj/maigret/blob/main/LICENSE">
         <img alt="Maigret 的开源许可证" src="https://img.shields.io/github/license/soxoj/maigret?style=flat-square" />
     </a>
-    <a href="https://maigret.readthedocs.io/">
+    <a href="https://maigret.readthedocs.io/zh-cn/latest/">
         <img alt="Maigret 文档" src="https://img.shields.io/readthedocs/maigret?style=flat-square&label=docs" />
+    </a>
+  </div>
+  <div>
+    <a href="https://trendshift.io/repositories/12333">
+        <img alt="Maigret 在 Trendshift 上:每日第 1 名仓库" src="https://trendshift.io/api/badge/repositories/12333" width="182" height="40" />
     </a>
   </div>
   <br>
@@ -43,7 +48,7 @@
   </div>
   <br>
   <div>
-    📖 <a href="https://maigret.readthedocs.io/"><b>文档</b></a>
+    📖 <a href="https://maigret.readthedocs.io/zh-cn/latest/"><b>文档</b></a>
   </div>
   <br>
 </div>
