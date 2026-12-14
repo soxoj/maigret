@@ -282052,16 +282052,6 @@
                 "ru"
             ]
         },
-        "420sa.co.za": {
-            "engine": "Invision",
-            "urlMain": "https://www.420sa.co.za",
-            "usernameClaimed": "mag",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "za"
-            ]
-        },
         "4d-beautyfactory.com/forum": {
             "urlSubpath": "/forum",
             "engine": "Invision",
@@ -282115,17 +282105,6 @@
             "tags": [
                 "career",
                 "forum"
-            ]
-        },
-        "adryady.ro/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://adryady.ro",
-            "usernameClaimed": "MaX",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ro"
             ]
         },
         "advancedstudios.it/forum": {
@@ -282655,15 +282634,6 @@
                 "ru"
             ]
         },
-        "backtothebayforum.com": {
-            "engine": "Invision",
-            "urlMain": "https://www.backtothebayforum.com",
-            "usernameClaimed": "mal",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "bande-de-gamers.com": {
             "engine": "Invision",
             "urlMain": "https://www.bande-de-gamers.com",
@@ -282683,17 +282653,6 @@
             "tags": [
                 "forum",
                 "travel"
-            ]
-        },
-        "bangkokladyboys.net/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://www.bangkokladyboys.net",
-            "usernameClaimed": "mai",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "news"
             ]
         },
         "bangtanbase.com": {
@@ -282770,16 +282729,6 @@
             "tags": [
                 "forum",
                 "news"
-            ]
-        },
-        "berforum.ru": {
-            "engine": "Invision",
-            "urlMain": "https://berforum.ru",
-            "usernameClaimed": "MAW",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
             ]
         },
         "betasom.it/forum": {
@@ -283264,15 +283213,6 @@
                 "gb"
             ]
         },
-        "celinedionforum.com": {
-            "engine": "Invision",
-            "urlMain": "https://www.celinedionforum.com",
-            "usernameClaimed": "Max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "chasse-sous-marine.com/forums": {
             "urlSubpath": "/forums",
             "engine": "Invision",
@@ -283738,18 +283678,6 @@
                 "forum"
             ]
         },
-        "crew.org.nz/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://crew.org.nz",
-            "usernameClaimed": "Max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "nz",
-                "sport"
-            ]
-        },
         "crooked-arms.com": {
             "engine": "Invision",
             "urlMain": "https://crooked-arms.com",
@@ -283983,15 +283911,6 @@
                 "forum"
             ]
         },
-        "ddlgcommunity.net": {
-            "engine": "Invision",
-            "urlMain": "https://ddlgcommunity.net",
-            "usernameClaimed": "Mai",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "ddlgforum.com": {
             "engine": "Invision",
             "urlMain": "https://www.ddlgforum.com",
@@ -284137,16 +284056,6 @@
                 "de",
                 "forum",
                 "medicine"
-            ]
-        },
-        "diendan.lyhoclacviet.vn": {
-            "engine": "Invision",
-            "urlMain": "https://diendan.lyhoclacviet.vn",
-            "usernameClaimed": "Mai",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "vn"
             ]
         },
         "discusclub.net/forum": {
@@ -284306,16 +284215,6 @@
             "tags": [
                 "forum",
                 "fr"
-            ]
-        },
-        "dragonmount.com": {
-            "engine": "Invision",
-            "urlMain": "https://dragonmount.com",
-            "usernameClaimed": "Mai",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "movies"
             ]
         },
         "dragonsnocturnes.org/forums": {
@@ -284708,16 +284607,6 @@
                 "ru"
             ]
         },
-        "eop-rs.org": {
-            "engine": "Invision",
-            "urlMain": "https://eop-rs.org",
-            "usernameClaimed": "malo",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming"
-            ]
-        },
         "eoshd.com/comments": {
             "urlSubpath": "/comments",
             "engine": "Invision",
@@ -285102,18 +284991,6 @@
                 "forum"
             ]
         },
-        "fm-thai.com/board": {
-            "urlSubpath": "/board",
-            "engine": "Invision",
-            "urlMain": "https://www.fm-thai.com",
-            "usernameClaimed": "mak",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming",
-                "th"
-            ]
-        },
         "fmatras.ru": {
             "engine": "Invision",
             "urlMain": "https://fmatras.ru",
@@ -285285,16 +285162,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
-        },
-        "forum-okna.ru": {
-            "engine": "Invision",
-            "urlMain": "https://forum-okna.ru",
-            "usernameClaimed": "Mad",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
             ]
         },
         "forum-sportowe.pl": {
@@ -285527,27 +285394,6 @@
                 "auto",
                 "forum",
                 "gr"
-            ]
-        },
-        "forum.avtomoika.com": {
-            "engine": "Invision",
-            "urlMain": "https://forum.avtomoika.com",
-            "usernameClaimed": "mag",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "ru"
-            ]
-        },
-        "forum.baurum.ru": {
-            "engine": "Invision",
-            "urlMain": "https://forum.baurum.ru",
-            "usernameClaimed": "max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
             ]
         },
         "forum.bazanty.pl": {
@@ -286349,17 +286195,6 @@
                 "forum"
             ]
         },
-        "forum.impulse-world.net": {
-            "engine": "Invision",
-            "urlMain": "https://forum.impulse-world.net",
-            "usernameClaimed": "maka",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru",
-                "tech"
-            ]
-        },
         "forum.infernalbattle.com": {
             "engine": "Invision",
             "urlMain": "https://forum.infernalbattle.com",
@@ -286724,16 +286559,6 @@
                 "ru"
             ]
         },
-        "forum.lin2crazy.com": {
-            "engine": "Invision",
-            "urlMain": "https://forum.lin2crazy.com",
-            "usernameClaimed": "Maloy",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming"
-            ]
-        },
         "forum.lineage2.ms": {
             "engine": "Invision",
             "urlMain": "https://forum.lineage2.ms",
@@ -286881,16 +286706,6 @@
             "tags": [
                 "forum",
                 "fr"
-            ]
-        },
-        "forum.minipeople.ru": {
-            "engine": "Invision",
-            "urlMain": "https://forum.minipeople.ru",
-            "usernameClaimed": "max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
             ]
         },
         "forum.misawa.de": {
@@ -287289,17 +287104,6 @@
                 "ru"
             ]
         },
-        "forum.pro4kings.ro": {
-            "engine": "Invision",
-            "urlMain": "https://forum.pro4kings.ro",
-            "usernameClaimed": "max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "hobby",
-                "ro"
-            ]
-        },
         "forum.pushkino.org": {
             "engine": "Invision",
             "urlMain": "https://forum.pushkino.org",
@@ -287525,16 +287329,6 @@
                 "sport"
             ]
         },
-        "forum.scrooge.game": {
-            "engine": "Invision",
-            "urlMain": "https://forum.scrooge.game",
-            "usernameClaimed": "Macho",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gaming"
-            ]
-        },
         "forum.secretblog.ru": {
             "engine": "Invision",
             "urlMain": "https://forum.secretblog.ru",
@@ -287645,16 +287439,6 @@
                 "education",
                 "forum",
                 "pl"
-            ]
-        },
-        "forum.svrt.ru": {
-            "engine": "Invision",
-            "urlMain": "https://forum.svrt.ru",
-            "usernameClaimed": "MaX",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
             ]
         },
         "forum.sznurowadlo.pl": {
@@ -288112,16 +287896,6 @@
                 "ro"
             ]
         },
-        "forumdz.com": {
-            "engine": "Invision",
-            "urlMain": "https://www.forumdz.com",
-            "usernameClaimed": "Mad",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "fr"
-            ]
-        },
         "forumfinancas.pt": {
             "engine": "Invision",
             "urlMain": "https://www.forumfinancas.pt",
@@ -288488,16 +288262,6 @@
                 "gaming"
             ]
         },
-        "forums.prowrestlingonly.com": {
-            "engine": "Invision",
-            "urlMain": "https://forums.prowrestlingonly.com",
-            "usernameClaimed": "Marc",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "sport"
-            ]
-        },
         "forums.radiodetali-sfera.com": {
             "engine": "Invision",
             "urlMain": "https://forums.radiodetali-sfera.com",
@@ -288668,16 +288432,6 @@
             "tags": [
                 "es",
                 "forum"
-            ]
-        },
-        "forumtvnetil.com": {
-            "engine": "Invision",
-            "urlMain": "https://www.forumtvnetil.com",
-            "usernameClaimed": "maw",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "il"
             ]
         },
         "fragarena.pl": {
@@ -289748,18 +289502,6 @@
                 "it"
             ]
         },
-        "itlug.org/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://itlug.org",
-            "usernameClaimed": "Max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "it",
-                "tech"
-            ]
-        },
         "jahforum.net": {
             "engine": "Invision",
             "urlMain": "https://jahforum.net",
@@ -289909,27 +289651,6 @@
                 "forum",
                 "movies",
                 "ru"
-            ]
-        },
-        "kitiq.ru": {
-            "engine": "Invision",
-            "urlMain": "https://kitiq.ru",
-            "usernameClaimed": "maksik228",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
-            ]
-        },
-        "kitlaughlin.com/forums": {
-            "urlSubpath": "/forums",
-            "engine": "Invision",
-            "urlMain": "https://kitlaughlin.com",
-            "usernameClaimed": "Max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "medicine"
             ]
         },
         "kitrinomavro.com/board": {
@@ -290141,17 +289862,6 @@
                 "forum",
                 "ru",
                 "tech"
-            ]
-        },
-        "lanos.com.ua": {
-            "engine": "Invision",
-            "urlMain": "https://lanos.com.ua",
-            "usernameClaimed": "MAT",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "ua"
             ]
         },
         "laptopforum.gr": {
@@ -290366,18 +290076,6 @@
                 "forum"
             ]
         },
-        "lytkarino.info/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://www.lytkarino.info",
-            "usernameClaimed": "mak",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru",
-                "travel"
-            ]
-        },
         "m1gc.m1-gamingz.com": {
             "engine": "Invision",
             "urlMain": "https://m1gc.m1-gamingz.com",
@@ -290467,17 +290165,6 @@
             "tags": [
                 "forum",
                 "gaming"
-            ]
-        },
-        "maroczone.de/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://www.maroczone.de",
-            "usernameClaimed": "Mar",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "de",
-                "forum"
             ]
         },
         "masterslaverp.com": {
@@ -291359,16 +291046,6 @@
                 "ru"
             ]
         },
-        "nr.io.vn": {
-            "engine": "Invision",
-            "urlMain": "https://nr.io.vn",
-            "usernameClaimed": "Marsvinhex",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "vn"
-            ]
-        },
         "nrg.lu/forum": {
             "urlSubpath": "/forum",
             "engine": "Invision",
@@ -291433,17 +291110,6 @@
             "tags": [
                 "forum",
                 "tech"
-            ]
-        },
-        "off-road-way.ru": {
-            "engine": "Invision",
-            "urlMain": "https://off-road-way.ru",
-            "usernameClaimed": "man",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "forum",
-                "ru"
             ]
         },
         "officena.net/ib": {
@@ -291664,17 +291330,6 @@
                 "gr"
             ]
         },
-        "parentscafe.gr/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://www.parentscafe.gr",
-            "usernameClaimed": "may",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "gr"
-            ]
-        },
         "parkour-vienna.at/community": {
             "urlSubpath": "/community",
             "engine": "Invision",
@@ -291709,16 +291364,6 @@
                 "forum"
             ]
         },
-        "pawno-rus.com": {
-            "engine": "Invision",
-            "urlMain": "https://pawno-rus.com",
-            "usernameClaimed": "Max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
-            ]
-        },
         "pawno.cz": {
             "engine": "Invision",
             "urlMain": "https://pawno.cz",
@@ -291737,17 +291382,6 @@
             "tags": [
                 "forum",
                 "fr"
-            ]
-        },
-        "pctroubleshooting.ro": {
-            "engine": "Invision",
-            "urlMain": "https://pctroubleshooting.ro",
-            "usernameClaimed": "mak",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ro",
-                "tech"
             ]
         },
         "people-water.ru": {
@@ -292222,17 +291856,6 @@
             "tags": [
                 "forum",
                 "music"
-            ]
-        },
-        "rangfort.ro/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://rangfort.ro",
-            "usernameClaimed": "MaX",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ro"
             ]
         },
         "rasmir.com/FORUM": {
@@ -293193,16 +292816,6 @@
                 "forum"
             ]
         },
-        "stariy-kordon.com": {
-            "engine": "Invision",
-            "urlMain": "https://stariy-kordon.com",
-            "usernameClaimed": "max",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "ru"
-            ]
-        },
         "starlinkforum.net": {
             "engine": "Invision",
             "urlMain": "https://starlinkforum.net",
@@ -293396,17 +293009,6 @@
                 "cz",
                 "forum",
                 "tech"
-            ]
-        },
-        "terrangbil.net/forum": {
-            "urlSubpath": "/forum",
-            "engine": "Invision",
-            "urlMain": "https://terrangbil.net",
-            "usernameClaimed": "MaS",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "se"
             ]
         },
         "teurgia.org/forum": {
@@ -294011,29 +293613,6 @@
                 "forum"
             ]
         },
-        "vfrnetwork.com/forums": {
-            "urlSubpath": "/forums",
-            "engine": "Invision",
-            "urlMain": "https://www.vfrnetwork.com",
-            "usernameClaimed": "Mat",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "career",
-                "forum",
-                "fr"
-            ]
-        },
-        "vihjeparatiisi.net": {
-            "engine": "Invision",
-            "urlMain": "https://www.vihjeparatiisi.net",
-            "usernameClaimed": "Masa",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "fi",
-                "forum",
-                "gambling"
-            ]
-        },
         "vipcs.us.lt": {
             "engine": "Invision",
             "urlMain": "https://vipcs.us.lt",
@@ -294366,16 +293945,6 @@
             "tags": [
                 "forum",
                 "gaming"
-            ]
-        },
-        "wildmushroomhunting.org": {
-            "engine": "Invision",
-            "urlMain": "https://wildmushroomhunting.org",
-            "usernameClaimed": "Mac",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "sport"
             ]
         },
         "windows-noob.com/forums": {
