@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
+The file was updated on 2026-12-14. Maigret currently supports 18118 sites.
 
 ## Contents
 
@@ -18,22 +18,22 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 
 ### Coverage
 
-- **Enabled sites:** 17102/18117 = 94.4%
-- **Check types:** message 9910 (57.95%), status_code 7121 (41.64%), response_url 71 (0.42%)
-- **Countries:** 81 tagged, 12955 sites (71.51%) have no country tag
+- **Enabled sites:** 17103/18118 = 94.4%
+- **Check types:** message 9910 (57.94%), status_code 7122 (41.64%), response_url 71 (0.42%)
+- **Countries:** 81 tagged, 12955 sites (71.5%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 8703/17102 = 50.89% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7121/17102 = 41.64% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1582/17102 = 9.25% (presence or absence strings, not both)
-- **Message checks without presence markers:** 242/17102 = 1.42% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 8704/17103 = 50.89% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7122/17103 = 41.64% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1582/17103 = 9.25% (presence or absence strings, not both)
+- **Message checks without presence markers:** 242/17103 = 1.41% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
 - **Sites with probing:** 4032
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15)
+- **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -63,7 +63,7 @@ The file was updated on 2026-12-13. Maigret currently supports 18117 sites.
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (681)	`/user/{username}`
+- (682)	`/user/{username}`
 - (606)	`{urlMain}/u/{username} (Flarum)`
 - (583)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
@@ -18264,3 +18264,4 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://rozamira.us) [rozamira.us (https://rozamira.us)](https://rozamira.us)*: top 100M, discussion, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://scoopdev.org) [scoopdev.org (https://scoopdev.org)](https://scoopdev.org)*: top 100M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://starwarschina.com) [starwarschina.com (https://starwarschina.com)](https://starwarschina.com)*: top 100M, cn, forum, movies*
+1. ![](https://www.google.com/s2/favicons?domain=https://fastwork.id) [fastwork.id (https://fastwork.id)](https://fastwork.id)*: top 100M, freelance, id*

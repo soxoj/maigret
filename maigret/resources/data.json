@@ -197135,6 +197135,20 @@
             "presenseStrs": [
                 "class=\"user_avatar\""
             ]
+        },
+        "fastwork.id": {
+            "tags": [
+                "freelance",
+                "id"
+            ],
+            "urlMain": "https://fastwork.id",
+            "usernameClaimed": "aafirdaus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://fastwork.id/user/{username}",
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         }
     },
     "engines": {
