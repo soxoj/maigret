@@ -197199,16 +197199,6 @@
                 "forum"
             ]
         },
-        "bbs.yamibo.com": {
-            "urlMain": "https://bbs.yamibo.com",
-            "engine": "Discuz",
-            "usernameClaimed": "筱林透",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cn",
-                "forum"
-            ]
-        },
         "audionet.com.tw": {
             "urlMain": "https://www.audionet.com.tw",
             "engine": "Discuz",
@@ -197285,15 +197275,6 @@
                 "fr"
             ]
         },
-        "fforum.cc": {
-            "urlMain": "https://fforum.cc",
-            "engine": "MyBB",
-            "usernameClaimed": "Admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "forum-zur-letzten-instanz.de": {
             "urlMain": "https://forum-zur-letzten-instanz.de",
             "engine": "MyBB",
@@ -197301,16 +197282,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "de",
-                "forum"
-            ]
-        },
-        "foro.refugioazul.cl": {
-            "urlMain": "https://foro.refugioazul.cl",
-            "engine": "MyBB",
-            "usernameClaimed": "adadiwmijaq",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cl",
                 "forum"
             ]
         },
@@ -197353,16 +197324,6 @@
                 "forum"
             ]
         },
-        "feixueacg.org": {
-            "urlMain": "https://feixueacg.org",
-            "engine": "Discuz",
-            "usernameClaimed": "xs2026",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cn",
-                "forum"
-            ]
-        },
         "hkpic.net": {
             "urlMain": "http://hkpic.net",
             "engine": "Discuz",
@@ -197380,15 +197341,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "cn",
-                "forum"
-            ]
-        },
-        "jjjbbty.top": {
-            "urlMain": "https://jjjbbty.top",
-            "engine": "MyBB",
-            "usernameClaimed": "MarJAK",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
                 "forum"
             ]
         },
@@ -197490,15 +197442,6 @@
                 "forum"
             ]
         },
-        "pixelgirls.cc": {
-            "urlMain": "https://pixelgirls.cc",
-            "engine": "MyBB",
-            "usernameClaimed": "AdamDwemo",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
         "roleplayth.com": {
             "urlMain": "https://roleplayth.com",
             "engine": "MyBB",
@@ -197514,16 +197457,6 @@
             "usernameClaimed": "adamb1369",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
-                "forum"
-            ]
-        },
-        "klpbbs.com": {
-            "urlMain": "https://klpbbs.com",
-            "engine": "Discuz",
-            "usernameClaimed": "ActiveJam5950",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cn",
                 "forum"
             ]
         },
@@ -197555,16 +197488,6 @@
                 "forum"
             ]
         },
-        "tiraskeyfi.com": {
-            "urlMain": "https://tiraskeyfi.com",
-            "engine": "MyBB",
-            "usernameClaimed": "ad550m",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "tr"
-            ]
-        },
         "wbaunofficial.org.uk": {
             "urlMain": "https://wbaunofficial.org.uk",
             "engine": "MyBB",
@@ -197594,16 +197517,6 @@
             "tags": [
                 "forum",
                 "tw"
-            ]
-        },
-        "bbs.colg.cn": {
-            "urlMain": "https://bbs.colg.cn",
-            "engine": "Discuz",
-            "usernameClaimed": "豆芽拌豆芽",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "cn",
-                "forum"
             ]
         },
         "artemida.webd.pl": {
@@ -197670,15 +197583,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "cn",
-                "forum"
-            ]
-        },
-        "camzstarz.vc": {
-            "urlMain": "https://camzstarz.vc",
-            "engine": "MyBB",
-            "usernameClaimed": "adamsworld",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
                 "forum"
             ]
         },
@@ -197885,25 +197789,6 @@
                 "forum"
             ]
         },
-        "rickspace.vc": {
-            "urlMain": "https://rickspace.vc",
-            "engine": "MyBB",
-            "usernameClaimed": "Addamm2025",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
-        "scenic-forum.pl": {
-            "urlMain": "https://www.scenic-forum.pl",
-            "engine": "MyBB",
-            "usernameClaimed": "19adrian88",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum",
-                "pl"
-            ]
-        },
         "shinobigaiden.net": {
             "urlMain": "https://shinobigaiden.net",
             "engine": "MyBB",
@@ -198050,15 +197935,6 @@
             "urlMain": "https://xossipy.com",
             "engine": "MyBB",
             "usernameClaimed": "ad0186",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "forum"
-            ]
-        },
-        "wowcam.vc": {
-            "urlMain": "https://wowcam.vc",
-            "engine": "MyBB",
-            "usernameClaimed": "AdamWest69",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
