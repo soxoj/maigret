@@ -203862,16 +203862,6 @@
                 "ru"
             ]
         },
-        "anwap.best": {
-            "urlMain": "https://anwap.best",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "video"
-            ]
-        },
         "anixart.site": {
             "urlMain": "https://anixart.site",
             "engine": "DLE",
@@ -203913,15 +203903,6 @@
                 "apps",
                 "gaming",
                 "ru"
-            ]
-        },
-        "aryildizshop.info": {
-            "urlMain": "https://aryildizshop.info",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "shopping"
             ]
         },
         "base.anilibus.ru": {
@@ -204029,15 +204010,6 @@
                 "ru"
             ]
         },
-        "baza-book.com": {
-            "urlMain": "https://baza-book.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "education"
-            ]
-        },
         "bookce.online": {
             "urlMain": "https://bookce.online",
             "engine": "DLE",
@@ -204086,16 +204058,6 @@
             "tags": [
                 "auto",
                 "gaming",
-                "ru"
-            ]
-        },
-        "armourbook.com": {
-            "urlMain": "https://armourbook.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "books",
                 "ru"
             ]
         },
@@ -204212,17 +204174,6 @@
                 "ru"
             ]
         },
-        "dubliktv.ru": {
-            "urlMain": "https://dubliktv.ru",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "anime",
-                "movies",
-                "ru"
-            ]
-        },
         "erokrad.cc": {
             "urlMain": "https://erokrad.cc",
             "engine": "DLE",
@@ -204330,16 +204281,6 @@
                 "photo",
                 "porn",
                 "ru"
-            ]
-        },
-        "favcomics.com": {
-            "urlMain": "https://favcomics.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "anime",
-                "porn"
             ]
         },
         "fb2bookfree.com": {
@@ -204496,33 +204437,6 @@
                 "video"
             ]
         },
-        "fs21.lol": {
-            "urlMain": "https://fs21.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fss.lol": {
-            "urlMain": "https://fss.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fs24.lol": {
-            "urlMain": "https://fs24.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
         "gidonline.pro": {
             "urlMain": "https://gidonline.pro",
             "engine": "DLE",
@@ -204531,15 +204445,6 @@
             "tags": [
                 "movies",
                 "ru"
-            ]
-        },
-        "fs20.lol": {
-            "urlMain": "https://fs20.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
             ]
         },
         "gogatv.org": {
@@ -204585,52 +204490,6 @@
                 "torrent"
             ]
         },
-        "french-stream.my": {
-            "urlMain": "https://french-stream.my",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "my"
-            ]
-        },
-        "fs23.lol": {
-            "urlMain": "https://fs23.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fs02.lol": {
-            "urlMain": "https://fs02.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fs25.lol": {
-            "urlMain": "https://fs25.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fs13.lol": {
-            "urlMain": "https://fs13.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
         "gusev-online.ru": {
             "urlMain": "https://gusev-online.ru",
             "engine": "DLE",
@@ -204640,42 +204499,6 @@
                 "news",
                 "photo",
                 "ru"
-            ]
-        },
-        "fs-mirror06.lol": {
-            "urlMain": "https://fs-mirror06.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fs9.lol": {
-            "urlMain": "https://fs9.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "fs2.lol": {
-            "urlMain": "https://fs2.lol",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
-            ]
-        },
-        "french-stream.pink": {
-            "urlMain": "https://french-stream.pink",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies"
             ]
         },
         "gtaxmods.com": {
@@ -204819,15 +204642,6 @@
                 "movies"
             ]
         },
-        "javporn.ws": {
-            "urlMain": "https://javporn.ws",
-            "engine": "DLE",
-            "usernameClaimed": "Admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "porn"
-            ]
-        },
         "keep2porn.net": {
             "urlMain": "https://keep2porn.net",
             "engine": "DLE",
@@ -204960,16 +204774,6 @@
                 "music"
             ]
         },
-        "kinogo-online.biz": {
-            "urlMain": "https://kinogo-online.biz",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "video"
-            ]
-        },
         "kinotac.org": {
             "urlMain": "https://kinotac.org",
             "engine": "DLE",
@@ -204979,16 +204783,6 @@
                 "anime",
                 "movies",
                 "ru"
-            ]
-        },
-        "kinobolt.pro": {
-            "urlMain": "https://kinobolt.pro",
-            "engine": "DLE",
-            "usernameClaimed": "administrator",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "video"
             ]
         },
         "kinogo.jp": {
@@ -205524,16 +205318,6 @@
                 "sport"
             ]
         },
-        "pazlyigra.ru": {
-            "urlMain": "https://pazlyigra.ru",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "hobby",
-                "ru"
-            ]
-        },
         "ru.hentaiiz.org": {
             "urlMain": "https://ru.hentaiiz.org",
             "engine": "DLE",
@@ -205553,16 +205337,6 @@
             "tags": [
                 "books",
                 "ru"
-            ]
-        },
-        "rao.kz": {
-            "urlMain": "https://rao.kz",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "education",
-                "kz"
             ]
         },
         "pshome.org": {
@@ -205837,16 +205611,6 @@
                 "torrent"
             ]
         },
-        "v14.anidub.digital": {
-            "urlMain": "https://v14.anidub.digital",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "anime",
-                "ru"
-            ]
-        },
         "v4.fanfilm4k.media": {
             "urlMain": "https://v4.fanfilm4k.media",
             "engine": "DLE",
@@ -205895,17 +205659,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "social"
-            ]
-        },
-        "soccerlive.top": {
-            "urlMain": "https://soccerlive.top",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "news",
-                "ru",
-                "sport"
             ]
         },
         "volosatie.com": {
@@ -206446,16 +206199,6 @@
                 "ru"
             ]
         },
-        "chelseanews.ru": {
-            "urlMain": "https://chelseanews.ru",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "news",
-                "ru"
-            ]
-        },
         "darktexts.ru": {
             "urlMain": "https://darktexts.ru",
             "engine": "DLE",
@@ -206517,16 +206260,6 @@
                 "ru"
             ]
         },
-        "download-ets2.com": {
-            "urlMain": "https://download-ets2.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "auto",
-                "gaming"
-            ]
-        },
         "dayzland.ru": {
             "urlMain": "https://dayzland.ru",
             "engine": "DLE",
@@ -206535,15 +206268,6 @@
             "tags": [
                 "auto",
                 "ru"
-            ]
-        },
-        "download-ats.com": {
-            "urlMain": "https://download-ats.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "gaming"
             ]
         },
         "dunhuatv.ru": {
@@ -206608,16 +206332,6 @@
                 "ru"
             ]
         },
-        "doramclub.com": {
-            "urlMain": "https://www.doramclub.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "anime",
-                "ru"
-            ]
-        },
         "eroto4ka.pro": {
             "urlMain": "https://eroto4ka.pro",
             "engine": "DLE",
@@ -206637,17 +206351,6 @@
             "tags": [
                 "gaming",
                 "photo"
-            ]
-        },
-        "fclm.news": {
-            "urlMain": "https://fclm.news",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "news",
-                "ru",
-                "sport"
             ]
         },
         "fapabelno.org": {
@@ -206973,17 +206676,6 @@
                 "ru"
             ]
         },
-        "geosaitebi.tv": {
-            "urlMain": "https://geosaitebi.tv",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "ge",
-                "movies",
-                "video"
-            ]
-        },
         "gtmods.ru": {
             "urlMain": "https://gtmods.ru",
             "engine": "DLE",
@@ -207152,17 +206844,6 @@
                 "ru"
             ]
         },
-        "kinogoo.zone": {
-            "urlMain": "https://kinogoo.zone",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "photo",
-                "ru"
-            ]
-        },
         "kinobrazil.ru": {
             "urlMain": "https://kinobrazil.ru",
             "engine": "DLE",
@@ -207299,16 +206980,6 @@
         },
         "kinogomy.net": {
             "urlMain": "https://kinogomy.net",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "ru"
-            ]
-        },
-        "kinogo.pl": {
-            "urlMain": "https://kinogo.pl",
             "engine": "DLE",
             "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -207688,16 +207359,6 @@
                 "torrent"
             ]
         },
-        "mg.lordfilm.md": {
-            "urlMain": "https://mg.lordfilm.md",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "ru"
-            ]
-        },
         "mobigama.net": {
             "urlMain": "https://mobigama.net",
             "engine": "DLE",
@@ -207769,16 +207430,6 @@
             "tags": [
                 "in",
                 "movies"
-            ]
-        },
-        "lpm1.site": {
-            "urlMain": "https://www.lpm1.site",
-            "engine": "DLE",
-            "usernameClaimed": "mrnapo",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "porn",
-                "torrent"
             ]
         },
         "modworlds.com": {
@@ -207887,16 +207538,6 @@
         },
         "muzfy.net": {
             "urlMain": "https://muzfy.net",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "music",
-                "ru"
-            ]
-        },
-        "muzdark.net": {
-            "urlMain": "https://muzdark.net",
             "engine": "DLE",
             "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -208310,25 +207951,6 @@
                 "ru"
             ]
         },
-        "ohnocomix.com": {
-            "urlMain": "https://ohnocomix.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "porn"
-            ]
-        },
-        "onlinevkino.com": {
-            "urlMain": "https://onlinevkino.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "ru"
-            ]
-        },
         "mzsk.net": {
             "urlMain": "https://mzsk.net",
             "engine": "DLE",
@@ -208516,16 +208138,6 @@
                 "apps",
                 "ru",
                 "tech"
-            ]
-        },
-        "pissinghd.net": {
-            "urlMain": "https://pissinghd.net",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "porn",
-                "video"
             ]
         },
         "melodz.net": {
@@ -208765,16 +208377,6 @@
                 "porn"
             ]
         },
-        "ru-kinogo.com": {
-            "urlMain": "https://ru-kinogo.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "ru"
-            ]
-        },
         "repack-byrutor.org": {
             "urlMain": "https://repack-byrutor.org",
             "engine": "DLE",
@@ -208804,16 +208406,6 @@
             "tags": [
                 "movies",
                 "ru"
-            ]
-        },
-        "richpopup.com": {
-            "urlMain": "https://richpopup.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "gaming",
-                "porn"
             ]
         },
         "russki-seriiaal.net": {
@@ -209012,16 +208604,6 @@
                 "movies"
             ]
         },
-        "serial-go.com": {
-            "urlMain": "https://serial-go.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "movies",
-                "ru"
-            ]
-        },
         "rutoro.info": {
             "urlMain": "https://rutoro.info",
             "engine": "DLE",
@@ -209158,17 +208740,6 @@
                 "apps",
                 "nl",
                 "photo"
-            ]
-        },
-        "smojem.ru": {
-            "urlMain": "https://smojem.ru",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "gaming",
-                "movies",
-                "ru"
             ]
         },
         "studiobandoz.ru": {
@@ -209376,16 +208947,6 @@
             "tags": [
                 "business",
                 "ru"
-            ]
-        },
-        "thiscomicsucks.com": {
-            "urlMain": "https://thiscomicsucks.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "anime",
-                "porn"
             ]
         },
         "taboovideos.tv": {
@@ -210095,15 +209656,6 @@
                 "apps",
                 "photo",
                 "ru"
-            ]
-        },
-        "zagruzkamods.com": {
-            "urlMain": "https://zagruzkamods.com",
-            "engine": "DLE",
-            "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "gaming"
             ]
         },
         "youloveit.com": {

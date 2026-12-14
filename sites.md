@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-14. Maigret currently supports 19321 sites.
+The file was updated on 2026-12-14. Maigret currently supports 19275 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-14. Maigret currently supports 19321 sites.
 
 ### Coverage
 
-- **Enabled sites:** 18306/19321 = 94.75%
-- **Check types:** message 10242 (55.95%), status_code 7993 (43.66%), response_url 71 (0.39%)
-- **Countries:** 84 tagged, 13398 sites (69.34%) have no country tag
+- **Enabled sites:** 18260/19275 = 94.73%
+- **Check types:** message 10242 (56.09%), status_code 7947 (43.52%), response_url 71 (0.39%)
+- **Countries:** 84 tagged, 13371 sites (69.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 9699/18306 = 52.98% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/18306 = 43.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 1706/18306 = 9.32% (presence or absence strings, not both)
-- **Message checks without presence markers:** 244/18306 = 1.33% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 9653/18260 = 52.86% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7947/18260 = 43.52% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 1706/18260 = 9.34% (presence or absence strings, not both)
+- **Message checks without presence markers:** 244/18260 = 1.34% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19321 sites.
 
 ### Top 15 countries
 
-- (2232)	`ru`
+- (2216)	`ru`
 - (656)	`de`
 - (362)	`fr`
 - (258)	`nl`
@@ -61,7 +61,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19321 sites.
 - (1564)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1369)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (1252)	`{urlMain}/u/{username} (DiscourseJson)`
-- (874)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
+- (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (820)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
@@ -85,7 +85,7 @@ The file was updated on 2026-12-14. Maigret currently supports 19321 sites.
 - `XenForo`: 1448/1564 (92.6%)
 - `phpBB/Search`: 1343/1369 (98.1%)
 - `DiscourseJson`: 1227/1252 (98.0%)
-- `DLE`: 870/874 (99.5%)
+- `DLE`: 824/828 (99.5%)
 - `Gitea`: 710/741 (95.8%)
 - `uCoz`: 597/709 (84.2%)
 - `Flarum`: 618/622 (99.4%)
@@ -126,20 +126,20 @@ The file was updated on 2026-12-14. Maigret currently supports 19321 sites.
 - (1810)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
-- (1112)	`gaming`
+- (1107)	`gaming`
 - (896)	`NO_TAGS` (non-standard)
-- (663)	`video`
-- (496)	`hobby`
-- (466)	`education`
-- (380)	`music`
-- (319)	`movies`
+- (658)	`video`
+- (495)	`hobby`
+- (464)	`education`
+- (379)	`music`
 - (318)	`business`
-- (264)	`porn`
+- (294)	`movies`
+- (257)	`porn`
 - (230)	`apps`
-- (225)	`auto`
+- (224)	`auto`
 - (219)	`blog`
-- (210)	`sport`
-- (206)	`news`
+- (208)	`sport`
+- (203)	`news`
 
 
 
@@ -18835,12 +18835,10 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://4k-hd.club) [4k-hd.club (https://4k-hd.club)](https://4k-hd.club)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://animeua.club) [animeua.club (https://animeua.club)](https://animeua.club)*: top 100M, anime, movies, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://anidub.life) [anidub.life (https://anidub.life)](https://anidub.life)*: top 100M, anime, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://anwap.best) [anwap.best (https://anwap.best)](https://anwap.best)*: top 100M, movies, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://anixart.site) [anixart.site (https://anixart.site)](https://anixart.site)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://anusling.info) [anusling.info (http://anusling.info)](http://anusling.info)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=http://anilingus.cc) [anilingus.cc (http://anilingus.cc)](http://anilingus.cc)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://androidmodgame.ru) [androidmodgame.ru (https://androidmodgame.ru)](https://androidmodgame.ru)*: top 100M, apps, gaming, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://aryildizshop.info) [aryildizshop.info (https://aryildizshop.info)](https://aryildizshop.info)*: top 100M, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://base.anilibus.ru) [base.anilibus.ru (https://base.anilibus.ru)](https://base.anilibus.ru)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://1porno-365.xyz) [1porno-365.xyz (https://1porno-365.xyz)](https://1porno-365.xyz)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://animego.work) [animego.work (https://animego.work)](https://animego.work)*: top 100M, anime, movies, ru*
@@ -18851,13 +18849,11 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://adjaranet.ai) [adjaranet.ai (https://adjaranet.ai)](https://adjaranet.ai)*: top 100M, ge, movies, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://bookbang.info) [bookbang.info (https://bookbang.info)](https://bookbang.info)*: top 100M, books, education, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://1.goblinfilm.online) [1.goblinfilm.online (https://1.goblinfilm.online)](https://1.goblinfilm.online)*: top 100M, movies, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://baza-book.com) [baza-book.com (https://baza-book.com)](https://baza-book.com)*: top 100M, education*
 1. ![](https://www.google.com/s2/favicons?domain=https://bookce.online) [bookce.online (https://bookce.online)](https://bookce.online)*: top 100M, books, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://braziltor.org) [braziltor.org (https://braziltor.org)](https://braziltor.org)*: top 100M, apps, br, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://bmw-az.info) [bmw-az.info (https://bmw-az.info)](https://bmw-az.info)*: top 100M, apps*
 1. ![](https://www.google.com/s2/favicons?domain=https://baskino.se) [baskino.se (https://baskino.se)](https://baskino.se)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://beamnghub.ru) [beamnghub.ru (https://beamnghub.ru)](https://beamnghub.ru)*: top 100M, auto, gaming, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://armourbook.com) [armourbook.com (https://armourbook.com)](https://armourbook.com)*: top 100M, books, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://animevost.one) [animevost.one (https://animevost.one)](https://animevost.one)*: top 100M, anime, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://carsoftos.com) [carsoftos.com (https://carsoftos.com)](https://carsoftos.com)*: top 100M, apps, books*
 1. ![](https://www.google.com/s2/favicons?domain=https://chituha.ru) [chituha.ru (https://chituha.ru)](https://chituha.ru)*: top 100M, books, ru*
@@ -18869,7 +18865,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://dzvinok.net) [dzvinok.net (https://dzvinok.net)](https://dzvinok.net)*: top 100M, music, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://doramclub.ru) [doramclub.ru (https://doramclub.ru)](https://doramclub.ru)*: top 100M, anime, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://dilozor.com) [dilozor.com (https://dilozor.com)](https://dilozor.com)*: top 100M, music, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://dubliktv.ru) [dubliktv.ru (https://dubliktv.ru)](https://dubliktv.ru)*: top 100M, anime, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://erokrad.cc) [erokrad.cc (https://erokrad.cc)](https://erokrad.cc)*: top 100M, movies, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://epidemz.net.co) [epidemz.net.co (https://epidemz.net.co)](https://epidemz.net.co)*: top 100M, apps, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://erokrad.top) [erokrad.top (https://erokrad.top)](https://erokrad.top)*: top 100M, movies, porn, ru*
@@ -18880,7 +18875,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://eromodels.org) [eromodels.org (https://eromodels.org)](https://eromodels.org)*: top 100M, gaming, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://fake-znamenitosti.com) [fake-znamenitosti.com (https://fake-znamenitosti.com)](https://fake-znamenitosti.com)*: top 100M, photo, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://f.fapabelno.org) [f.fapabelno.org (https://f.fapabelno.org)](https://f.fapabelno.org)*: top 100M, photo, porn, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://favcomics.com) [favcomics.com (https://favcomics.com)](https://favcomics.com)*: top 100M, anime, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://fb2bookfree.com) [fb2bookfree.com (https://fb2bookfree.com)](https://fb2bookfree.com)*: top 100M, apps, books*
 1. ![](https://www.google.com/s2/favicons?domain=https://fb2books.net) [fb2books.net (https://fb2books.net)](https://fb2books.net)*: top 100M, books, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://filmuz.org) [filmuz.org (https://filmuz.org)](https://filmuz.org)*: top 100M, movies, uz, video*
@@ -18896,25 +18890,12 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://ggfile.com) [ggfile.com (https://ggfile.com)](https://ggfile.com)*: top 100M, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.gamemodd.com) [gamemodd.com (http://www.gamemodd.com)](http://www.gamemodd.com)*: top 100M, gaming, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://go.100pezd.net) [go.100pezd.net (https://go.100pezd.net)](https://go.100pezd.net)*: top 100M, porn, ru, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs21.lol) [fs21.lol (https://fs21.lol)](https://fs21.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fss.lol) [fss.lol (https://fss.lol)](https://fss.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs24.lol) [fs24.lol (https://fs24.lol)](https://fs24.lol)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://gidonline.pro) [gidonline.pro (https://gidonline.pro)](https://gidonline.pro)*: top 100M, movies, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs20.lol) [fs20.lol (https://fs20.lol)](https://fs20.lol)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://gogatv.org) [gogatv.org (https://gogatv.org)](https://gogatv.org)*: top 100M, ge, movies, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://gametor.org) [gametor.org (https://gametor.org)](https://gametor.org)*: top 100M, gaming, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://flac24.ru) [flac24.ru (https://flac24.ru)](https://flac24.ru)*: top 100M, music, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://game.rip) [game.rip (https://game.rip)](https://game.rip)*: top 100M, gaming, ru, torrent*
-1. ![](https://www.google.com/s2/favicons?domain=https://french-stream.my) [french-stream.my (https://french-stream.my)](https://french-stream.my)*: top 100M, movies, my*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs23.lol) [fs23.lol (https://fs23.lol)](https://fs23.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs02.lol) [fs02.lol (https://fs02.lol)](https://fs02.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs25.lol) [fs25.lol (https://fs25.lol)](https://fs25.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs13.lol) [fs13.lol (https://fs13.lol)](https://fs13.lol)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://gusev-online.ru) [gusev-online.ru (https://gusev-online.ru)](https://gusev-online.ru)*: top 100M, news, photo, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs-mirror06.lol) [fs-mirror06.lol (https://fs-mirror06.lol)](https://fs-mirror06.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs9.lol) [fs9.lol (https://fs9.lol)](https://fs9.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://fs2.lol) [fs2.lol (https://fs2.lol)](https://fs2.lol)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://french-stream.pink) [french-stream.pink (https://french-stream.pink)](https://french-stream.pink)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://gtaxmods.com) [gtaxmods.com (https://gtaxmods.com)](https://gtaxmods.com)*: top 100M, auto, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://havio.club) [havio.club (https://havio.club)](https://havio.club)*: top 100M, photo, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://hi-4k.com) [hi-4k.com (https://hi-4k.com)](https://hi-4k.com)*: top 100M, movies*
@@ -18929,7 +18910,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://hdkinolar.org) [hdkinolar.org (https://hdkinolar.org)](https://hdkinolar.org)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://jutsus.ru) [jutsus.ru (https://jutsus.ru)](https://jutsus.ru)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://guneykoresinemasi.com) [guneykoresinemasi.com (https://guneykoresinemasi.com)](https://guneykoresinemasi.com)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://javporn.ws) [javporn.ws (https://javporn.ws)](https://javporn.ws)*: top 100M, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://keep2porn.net) [keep2porn.net (https://keep2porn.net)](https://keep2porn.net)*: top 100M, dating, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://chitat-knigi.online) [chitat-knigi.online (https://chitat-knigi.online)](https://chitat-knigi.online)*: top 100M, auto, books, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://imameli.az) [imameli.az (https://imameli.az)](https://imameli.az)*: top 100M, az, religion*
@@ -18943,9 +18923,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://kaifolog.ru) [kaifolog.ru (https://kaifolog.ru)](https://kaifolog.ru)*: top 100M, photo, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://hd1.20lordserials.xyz) [hd1.20lordserials.xyz (https://hd1.20lordserials.xyz)](https://hd1.20lordserials.xyz)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ddl-musicbox.org) [ddl-musicbox.org (https://ddl-musicbox.org)](https://ddl-musicbox.org)*: top 100M, music*
-1. ![](https://www.google.com/s2/favicons?domain=https://kinogo-online.biz) [kinogo-online.biz (https://kinogo-online.biz)](https://kinogo-online.biz)*: top 100M, movies, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinotac.org) [kinotac.org (https://kinotac.org)](https://kinotac.org)*: top 100M, anime, movies, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://kinobolt.pro) [kinobolt.pro (https://kinobolt.pro)](https://kinobolt.pro)*: top 100M, movies, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo.jp) [kinogo.jp (https://kinogo.jp)](https://kinogo.jp)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://buttersc.one) [buttersc.one (https://buttersc.one)](https://buttersc.one)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://itexts.net) [itexts.net (https://itexts.net)](https://itexts.net)*: top 100M, books, education, ru*
@@ -18998,10 +18976,8 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://rule.school) [rule.school (https://rule.school)](https://rule.school)*: top 100M, education, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://sextetki.cfd) [sextetki.cfd (https://sextetki.cfd)](https://sextetki.cfd)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://tas-ix.tv) [tas-ix.tv (https://tas-ix.tv)](https://tas-ix.tv)*: top 100M, news, ru, sport*
-1. ![](https://www.google.com/s2/favicons?domain=https://pazlyigra.ru) [pazlyigra.ru (https://pazlyigra.ru)](https://pazlyigra.ru)*: top 100M, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ru.hentaiiz.org) [ru.hentaiiz.org (https://ru.hentaiiz.org)](https://ru.hentaiiz.org)*: top 100M, anime, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://romanika.online) [romanika.online (https://romanika.online)](https://romanika.online)*: top 100M, books, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://rao.kz) [rao.kz (https://rao.kz)](https://rao.kz)*: top 100M, education, kz*
 1. ![](https://www.google.com/s2/favicons?domain=https://pshome.org) [pshome.org (https://pshome.org)](https://pshome.org)*: top 100M, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://tamashebi.net) [tamashebi.net (https://tamashebi.net)](https://tamashebi.net)*: top 100M, apps*
 1. ![](https://www.google.com/s2/favicons?domain=https://topkinolar.com) [topkinolar.com (https://topkinolar.com)](https://topkinolar.com)*: top 100M, movies, ru*
@@ -19029,13 +19005,11 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://v6.astar.bz) [v6.astar.bz (https://v6.astar.bz)](https://v6.astar.bz)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://v4.astar.bz) [v4.astar.bz (https://v4.astar.bz)](https://v4.astar.bz)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://torrent9.games) [torrent9.games (https://torrent9.games)](https://torrent9.games)*: top 100M, gaming, ru, torrent*
-1. ![](https://www.google.com/s2/favicons?domain=https://v14.anidub.digital) [v14.anidub.digital (https://v14.anidub.digital)](https://v14.anidub.digital)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://v4.fanfilm4k.media) [v4.fanfilm4k.media (https://v4.fanfilm4k.media)](https://v4.fanfilm4k.media)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://uzhd.org) [uzhd.org (https://uzhd.org)](https://uzhd.org)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://raritetno.com) [raritetno.com (https://raritetno.com)](https://raritetno.com)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://v20.afap.me) [v20.afap.me (https://v20.afap.me)](https://v20.afap.me)*: top 100M, anime, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://misskey.gamelore.fun) [misskey.gamelore.fun (https://misskey.gamelore.fun)](https://misskey.gamelore.fun)*: top 100M, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://soccerlive.top) [soccerlive.top (https://soccerlive.top)](https://soccerlive.top)*: top 100M, news, ru, sport*
 1. ![](https://www.google.com/s2/favicons?domain=http://volosatie.com) [volosatie.com (http://volosatie.com)](http://volosatie.com)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://v5.afap.top) [v5.afap.top (https://v5.afap.top)](https://v5.afap.top)*: top 100M, anime, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://w5.multi-manga.com) [w5.multi-manga.com (https://w5.multi-manga.com)](https://w5.multi-manga.com)*: top 100M, anime, porn, ru*
@@ -19088,26 +19062,21 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://babki.vip) [babki.vip (http://babki.vip)](http://babki.vip)*: top 100M, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://call-sound.net) [call-sound.net (https://call-sound.net)](https://call-sound.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://androidmo.ru) [androidmo.ru (https://androidmo.ru)](https://androidmo.ru)*: top 100M, gaming, porn, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://chelseanews.ru) [chelseanews.ru (https://chelseanews.ru)](https://chelseanews.ru)*: top 100M, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://darktexts.ru) [darktexts.ru (https://darktexts.ru)](https://darktexts.ru)*: top 100M, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://doram-ru.org) [doram-ru.org (https://doram-ru.org)](https://doram-ru.org)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.alldriver.ir) [alldriver.ir (https://www.alldriver.ir)](https://www.alldriver.ir)*: top 100M, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://4download.net) [4download.net (https://4download.net)](https://4download.net)*: top 100M, apps, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://5play.dev) [5play.dev (https://5play.dev)](https://5play.dev)*: top 100M, apps, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://doramy.info) [doramy.info (https://doramy.info)](https://doramy.info)*: top 100M, anime, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://download-ets2.com) [download-ets2.com (https://download-ets2.com)](https://download-ets2.com)*: top 100M, auto, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://dayzland.ru) [dayzland.ru (https://dayzland.ru)](https://dayzland.ru)*: top 100M, auto, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://download-ats.com) [download-ats.com (https://download-ats.com)](https://download-ats.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://dunhuatv.ru) [dunhuatv.ru (https://dunhuatv.ru)](https://dunhuatv.ru)*: top 100M, anime, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://engl.poliglot1.com) [engl.poliglot1.com (https://engl.poliglot1.com)](https://engl.poliglot1.com)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://daxshat.net) [daxshat.net (https://daxshat.net)](https://daxshat.net)*: top 100M, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://en.sex-film.biz) [en.sex-film.biz (https://en.sex-film.biz)](https://en.sex-film.biz)*: top 100M, movies, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://donday.ru) [donday.ru (https://donday.ru)](https://donday.ru)*: top 100M, news, ru, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://ero-fox.org) [ero-fox.org (https://ero-fox.org)](https://ero-fox.org)*: top 100M, photo, porn, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.doramclub.com) [doramclub.com (https://www.doramclub.com)](https://www.doramclub.com)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://eroto4ka.pro) [eroto4ka.pro (https://eroto4ka.pro)](https://eroto4ka.pro)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://acidcow.com) [acidcow.com (https://acidcow.com)](https://acidcow.com)*: top 100M, gaming, photo*
-1. ![](https://www.google.com/s2/favicons?domain=https://fclm.news) [fclm.news (https://fclm.news)](https://fclm.news)*: top 100M, news, ru, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://fapabelno.org) [fapabelno.org (https://fapabelno.org)](https://fapabelno.org)*: top 100M, photo, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://bugaga.ru) [bugaga.ru (https://bugaga.ru)](https://bugaga.ru)*: top 100M, photo, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://ero-top.name) [ero-top.name (https://ero-top.name)](https://ero-top.name)*: top 100M, photo, porn, ru*
@@ -19139,7 +19108,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://gmt-max.info) [gmt-max.info (https://gmt-max.info)](https://gmt-max.info)*: top 100M, gaming, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://hugesounds.com) [hugesounds.com (https://hugesounds.com)](https://hugesounds.com)*: top 100M, books, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://hd-x-arts.com) [hd-x-arts.com (http://hd-x-arts.com)](http://hd-x-arts.com)*: top 100M, movies, porn, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://geosaitebi.tv) [geosaitebi.tv (https://geosaitebi.tv)](https://geosaitebi.tv)*: top 100M, ge, movies, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://gtmods.ru) [gtmods.ru (https://gtmods.ru)](https://gtmods.ru)*: top 100M, auto, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ggrealm.ru) [ggrealm.ru (https://ggrealm.ru)](https://ggrealm.ru)*: top 100M, gaming, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://jetserial.tv) [jetserial.tv (https://jetserial.tv)](https://jetserial.tv)*: top 100M, movies, ru, video*
@@ -19156,7 +19124,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://jut.su) [jut.su (https://jut.su)](https://jut.su)*: top 100M, anime, education, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://itop-gear.ru) [itop-gear.ru (https://itop-gear.ru)](https://itop-gear.ru)*: top 100M, auto, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kino-go.dev) [kino-go.dev (https://kino-go.dev)](https://kino-go.dev)*: top 100M, movies, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://kinogoo.zone) [kinogoo.zone (https://kinogoo.zone)](https://kinogoo.zone)*: top 100M, movies, photo, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinobrazil.ru) [kinobrazil.ru (https://kinobrazil.ru)](https://kinobrazil.ru)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kadikama.space) [kadikama.space (https://kadikama.space)](https://kadikama.space)*: top 100M, anime, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo.eu) [kinogo.eu (https://kinogo.eu)](https://kinogo.eu)*: top 100M, movies, ru*
@@ -19171,7 +19138,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo.style) [kinogo.style (https://kinogo.style)](https://kinogo.style)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinovasek.net) [kinovasek.net (https://kinovasek.net)](https://kinovasek.net)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogomy.net) [kinogomy.net (https://kinogomy.net)](https://kinogomy.net)*: top 100M, movies, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://kinogo.pl) [kinogo.pl (https://kinogo.pl)](https://kinogo.pl)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinovezha.tv) [kinovezha.tv (https://kinovezha.tv)](https://kinovezha.tv)*: top 100M, movies, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogoua.net) [kinogoua.net (https://kinogoua.net)](https://kinogoua.net)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kniga-online.com) [kniga-online.com (https://kniga-online.com)](https://kniga-online.com)*: top 100M, books, ru*
@@ -19208,7 +19174,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://mobb.kinovasek.men) [mobb.kinovasek.men (https://mobb.kinovasek.men)](https://mobb.kinovasek.men)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mobclip.net) [mobclip.net (https://mobclip.net)](https://mobclip.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://malosolka.su) [malosolka.su (https://malosolka.su)](https://malosolka.su)*: top 100M, movies, ru, torrent*
-1. ![](https://www.google.com/s2/favicons?domain=https://mg.lordfilm.md) [mg.lordfilm.md (https://mg.lordfilm.md)](https://mg.lordfilm.md)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mobigama.net) [mobigama.net (https://mobigama.net)](https://mobigama.net)*: top 100M, apps, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://moreigr.org) [moreigr.org (https://moreigr.org)](https://moreigr.org)*: top 100M, gaming, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://milfs-xxx.com) [milfs-xxx.com (https://milfs-xxx.com)](https://milfs-xxx.com)*: top 100M, movies, porn*
@@ -19216,7 +19181,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://miwifi.ru) [miwifi.ru (https://miwifi.ru)](https://miwifi.ru)*: top 100M, apps, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mp3uk.net) [mp3uk.net (https://mp3uk.net)](https://mp3uk.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mp4arena.in) [mp4arena.in (https://mp4arena.in)](https://mp4arena.in)*: top 100M, in, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.lpm1.site) [lpm1.site (https://www.lpm1.site)](https://www.lpm1.site)*: top 100M, porn, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://modworlds.com) [modworlds.com (https://modworlds.com)](https://modworlds.com)*: top 100M, apps, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://molbuk.ua) [molbuk.ua (https://molbuk.ua)](https://molbuk.ua)*: top 100M, news, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://minecraftch.ru) [minecraftch.ru (https://minecraftch.ru)](https://minecraftch.ru)*: top 100M, gaming, hobby, ru*
@@ -19228,7 +19192,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://melodii.ru) [melodii.ru (https://melodii.ru)](https://melodii.ru)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://music.run.az) [music.run.az (https://music.run.az)](https://music.run.az)*: top 100M, az, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://muzfy.net) [muzfy.net (https://muzfy.net)](https://muzfy.net)*: top 100M, music, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://muzdark.net) [muzdark.net (https://muzdark.net)](https://muzdark.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://kubikvkube.com) [kubikvkube.com (https://kubikvkube.com)](https://kubikvkube.com)*: top 100M, movies, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://muzkos.com) [muzkos.com (https://muzkos.com)](https://muzkos.com)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://modfarm.ru) [modfarm.ru (https://modfarm.ru)](https://modfarm.ru)*: top 100M, fashion, gaming, ru*
@@ -19269,8 +19232,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://muzw.net) [muzw.net (https://muzw.net)](https://muzw.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://live-theater.net) [live-theater.net (https://live-theater.net)](https://live-theater.net)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://muzunimax.com) [muzunimax.com (https://muzunimax.com)](https://muzunimax.com)*: top 100M, music, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://ohnocomix.com) [ohnocomix.com (https://ohnocomix.com)](https://ohnocomix.com)*: top 100M, porn*
-1. ![](https://www.google.com/s2/favicons?domain=https://onlinevkino.com) [onlinevkino.com (https://onlinevkino.com)](https://onlinevkino.com)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://mzsk.net) [mzsk.net (https://mzsk.net)](https://mzsk.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://pezdwood.com) [pezdwood.com (https://pezdwood.com)](https://pezdwood.com)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://otakujoy.fun) [otakujoy.fun (https://otakujoy.fun)](https://otakujoy.fun)*: top 100M, anime, ru*
@@ -19289,7 +19250,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://porngameshub.net) [porngameshub.net (https://porngameshub.net)](https://porngameshub.net)*: top 100M, anime, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://onlayn-radio.ru) [onlayn-radio.ru (https://onlayn-radio.ru)](https://onlayn-radio.ru)*: top 100M, music, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://pooshock.ru) [pooshock.ru (https://pooshock.ru)](https://pooshock.ru)*: top 100M, apps, ru, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://pissinghd.net) [pissinghd.net (https://pissinghd.net)](https://pissinghd.net)*: top 100M, porn, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://melodz.net) [melodz.net (https://melodz.net)](https://melodz.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://pressa.tv) [pressa.tv (https://pressa.tv)](https://pressa.tv)*: top 100M, photo, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://pornvhd.net) [pornvhd.net (https://pornvhd.net)](https://pornvhd.net)*: top 100M, porn, ru, video*
@@ -19313,11 +19273,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://rmuz.net) [rmuz.net (https://rmuz.net)](https://rmuz.net)*: top 100M, music, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://labo.wovs.tk) [labo.wovs.tk (https://labo.wovs.tk)](https://labo.wovs.tk)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://romcomics.net) [romcomics.net (https://romcomics.net)](https://romcomics.net)*: top 100M, gaming, porn*
-1. ![](https://www.google.com/s2/favicons?domain=https://ru-kinogo.com) [ru-kinogo.com (https://ru-kinogo.com)](https://ru-kinogo.com)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://repack-byrutor.org) [repack-byrutor.org (https://repack-byrutor.org)](https://repack-byrutor.org)*: top 100M, gaming, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://remontcompa.ru) [remontcompa.ru (https://remontcompa.ru)](https://remontcompa.ru)*: top 100M, apps, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ru-series.com) [ru-series.com (https://ru-series.com)](https://ru-series.com)*: top 100M, movies, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://richpopup.com) [richpopup.com (https://richpopup.com)](https://richpopup.com)*: top 100M, gaming, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://russki-seriiaal.net) [russki-seriiaal.net (https://russki-seriiaal.net)](https://russki-seriiaal.net)*: top 100M, movies, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://root-device.com) [root-device.com (https://root-device.com)](https://root-device.com)*: top 100M, apps, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://propis.gas-kvas.com) [propis.gas-kvas.com (https://propis.gas-kvas.com)](https://propis.gas-kvas.com)*: top 100M, hobby, photo, ru*
@@ -19337,7 +19295,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://russiansub.cc) [russiansub.cc (http://russiansub.cc)](http://russiansub.cc)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://s1.intim-tg.com) [s1.intim-tg.com (https://s1.intim-tg.com)](https://s1.intim-tg.com)*: top 100M, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://sensfilm.xyz) [sensfilm.xyz (https://sensfilm.xyz)](https://sensfilm.xyz)*: top 100M, movies*
-1. ![](https://www.google.com/s2/favicons?domain=https://serial-go.com) [serial-go.com (https://serial-go.com)](https://serial-go.com)*: top 100M, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://rutoro.info) [rutoro.info (https://rutoro.info)](https://rutoro.info)*: top 100M, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://psychojournal.ru) [psychojournal.ru (https://psychojournal.ru)](https://psychojournal.ru)*: top 100M, books, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://serialno.tv) [serialno.tv (https://serialno.tv)](https://serialno.tv)*: top 100M, ua, video*
@@ -19351,7 +19308,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://serialy-2023.com) [serialy-2023.com (https://serialy-2023.com)](https://serialy-2023.com)*: top 100M, movies, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.studiobandme.ru) [studiobandme.ru (https://www.studiobandme.ru)](https://www.studiobandme.ru)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://softtrack.live) [softtrack.live (https://softtrack.live)](https://softtrack.live)*: top 100M, apps, nl, photo*
-1. ![](https://www.google.com/s2/favicons?domain=https://smojem.ru) [smojem.ru (https://smojem.ru)](https://smojem.ru)*: top 100M, gaming, movies, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.studiobandoz.ru) [studiobandoz.ru (https://www.studiobandoz.ru)](https://www.studiobandoz.ru)*: top 100M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://tainomania-mobile.top) [tainomania-mobile.top (https://tainomania-mobile.top)](https://tainomania-mobile.top)*: top 100M, gr, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://sumerki.org) [sumerki.org (https://sumerki.org)](https://sumerki.org)*: top 100M, movies, ru*
@@ -19372,7 +19328,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://top-modelz.org) [top-modelz.org (https://top-modelz.org)](https://top-modelz.org)*: top 100M, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://torrenti-igruha.org) [torrenti-igruha.org (https://torrenti-igruha.org)](https://torrenti-igruha.org)*: top 100M, gaming, ru, torrent*
 1. ![](https://www.google.com/s2/favicons?domain=https://telegram.botlist.ru) [telegram.botlist.ru (https://telegram.botlist.ru)](https://telegram.botlist.ru)*: top 100M, business, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://thiscomicsucks.com) [thiscomicsucks.com (https://thiscomicsucks.com)](https://thiscomicsucks.com)*: top 100M, anime, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://taboovideos.tv) [taboovideos.tv (https://taboovideos.tv)](https://taboovideos.tv)*: top 100M, movies, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://super.mult18.com) [super.mult18.com (https://super.mult18.com)](https://super.mult18.com)*: top 100M, porn, ru, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://simhost.org) [simhost.org (https://simhost.org)](https://simhost.org)*: top 100M, gaming, movies, ru*
@@ -19442,7 +19397,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://xenolith.ru) [xenolith.ru (https://xenolith.ru)](https://xenolith.ru)*: top 100M, gaming, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://wwv.streamdeouf.net) [wwv.streamdeouf.net (https://wwv.streamdeouf.net)](https://wwv.streamdeouf.net)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://winzoro.net) [winzoro.net (https://winzoro.net)](https://winzoro.net)*: top 100M, apps, photo, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://zagruzkamods.com) [zagruzkamods.com (https://zagruzkamods.com)](https://zagruzkamods.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.youloveit.com) [youloveit.com (https://www.youloveit.com)](https://www.youloveit.com)*: top 100M, books, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://xlecx.one) [xlecx.one (https://xlecx.one)](https://xlecx.one)*: top 100M, anime, porn, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://xn-----7kccduufesz6cwj.xn--p1ai) [xn-----7kccduufesz6cwj.xn--p1ai (https://xn-----7kccduufesz6cwj.xn--p1ai)](https://xn-----7kccduufesz6cwj.xn--p1ai)*: top 100M, gaming, music, ru*
