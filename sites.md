@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-14. Maigret currently supports 28458 sites.
+The file was updated on 2026-12-15. Maigret currently supports 28488 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-14. Maigret currently supports 28458 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27443/28458 = 96.43%
-- **Check types:** message 19381 (70.62%), status_code 7991 (29.12%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17749 sites (62.37%) have no country tag
+- **Enabled sites:** 27473/28488 = 96.44%
+- **Check types:** message 19396 (70.6%), status_code 8006 (29.14%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17770 sites (62.38%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11235/27443 = 40.94% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7991/27443 = 29.12% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3244/27443 = 11.82% (presence or absence strings, not both)
-- **Message checks without presence markers:** 295/27443 = 1.07% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11265/27473 = 41.0% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8006/27473 = 29.14% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3259/27473 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 295/27473 = 1.07% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,19 +38,19 @@ The file was updated on 2026-12-14. Maigret currently supports 28458 sites.
 
 ### Top 15 countries
 
-- (3370)	`ru`
+- (3374)	`ru`
 - (1341)	`de`
-- (711)	`fr`
+- (713)	`fr`
 - (504)	`pl`
 - (461)	`cn`
 - (408)	`nl`
 - (349)	`it`
 - (315)	`gb`
 - (251)	`ua`
-- (222)	`cz`
+- (223)	`cz`
 - (201)	`es`
-- (178)	`tr`
-- (168)	`br`
+- (179)	`tr`
+- (169)	`br`
 - (144)	`ro`
 - (138)	`se`
 
@@ -122,20 +122,20 @@ The file was updated on 2026-12-14. Maigret currently supports 28458 sites.
 
 - (19341)	`forum`
 - (5946)	`discussion`
-- (3430)	`tech`
-- (1967)	`gaming`
+- (3431)	`tech`
+- (1972)	`gaming`
 - (1819)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
 - (966)	`hobby`
-- (896)	`NO_TAGS` (non-standard)
+- (908)	`NO_TAGS` (non-standard)
 - (894)	`auto`
 - (735)	`education`
 - (686)	`video`
-- (586)	`sport`
+- (587)	`sport`
 - (560)	`music`
 - (407)	`blog`
-- (360)	`movies`
+- (361)	`movies`
 - (325)	`shopping`
 - (318)	`business`
 - (314)	`porn`
@@ -28605,3 +28605,33 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://vb3.vbsupport.ru) [vb3.vbsupport.ru (https://vb3.vbsupport.ru)](https://vb3.vbsupport.ru)*: top 100M, forum, ru, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.vnphoto.net) [vnphoto.net/forums (https://www.vnphoto.net)](https://www.vnphoto.net)*: top 100M, forum, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://womanbum.ru) [womanbum.ru/forum (https://womanbum.ru)](https://womanbum.ru)*: top 100M, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://ac.gallerix.org) [ac.gallerix.org (https://ac.gallerix.org)](https://ac.gallerix.org)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://9teedin.com) [9teedin.com (https://9teedin.com)](https://9teedin.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://airsofter.world) [airsofter.world (https://airsofter.world)](https://airsofter.world)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://avancados.info) [avancados.info (https://avancados.info)](https://avancados.info)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://basketballmonster.com) [basketballmonster.com (https://basketballmonster.com)](https://basketballmonster.com)*: top 100M, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://coolsmile.net) [coolsmile.net (https://coolsmile.net)](https://coolsmile.net)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://dinoloop.com) [dinoloop.com (https://dinoloop.com)](https://dinoloop.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://en.virtualpopstar.com) [en.virtualpopstar.com (https://en.virtualpopstar.com)](https://en.virtualpopstar.com)*: top 100M, travel*
+1. ![](https://www.google.com/s2/favicons?domain=https://gameofbones.pet-sim.online) [gameofbones.pet-sim.online (https://gameofbones.pet-sim.online)](https://gameofbones.pet-sim.online)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://hit64.net) [hit64.net (https://hit64.net)](https://hit64.net)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://holyseb.fr) [holyseb.fr (https://holyseb.fr)](https://holyseb.fr)*: top 100M, fr*
+1. ![](https://www.google.com/s2/favicons?domain=https://gvovideo.com) [gvovideo.com (https://gvovideo.com)](https://gvovideo.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://libras.com.br) [libras.com.br (https://libras.com.br)](https://libras.com.br)*: top 100M, br*
+1. ![](https://www.google.com/s2/favicons?domain=https://logs.qwtf.live) [logs.qwtf.live (https://logs.qwtf.live)](https://logs.qwtf.live)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://med2.ru) [med2.ru (https://med2.ru)](https://med2.ru)*: top 100M, medicine, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://new.opencaster.com) [new.opencaster.com (https://new.opencaster.com)](https://new.opencaster.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://okeyevi.com.tr) [okeyevi.com.tr (https://okeyevi.com.tr)](https://okeyevi.com.tr)*: top 100M, gaming, tr*
+1. ![](https://www.google.com/s2/favicons?domain=https://rubattle.net) [rubattle.net (https://rubattle.net)](https://rubattle.net)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://shapkidesign.ru) [shapkidesign.ru (https://shapkidesign.ru)](https://shapkidesign.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://siljo-planet.net) [siljo-planet.net (https://siljo-planet.net)](https://siljo-planet.net)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://skyheards.ru) [skyheards.ru (https://skyheards.ru)](https://skyheards.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://smolensk2.ru) [smolensk2.ru (https://smolensk2.ru)](https://smolensk2.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://strappedon.com) [strappedon.com (https://strappedon.com)](https://strappedon.com)*: top 100M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://superpokec.cz) [superpokec.cz (https://superpokec.cz)](https://superpokec.cz)*: top 100M, cz*
+1. ![](https://www.google.com/s2/favicons?domain=https://teuko.com) [teuko.com (https://teuko.com)](https://teuko.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://thedangerousdolls.com) [thedangerousdolls.com (https://thedangerousdolls.com)](https://thedangerousdolls.com)*: top 100M, movies*
+1. ![](https://www.google.com/s2/favicons?domain=https://trainorders.com) [trainorders.com (https://trainorders.com)](https://trainorders.com)*: top 100M, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://viewerslayer.fr) [viewerslayer.fr (https://viewerslayer.fr)](https://viewerslayer.fr)*: top 100M, fr*
+1. ![](https://www.google.com/s2/favicons?domain=https://whisser.com) [whisser.com (https://whisser.com)](https://whisser.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://xn--80apaqd4ad2b.xn--p1ai) [xn--80apaqd4ad2b.xn--p1ai (https://xn--80apaqd4ad2b.xn--p1ai)](https://xn--80apaqd4ad2b.xn--p1ai)*: top 100M*
