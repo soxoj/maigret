@@ -70329,7 +70329,10 @@
             "usernameClaimed": "anick",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://privetsochi.ru/profile/{username}/",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "Whois / Профиль"
+            ],
             "alexaRank": 281179
         },
         "reactor.cc": {

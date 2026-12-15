@@ -293,6 +293,53 @@ def test_mau_claims_require_windows_1251_decoding(default_db):
     assert site.encoding == "windows-1251"
 
 
+def _privetsochi_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["privetsochi.ru"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_privetsochi_existing_user_is_claimed(default_db):
+    """A real profile page is titled "Whois / Профиль <username>"."""
+    body = "<html><head><title>Whois / Профиль anick</title></head><body>Личное</body></html>"
+    assert _privetsochi_status(default_db, body, 200, "anick") == MaigretCheckStatus.CLAIMED
+
+
+def test_privetsochi_missing_user_is_not_claimed(default_db):
+    """A missing profile answers HTTP 404 with an error page that carries no
+    profile marker (#3787)."""
+    body = "<html><head><title>Ошибка / ПриветСочи.ру</title></head><body><h1>Ошибка: 404</h1><p>К сожалению, такой страницы не существует.</p></body></html>"
+    assert (
+        _privetsochi_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_privetsochi_unrecognized_body_is_not_claimed(default_db):
+    """A synthetic HTTP 200 response without the profile marker must not
+    be reported as a found account (#3787)."""
+    body = "<html><body>Access check</body></html>"
+    assert (
+        _privetsochi_status(default_db, body, 200, "nuneqsanubn")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
 def test_filmweb_missing_user_is_not_claimed(default_db):
     """A missing profile answers HTTP 404 without the old body marker, so the
     message check reported every username as claimed (#3286)."""
