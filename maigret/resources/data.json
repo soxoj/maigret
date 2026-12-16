@@ -90463,8 +90463,7 @@
             "usernameClaimed": "Thriftymaid",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://answermug.com/profile/{username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "aphan.africa": {
             "tags": [

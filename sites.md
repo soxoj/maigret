@@ -18,16 +18,16 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27461/28489 = 96.39%
-- **Check types:** message 19391 (70.61%), status_code 7999 (29.13%), response_url 71 (0.26%)
+- **Enabled sites:** 27462/28489 = 96.4%
+- **Check types:** message 19391 (70.61%), status_code 8000 (29.13%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11254/27461 = 40.98% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7999/27461 = 29.13% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3255/27461 = 11.85% (presence or absence strings, not both)
-- **Message checks without presence markers:** 290/27461 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11255/27462 = 40.98% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8000/27462 = 29.13% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3255/27462 = 11.85% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/27462 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -8434,7 +8434,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://amdgaming.com) [amdgaming.com (https://amdgaming.com)](https://amdgaming.com)*: top 100M, discussion, forum, gaming, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://americandetectorist.com/forum) [americandetectorist.com/forum (https://americandetectorist.com/forum)](https://americandetectorist.com/forum)*: top 100M, discussion, forum, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://aoifansub.com/forum) [aoifansub.com/forum (https://aoifansub.com/forum)](https://aoifansub.com/forum)*: top 100M, discussion, forum, tr*
-1. ![](https://www.google.com/s2/favicons?domain=https://answermug.com/forums) [answermug.com/forums (https://answermug.com/forums)](https://answermug.com/forums)*: top 100M, q&a*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://answermug.com/forums) [answermug.com/forums (https://answermug.com/forums)](https://answermug.com/forums)*: top 100M, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://aphan.africa) [aphan.africa (https://aphan.africa)](https://aphan.africa)*: top 100M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://ask.veye.cc) [ask.veye.cc (https://ask.veye.cc)](https://ask.veye.cc)*: top 100M, discussion, forum, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://ask.oceanbase.com) [ask.oceanbase.com (https://ask.oceanbase.com)](https://ask.oceanbase.com)*: top 100M, cn, discussion, forum*
