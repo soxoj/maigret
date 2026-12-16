@@ -46601,7 +46601,10 @@
             "usernameClaimed": "bryanruby",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "alexaRank": 127882
+            "alexaRank": 127882,
+            "errors": {
+                "<title>Site Maintenance</title>": "Site maintenance"
+            }
         },
         "masto.es": {
             "tags": [
