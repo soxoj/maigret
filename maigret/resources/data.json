@@ -122676,7 +122676,8 @@
             "urlMain": "https://esoterikerforum.de",
             "usernameClaimed": "Ehemaliger_User",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "et-alors.net/forum": {
             "tags": [
@@ -129462,7 +129463,8 @@
             "urlMain": "https://sofever.com",
             "usernameClaimed": "开开心心",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Discourse"
+            "engine": "Discourse",
+            "disabled": true
         },
         "sitcp.bbtech.co.jp": {
             "tags": [
@@ -161569,7 +161571,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "barcs.co.uk": {
             "engine": "Invision",
@@ -170769,7 +170772,8 @@
             "engine": "DLE",
             "urlMain": "https://caritas.ge",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "cartoonsworld.vip": {
             "engine": "DLE",
@@ -179945,7 +179949,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.convexsol.co": {
             "engine": "Gitea",
@@ -180914,7 +180919,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "git.zmsite.top": {
             "engine": "Gitea",
@@ -181005,7 +181011,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "gitea.beanshe.com": {
             "engine": "Gitea",
@@ -182501,7 +182508,8 @@
             "url": "https://www.pillowfort.social/{username}",
             "urlProbe": "https://www.pillowfort.social/{username}/json/?p=1",
             "usernameClaimed": "MissMoonified",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "stats.fm": {
             "tags": [
@@ -195265,7 +195273,8 @@
             "usernameClaimed": "ethan.carter.trader",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://pipvero.com/profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "pikespeaksports.us": {
             "tags": [
@@ -207458,7 +207467,8 @@
             "tags": [
                 "in",
                 "movies"
-            ]
+            ],
+            "disabled": true
         },
         "modworlds.com": {
             "urlMain": "https://modworlds.com",
