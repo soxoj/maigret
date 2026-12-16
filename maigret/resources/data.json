@@ -307039,6 +307039,17 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://xn--80apaqd4ad2b.xn--p1ai/user/users.php?user={username}",
             "checkType": "status_code"
+        },
+        "pixiv.me": {
+            "tags": [
+                "art",
+                "jp"
+            ],
+            "urlMain": "https://pixiv.me",
+            "usernameClaimed": "9210sukidesu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://pixiv.me/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
