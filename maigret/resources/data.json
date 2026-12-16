@@ -10916,7 +10916,7 @@
             "checkType": "status_code",
             "alexaRank": 7331,
             "urlMain": "https://www.memrise.com/",
-            "url": "https://www.memrise.com/user/{username}/",
+            "url": "https://community-courses.memrise.com/user/{username}/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -134787,7 +134787,13 @@
             "usernameClaimed": "SaleMT4SRV",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "vBulletin",
-            "alexaRank": 402903
+            "alexaRank": 402903,
+            "headers": {
+                "Cookie": "vb_gate=1"
+            },
+            "errors": {
+                "Checking your browser": "Anti-bot challenge"
+            }
         },
         "mercedesg.com": {
             "tags": [
@@ -147520,7 +147526,13 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 253362
+            "alexaRank": 253362,
+            "headers": {
+                "Cookie": "vb_gate=1"
+            },
+            "errors": {
+                "Checking your browser": "Anti-bot challenge"
+            }
         },
         "foro-ct2.camba.coop": {
             "engine": "Discourse",
