@@ -18,16 +18,16 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27463/28489 = 96.4%
-- **Check types:** message 19392 (70.61%), status_code 8000 (29.13%), response_url 71 (0.26%)
+- **Enabled sites:** 27461/28489 = 96.39%
+- **Check types:** message 19391 (70.61%), status_code 7999 (29.13%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11256/27463 = 40.99% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8000/27463 = 29.13% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27463 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27463 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11254/27461 = 40.98% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7999/27461 = 29.13% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3255/27461 = 11.85% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/27461 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -3738,7 +3738,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.handgunforum.net) [Handgunforum (https://www.handgunforum.net)](https://www.handgunforum.net)*: top 100M, ca, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Hexrpg ()]()*: top 100M, forum, gaming, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hockeyforum.com) [Hockeyforum (https://www.hockeyforum.com)](https://www.hockeyforum.com)*: top 100M, forum, hobby, sport*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://www.holiday.ru) [Holiday.ru (https://www.holiday.ru)](https://www.holiday.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.holiday.ru) [Holiday.ru (https://www.holiday.ru)](https://www.holiday.ru)*: top 100M, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://honda.org.ua) [Honda (https://honda.org.ua)](https://honda.org.ua)*: top 100M, auto, ru, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.houserepairtalk.com) [Houserepairtalk (https://www.houserepairtalk.com)](https://www.houserepairtalk.com)*: top 100M, forum, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=) [Iconfinder ()]()*: top 100M, design*, search is disabled
@@ -4538,7 +4538,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=) [premium.chat ()]()*: top 100M, dating, social, us*
 1. ![](https://www.google.com/s2/favicons?domain=) [pttweb.cc ()]()*: top 100M, forum, tw*
 1. ![](https://www.google.com/s2/favicons?domain=) [qiita.com ()]()*: top 100M, coding, forum, jp, tech*
-1. ![](https://www.google.com/s2/favicons?domain=) [rationalwiki.org ()]()*: top 100M, discussion, education, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=) [rationalwiki.org ()]()*: top 100M, discussion, education, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [raymanpc.com ()]()*: top 100M, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=) [reactos.org ()]()*: top 100M, ca, coding, tech, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [realcty.org ()]()*: top 100M, education, forum*

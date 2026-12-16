@@ -30824,7 +30824,8 @@
             "urlMain": "https://www.holiday.ru",
             "url": "https://www.holiday.ru/ru/{username}",
             "usernameClaimed": "marina",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Honda": {
             "tags": [
@@ -40879,7 +40880,8 @@
                 "discussion",
                 "education",
                 "wiki"
-            ]
+            ],
+            "disabled": true
         },
         "raymanpc.com": {
             "checkType": "status_code",
