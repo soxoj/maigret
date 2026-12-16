@@ -18,16 +18,16 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27480/28489 = 96.46%
-- **Check types:** message 19403 (70.61%), status_code 8006 (29.13%), response_url 71 (0.26%)
+- **Enabled sites:** 27479/28489 = 96.45%
+- **Check types:** message 19402 (70.61%), status_code 8006 (29.13%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11268/27480 = 41.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8006/27480 = 29.13% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3262/27480 = 11.87% (presence or absence strings, not both)
-- **Message checks without presence markers:** 297/27480 = 1.08% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11267/27479 = 41.0% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8006/27479 = 29.13% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3261/27479 = 11.87% (presence or absence strings, not both)
+- **Message checks without presence markers:** 296/27479 = 1.08% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -1496,7 +1496,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wikiberal.org) [wikiberal.org/wiki (https://www.wikiberal.org)](https://www.wikiberal.org)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-quicky.win) [wiki-quicky.win (https://wiki-quicky.win)](https://wiki-quicky.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://tabletennisdaily.com/forum) [tabletennisdaily.com/forum (https://tabletennisdaily.com/forum)](https://tabletennisdaily.com/forum)*: top 10M, discussion, forum, sport*
-1. ![](https://www.google.com/s2/favicons?domain=https://loveplanet.ru) [Loveplanet (https://loveplanet.ru)](https://loveplanet.ru)*: top 10M, dating, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://loveplanet.ru) [Loveplanet (https://loveplanet.ru)](https://loveplanet.ru)*: top 10M, dating, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://sevenstring.org) [sevenstring.org (https://sevenstring.org)](https://sevenstring.org)*: top 10M, forum, hobby, music*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-saloon.win) [wiki-saloon.win (https://wiki-saloon.win)](https://wiki-saloon.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://criu.org) [criu.org (https://criu.org)](https://criu.org)*: top 10M, coding, tech, wiki*
