@@ -134792,7 +134792,13 @@
             "usernameClaimed": "SaleMT4SRV",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "vBulletin",
-            "alexaRank": 402903
+            "alexaRank": 402903,
+            "headers": {
+                "Cookie": "vb_gate=1"
+            },
+            "errors": {
+                "Checking your browser": "Anti-bot challenge"
+            }
         },
         "mercedesg.com": {
             "tags": [
@@ -147525,7 +147531,13 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 253362
+            "alexaRank": 253362,
+            "headers": {
+                "Cookie": "vb_gate=1"
+            },
+            "errors": {
+                "Checking your browser": "Anti-bot challenge"
+            }
         },
         "foro-ct2.camba.coop": {
             "engine": "Discourse",
