@@ -46091,8 +46091,7 @@
             "urlMain": "https://skeptikon.fr",
             "usernameClaimed": "largumentarium",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://skeptikon.fr/a/{username}",
-            "checkType": "status_code",
+            "engine": "PeerTube",
             "alexaRank": 73239
         },
         "f1-forum.fi": {
@@ -70332,7 +70331,10 @@
             "usernameClaimed": "anick",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://privetsochi.ru/profile/{username}/",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "Whois / Профиль"
+            ],
             "alexaRank": 281179
         },
         "reactor.cc": {
@@ -306717,6 +306719,339 @@
                 "forum",
                 "ru"
             ]
+        },
+        "ac.gallerix.org": {
+            "urlMain": "https://ac.gallerix.org",
+            "usernameClaimed": "allians",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ac.gallerix.org/?u={username}",
+            "checkType": "status_code"
+        },
+        "9teedin.com": {
+            "urlMain": "https://9teedin.com",
+            "usernameClaimed": "aranyaas9",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://9teedin.com/post_user.php?username={username}",
+            "checkType": "status_code"
+        },
+        "airsofter.world": {
+            "urlMain": "https://airsofter.world",
+            "usernameClaimed": "Grim.",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://airsofter.world/en-us/user/profile?username={username}",
+            "checkType": "status_code"
+        },
+        "avancados.info": {
+            "urlMain": "https://avancados.info",
+            "usernameClaimed": "Est3r",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://avancados.info/almes/view_channel.php?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"clearfix thumb-holder userAppending\"",
+                "class=\"user-ratting\""
+            ]
+        },
+        "basketballmonster.com": {
+            "tags": [
+                "sport"
+            ],
+            "urlMain": "https://basketballmonster.com",
+            "usernameClaimed": "zebrafish74",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://basketballmonster.com/MessageUserProfile.aspx?username={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class='supermember'",
+                "class='member'"
+            ]
+        },
+        "coolsmile.net": {
+            "urlMain": "https://coolsmile.net",
+            "usernameClaimed": "baracouda",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://coolsmile.net/chat/infos.php?nick={username}",
+            "checkType": "status_code"
+        },
+        "dinoloop.com": {
+            "urlMain": "https://dinoloop.com",
+            "usernameClaimed": "beat-pro",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://dinoloop.com/user-loops.php?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile-header\"",
+                "class=\"profile-info\""
+            ]
+        },
+        "en.virtualpopstar.com": {
+            "tags": [
+                "travel"
+            ],
+            "urlMain": "https://en.virtualpopstar.com",
+            "usernameClaimed": "Absolute",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://en.virtualpopstar.com/home/profile?user={username}",
+            "checkType": "status_code"
+        },
+        "gameofbones.pet-sim.online": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://gameofbones.pet-sim.online",
+            "usernameClaimed": "Acorn4262",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://gameofbones.pet-sim.online/profile.php?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"petpop-profile\"",
+                "class=\"treattumble-profile\""
+            ]
+        },
+        "hit64.net": {
+            "urlMain": "https://hit64.net",
+            "usernameClaimed": "Elemenga",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://hit64.net/SFS2/runnerprofile.cfm?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile-card\"",
+                "class=\"profile-detail\""
+            ]
+        },
+        "holyseb.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://holyseb.fr",
+            "usernameClaimed": "DW93",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://holyseb.fr/account/user.php?u={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile-tab\"",
+                "class=\"profile-panel\""
+            ]
+        },
+        "gvovideo.com": {
+            "urlMain": "https://gvovideo.com",
+            "usernameClaimed": "askcoachd",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.gvovideo.com/user.php?u={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"right userPage\""
+            ]
+        },
+        "libras.com.br": {
+            "tags": [
+                "br"
+            ],
+            "urlMain": "https://libras.com.br",
+            "usernameClaimed": "AMANDANOVAESJF4230CC",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.libras.com.br/perfil?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "<link rel='canonical' href='https://www.libras.com.br/perfil'/>",
+                "class=\"fas fa-users\""
+            ]
+        },
+        "logs.qwtf.live": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://logs.qwtf.live",
+            "usernameClaimed": "bvr",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://logs.qwtf.live/?player={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fa-solid fa-users\""
+            ]
+        },
+        "med2.ru": {
+            "tags": [
+                "medicine",
+                "ru"
+            ],
+            "urlMain": "https://med2.ru",
+            "usernameClaimed": "cnti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.med2.ru/user.php?login={username}",
+            "checkType": "status_code"
+        },
+        "new.opencaster.com": {
+            "urlMain": "https://new.opencaster.com",
+            "usernameClaimed": "INTERCOMTV1640",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://new.opencaster.com/player?user={username}",
+            "checkType": "status_code"
+        },
+        "okeyevi.com.tr": {
+            "tags": [
+                "gaming",
+                "tr"
+            ],
+            "urlMain": "https://okeyevi.com.tr",
+            "usernameClaimed": "okangndz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://okeyevi.com.tr/uye_bilgi.aspx?username={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fa fa-user-circle\""
+            ]
+        },
+        "rubattle.net": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://rubattle.net",
+            "usernameClaimed": "-LUZ-",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.rubattle.net/warcraft3/ladder/?player={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profileRecord\"",
+                "class=\"profileRecordContainer\""
+            ]
+        },
+        "shapkidesign.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://shapkidesign.ru",
+            "usernameClaimed": "annavik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://shapkidesign.ru/profile.php?user={username}",
+            "checkType": "status_code"
+        },
+        "siljo-planet.net": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://siljo-planet.net",
+            "usernameClaimed": "Korey_Wedgeworth",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.siljo-planet.net/user.php?u={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"sp-site-page sp-page-public-profile\"",
+                "class=\"stats user-stats-secondary\""
+            ]
+        },
+        "skyheards.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://skyheards.ru",
+            "usernameClaimed": "Alpi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://skyheards.ru/profil.php?user={username}",
+            "checkType": "status_code"
+        },
+        "smolensk2.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://smolensk2.ru",
+            "usernameClaimed": "corsica",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.smolensk2.ru/user.php?login={username}",
+            "checkType": "status_code"
+        },
+        "strappedon.com": {
+            "tags": [
+                "tech"
+            ],
+            "urlMain": "https://strappedon.com",
+            "usernameClaimed": "brock_hardbody",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.strappedon.com/profile.php?u={username}",
+            "checkType": "status_code"
+        },
+        "superpokec.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://superpokec.cz",
+            "usernameClaimed": "agnes",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://superpokec.cz/profile.php?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"btn-outline profile-tab\"",
+                "class=\"profile-tab-panel\""
+            ]
+        },
+        "teuko.com": {
+            "urlMain": "https://teuko.com",
+            "usernameClaimed": "Lunch.box.lovers",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.teuko.com/profile?username={username}",
+            "checkType": "status_code"
+        },
+        "thedangerousdolls.com": {
+            "tags": [
+                "movies"
+            ],
+            "urlMain": "https://thedangerousdolls.com",
+            "usernameClaimed": "DirtyMickHooligan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://thedangerousdolls.com/social/profile.php?user={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class='profile_photo'",
+                "class='profile_menu'"
+            ]
+        },
+        "trainorders.com": {
+            "tags": [
+                "photo"
+            ],
+            "urlMain": "https://trainorders.com",
+            "usernameClaimed": "MOCOCOMIKE",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.trainorders.com/profile/user.php?user={username}",
+            "checkType": "status_code"
+        },
+        "viewerslayer.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://viewerslayer.fr",
+            "usernameClaimed": "ku3h_op",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://viewerslayer.fr/joueur.php?login={username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fa-solid fa-user\""
+            ]
+        },
+        "whisser.com": {
+            "urlMain": "https://whisser.com",
+            "usernameClaimed": "edge",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://whisser.com/profile?u={username}",
+            "checkType": "status_code"
+        },
+        "xn--80apaqd4ad2b.xn--p1ai": {
+            "urlMain": "https://xn--80apaqd4ad2b.xn--p1ai",
+            "usernameClaimed": "aladdddddinn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://xn--80apaqd4ad2b.xn--p1ai/user/users.php?user={username}",
+            "checkType": "status_code"
+        },
+        "pixiv.me": {
+            "tags": [
+                "art",
+                "jp"
+            ],
+            "urlMain": "https://pixiv.me",
+            "usernameClaimed": "9210sukidesu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://pixiv.me/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
