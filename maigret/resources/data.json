@@ -19493,7 +19493,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "ForumHouse": {
-            "disabled": true,
             "protection": [
                 "ddos_guard_challenge"
             ],
@@ -22165,7 +22164,6 @@
             "alexaRank": 239950
         },
         "justmj.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://justmj.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -22270,8 +22268,7 @@
             "urlMain": "https://www.romanticcollection.ru",
             "url": "https://www.romanticcollection.ru/forum/search.php?keywords=&terms=all&author={username}",
             "usernameClaimed": "Prim@",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "HSX": {
             "checkType": "message",
@@ -24585,7 +24582,6 @@
             "disabled": true
         },
         "rezzoclub.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://rezzoclub.ru",
             "usernameClaimed": "alex",
@@ -25085,7 +25081,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "ruanekdot.ru": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
