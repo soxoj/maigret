@@ -293,6 +293,106 @@ def test_mau_claims_require_windows_1251_decoding(default_db):
     assert site.encoding == "windows-1251"
 
 
+def _privetsochi_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["privetsochi.ru"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_privetsochi_existing_user_is_claimed(default_db):
+    """A real profile page is titled "Whois / Профиль <username>"."""
+    body = "<html><head><title>Whois / Профиль anick</title></head><body>Личное</body></html>"
+    assert _privetsochi_status(default_db, body, 200, "anick") == MaigretCheckStatus.CLAIMED
+
+
+def test_privetsochi_missing_user_is_not_claimed(default_db):
+    """A missing profile answers HTTP 404 with an error page that carries no
+    profile marker (#3787)."""
+    body = "<html><head><title>Ошибка / ПриветСочи.ру</title></head><body><h1>Ошибка: 404</h1><p>К сожалению, такой страницы не существует.</p></body></html>"
+    assert (
+        _privetsochi_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_privetsochi_unrecognized_body_is_not_claimed(default_db):
+    """A synthetic HTTP 200 response without the profile marker must not
+    be reported as a found account (#3787)."""
+    body = "<html><body>Access check</body></html>"
+    assert (
+        _privetsochi_status(default_db, body, 200, "nuneqsanubn")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def _skeptikon_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["skeptikon.fr"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_skeptikon_uses_the_peertube_engine_api_probe(default_db):
+    """The HTML account URL serves the SPA shell, which datacenter probes can
+    receive as a soft 200 for any username, so the entry rides the PeerTube
+    engine and probes the accounts API instead (#3770)."""
+    site = default_db.sites_dict["skeptikon.fr"]
+    assert site.engine == "PeerTube"
+    assert site.url == "{urlMain}/a/{username}"
+    assert site.url_probe == "{urlMain}/api/v1/accounts/{username}"
+    assert site.check_type == "status_code"
+
+
+def test_skeptikon_existing_account_api_json_is_claimed(default_db):
+    body = (
+        '{"url":"https://skeptikon.fr/accounts/largumentarium",'
+        '"name":"largumentarium","host":"skeptikon.fr"}'
+    )
+    assert (
+        _skeptikon_status(default_db, body, 200, "largumentarium")
+        == MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_skeptikon_missing_account_api_404_is_available(default_db):
+    """A missing account answers 404 on the accounts API with a JSON error
+    body, which the status check reads as available (#3770)."""
+    body = '{"type":"about:blank","title":"Not Found","detail":"Account not found","status":404}'
+    assert (
+        _skeptikon_status(default_db, body, 404, "fidvornprriwtk")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
 def test_filmweb_missing_user_is_not_claimed(default_db):
     """A missing profile answers HTTP 404 without the old body marker, so the
     message check reported every username as claimed (#3286)."""
@@ -476,6 +576,23 @@ def test_compcar_excluded_from_search_but_diagnosable(default_db):
     --use-disabled-sites."""
     assert "compcar.ru" not in default_db.ranked_sites_dict(disabled=False)
     assert "compcar.ru" in default_db.ranked_sites_dict(disabled=True)
+
+
+def test_spatial_disabled_profile_urls_serve_marketing_page(default_db):
+    """Spatial answers every profile URL, the recorded controls or a random
+    name, with the marketing home page shell (HTTP 200, no profile data, no
+    username lookup request in the browser), so the status code check reads
+    any name as claimed (#3731)."""
+    site = default_db.sites_dict["Spatial"]
+    assert site.disabled is True
+
+
+def test_spatial_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "Spatial" not in default_db.ranked_sites_dict(disabled=False)
+    assert "Spatial" in default_db.ranked_sites_dict(disabled=True)
 
 
 def _dota2_status(default_db, body, http_status, username):
