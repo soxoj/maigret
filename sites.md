@@ -31,7 +31,7 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 
 ### Special cases
 
-- **Sites with probing:** 5636
+- **Sites with probing:** 5637
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -76,7 +76,7 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 - (503)	`{urlMain}/{username} (GitLab)`
 - (499)	`/@{username}`
 - (415)	`/u/{username}`
-- (402)	`{urlMain}/a/{username} (PeerTube)`
+- (403)	`{urlMain}/a/{username} (PeerTube)`
 
 
 ### Sites by engine
@@ -95,7 +95,7 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 - `Discuz`: 546/551 (99.1%)
 - `MyBB`: 516/516 (100.0%)
 - `GitLab`: 501/503 (99.6%)
-- `PeerTube`: 400/402 (99.5%)
+- `PeerTube`: 401/403 (99.5%)
 - `Misskey`: 394/394 (100.0%)
 - `Mastodon`: 374/377 (99.2%)
 - `bbPress`: 246/252 (97.6%)

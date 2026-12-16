@@ -46091,8 +46091,7 @@
             "urlMain": "https://skeptikon.fr",
             "usernameClaimed": "largumentarium",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://skeptikon.fr/a/{username}",
-            "checkType": "status_code",
+            "engine": "PeerTube",
             "alexaRank": 73239
         },
         "f1-forum.fi": {
