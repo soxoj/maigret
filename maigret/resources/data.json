@@ -30822,7 +30822,8 @@
             "urlMain": "https://www.holiday.ru",
             "url": "https://www.holiday.ru/ru/{username}",
             "usernameClaimed": "marina",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Honda": {
             "tags": [
@@ -32708,7 +32709,8 @@
             "urlMain": "http://radio-uchebnik.ru",
             "url": "http://radio-uchebnik.ru/forum/search.php?keywords=&terms=all&author={username}",
             "usernameClaimed": "sasha",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Radiomed": {
             "tags": [
@@ -38569,7 +38571,8 @@
                 "forum",
                 "ru",
                 "video"
-            ]
+            ],
+            "disabled": true
         },
         "lubuntu.ru": {
             "urlMain": "https://lubuntu.ru",
@@ -40875,7 +40878,8 @@
                 "discussion",
                 "education",
                 "wiki"
-            ]
+            ],
+            "disabled": true
         },
         "raymanpc.com": {
             "checkType": "status_code",
@@ -41127,7 +41131,8 @@
             "tags": [
                 "business",
                 "networking"
-            ]
+            ],
+            "disabled": true
         },
         "ubuntu-mate.community": {
             "checkType": "status_code",
@@ -44586,7 +44591,8 @@
             "usernameClaimed": "admin.kdorner",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://gitea.mdg-hamburg.de/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "gitea.siberat.id": {
             "tags": [
@@ -52163,7 +52169,8 @@
             "usernameClaimed": "aserrin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forobolso.uy/foro/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "foros.consultoria-sap.com": {
             "tags": [
@@ -56944,7 +56951,8 @@
             "urlMain": "https://wiki.owasp.org",
             "usernameClaimed": "Hblankenship",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWiki"
+            "engine": "MediaWiki",
+            "disabled": true
         },
         "wiki.p2pfoundation.net": {
             "urlSubpath": "/index.php",
@@ -67132,7 +67140,8 @@
             "usernameClaimed": "tom",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forum.71squared.com/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "forum.bome.com": {
             "tags": [
@@ -76483,7 +76492,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.lesarbres.fr/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
-            "alexaRank": 663253
+            "alexaRank": 663253,
+            "disabled": true
         },
         "www.mendrulandia.es": {
             "tags": [
@@ -80011,7 +80021,8 @@
             "urlMain": "https://git.tomans.ru",
             "usernameClaimed": "Tomansru",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "git.topi.wtf": {
             "tags": [
@@ -98566,7 +98577,8 @@
             "protection": [
                 "tls_fingerprint"
             ],
-            "alexaRank": 777999
+            "alexaRank": 777999,
+            "disabled": true
         },
         "wedjat.ru": {
             "tags": [
