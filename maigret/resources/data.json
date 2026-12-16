@@ -8292,7 +8292,8 @@
                 "forum",
                 "tech",
                 "video"
-            ]
+            ],
+            "disabled": true
         },
         "jAlbum.net": {
             "regexCheck": "^[^\\.]+$",
@@ -10916,7 +10917,7 @@
             "checkType": "status_code",
             "alexaRank": 7331,
             "urlMain": "https://www.memrise.com/",
-            "url": "https://www.memrise.com/user/{username}/",
+            "url": "https://community-courses.memrise.com/user/{username}/",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -19490,10 +19491,10 @@
             "alexaRank": 99620,
             "urlMain": "https://www.bigfooty.com/forum/",
             "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "ForumHouse": {
-            "disabled": true,
             "protection": [
                 "ddos_guard_challenge"
             ],
@@ -21864,7 +21865,8 @@
                 "shopping",
                 "social"
             ],
-            "alexaRank": 379171
+            "alexaRank": 379171,
+            "disabled": true
         },
         "Loveplanet": {
             "disabled": true,
@@ -22165,7 +22167,6 @@
             "alexaRank": 239950
         },
         "justmj.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://justmj.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -22270,8 +22271,7 @@
             "urlMain": "https://www.romanticcollection.ru",
             "url": "https://www.romanticcollection.ru/forum/search.php?keywords=&terms=all&author={username}",
             "usernameClaimed": "Prim@",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "HSX": {
             "checkType": "message",
@@ -24585,7 +24585,6 @@
             "disabled": true
         },
         "rezzoclub.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://rezzoclub.ru",
             "usernameClaimed": "alex",
@@ -25085,7 +25084,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "ruanekdot.ru": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
@@ -52942,7 +52940,8 @@
             "urlMain": "https://forums.wdwmagic.com",
             "usernameClaimed": "DCLcruiser",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "disabled": true
         },
         "forums.woot.com": {
             "tags": [
@@ -134804,7 +134803,13 @@
             "usernameClaimed": "SaleMT4SRV",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "vBulletin",
-            "alexaRank": 402903
+            "alexaRank": 402903,
+            "headers": {
+                "Cookie": "vb_gate=1"
+            },
+            "errors": {
+                "Checking your browser": "Anti-bot challenge"
+            }
         },
         "mercedesg.com": {
             "tags": [
@@ -147537,7 +147542,13 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 253362
+            "alexaRank": 253362,
+            "headers": {
+                "Cookie": "vb_gate=1"
+            },
+            "errors": {
+                "Checking your browser": "Anti-bot challenge"
+            }
         },
         "foro-ct2.camba.coop": {
             "engine": "Discourse",
