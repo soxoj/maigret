@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-15. Maigret currently supports 28488 sites.
+The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-15. Maigret currently supports 28488 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27473/28488 = 96.44%
-- **Check types:** message 19397 (70.6%), status_code 8005 (29.14%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17770 sites (62.38%) have no country tag
+- **Enabled sites:** 27474/28489 = 96.44%
+- **Check types:** message 19397 (70.6%), status_code 8006 (29.14%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11265/27473 = 41.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8005/27473 = 29.14% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3260/27473 = 11.87% (presence or absence strings, not both)
-- **Message checks without presence markers:** 295/27473 = 1.07% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11266/27474 = 41.01% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8006/27474 = 29.14% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3260/27474 = 11.87% (presence or absence strings, not both)
+- **Message checks without presence markers:** 295/27474 = 1.07% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -69,7 +69,7 @@ The file was updated on 2026-12-15. Maigret currently supports 28488 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (583)	`/{username}`
+- (584)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -28635,3 +28635,4 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://viewerslayer.fr) [viewerslayer.fr (https://viewerslayer.fr)](https://viewerslayer.fr)*: top 100M, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://whisser.com) [whisser.com (https://whisser.com)](https://whisser.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://xn--80apaqd4ad2b.xn--p1ai) [xn--80apaqd4ad2b.xn--p1ai (https://xn--80apaqd4ad2b.xn--p1ai)](https://xn--80apaqd4ad2b.xn--p1ai)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://pixiv.me) [pixiv.me (https://pixiv.me)](https://pixiv.me)*: top 100M, art, jp*
