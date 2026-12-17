@@ -18,16 +18,16 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27455/28490 = 96.37%
-- **Check types:** message 19391 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27456/28490 = 96.37%
+- **Check types:** message 19392 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27455 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27455 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27455 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27455 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27456 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27456 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27456 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27456 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -90,7 +90,7 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 - `Flarum`: 1254/1258 (99.7%)
 - `DLE`: 822/828 (99.3%)
 - `Gitea`: 706/741 (95.3%)
-- `uCoz`: 600/709 (84.6%)
+- `uCoz`: 601/709 (84.8%)
 - `MediaWikiJson`: 556/565 (98.4%)
 - `Discuz`: 546/551 (99.1%)
 - `MyBB`: 516/516 (100.0%)
@@ -1657,7 +1657,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://period-calendar.com) [period-calendar.com (https://period-calendar.com)](https://period-calendar.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.higherlevel.nl) [higherlevel.nl (https://www.higherlevel.nl)](https://www.higherlevel.nl)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://discuss.online) [discuss.online (https://discuss.online)](https://discuss.online)*: top 10M, discussion, forum, lemmy, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://pedsovet.su/) [Pedsovet (https://pedsovet.su/)](https://pedsovet.su/)*: top 10M, education, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://pedsovet.su/) [Pedsovet (https://pedsovet.su/)](https://pedsovet.su/)*: top 10M, education, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://conservation-wiki.com) [conservation-wiki.com (https://conservation-wiki.com)](https://conservation-wiki.com)*: top 10M, art, professional, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mac-help.com) [Mac-help (https://www.mac-help.com)](https://www.mac-help.com)*: top 10M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://videogamegeek.com) [VideogameGeek (https://videogamegeek.com)](https://videogamegeek.com)*: top 10M, gaming, news*, search is disabled
