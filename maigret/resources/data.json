@@ -307085,6 +307085,17 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://pixiv.me/{username}",
             "checkType": "status_code"
+        },
+        "atlasobscura.com": {
+            "tags": [
+                "travel",
+                "us"
+            ],
+            "urlMain": "https://atlasobscura.com",
+            "usernameClaimed": "anhie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.atlasobscura.com/users/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
