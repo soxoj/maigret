@@ -11,6 +11,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # contents: write for the branch delete below (it uses the credentials the
+    # checkout stores) and for create-pull-request's push, pull-requests: write
+    # for the pull request it opens.
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7

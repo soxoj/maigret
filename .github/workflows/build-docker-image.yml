@@ -4,6 +4,11 @@ on:
   push:
     branches: [ main, dev ]
 
+# The job reads the repository (metadata and the Git build context) and
+# pushes to Docker Hub with its own credentials, never to GitHub.
+permissions:
+  contents: read
+
 jobs:
   docker:
     runs-on: ubuntu-latest
@@ -11,6 +16,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v3
