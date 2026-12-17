@@ -18,16 +18,16 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27454/28490 = 96.36%
-- **Check types:** message 19390 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27455/28490 = 96.37%
+- **Check types:** message 19391 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27454 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27454 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27454 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27454 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27455 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27455 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27455 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27455 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -795,7 +795,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://xiuwushidai.com) [xiuwushidai.com (https://xiuwushidai.com)](https://xiuwushidai.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://tolkiengateway.net) [tolkiengateway.net (https://tolkiengateway.net)](https://tolkiengateway.net)*: top 100K, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://saashub.com) [saashub.com (https://saashub.com)](https://saashub.com)*: top 100K, business, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://dumskaya.net) [dumskaya.net (https://dumskaya.net)](https://dumskaya.net)*: top 100K, news, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://dumskaya.net) [dumskaya.net (https://dumskaya.net)](https://dumskaya.net)*: top 100K, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://wavedream.wiki) [wavedream.wiki (https://wavedream.wiki)](https://wavedream.wiki)*: top 100K, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://partnerkin.com) [partnerkin.com (https://partnerkin.com)](https://partnerkin.com)*: top 100K, business, crypto, finance, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.writingforums.org/) [writingforums.org (http://www.writingforums.org/)](http://www.writingforums.org/)*: top 100K, ca, forum*

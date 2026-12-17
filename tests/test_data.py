@@ -909,3 +909,76 @@ def test_aryion_datacenter_soft_200_is_not_claimed(default_db):
     the profile title must not read as a found account (#3732)."""
     body = "<html><body>Access denied. Please verify you are a human.</body></html>"
     assert _aryion_status(default_db, body, 200, "otetddpniin") != MaigretCheckStatus.CLAIMED
+
+
+def _dumskaya_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["dumskaya.net"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_dumskaya_existing_user_is_claimed(default_db):
+    """A real profile page is titled with the requested username (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: test</title></head><body>Дата регистрации 2011-05-08 13:58:20</body></html>"
+    assert _dumskaya_status(default_db, body, 200, "test") == MaigretCheckStatus.CLAIMED
+
+
+def test_dumskaya_missing_user_placeholder_is_available(default_db):
+    """An unknown username renders the placeholder profile keyed to asdffdsa
+    instead of the requested name (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: asdffdsa</title></head><body><h1>asdffdsa</h1>Комментарии которые оставил asdffdsa:</body></html>"
+    assert (
+        _dumskaya_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_dumskaya_unrecognized_body_is_not_claimed(default_db):
+    """A page without the title marker must not read as a found account."""
+    body = "<html><head><title>Думская.net</title></head><body>Access denied</body></html>"
+    assert (
+        _dumskaya_status(default_db, body, 200, "nuneqsanubn")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_dumskaya_configuration(default_db):
+    """The re-enabled entry anchors on the placeholder identity and decodes
+    the cp1251 profile pages (#3794)."""
+    site = default_db.sites_dict["dumskaya.net"]
+    assert not site.disabled
+    assert site.encoding == "windows-1251"
+    assert site.absence_strs == ["<title>Пользователь Думская.net: asdffdsa</title>"]
+    assert site.presense_strs == ["<title>Пользователь Думская.net: {username}</title>"]
+def test_dumskaya_literal_placeholder_name_is_available(default_db):
+    """The fallback identity itself renders the placeholder page (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: asdffdsa</title></head><body><h1>asdffdsa</h1></body></html>"
+    assert _dumskaya_status(default_db, body, 200, "asdffdsa") == MaigretCheckStatus.AVAILABLE
+
+
+def test_dumskaya_profile_mentioning_placeholder_name_is_claimed(default_db):
+    """A real profile whose page mentions the fallback identity outside the
+    title is still claimed (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: test</title></head><body>Комментарии которые оставил asdffdsa:</body></html>"
+    assert _dumskaya_status(default_db, body, 200, "test") == MaigretCheckStatus.CLAIMED
+
+
+def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
+    """Requesting a shorter name must not match the title of a longer one."""
+    body = "<html><head><title>Пользователь Думская.net: test123</title></head></html>"
+    assert _dumskaya_status(default_db, body, 200, "test") != MaigretCheckStatus.CLAIMED

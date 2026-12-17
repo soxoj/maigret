@@ -16401,12 +16401,12 @@
             ]
         },
         "dumskaya.net": {
-            "disabled": true,
+            "encoding": "windows-1251",
             "absenceStrs": [
-                "><img  class=nobo  src=/banner/ps2_/ alt="
+                "<title>Пользователь Думская.net: asdffdsa</title>"
             ],
             "presenseStrs": [
-                "><img  class=nobo  src=/banner/prague_/ alt="
+                "<title>Пользователь Думская.net: {username}</title>"
             ],
             "url": "https://dumskaya.net/user/{username}/",
             "urlMain": "https://dumskaya.net",
