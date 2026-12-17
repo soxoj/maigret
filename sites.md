@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
+The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-16. Maigret currently supports 28489 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27453/28489 = 96.36%
-- **Check types:** message 19390 (70.63%), status_code 7992 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27454/28490 = 96.36%
+- **Check types:** message 19390 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11248/27453 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7992/27453 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27453 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27453 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27454 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27454 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27454 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27454 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -28636,3 +28636,4 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://whisser.com) [whisser.com (https://whisser.com)](https://whisser.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://xn--80apaqd4ad2b.xn--p1ai) [xn--80apaqd4ad2b.xn--p1ai (https://xn--80apaqd4ad2b.xn--p1ai)](https://xn--80apaqd4ad2b.xn--p1ai)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://pixiv.me) [pixiv.me (https://pixiv.me)](https://pixiv.me)*: top 100M, art, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://atlasobscura.com) [atlasobscura.com (https://atlasobscura.com)](https://atlasobscura.com)*: top 100M, travel, us*
