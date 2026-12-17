@@ -18,16 +18,16 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27455/28490 = 96.37%
-- **Check types:** message 19391 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27456/28490 = 96.37%
+- **Check types:** message 19392 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27455 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27455 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27455 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27455 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27456 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27456 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27456 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27456 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -1369,7 +1369,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://superspl.at) [superspl.at (https://superspl.at)](https://superspl.at)*: top 10M*
 1. ![](https://www.google.com/s2/favicons?domain=https://universalmediaserver.com/forum) [universalmediaserver.com/forum (https://universalmediaserver.com/forum)](https://universalmediaserver.com/forum)*: top 10M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodontech.de) [mastodontech.de (https://mastodontech.de)](https://mastodontech.de)*: top 10M, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.radiokot.ru) [Radiokot (https://www.radiokot.ru)](https://www.radiokot.ru)*: top 10M, hobby, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.radiokot.ru) [Radiokot (https://www.radiokot.ru)](https://www.radiokot.ru)*: top 10M, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ofb.net) [ofb.net (https://ofb.net)](https://ofb.net)*: top 10M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.pickupforum.de) [pickupforum.de (https://www.pickupforum.de)](https://www.pickupforum.de)*: top 10M, dating, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://au.ru) [Au (https://au.ru)](https://au.ru)*: top 10M, freelance, ru, shopping*

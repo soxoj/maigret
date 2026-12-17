@@ -20828,12 +20828,17 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Radiokot": {
-            "disabled": true,
             "tags": [
                 "hobby",
                 "ru"
             ],
+            "errors": {
+                "Вы не можете произвести поиск сразу после предыдущего": "Search flood control"
+            },
             "checkType": "message",
+            "presenseStrs": [
+                "postprofile"
+            ],
             "absenceStrs": [
                 "Подходящих тем или сообщений не найдено."
             ],
