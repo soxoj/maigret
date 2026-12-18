@@ -1069,6 +1069,60 @@ def test_kharkovforum_absence_wins_over_presence(default_db):
     )
 
 
+def _pedsovet_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Pedsovet"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_pedsovet_existing_user_is_claimed(default_db):
+    """A real profile is titled as the member's personal page (#3794)."""
+    body = (
+        "<html><head><title>Ирина Шеина - личная страница на Pedsovet.su</title></head>"
+        "<body>Логин: blue</body></html>"
+    )
+    assert _pedsovet_status(default_db, body, 200, "blue") == MaigretCheckStatus.CLAIMED
+
+
+def test_pedsovet_missing_user_is_available(default_db):
+    """An unknown name gets a bare not-found reply."""
+    body = "Пользователь не найден"
+    assert (
+        _pedsovet_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_pedsovet_other_page_is_not_claimed(default_db):
+    """A page without the personal-page title must not read as a found account."""
+    body = "<html><head><title>Pedsovet.su</title></head><body>Access denied</body></html>"
+    assert _pedsovet_status(default_db, body, 200, "d8f0a9c3b1e2") != MaigretCheckStatus.CLAIMED
+
+
+def test_pedsovet_configuration(default_db):
+    """The re-enabled entry adds the personal-page title marker on top of the
+    uCoz engine markers (#3794)."""
+    site = default_db.sites_dict["Pedsovet"]
+    assert not site.disabled
+    assert " - личная страница на Pedsovet.su</title>" in site.presense_strs
+    assert "Пользователь не найден" in site.absence_strs
+
+
 def _opennet_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 

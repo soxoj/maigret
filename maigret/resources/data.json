@@ -22928,12 +22928,14 @@
             ]
         },
         "Pedsovet": {
-            "disabled": true,
             "tags": [
                 "education",
                 "ru"
             ],
             "engine": "uCoz",
+            "presenseStrs": [
+                " - личная страница на Pedsovet.su</title>"
+            ],
             "alexaRank": 290241,
             "urlMain": "https://pedsovet.su/",
             "usernameClaimed": "blue",
