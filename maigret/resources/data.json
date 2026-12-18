@@ -21146,16 +21146,21 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "KharkovForum": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ua"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "alexaRank": 185020,
-            "urlMain": "https://www.kharkovforum.com/",
+            "urlMain": "https://www.kharkovforum.com",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "Забули пароль"
+            ],
+            "absenceStrs": [
+                "Видатні користувачі"
+            ]
         },
         "juce": {
             "tags": [
