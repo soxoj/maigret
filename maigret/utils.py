@@ -113,7 +113,14 @@ def is_country_tag(tag: str) -> bool:
 _LINK_RE = re.compile(r"^(?:https?://|www\.)\S", re.IGNORECASE)
 
 
-def enrich_link_str(link: str) -> str:
+def enrich_link_str(link) -> str:
+    # Extracted profile values are not always strings (counters, flags,
+    # nested objects, None). Rendering one used to raise AttributeError on
+    # .strip() and abort the whole HTML/PDF report.
+    if link is None:
+        return ""
+    if not isinstance(link, str):
+        link = str(link)
     link = link.strip()
     if _LINK_RE.match(link):
         # A bare "www." link has no scheme, so as an href it would resolve
@@ -306,3 +313,16 @@ def extract_usernames(info, logger):
             results.extend(parse_username_list(value, logger, key))
 
     return results
+
+
+def close_name_matches(
+    name: str, known: List[str], n: int = 3, cutoff: float = 0.6
+) -> List[str]:
+    """Return up to ``n`` close matches, keeping the original spelling of each."""
+    lower_to_canonical: dict[str, str] = {}
+    for item in known:
+        lower_to_canonical.setdefault(item.lower(), item)
+    matches = difflib.get_close_matches(
+        name.lower(), list(lower_to_canonical.keys()), n=n, cutoff=cutoff
+    )
+    return [lower_to_canonical[match] for match in matches]
