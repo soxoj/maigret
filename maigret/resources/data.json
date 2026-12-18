@@ -21151,16 +21151,21 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "KharkovForum": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ua"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "alexaRank": 185020,
-            "urlMain": "https://www.kharkovforum.com/",
+            "urlMain": "https://www.kharkovforum.com",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "Забули пароль"
+            ],
+            "absenceStrs": [
+                "Видатні користувачі"
+            ]
         },
         "juce": {
             "tags": [
@@ -22923,12 +22928,14 @@
             ]
         },
         "Pedsovet": {
-            "disabled": true,
             "tags": [
                 "education",
                 "ru"
             ],
             "engine": "uCoz",
+            "presenseStrs": [
+                " - личная страница на Pedsovet.su</title>"
+            ],
             "alexaRank": 290241,
             "urlMain": "https://pedsovet.su/",
             "usernameClaimed": "blue",

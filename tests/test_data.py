@@ -984,6 +984,145 @@ def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
     assert _dumskaya_status(default_db, body, 200, "test") != MaigretCheckStatus.CLAIMED
 
 
+def _kharkovforum_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["KharkovForum"]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username=username
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_kharkovforum_configuration(default_db):
+    """The re-enabled entry probes the XenForo member search and anchors on
+    the login wall instead of the vBulletin member page (#3794)."""
+    site = default_db.sites_dict["KharkovForum"]
+    assert not site.disabled
+    assert site.engine == "XenForo"
+    assert site.check_type == "message"
+    assert site.ignore403
+    assert site.url_main == "https://www.kharkovforum.com"
+    assert "Забули пароль" in site.presense_strs
+    assert "Видатні користувачі" in site.absence_strs
+    assert (
+        site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username="blue"
+        )
+        == "https://www.kharkovforum.com/members/?username=blue"
+    )
+
+
+def test_kharkovforum_existing_user_is_claimed(default_db):
+    """An existing username redirects the member search to the login-walled
+    profile page (#3794)."""
+    body = (
+        "<html><head><title>Увійти</title></head><body>"
+        "Увійти Реєстрація "
+        '<a href="/login/lost-password">Забули пароль?</a>'
+        "</body></html>"
+    )
+    assert _kharkovforum_status(default_db, body, 403, "blue") == MaigretCheckStatus.CLAIMED
+
+
+def test_kharkovforum_missing_user_is_available(default_db):
+    """An unknown username stays on the notable members list (#3794)."""
+    body = (
+        "<html><head><title>Видатні користувачі</title></head><body>"
+        "Видатні користувачі Зареєстровані користувачі Увійти Реєстрація"
+        "</body></html>"
+    )
+    assert (
+        _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_kharkovforum_unexpected_page_is_not_claimed(default_db):
+    """A page without either marker must not read as a found account."""
+    body = "<html><head><title>Харьков Форум</title></head><body>Головна</body></html>"
+    assert (
+        _kharkovforum_status(default_db, body, 200, "qZXbT-uQ7RDl")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_kharkovforum_absence_wins_over_presence(default_db):
+    """A page carrying both markers reads as not found: the absence marker
+    decides, so a login link inside a results page cannot flip the outcome."""
+    body = (
+        "<html><head><title>Видатні користувачі</title></head><body>"
+        "Видатні користувачі "
+        '<a href="/login/lost-password">Забули пароль?</a>'
+        "</body></html>"
+    )
+    assert (
+        _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def _pedsovet_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Pedsovet"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_pedsovet_existing_user_is_claimed(default_db):
+    """A real profile is titled as the member's personal page (#3794)."""
+    body = (
+        "<html><head><title>Ирина Шеина - личная страница на Pedsovet.su</title></head>"
+        "<body>Логин: blue</body></html>"
+    )
+    assert _pedsovet_status(default_db, body, 200, "blue") == MaigretCheckStatus.CLAIMED
+
+
+def test_pedsovet_missing_user_is_available(default_db):
+    """An unknown name gets a bare not-found reply."""
+    body = "Пользователь не найден"
+    assert (
+        _pedsovet_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_pedsovet_other_page_is_not_claimed(default_db):
+    """A page without the personal-page title must not read as a found account."""
+    body = "<html><head><title>Pedsovet.su</title></head><body>Access denied</body></html>"
+    assert _pedsovet_status(default_db, body, 200, "d8f0a9c3b1e2") != MaigretCheckStatus.CLAIMED
+
+
+def test_pedsovet_configuration(default_db):
+    """The re-enabled entry adds the personal-page title marker on top of the
+    uCoz engine markers (#3794)."""
+    site = default_db.sites_dict["Pedsovet"]
+    assert not site.disabled
+    assert " - личная страница на Pedsovet.su</title>" in site.presense_strs
+    assert "Пользователь не найден" in site.absence_strs
+
+
 def _radiokot_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
