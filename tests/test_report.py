@@ -20,6 +20,7 @@ from maigret.report import (
     filter_supposed_data,
     sort_report_by_data_points,
     _md_format_value,
+    _parse_report_datetime,
     generate_csv_report,
     generate_markdown_report,
     generate_txt_report,
@@ -1684,3 +1685,17 @@ def test_markdown_site_heading_is_single_escaped_line():
     out = generate_markdown_report(context)
 
     assert '### Gi\\[t\\] hub' in out
+
+
+def test_md_format_value_unhashable_repr_does_not_raise():
+    """A repr holding an unhashable value inside a set raises TypeError from the
+    literal parse; the value is shown as the text it is instead."""
+    assert _md_format_value("['a', {['x']}]") == r"\['a', {​\['x'\]}\]".replace("\u200b", "")
+
+
+def test_parse_report_datetime_ignores_a_value_with_no_date():
+    """A bare time parses as today, which would let an undated value outrank a
+    dated one."""
+    assert _parse_report_datetime("10:30") is None
+    assert _parse_report_datetime("2024-12-01") is not None
+    assert _parse_report_datetime("9 Jan 2024") is not None

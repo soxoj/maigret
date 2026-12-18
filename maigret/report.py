@@ -536,8 +536,13 @@ def _md_format_value(value) -> str:
     working, with the characters that end a link destination encoded.
     """
     if isinstance(value, str) and value.startswith("['"):
-        # extractors store lists as their repr; show them as a list of links
-        parsed = ascii_data_display(value)
+        # extractors store lists as their repr; show them as a list of links.
+        # A repr that holds an unhashable value inside a set raises TypeError
+        # from the literal parse; such a value is shown as the text it is.
+        try:
+            parsed = ascii_data_display(value)
+        except TypeError:
+            parsed = value
         if isinstance(parsed, list):
             value = parsed
     if isinstance(value, list):
@@ -550,6 +555,14 @@ def _md_format_value(value) -> str:
     return text
 
 
+# A date in a profile timestamp: a four-digit year, a month name, or a
+# numeric day-month pair. A bare time has none of these.
+_DATE_PART_RE = re.compile(
+    r"\d{4}|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b",
+    re.IGNORECASE,
+)
+
+
 def _parse_report_datetime(value) -> Optional[datetime]:
     """Parse a profile timestamp for ordering; None when it is not a date.
 
@@ -558,6 +571,10 @@ def _parse_report_datetime(value) -> Optional[datetime]:
     so it can be ordered against one that has a timezone.
     """
     if not isinstance(value, (str, datetime)) or not value:
+        return None
+    # A bare time ("10:30") parses as today, which would let an undated value
+    # outrank a dated one. A value with no date in it is not a date.
+    if isinstance(value, str) and not _DATE_PART_RE.search(value):
         return None
     try:
         parsed = (
