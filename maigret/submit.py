@@ -6,7 +6,7 @@ import logging
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from aiohttp import ClientSession, TCPConnector
+from aiohttp import ClientSession, ClientTimeout, TCPConnector
 from colorama import Fore, Style
 
 from .activation import import_aiohttp_cookies
@@ -29,6 +29,8 @@ class Submitter:
     SEPARATORS = "\"'\n"
 
     TOP_FEATURES = 5
+    # Fallback when neither --timeout nor settings supply a usable number.
+    DEFAULT_REQUEST_TIMEOUT = 30
     URL_RE = re.compile(r"https?://(www\.)?")
 
     def __init__(self, db: MaigretDatabase, settings: Settings, logger, args):
@@ -55,8 +57,28 @@ class Submitter:
         ssl_context.verify_mode = __import__('ssl').CERT_NONE
         connector = ProxyConnector.from_url(proxy) if proxy else TCPConnector(ssl=ssl_context)
         self.session = ClientSession(
-            connector=connector, trust_env=True, cookie_jar=cookie_jar
+            connector=connector,
+            trust_env=True,
+            cookie_jar=cookie_jar,
+            timeout=ClientTimeout(total=self.request_timeout()),
         )
+
+    def request_timeout(self) -> float:
+        """The per-request timeout for the requests --submit makes itself.
+
+        Submit mode builds its own session instead of going through
+        checking.py, so --timeout has to be applied here as well. Without it a
+        single unresponsive site blocks the dialog indefinitely.
+        """
+        for candidate in (
+            getattr(self.args, "timeout", None),
+            getattr(self.settings, "timeout", None),
+        ):
+            # args is a MagicMock in tests and a Namespace in real use; only a
+            # real positive number means anything here.
+            if isinstance(candidate, (int, float)) and not isinstance(candidate, bool) and candidate > 0:
+                return float(candidate)
+        return float(self.DEFAULT_REQUEST_TIMEOUT)
 
     async def close(self):
         await self.session.close()
