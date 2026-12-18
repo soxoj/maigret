@@ -293,6 +293,106 @@ def test_mau_claims_require_windows_1251_decoding(default_db):
     assert site.encoding == "windows-1251"
 
 
+def _privetsochi_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["privetsochi.ru"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_privetsochi_existing_user_is_claimed(default_db):
+    """A real profile page is titled "Whois / Профиль <username>"."""
+    body = "<html><head><title>Whois / Профиль anick</title></head><body>Личное</body></html>"
+    assert _privetsochi_status(default_db, body, 200, "anick") == MaigretCheckStatus.CLAIMED
+
+
+def test_privetsochi_missing_user_is_not_claimed(default_db):
+    """A missing profile answers HTTP 404 with an error page that carries no
+    profile marker (#3787)."""
+    body = "<html><head><title>Ошибка / ПриветСочи.ру</title></head><body><h1>Ошибка: 404</h1><p>К сожалению, такой страницы не существует.</p></body></html>"
+    assert (
+        _privetsochi_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_privetsochi_unrecognized_body_is_not_claimed(default_db):
+    """A synthetic HTTP 200 response without the profile marker must not
+    be reported as a found account (#3787)."""
+    body = "<html><body>Access check</body></html>"
+    assert (
+        _privetsochi_status(default_db, body, 200, "nuneqsanubn")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def _skeptikon_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["skeptikon.fr"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_skeptikon_uses_the_peertube_engine_api_probe(default_db):
+    """The HTML account URL serves the SPA shell, which datacenter probes can
+    receive as a soft 200 for any username, so the entry rides the PeerTube
+    engine and probes the accounts API instead (#3770)."""
+    site = default_db.sites_dict["skeptikon.fr"]
+    assert site.engine == "PeerTube"
+    assert site.url == "{urlMain}/a/{username}"
+    assert site.url_probe == "{urlMain}/api/v1/accounts/{username}"
+    assert site.check_type == "status_code"
+
+
+def test_skeptikon_existing_account_api_json_is_claimed(default_db):
+    body = (
+        '{"url":"https://skeptikon.fr/accounts/largumentarium",'
+        '"name":"largumentarium","host":"skeptikon.fr"}'
+    )
+    assert (
+        _skeptikon_status(default_db, body, 200, "largumentarium")
+        == MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_skeptikon_missing_account_api_404_is_available(default_db):
+    """A missing account answers 404 on the accounts API with a JSON error
+    body, which the status check reads as available (#3770)."""
+    body = '{"type":"about:blank","title":"Not Found","detail":"Account not found","status":404}'
+    assert (
+        _skeptikon_status(default_db, body, 404, "fidvornprriwtk")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
 def test_filmweb_missing_user_is_not_claimed(default_db):
     """A missing profile answers HTTP 404 without the old body marker, so the
     message check reported every username as claimed (#3286)."""
@@ -458,6 +558,41 @@ def test_interfaith_disabled_behind_xenforo_bot_guard(default_db):
     site = default_db.sites_dict["Interfaith"]
     assert site.disabled is True
     assert "custom_bot_protection" in site.protection
+
+
+def test_compcar_disabled_member_pages_gone(default_db):
+    """compcar.ru's member search answers nginx 410 Gone for the recorded
+    claimed username and the bot-probed random usernames, so the vBulletin
+    message check reads an error page instead of a profile (#3711); no
+    working alternative username endpoint could be confirmed, so the check
+    is disabled."""
+    site = default_db.sites_dict["compcar.ru"]
+    assert site.disabled is True
+
+
+def test_compcar_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "compcar.ru" not in default_db.ranked_sites_dict(disabled=False)
+    assert "compcar.ru" in default_db.ranked_sites_dict(disabled=True)
+
+
+def test_spatial_disabled_profile_urls_serve_marketing_page(default_db):
+    """Spatial answers every profile URL, the recorded controls or a random
+    name, with the marketing home page shell (HTTP 200, no profile data, no
+    username lookup request in the browser), so the status code check reads
+    any name as claimed (#3731)."""
+    site = default_db.sites_dict["Spatial"]
+    assert site.disabled is True
+
+
+def test_spatial_excluded_from_search_but_diagnosable(default_db):
+    """A disabled site leaves the default search selection (the CLI passes
+    use_disabled_sites=False) and stays reachable for diagnosis through
+    --use-disabled-sites."""
+    assert "Spatial" not in default_db.ranked_sites_dict(disabled=False)
+    assert "Spatial" in default_db.ranked_sites_dict(disabled=True)
 
 
 def _dota2_status(default_db, body, http_status, username):
@@ -726,3 +861,209 @@ def test_vsemayki_unrecognized_200_page_is_not_claimed(default_db):
     found accounts (#3266)."""
     body = "<!DOCTYPE html><html lang='ru'><head><title>Vsemayki</title></head><body></body></html>"
     assert _vsemayki_status(default_db, body, 200, "zq8xk2vb91") == MaigretCheckStatus.AVAILABLE
+
+
+def _aryion_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Aryion"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (site.url_probe or site.url).format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_aryion_existing_user_is_claimed(default_db):
+    """A real profile page carries the user's gallery title (#3732)."""
+    body = "<html><head><title>g4 :: ShaboJohnson&#039;s Gallery, Art &amp; Profile</title></head></html>"
+    assert _aryion_status(default_db, body, 200, "ShaboJohnson") == MaigretCheckStatus.CLAIMED
+
+
+def test_aryion_profile_marker_is_case_insensitive(default_db):
+    """The site answers the canonical spelling whatever case was searched."""
+    body = "<html><head><title>g4 :: ShaboJohnson&#039;s Gallery, Art &amp; Profile</title></head></html>"
+    assert _aryion_status(default_db, body, 200, "shabojohnson") == MaigretCheckStatus.CLAIMED
+
+
+def test_aryion_missing_user_404_page_is_available(default_db):
+    body = "<html><head><title>g4 :: Error 404 NOT FOUND</title></head></html>"
+    assert (
+        _aryion_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_aryion_datacenter_soft_200_is_not_claimed(default_db):
+    """The bot probe saw a soft 200 for random missing users; a page without
+    the profile title must not read as a found account (#3732)."""
+    body = "<html><body>Access denied. Please verify you are a human.</body></html>"
+    assert _aryion_status(default_db, body, 200, "otetddpniin") != MaigretCheckStatus.CLAIMED
+
+
+def _dumskaya_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["dumskaya.net"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_dumskaya_existing_user_is_claimed(default_db):
+    """A real profile page is titled with the requested username (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: test</title></head><body>Дата регистрации 2011-05-08 13:58:20</body></html>"
+    assert _dumskaya_status(default_db, body, 200, "test") == MaigretCheckStatus.CLAIMED
+
+
+def test_dumskaya_missing_user_placeholder_is_available(default_db):
+    """An unknown username renders the placeholder profile keyed to asdffdsa
+    instead of the requested name (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: asdffdsa</title></head><body><h1>asdffdsa</h1>Комментарии которые оставил asdffdsa:</body></html>"
+    assert (
+        _dumskaya_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_dumskaya_unrecognized_body_is_not_claimed(default_db):
+    """A page without the title marker must not read as a found account."""
+    body = "<html><head><title>Думская.net</title></head><body>Access denied</body></html>"
+    assert (
+        _dumskaya_status(default_db, body, 200, "nuneqsanubn")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_dumskaya_configuration(default_db):
+    """The re-enabled entry anchors on the placeholder identity and decodes
+    the cp1251 profile pages (#3794)."""
+    site = default_db.sites_dict["dumskaya.net"]
+    assert not site.disabled
+    assert site.encoding == "windows-1251"
+    assert site.absence_strs == ["<title>Пользователь Думская.net: asdffdsa</title>"]
+    assert site.presense_strs == ["<title>Пользователь Думская.net: {username}</title>"]
+def test_dumskaya_literal_placeholder_name_is_available(default_db):
+    """The fallback identity itself renders the placeholder page (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: asdffdsa</title></head><body><h1>asdffdsa</h1></body></html>"
+    assert _dumskaya_status(default_db, body, 200, "asdffdsa") == MaigretCheckStatus.AVAILABLE
+
+
+def test_dumskaya_profile_mentioning_placeholder_name_is_claimed(default_db):
+    """A real profile whose page mentions the fallback identity outside the
+    title is still claimed (#3794)."""
+    body = "<html><head><title>Пользователь Думская.net: test</title></head><body>Комментарии которые оставил asdffdsa:</body></html>"
+    assert _dumskaya_status(default_db, body, 200, "test") == MaigretCheckStatus.CLAIMED
+
+
+def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
+    """Requesting a shorter name must not match the title of a longer one."""
+    body = "<html><head><title>Пользователь Думская.net: test123</title></head></html>"
+    assert _dumskaya_status(default_db, body, 200, "test") != MaigretCheckStatus.CLAIMED
+
+
+def _kharkovforum_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["KharkovForum"]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username=username
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_kharkovforum_configuration(default_db):
+    """The re-enabled entry probes the XenForo member search and anchors on
+    the login wall instead of the vBulletin member page (#3794)."""
+    site = default_db.sites_dict["KharkovForum"]
+    assert not site.disabled
+    assert site.engine == "XenForo"
+    assert site.check_type == "message"
+    assert site.ignore403
+    assert site.url_main == "https://www.kharkovforum.com"
+    assert "Забули пароль" in site.presense_strs
+    assert "Видатні користувачі" in site.absence_strs
+    assert (
+        site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username="blue"
+        )
+        == "https://www.kharkovforum.com/members/?username=blue"
+    )
+
+
+def test_kharkovforum_existing_user_is_claimed(default_db):
+    """An existing username redirects the member search to the login-walled
+    profile page (#3794)."""
+    body = (
+        "<html><head><title>Увійти</title></head><body>"
+        "Увійти Реєстрація "
+        '<a href="/login/lost-password">Забули пароль?</a>'
+        "</body></html>"
+    )
+    assert _kharkovforum_status(default_db, body, 403, "blue") == MaigretCheckStatus.CLAIMED
+
+
+def test_kharkovforum_missing_user_is_available(default_db):
+    """An unknown username stays on the notable members list (#3794)."""
+    body = (
+        "<html><head><title>Видатні користувачі</title></head><body>"
+        "Видатні користувачі Зареєстровані користувачі Увійти Реєстрація"
+        "</body></html>"
+    )
+    assert (
+        _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_kharkovforum_unexpected_page_is_not_claimed(default_db):
+    """A page without either marker must not read as a found account."""
+    body = "<html><head><title>Харьков Форум</title></head><body>Головна</body></html>"
+    assert (
+        _kharkovforum_status(default_db, body, 200, "qZXbT-uQ7RDl")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_kharkovforum_absence_wins_over_presence(default_db):
+    """A page carrying both markers reads as not found: the absence marker
+    decides, so a login link inside a results page cannot flip the outcome."""
+    body = (
+        "<html><head><title>Видатні користувачі</title></head><body>"
+        "Видатні користувачі "
+        '<a href="/login/lost-password">Забули пароль?</a>'
+        "</body></html>"
+    )
+    assert (
+        _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
