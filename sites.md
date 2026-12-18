@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
+The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27455/28490 = 96.37%
-- **Check types:** message 19391 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27456/28490 = 96.37%
+- **Check types:** message 19392 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27455 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27455 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27455 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27455 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27456 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27456 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27456 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27456 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -69,7 +69,7 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (584)	`/{username}`
+- (585)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -478,7 +478,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://rapidapi.com) [RapidAPI (https://rapidapi.com)](https://rapidapi.com)*: top 10K, apps, coding, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tbank.ru/invest/) [Tinkoff Invest (https://www.tbank.ru/invest/)](https://www.tbank.ru/invest/)*: top 10K, finance, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://ccmixter.org/) [Ccmixter (https://ccmixter.org/)](https://ccmixter.org/)*: top 10K, music, sharing*
-1. ![](https://www.google.com/s2/favicons?domain=https://dtf.ru) [DTF (https://dtf.ru)](https://dtf.ru)*: top 10K, gaming, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://dtf.ru) [DTF (https://dtf.ru)](https://dtf.ru)*: top 10K, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.minds.com) [Minds (https://www.minds.com)](https://www.minds.com)*: top 10K, in, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fanpop.com/) [Fanpop (https://www.fanpop.com/)](https://www.fanpop.com/)*: top 10K, discussion, forum, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mercadolivre.com.br) [MercadoLivre (https://www.mercadolivre.com.br)](https://www.mercadolivre.com.br)*: top 10K, br*

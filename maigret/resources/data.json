@@ -9901,19 +9901,21 @@
             "disabled": true
         },
         "DTF": {
-            "disabled": true,
             "tags": [
                 "gaming",
                 "ru"
             ],
             "checkType": "message",
+            "presenseStrs": [
+                "— блог на DTF"
+            ],
             "absenceStrs": [
-                "Страница не найдена  "
+                "<h1>Аккаунт удален</h1>"
             ],
             "alexaRank": 6272,
             "urlMain": "https://dtf.ru",
-            "url": "https://dtf.ru/search/v2/subsite/relevant?query={username}&strict=1",
-            "usernameClaimed": "adam",
+            "url": "https://dtf.ru/{username}",
+            "usernameClaimed": "id744127",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "steamdb.info": {

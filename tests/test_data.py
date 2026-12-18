@@ -982,3 +982,72 @@ def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
     """Requesting a shorter name must not match the title of a longer one."""
     body = "<html><head><title>Пользователь Думская.net: test123</title></head></html>"
     assert _dumskaya_status(default_db, body, 200, "test") != MaigretCheckStatus.CLAIMED
+
+
+def _dtf_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["DTF"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_dtf_existing_blog_is_claimed(default_db):
+    """A personal blog page is titled "... @id — блог на DTF" (#3794)."""
+    body = (
+        "<html><head><title>Luk @id744127 — блог на DTF</title>"
+        '<meta property="og:title" content="Luk @id744127 — блог на DTF">'
+        "</head><body><h1>Luk</h1></body></html>"
+    )
+    assert _dtf_status(default_db, body, 200, "id744127") == MaigretCheckStatus.CLAIMED
+
+
+def test_dtf_deleted_account_is_not_claimed(default_db):
+    """Same platform as VC.ru: a deleted account keeps the blog title but its
+    heading reads "Аккаунт удален", so it must not count as found (#3794)."""
+    body = (
+        "<html><head><title>Аккаунт удален @id1 — блог на DTF</title></head>"
+        '<body><div class="subsite-card__name"><h1>Аккаунт удален</h1></div>'
+        "</body></html>"
+    )
+    assert _dtf_status(default_db, body, 200, "id1") != MaigretCheckStatus.CLAIMED
+
+
+def test_dtf_community_is_not_claimed(default_db):
+    """Community pages share the /{username} path and answer 200, but they are
+    titled "... (@name) — Сообщество на DTF" (#3794)."""
+    body = (
+        "<html><head><title>Офтоп (@flood) — Сообщество на DTF</title></head>"
+        "<body></body></html>"
+    )
+    assert _dtf_status(default_db, body, 200, "flood") != MaigretCheckStatus.CLAIMED
+
+
+def test_dtf_unknown_name_is_available(default_db):
+    """An unknown name gets the 404 page, which has no blog marker."""
+    body = "<html><head></head><body>Страница не найдена</body></html>"
+    assert (
+        _dtf_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_dtf_configuration(default_db):
+    site = default_db.sites_dict["DTF"]
+    assert not site.disabled
+    assert site.url == "https://dtf.ru/{username}"
+    assert site.presense_strs == ["— блог на DTF"]
+    assert site.absence_strs == ["<h1>Аккаунт удален</h1>"]
