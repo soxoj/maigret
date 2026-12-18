@@ -620,6 +620,51 @@ def setup_arguments_parser(settings: Settings):
     return parser
 
 
+def _reports_directory_problem(report_dir: str, error: OSError) -> str:
+    """Name what is actually wrong with the reports directory.
+
+    The exception text alone misleads: a path that is a regular file fails with
+    EEXIST, so the old message told the user "File exists" about a directory
+    that cannot exist.
+    """
+    if os.path.exists(report_dir) and not os.path.isdir(report_dir):
+        return 'a file with that name is in the way, not a directory'
+    if isinstance(error, PermissionError):
+        return 'permission denied'
+    return error.strerror or str(error)
+
+
+def _warn_unusable_reports_dir(query_notify, report_dir: str, problem: str) -> None:
+    query_notify.warning(
+        f'Could not use the reports directory {report_dir}: {problem}.', '!'
+    )
+    if os.environ.get('SNAP'):
+        query_notify.warning(
+            'The snap can only write under your home directory or a connected '
+            'removable drive. Run maigret from a folder under your home, '
+            'or pass -fo PATH.',
+            '!',
+        )
+    else:
+        query_notify.warning(
+            'Run maigret from a writable directory, or pass -fo PATH.', '!'
+        )
+
+
+def _reports_dir_is_writable(report_dir: str) -> bool:
+    """True when a report file can actually be created in the directory."""
+    import tempfile
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=report_dir, prefix='.maigret-write-test-', suffix='.tmp'
+        ):
+            pass
+    except OSError:
+        return False
+    return True
+
+
 def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     """Persist the sites database, tolerating a read-only installation.
 
@@ -723,10 +768,13 @@ async def main():
         log_level = logging.WARNING
     logger.setLevel(log_level)
 
-    # Usernames initial list
+    # Usernames initial list. Shell quoting leaves whitespace on a value
+    # easily (maigret "alice " or an empty variable expanded into an argument),
+    # and a value that is only whitespace is not a username: it used to be
+    # searched for like any other.
     usernames = {
-        u: args.id_type
-        for u in args.username
+        u.strip(): args.id_type
+        for u in (u.strip() for u in args.username)
         if u and u not in ['-'] and u not in args.ignore_ids_list
     }
     original_usernames = ""
@@ -911,25 +959,25 @@ async def main():
 
     report_dir = path.join(os.getcwd(), args.folderoutput)
 
-    # Make reports folder is not exists
+    # Make reports folder if it does not exist
     try:
         os.makedirs(report_dir, exist_ok=True)
     except OSError as e:
         logger.error(str(e))
-        query_notify.warning(
-            f'Could not create the reports directory {report_dir}: {e.strerror}.', '!'
+        _warn_unusable_reports_dir(
+            query_notify, report_dir, _reports_directory_problem(report_dir, e)
         )
-        if os.environ.get('SNAP'):
-            query_notify.warning(
-                'The snap can only write under your home directory or a connected '
-                'removable drive. Run maigret from a folder under your home, '
-                'or pass -fo PATH.',
-                '!',
-            )
-        else:
-            query_notify.warning(
-                'Run maigret from a writable directory, or pass -fo PATH.', '!'
-            )
+        sys.exit(2)
+
+    # An existing directory can still be unusable, and finding that out when
+    # the first report is written turns into a traceback after the whole scan
+    # has run. Check before the search starts.
+    if not os.path.isdir(report_dir):
+        _warn_unusable_reports_dir(query_notify, report_dir, 'it is not a directory')
+        sys.exit(2)
+
+    if not _reports_dir_is_writable(report_dir):
+        _warn_unusable_reports_dir(query_notify, report_dir, 'it is not writable')
         sys.exit(2)
 
     # Define one report filename template
@@ -955,9 +1003,21 @@ async def main():
         return
 
     if not targets:
-        # magic params to exit after init
-        query_notify.warning('No usernames to check, exiting.')
-        sys.exit(0)
+        # Nothing to search for. Actions that only need the database (--stats,
+        # --self-check) and the '-' magic value exit quietly, as before. But
+        # when a search was asked for and nothing usable survived, exiting 0
+        # told a script that piped an empty list that the scan had succeeded.
+        asked_for_a_search = (
+            bool([u for u in args.username if u.strip() != '-'])
+            or bool(args.input_file)
+        )
+        if not asked_for_a_search:
+            query_notify.warning('No usernames to check, exiting.')
+            sys.exit(0)
+        arg_parser.error(
+            'no usernames to check: pass at least one username, or - to load '
+            'the database and exit'
+        )
 
     if len(usernames) > 1 and args.permute and args.id_type == 'username':
         query_notify.warning(
