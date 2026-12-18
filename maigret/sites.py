@@ -556,6 +556,32 @@ class MaigretDatabase:
 
         return {site.name: site for site in sorted_list}
 
+    def domain_sites_dict(
+        self, id_type: str, include_disabled: bool = False
+    ) -> Dict[str, "MaigretSite"]:
+        """The ``protocol: dns`` entries for an id type.
+
+        They carry no Alexa rank (their rank is ``sys.maxsize``), so every
+        ``--top-sites`` slice leaves them out and the documented
+        ``maigret USER --with-domains`` resolved nothing at all. Callers add
+        them after the ranking, so a run without the flag is unchanged.
+        """
+        return {
+            site.name: site
+            for site in self._sites
+            if site.protocol == 'dns'
+            and site.type == id_type
+            and (include_disabled or not site.disabled)
+        }
+
+    def add_domain_check_sites(
+        self, sites: Dict[str, "MaigretSite"], id_type: str, include_disabled: bool = False
+    ) -> Dict[str, "MaigretSite"]:
+        """Add the DNS entries to a ranked site selection, without replacing any."""
+        for name, site in self.domain_sites_dict(id_type, include_disabled).items():
+            sites.setdefault(name, site)
+        return sites
+
     @property
     def engines(self):
         return self._engines

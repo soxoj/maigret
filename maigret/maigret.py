@@ -839,14 +839,23 @@ async def main():
 
     activation_baseline = load_activation_cache(db, logger)
 
-    get_top_sites_for_id = lambda x: db.ranked_sites_dict(
-        top=args.top_sites,
-        tags=args.tags,
-        excluded_tags=args.exclude_tags,
-        names=args.site_list,
-        disabled=args.use_disabled_sites,
-        id_type=x,
-    )
+    def get_top_sites_for_id(x, include_domain_checks=False):
+        sites = db.ranked_sites_dict(
+            top=args.top_sites,
+            tags=args.tags,
+            excluded_tags=args.exclude_tags,
+            names=args.site_list,
+            disabled=args.use_disabled_sites,
+            id_type=x,
+        )
+        # An explicit --site/--tags selection is a deliberate restriction, so
+        # those are the cases where the flag does not widen the scan.
+        narrowed = bool(args.site_list or args.tags or args.exclude_tags)
+        if include_domain_checks and args.with_domains and not narrowed:
+            db.add_domain_check_sites(
+                sites, x, include_disabled=args.use_disabled_sites
+            )
+        return sites
 
     site_data = get_top_sites_for_id(args.id_type)
 
@@ -977,7 +986,11 @@ async def main():
             sys.exit(1)
 
     target_site_count = len(
-        {name for t in {t for _, t in targets} for name in get_top_sites_for_id(t)}
+        {
+            name
+            for t in {t for _, t in targets}
+            for name in get_top_sites_for_id(t, include_domain_checks=True)
+        }
     )
     if not target_site_count:
         query_notify.warning('No sites to check, exiting!')
@@ -1062,7 +1075,7 @@ async def main():
             )
             continue
 
-        sites_to_check = get_top_sites_for_id(id_type)
+        sites_to_check = get_top_sites_for_id(id_type, include_domain_checks=True)
 
         # Wrap the per-target search in an asyncio.Task so our SIGINT handler
         # can cancel exactly THIS coroutine on first Ctrl+C — not the parent

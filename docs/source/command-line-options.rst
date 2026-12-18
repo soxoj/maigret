@@ -191,10 +191,14 @@ the run after the explicit update finishes.
 requests.
 
 ``--with-domains`` *(experimental)* - Also resolve a small set of
-``{username}.<tld>`` patterns through DNS (A-records) in parallel with
-the normal HTTP checks. Currently 7 entries in the database use this
-path (``.ddns.net``, ``.com``, ``.pro``, ``.me``, ``.biz``, ``.email``,
-``.guru``). DNS-only hits can include parking domains and catch-all
+``{username}.<tld>`` patterns through DNS (A- and AAAA-records) in
+parallel with the normal HTTP checks. Currently 7 entries in the
+database use this path (``.ddns.net``, ``.com``, ``.pro``, ``.me``,
+``.biz``, ``.email``, ``.guru``). These entries are added to the run
+even though they carry no Alexa rank and so never reach a
+``--top-sites`` slice; an explicit ``--site`` or ``--tags`` selection
+is left alone. A name is only reported as free when it has no A and no
+AAAA record. DNS-only hits can include parking domains and catch-all
 wildcards, so treat results as a lead rather than confirmation.
 See the :doc:`FAQ entry on DNS domain checks <faq>`.
 
