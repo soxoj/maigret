@@ -1123,6 +1123,61 @@ def test_pedsovet_configuration(default_db):
     assert "Пользователь не найден" in site.absence_strs
 
 
+def _radiokot_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Radiokot"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_radiokot_author_with_posts_is_claimed(default_db):
+    """An author search that lists posts shows phpBB post profiles (#3794)."""
+    body = '<html><body><div class="postprofile">adam</div></body></html>'
+    assert _radiokot_status(default_db, body, 200, "adam") == MaigretCheckStatus.CLAIMED
+
+
+def test_radiokot_unknown_author_is_available(default_db):
+    """An unknown author gets phpBB's no-results line."""
+    body = "<html><body>Подходящих тем или сообщений не найдено.</body></html>"
+    assert (
+        _radiokot_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_radiokot_flood_control_is_not_claimed(default_db):
+    """The search flood-control page must read as an error, not as a found
+    account (#3794)."""
+    body = (
+        "<html><head><title>Форум РадиоКот - Информация</title></head><body>"
+        "Вы не можете произвести поиск сразу после предыдущего. "
+        "Попробуйте через 4 секунды.</body></html>"
+    )
+    status = _radiokot_status(default_db, body, 200, "d8f0a9c3b1e2")
+    assert status == MaigretCheckStatus.UNKNOWN
+
+
+def test_radiokot_configuration(default_db):
+    site = default_db.sites_dict["Radiokot"]
+    assert not site.disabled
+    assert site.presense_strs == ["postprofile"]
+    assert "Вы не можете произвести поиск сразу после предыдущего" in site.errors
+
+
 def _opennet_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
