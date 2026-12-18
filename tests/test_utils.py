@@ -39,6 +39,20 @@ def test_case_convert_snake_to_title():
     assert b == 'Camel cased string'
 
 
+def test_case_convert_snake_to_camel_handles_no_word_characters():
+    # Extracted identity fields are named by the sites' extractor schemes, so an
+    # empty or underscore-only field name reaches CaseConverter and used to die
+    # with IndexError, aborting the whole report.
+    assert CaseConverter.snake_to_camel('_') == ''
+    assert CaseConverter.snake_to_camel('__') == ''
+    assert CaseConverter.snake_to_camel('') == ''
+
+
+def test_case_convert_snake_to_title_handles_no_word_characters():
+    assert CaseConverter.snake_to_title('') == ''
+    assert CaseConverter.snake_to_title('_') == ''
+
+
 def test_case_convert_camel_with_digits_to_snake():
     a = 'ignore403'
     b = CaseConverter.camel_to_snake(a)
