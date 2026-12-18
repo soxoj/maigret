@@ -346,9 +346,17 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
                         if isinstance(v, str) and v.startswith('['):
                             try:
                                 v_data = ast.literal_eval(v)
-                            except (ValueError, SyntaxError, MemoryError, RecursionError):
+                            except (
+                                ValueError,
+                                SyntaxError,
+                                MemoryError,
+                                RecursionError,
+                                TypeError,
+                            ):
                                 # Text that merely starts with "[" (a bio like
                                 # "[dev] ...") is an ordinary value, not a list.
+                                # A repr holding an unhashable value inside a set
+                                # raises TypeError from the literal parse.
                                 v_data = v
 
                         if isinstance(v_data, list):
