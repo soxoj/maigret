@@ -15414,19 +15414,24 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "OpenNet": {
-            "disabled": true,
             "tags": [
                 "coding",
                 "ru"
             ],
             "regexCheck": "^[^-]+$",
             "checkType": "message",
+            "presenseStrs": [
+                "<tr><td>Публикации </td></tr>"
+            ],
             "absenceStrs": [
                 "Имя участника не найдено"
             ],
             "alexaRank": 22599,
             "urlMain": "https://www.opennet.ru/",
             "url": "https://www.opennet.ru/~{username}",
+            "headers": {
+                "Cookie": "btime=1.1"
+            },
             "usernameClaimed": "anonismus",
             "usernameUnclaimed": "noneownsthisusername"
         },
@@ -20829,12 +20834,17 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Radiokot": {
-            "disabled": true,
             "tags": [
                 "hobby",
                 "ru"
             ],
+            "errors": {
+                "Вы не можете произвести поиск сразу после предыдущего": "Search flood control"
+            },
             "checkType": "message",
+            "presenseStrs": [
+                "postprofile"
+            ],
             "absenceStrs": [
                 "Подходящих тем или сообщений не найдено."
             ],
@@ -21147,16 +21157,21 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "KharkovForum": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ua"
             ],
-            "engine": "vBulletin",
+            "engine": "XenForo",
             "alexaRank": 185020,
-            "urlMain": "https://www.kharkovforum.com/",
+            "urlMain": "https://www.kharkovforum.com",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "Забули пароль"
+            ],
+            "absenceStrs": [
+                "Видатні користувачі"
+            ]
         },
         "juce": {
             "tags": [
@@ -22919,12 +22934,14 @@
             ]
         },
         "Pedsovet": {
-            "disabled": true,
             "tags": [
                 "education",
                 "ru"
             ],
             "engine": "uCoz",
+            "presenseStrs": [
+                " - личная страница на Pedsovet.su</title>"
+            ],
             "alexaRank": 290241,
             "urlMain": "https://pedsovet.su/",
             "usernameClaimed": "blue",
