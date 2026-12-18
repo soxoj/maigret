@@ -15413,19 +15413,24 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "OpenNet": {
-            "disabled": true,
             "tags": [
                 "coding",
                 "ru"
             ],
             "regexCheck": "^[^-]+$",
             "checkType": "message",
+            "presenseStrs": [
+                "<tr><td>Публикации </td></tr>"
+            ],
             "absenceStrs": [
                 "Имя участника не найдено"
             ],
             "alexaRank": 22599,
             "urlMain": "https://www.opennet.ru/",
             "url": "https://www.opennet.ru/~{username}",
+            "headers": {
+                "Cookie": "btime=1.1"
+            },
             "usernameClaimed": "anonismus",
             "usernameUnclaimed": "noneownsthisusername"
         },
