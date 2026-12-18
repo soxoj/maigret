@@ -162,13 +162,20 @@ def _valid_saved_settings(saved, path):
     default and is logged; the rest of the file still applies.
     """
     def positive_int(v):
-        # JSON has one number type: a hand-written 15.0 is fine, inf/nan/True are not
-        return (
-            isinstance(v, (int, float))
-            and not isinstance(v, bool)
-            and math.isfinite(v)
-            and v >= 1
-        )
+        # JSON has one number type: a hand-written 15.0 is fine, inf/nan/True are
+        # not. A numeric string is what an older settings file wrote and main
+        # accepted, so it is coerced rather than dropped. An int is checked as an
+        # int: math.isfinite on a 400-digit value raises OverflowError.
+        if isinstance(v, bool):
+            return None
+        if isinstance(v, int):
+            return v if v >= 1 else None
+        if isinstance(v, float):
+            return int(v) if math.isfinite(v) and v >= 1 else None
+        if isinstance(v, str) and v.strip().isdigit():
+            number = int(v.strip())
+            return number if number >= 1 else None
+        return None
 
     def text_list(v):
         return isinstance(v, list) and all(isinstance(i, str) for i in v)
@@ -192,6 +199,13 @@ def _valid_saved_settings(saved, path):
         check = checks.get(key)
         if check is None:
             logging.error(f"Ignoring unknown setting {key!r} in {path}")
+            continue
+        if key in ('timeout', 'top_sites'):
+            number = check(value)
+            if number is None:
+                logging.error(f"Ignoring setting {key!r} in {path}: unexpected value {value!r}")
+            else:
+                valid[key] = number
         elif check(value):
             valid[key] = value
         else:
