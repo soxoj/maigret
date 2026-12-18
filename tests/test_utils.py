@@ -13,6 +13,7 @@ from maigret.utils import (
     enrich_link_str,
     URLMatcher,
     get_dict_ascii_tree,
+    ascii_data_display,
     get_match_ratio,
     is_plausible_username,
 )
@@ -76,7 +77,7 @@ def test_enrich_link_str():
     assert enrich_link_str('test') == 'test'
     assert (
         enrich_link_str(' www.flickr.com/photos/alexaimephotography/')
-        == '<a class="auto-link" href="www.flickr.com/photos/alexaimephotography/">www.flickr.com/photos/alexaimephotography/</a>'
+        == '<a class="auto-link" href="http://www.flickr.com/photos/alexaimephotography/">www.flickr.com/photos/alexaimephotography/</a>'
     )
 
 
@@ -376,6 +377,81 @@ def test_url_regexp_fully_anchored_username_regexp_is_unchanged():
     )
     assert regexp.match('https://example.com/abc')
     assert not regexp.match('https://example.com/abcd')
+
+
+def test_ascii_tree_keeps_unparseable_list_text():
+    tree = get_dict_ascii_tree([("links", "['https://a.example', ")])
+
+    assert tree == "\n└─links: ['https://a.example', "
+
+
+def test_ascii_tree_still_expands_serialized_list():
+    tree = get_dict_ascii_tree([("links", "['a', 'b']")])
+
+    assert "├─ a" in tree
+    assert "└─ b" in tree
+
+
+def test_ascii_data_display_survives_deeply_nested_input():
+    text = "-" * 100000 + "1"
+
+    assert ascii_data_display(text) == text
+
+
+def test_extract_usernames_accepts_real_list_value():
+    import logging
+
+    from maigret.utils import extract_usernames
+
+    info = {"other_usernames": ["alice", "https://x.example/bob", "carol"]}
+
+    assert extract_usernames(info, logging.getLogger("t")) == ["alice", "carol"]
+
+
+def test_extract_usernames_ignores_scalar_usernames_value():
+    import logging
+
+    from maigret.utils import extract_usernames
+
+    assert extract_usernames({"other_usernames": 5}, logging.getLogger("t")) == []
+
+
+def test_enrich_link_str_gives_www_link_a_scheme():
+    result = enrich_link_str('www.example.com/u')
+
+    assert 'href="http://www.example.com/u"' in result
+    assert '>www.example.com/u</a>' in result
+
+
+def test_enrich_link_str_keeps_existing_scheme():
+    result = enrich_link_str('https://example.com/u?next=//x')
+
+    assert 'href="https://example.com/u?next=//x"' in result
+
+
+def test_enrich_link_str_ignores_text_that_only_starts_like_a_link():
+    for text in ('httpbin is // a tool', 'http', 'www.', 'wwwx.example'):
+        assert not isinstance(enrich_link_str(text), Markup)
+        assert enrich_link_str(text) == text
+
+
+def test_snake_to_camel_empty_string():
+    assert CaseConverter.snake_to_camel('') == ''
+
+
+def test_snake_to_title_empty_string():
+    assert CaseConverter.snake_to_title('') == ''
+
+
+def test_match_ratio_without_reference_strings():
+    assert get_match_ratio([])('anything') == 0.0
+
+
+def test_url_matcher_accepts_uppercase_scheme_and_host():
+    assert URLMatcher.extract_main_part('HTTPS://Www.Example.com/u/') == 'Example.com/u'
+    regexp = URLMatcher.make_profile_url_regexp('HTTPS://example.com/{username}')
+
+    assert regexp.match('https://example.com/alice').group('_maigret_username') == 'alice'
 
 
 def test_report_filename_part_replaces_unsafe_characters():
