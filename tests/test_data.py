@@ -982,3 +982,72 @@ def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
     """Requesting a shorter name must not match the title of a longer one."""
     body = "<html><head><title>Пользователь Думская.net: test123</title></head></html>"
     assert _dumskaya_status(default_db, body, 200, "test") != MaigretCheckStatus.CLAIMED
+
+
+def _vc_ru_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["VC.ru"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_vc_ru_existing_blog_is_claimed(default_db):
+    """A personal blog page is titled "... @id — блог на vc.ru" (#3794)."""
+    body = (
+        "<html><head><title>Александр Горный @id744127 — блог на vc.ru</title>"
+        '<meta property="og:title" content="Александр Горный @id744127 — блог на vc.ru">'
+        "</head><body><h1>Александр Горный</h1></body></html>"
+    )
+    assert _vc_ru_status(default_db, body, 200, "id744127") == MaigretCheckStatus.CLAIMED
+
+
+def test_vc_ru_deleted_account_is_not_claimed(default_db):
+    """A deleted account keeps the blog title but its heading reads
+    "Аккаунт удален", so it must not count as a found account (#3794)."""
+    body = (
+        "<html><head><title>Аккаунт удален @id1 — блог на vc.ru</title></head>"
+        '<body><div class="subsite-card__name"><h1>Аккаунт удален</h1></div>'
+        "</body></html>"
+    )
+    assert _vc_ru_status(default_db, body, 200, "id1") != MaigretCheckStatus.CLAIMED
+
+
+def test_vc_ru_community_is_not_claimed(default_db):
+    """Community pages share the /{username} path and answer 200, but they are
+    titled "... (@name) — Сообщество на vc.ru" (#3794)."""
+    body = (
+        "<html><head><title>Дизайн (@design) — Сообщество на vc.ru</title></head>"
+        "<body></body></html>"
+    )
+    assert _vc_ru_status(default_db, body, 200, "design") != MaigretCheckStatus.CLAIMED
+
+
+def test_vc_ru_unknown_name_is_available(default_db):
+    """An unknown name gets the 404 page, which has no blog marker."""
+    body = "<html><head></head><body>Страница не найдена</body></html>"
+    assert (
+        _vc_ru_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_vc_ru_configuration(default_db):
+    site = default_db.sites_dict["VC.ru"]
+    assert not site.disabled
+    assert site.url == "https://vc.ru/{username}"
+    assert site.presense_strs == ["— блог на vc.ru"]
+    assert site.absence_strs == ["<h1>Аккаунт удален</h1>"]

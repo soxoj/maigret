@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
+The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27455/28490 = 96.37%
-- **Check types:** message 19391 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27456/28490 = 96.37%
+- **Check types:** message 19392 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27455 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27455 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27455 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27455 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27456 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27456 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27456 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27456 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -69,7 +69,7 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (584)	`/{username}`
+- (585)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -351,7 +351,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://pcgamer.com) [PCGamer (https://pcgamer.com)](https://pcgamer.com)*: top 5K, gaming, news*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.instapaper.com/) [Instapaper (https://www.instapaper.com/)](https://www.instapaper.com/)*: top 5K, apps, reading, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dreamstime.com) [Dreamstime (https://www.dreamstime.com)](https://www.dreamstime.com)*: top 5K, art, photo, stock*
-1. ![](https://www.google.com/s2/favicons?domain=https://vc.ru) [VC.ru (https://vc.ru)](https://vc.ru)*: top 5K, business, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://vc.ru) [VC.ru (https://vc.ru)](https://vc.ru)*: top 5K, business, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://opensea.io) [OpenSea (https://opensea.io)](https://opensea.io)*: top 5K, art, crypto, nft*
 1. ![](https://www.google.com/s2/favicons?domain=https://speakerdeck.com) [Speakerdeck (https://speakerdeck.com)](https://speakerdeck.com)*: top 5K, education, sharing*
 1. ![](https://www.google.com/s2/favicons?domain=http://wikimapia.org) [WikimapiaProfile (http://wikimapia.org)](http://wikimapia.org)*: top 5K, maps, ru*

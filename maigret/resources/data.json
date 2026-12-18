@@ -4933,21 +4933,22 @@
             "usernameUnclaimed": "noonewouldeverusethis77777"
         },
         "VC.ru": {
-            "similarSearch": true,
             "tags": [
                 "business",
                 "ru"
             ],
             "checkType": "message",
+            "presenseStrs": [
+                "— блог на vc.ru"
+            ],
             "absenceStrs": [
-                "Мы все внимательно посмотрели, но ничего не нашли :("
+                "<h1>Аккаунт удален</h1>"
             ],
             "alexaRank": 1842,
             "urlMain": "https://vc.ru",
-            "url": "https://vc.ru/search/v2/subsite/relevant?query={username}",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "url": "https://vc.ru/{username}",
+            "usernameClaimed": "id744127",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "74507.ucoz.ru": {
             "engine": "uCoz",
