@@ -984,23 +984,11 @@ def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
     assert _dumskaya_status(default_db, body, 200, "test") != MaigretCheckStatus.CLAIMED
 
 
-def _opennet_status(default_db, body, http_status, username):
 def _kharkovforum_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
     from maigret.checking import process_site_result
 
-    site = default_db.sites_dict["OpenNet"]
-    fields = dict(
-        urlMain=site.url_main,
-        urlSubpath=site.url_subpath,
-        username=username,
-    )
-    info = {
-        "username": username,
-        "parsing_enabled": False,
-        "url_user": site.url.format(**fields),
-        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
     site = default_db.sites_dict["KharkovForum"]
     info = {
         "username": username,
@@ -1013,25 +1001,6 @@ def _kharkovforum_status(default_db, body, http_status, username):
     return out["status"].status
 
 
-def test_opennet_existing_user_is_claimed(default_db):
-    """A real profile lists the user's publications and messages (#3794)."""
-    body = (
-        "<html><head><title>OpenNET: Профиль пользователя</title></head><body>"
-        "<tr><td>Публикации </td></tr>"
-        "<tr><td class=\"tnews\"><center>Публикации отсутствуют</center></td></tr>"
-        "<tr><td>Сообщения (6)</td></tr></body></html>"
-    )
-    assert _opennet_status(default_db, body, 200, "anonismus") == MaigretCheckStatus.CLAIMED
-
-
-def test_opennet_missing_user_is_available(default_db):
-    """An unknown name renders the same profile template with a not-found line."""
-    body = (
-        "<html><head><title>OpenNET: Профиль пользователя</title></head><body>"
-        "Имя участника не найдено</body></html>"
-    )
-    assert (
-        _opennet_status(default_db, body, 200, "noneownsthisusername")
 def test_kharkovforum_configuration(default_db):
     """The re-enabled entry probes the XenForo member search and anchors on
     the login wall instead of the vBulletin member page (#3794)."""
@@ -1076,24 +1045,6 @@ def test_kharkovforum_missing_user_is_available(default_db):
     )
 
 
-def test_opennet_cookie_stub_is_not_claimed(default_db):
-    """Without the btime cookie the site serves a reload stub to every name;
-    it must not read as a found account (#3794)."""
-    body = (
-        "<li>Loading....<script>setTimeout(() => {document.cookie='btime=1.1; path=/';"
-        "window.location.reload();}, 2000);</script>"
-    )
-    assert _opennet_status(default_db, body, 200, "d8f0a9c3b1e2") != MaigretCheckStatus.CLAIMED
-
-
-def test_opennet_configuration(default_db):
-    """The re-enabled entry sends the btime cookie that skips the reload stub
-    and anchors on the publications section of a real profile (#3794)."""
-    site = default_db.sites_dict["OpenNet"]
-    assert not site.disabled
-    assert site.headers == {"Cookie": "btime=1.1"}
-    assert site.presense_strs == ["<tr><td>Публикации </td></tr>"]
-    assert site.absence_strs == ["Имя участника не найдено"]
 def test_kharkovforum_unexpected_page_is_not_claimed(default_db):
     """A page without either marker must not read as a found account."""
     body = "<html><head><title>Харьков Форум</title></head><body>Головна</body></html>"
@@ -1116,3 +1067,67 @@ def test_kharkovforum_absence_wins_over_presence(default_db):
         _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
         == MaigretCheckStatus.AVAILABLE
     )
+
+
+def _opennet_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["OpenNet"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_opennet_existing_user_is_claimed(default_db):
+    """A real profile lists the user's publications and messages (#3794)."""
+    body = (
+        "<html><head><title>OpenNET: Профиль пользователя</title></head><body>"
+        "<tr><td>Публикации </td></tr>"
+        "<tr><td class=\"tnews\"><center>Публикации отсутствуют</center></td></tr>"
+        "<tr><td>Сообщения (6)</td></tr></body></html>"
+    )
+    assert _opennet_status(default_db, body, 200, "anonismus") == MaigretCheckStatus.CLAIMED
+
+
+def test_opennet_missing_user_is_available(default_db):
+    """An unknown name renders the same profile template with a not-found line."""
+    body = (
+        "<html><head><title>OpenNET: Профиль пользователя</title></head><body>"
+        "Имя участника не найдено</body></html>"
+    )
+    assert (
+        _opennet_status(default_db, body, 200, "noneownsthisusername")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_opennet_cookie_stub_is_not_claimed(default_db):
+    """Without the btime cookie the site serves a reload stub to every name;
+    it must not read as a found account (#3794)."""
+    body = (
+        "<li>Loading....<script>setTimeout(() => {document.cookie='btime=1.1; path=/';"
+        "window.location.reload();}, 2000);</script>"
+    )
+    assert _opennet_status(default_db, body, 200, "d8f0a9c3b1e2") != MaigretCheckStatus.CLAIMED
+
+
+def test_opennet_configuration(default_db):
+    """The re-enabled entry sends the btime cookie that skips the reload stub
+    and anchors on the publications section of a real profile (#3794)."""
+    site = default_db.sites_dict["OpenNet"]
+    assert not site.disabled
+    assert site.headers == {"Cookie": "btime=1.1"}
+    assert site.presense_strs == ["<tr><td>Публикации </td></tr>"]
+    assert site.absence_strs == ["Имя участника не найдено"]
