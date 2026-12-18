@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
+The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27456/28490 = 96.37%
-- **Check types:** message 19392 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
+- **Enabled sites:** 27457/28490 = 96.37%
+- **Check types:** message 19393 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27456 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27456 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27456 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27456 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11249/27457 = 40.97% (status code checks, plus message checks missing a string)
+- **Status code checks:** 7993/27457 = 29.11% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3256/27457 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27457 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -59,7 +59,7 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3455)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1767)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1768)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3427/3455 (99.2%)
-- `XenForo`: 1649/1767 (93.3%)
+- `XenForo`: 1650/1768 (93.3%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -100,7 +100,7 @@ The file was updated on 2026-12-17. Maigret currently supports 28490 sites.
 - `Mastodon`: 374/377 (99.2%)
 - `bbPress`: 245/252 (97.2%)
 - `phpBB`: 239/247 (96.8%)
-- `vBulletin`: 118/213 (55.4%)
+- `vBulletin`: 118/212 (55.7%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `Lemmy`: 142/144 (98.6%)
 - `MediaWiki`: 92/94 (97.9%)
@@ -1406,7 +1406,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://millerovo161.ru) [millerovo161.ru (http://millerovo161.ru)](http://millerovo161.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://shikimori.one) [Shikimori (https://shikimori.one)](https://shikimori.one)*: top 10M, anime, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://pika-network.net) [pika-network.net (https://pika-network.net)](https://pika-network.net)*: top 10M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.kharkovforum.com/) [KharkovForum (https://www.kharkovforum.com/)](https://www.kharkovforum.com/)*: top 10M, forum, ua*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.kharkovforum.com) [KharkovForum (https://www.kharkovforum.com)](https://www.kharkovforum.com)*: top 10M, forum, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mylespaul.com) [Mylespaul (https://www.mylespaul.com)](https://www.mylespaul.com)*: top 10M, forum, hobby, music*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.liinks.co) [Liinks (https://www.liinks.co)](https://www.liinks.co)*: top 10M, apps, business, links, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://roguebasin.com) [roguebasin.com (https://roguebasin.com)](https://roguebasin.com)*: top 10M, wiki*

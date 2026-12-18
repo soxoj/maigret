@@ -985,6 +985,7 @@ def test_dumskaya_title_of_longer_name_is_not_claimed(default_db):
 
 
 def _opennet_status(default_db, body, http_status, username):
+def _kharkovforum_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
     from maigret.checking import process_site_result
@@ -1000,6 +1001,13 @@ def _opennet_status(default_db, body, http_status, username):
         "parsing_enabled": False,
         "url_user": site.url.format(**fields),
         "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    site = default_db.sites_dict["KharkovForum"]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username=username
+        ),
     }
     out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
     return out["status"].status
@@ -1024,6 +1032,46 @@ def test_opennet_missing_user_is_available(default_db):
     )
     assert (
         _opennet_status(default_db, body, 200, "noneownsthisusername")
+def test_kharkovforum_configuration(default_db):
+    """The re-enabled entry probes the XenForo member search and anchors on
+    the login wall instead of the vBulletin member page (#3794)."""
+    site = default_db.sites_dict["KharkovForum"]
+    assert not site.disabled
+    assert site.engine == "XenForo"
+    assert site.check_type == "message"
+    assert site.ignore403
+    assert site.url_main == "https://www.kharkovforum.com"
+    assert "Забули пароль" in site.presense_strs
+    assert "Видатні користувачі" in site.absence_strs
+    assert (
+        site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username="blue"
+        )
+        == "https://www.kharkovforum.com/members/?username=blue"
+    )
+
+
+def test_kharkovforum_existing_user_is_claimed(default_db):
+    """An existing username redirects the member search to the login-walled
+    profile page (#3794)."""
+    body = (
+        "<html><head><title>Увійти</title></head><body>"
+        "Увійти Реєстрація "
+        '<a href="/login/lost-password">Забули пароль?</a>'
+        "</body></html>"
+    )
+    assert _kharkovforum_status(default_db, body, 403, "blue") == MaigretCheckStatus.CLAIMED
+
+
+def test_kharkovforum_missing_user_is_available(default_db):
+    """An unknown username stays on the notable members list (#3794)."""
+    body = (
+        "<html><head><title>Видатні користувачі</title></head><body>"
+        "Видатні користувачі Зареєстровані користувачі Увійти Реєстрація"
+        "</body></html>"
+    )
+    assert (
+        _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
         == MaigretCheckStatus.AVAILABLE
     )
 
@@ -1046,3 +1094,25 @@ def test_opennet_configuration(default_db):
     assert site.headers == {"Cookie": "btime=1.1"}
     assert site.presense_strs == ["<tr><td>Публикации </td></tr>"]
     assert site.absence_strs == ["Имя участника не найдено"]
+def test_kharkovforum_unexpected_page_is_not_claimed(default_db):
+    """A page without either marker must not read as a found account."""
+    body = "<html><head><title>Харьков Форум</title></head><body>Головна</body></html>"
+    assert (
+        _kharkovforum_status(default_db, body, 200, "qZXbT-uQ7RDl")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_kharkovforum_absence_wins_over_presence(default_db):
+    """A page carrying both markers reads as not found: the absence marker
+    decides, so a login link inside a results page cannot flip the outcome."""
+    body = (
+        "<html><head><title>Видатні користувачі</title></head><body>"
+        "Видатні користувачі "
+        '<a href="/login/lost-password">Забули пароль?</a>'
+        "</body></html>"
+    )
+    assert (
+        _kharkovforum_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
