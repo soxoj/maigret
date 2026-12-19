@@ -1,0 +1,11 @@
+maigret (0.6.7-1) unstable; urgency=medium
+
+  * Initial packaging draft for the Kali/Debian request
+    (bugs.kali.org #9841).
+  * Carry the three upstream changes that make the five unpackaged runtime
+    dependencies optional: PRs #3638, #3640 and #3734.
+  * Mark the same five dependencies optional in pyproject.toml, so the
+    installed metadata stops declaring them as requirements and they are
+    offered as the "full" extra instead.
+
+ -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Thu, 10 Dec 2026 10:55:00 +0530
