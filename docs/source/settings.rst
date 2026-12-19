@@ -47,6 +47,8 @@ Maigret ships with a bundled site database, but it gets outdated between release
 
 The downloaded database has **higher priority** than the bundled one — it replaces, not overlays.
 
+One exception: after you upgrade Maigret, the bundled database can be newer than a cache that has not been refreshed since (for example with ``--no-autoupdate`` or without network access). In that case Maigret uses the bundled database. A cache you changed yourself, by saving ``--self-check`` results or a site added with ``--submit``, is still preferred, since it no longer matches the checksum it was downloaded with. To keep a database of your own that is never replaced, pass it with ``--db``.
+
 **Status messages** are printed only when an action occurs:
 
 .. code-block:: text
