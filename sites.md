@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
+The file was updated on 2026-12-19. Maigret currently supports 28508 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27459/28490 = 96.38%
-- **Check types:** message 19395 (70.63%), status_code 7993 (29.11%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17770 sites (62.37%) have no country tag
+- **Enabled sites:** 27477/28508 = 96.38%
+- **Check types:** message 19400 (70.6%), status_code 8006 (29.14%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17770 sites (62.33%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11249/27459 = 40.97% (status code checks, plus message checks missing a string)
-- **Status code checks:** 7993/27459 = 29.11% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3256/27459 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27459 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11267/27477 = 41.01% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8006/27477 = 29.14% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3261/27477 = 11.87% (presence or absence strings, not both)
+- **Message checks without presence markers:** 295/27477 = 1.07% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -42,7 +42,7 @@ The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 - (1341)	`de`
 - (713)	`fr`
 - (504)	`pl`
-- (461)	`cn`
+- (479)	`cn`
 - (408)	`nl`
 - (349)	`it`
 - (315)	`gb`
@@ -65,17 +65,17 @@ The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1258)	`{urlMain}/u/{username} (Flarum)`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (820)	`/user/{username}`
+- (823)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (584)	`/{username}`
+- (585)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (503)	`{urlMain}/{username} (GitLab)`
 - (499)	`/@{username}`
-- (415)	`/u/{username}`
+- (417)	`/u/{username}`
 - (403)	`{urlMain}/a/{username} (PeerTube)`
 
 
@@ -122,24 +122,24 @@ The file was updated on 2026-12-18. Maigret currently supports 28490 sites.
 
 - (19341)	`forum`
 - (5946)	`discussion`
-- (3431)	`tech`
-- (1972)	`gaming`
+- (3432)	`tech`
+- (1973)	`gaming`
 - (1819)	`social`
-- (1599)	`coding`
+- (1603)	`coding`
 - (1353)	`wiki`
 - (966)	`hobby`
 - (908)	`NO_TAGS` (non-standard)
 - (894)	`auto`
 - (735)	`education`
-- (686)	`video`
+- (687)	`video`
 - (587)	`sport`
 - (560)	`music`
-- (407)	`blog`
+- (408)	`blog`
 - (361)	`movies`
-- (325)	`shopping`
+- (326)	`shopping`
 - (318)	`business`
 - (314)	`porn`
-- (292)	`news`
+- (300)	`news`
 
 
 
@@ -2730,6 +2730,24 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.parkrocker.net) [Parkrocker (https://www.parkrocker.net)](https://www.parkrocker.net)*: top 10M, de, forum*
 1. ![](https://www.google.com/s2/favicons?domain=http://dogster.ru/) [Dogster (http://dogster.ru/)](http://dogster.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dalnoboi.ru) [Dalnoboi (https://www.dalnoboi.ru)](https://www.dalnoboi.ru)*: top 10M, auto, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.luogu.com.cn/) [Luogu (https://www.luogu.com.cn/)](https://www.luogu.com.cn/)*: top 100M, cn, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.acfun.cn/) [AcFun (https://www.acfun.cn/)](https://www.acfun.cn/)*: top 100M, cn, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.jianshu.com/) [Jianshu (https://www.jianshu.com/)](https://www.jianshu.com/)*: top 100M, blog, cn*
+1. ![](https://www.google.com/s2/favicons?domain=https://zhiyou.smzdm.com/) [SMZDM (https://zhiyou.smzdm.com/)](https://zhiyou.smzdm.com/)*: top 100M, cn, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://my.zol.com.cn/) [ZOL (https://my.zol.com.cn/)](https://my.zol.com.cn/)*: top 100M, cn, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://cloud.tencent.com/) [TencentCloud (https://cloud.tencent.com/)](https://cloud.tencent.com/)*: top 100M, cn, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.gcores.com/) [Gcores (https://www.gcores.com/)](https://www.gcores.com/)*: top 100M, cn, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbs.huaweicloud.com/) [HuaweiCloud (https://bbs.huaweicloud.com/)](https://bbs.huaweicloud.com/)*: top 100M, cn, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.tmtpost.com/) [TMTPost (https://www.tmtpost.com/)](https://www.tmtpost.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.jiemian.com/) [Jiemian (https://www.jiemian.com/)](https://www.jiemian.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ifanr.com/) [iFanr (https://www.ifanr.com/)](https://www.ifanr.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://mp.sohu.com/) [Sohu (https://mp.sohu.com/)](https://mp.sohu.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.pingwest.com/) [PingWest (https://www.pingwest.com/)](https://www.pingwest.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.yicai.com/) [Yicai (https://www.yicai.com/)](https://www.yicai.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.leiphone.com/) [Leiphone (https://www.leiphone.com/)](https://www.leiphone.com/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://user.guancha.cn/) [Guancha (https://user.guancha.cn/)](https://user.guancha.cn/)*: top 100M, cn, news*
+1. ![](https://www.google.com/s2/favicons?domain=https://wallstreetcn.com/) [Wallstreetcn (https://wallstreetcn.com/)](https://wallstreetcn.com/)*: top 100M, cn, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://ac.nowcoder.com/) [Nowcoder (https://ac.nowcoder.com/)](https://ac.nowcoder.com/)*: top 100M, cn, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://music.163.com/) [NetEase Music (https://music.163.com/)](https://music.163.com/)*: top 100M, cn, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://social.technet.microsoft.com) [MicrosoftTechNet (https://social.technet.microsoft.com)](https://social.technet.microsoft.com)*: top 100M, education, forum, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://social.msdn.microsoft.com) [social.msdn.microsoft.com (https://social.msdn.microsoft.com)](https://social.msdn.microsoft.com)*: top 100M, education, forum, tech*, search is disabled
