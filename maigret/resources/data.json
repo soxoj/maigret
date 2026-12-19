@@ -18893,7 +18893,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Medikforum": {
-            "disabled": true,
             "tags": [
                 "de",
                 "forum",
@@ -18901,17 +18900,17 @@
                 "ru",
                 "ua"
             ],
-            "errors": {
-                "Вы не можете произвести поиск сразу после предыдущего": "Rate limit"
-            },
             "checkType": "message",
+            "presenseStrs": [
+                "class=\"ntitle\">Пользователь: "
+            ],
             "absenceStrs": [
-                "Подходящих тем или сообщений не найдено."
+                "Пользователь с таким именем не найден."
             ],
             "alexaRank": 79867,
             "urlMain": "https://www.medikforum.ru",
-            "url": "https://www.medikforum.ru/forum/search.php?keywords=&terms=all&author={username}",
-            "usernameClaimed": "adam",
+            "url": "https://www.medikforum.ru/user/{username}/",
+            "usernameClaimed": "HoRRoR",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Partyflock": {

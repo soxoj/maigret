@@ -18,16 +18,16 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27563/28593 = 96.4%
-- **Check types:** message 19422 (70.46%), status_code 8070 (29.28%), response_url 71 (0.26%)
+- **Enabled sites:** 27564/28593 = 96.4%
+- **Check types:** message 19423 (70.47%), status_code 8070 (29.28%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11347/27563 = 41.17% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8070/27563 = 29.28% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3277/27563 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27563 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11347/27564 = 41.17% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8070/27564 = 29.28% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3277/27564 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27564 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -65,7 +65,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1258)	`{urlMain}/u/{username} (Flarum)`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (820)	`/user/{username}`
+- (821)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
@@ -1091,7 +1091,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.webmastersun.com) [webmastersun.com (https://www.webmastersun.com)](https://www.webmastersun.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://garagejournal.com/forum) [garagejournal.com/forum (https://garagejournal.com/forum)](https://garagejournal.com/forum)*: top 100K, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://merveilles.town) [merveilles.town (https://merveilles.town)](https://merveilles.town)*: top 100K, art, design, mastodon, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.medikforum.ru) [Medikforum (https://www.medikforum.ru)](https://www.medikforum.ru)*: top 100K, de, forum, nl, ru, ua*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.medikforum.ru) [Medikforum (https://www.medikforum.ru)](https://www.medikforum.ru)*: top 100K, de, forum, nl, ru, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://harutheme.com) [harutheme.com/forums (https://harutheme.com)](https://harutheme.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.solutions-numeriques.com) [solutions-numeriques.com/forums (https://www.solutions-numeriques.com)](https://www.solutions-numeriques.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://defcon.social) [defcon.social (https://defcon.social)](https://defcon.social)*: top 100K, social*
