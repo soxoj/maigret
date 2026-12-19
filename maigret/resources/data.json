@@ -25115,7 +25115,6 @@
             "usernameClaimed": "admin"
         },
         "RPGRussia": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
@@ -25124,7 +25123,13 @@
             "alexaRank": 487812,
             "urlMain": "https://rpgrussia.com",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "Забыли пароль"
+            ],
+            "absenceStrs": [
+                "Выдающиеся пользователи"
+            ]
         },
         "Aqa": {
             "tags": [

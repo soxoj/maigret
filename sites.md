@@ -18,16 +18,16 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27564/28593 = 96.4%
-- **Check types:** message 19417 (70.44%), status_code 8076 (29.3%), response_url 71 (0.26%)
+- **Enabled sites:** 27565/28593 = 96.4%
+- **Check types:** message 19418 (70.44%), status_code 8076 (29.3%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11352/27564 = 41.18% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8076/27564 = 29.3% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3276/27564 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27564 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11352/27565 = 41.18% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8076/27565 = 29.3% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3276/27565 = 11.88% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27565 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -83,7 +83,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3427/3455 (99.2%)
-- `XenForo`: 1650/1768 (93.3%)
+- `XenForo`: 1651/1768 (93.4%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -2070,7 +2070,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nodeloc.com) [www.nodeloc.com (https://www.nodeloc.com)](https://www.nodeloc.com)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://devs.live) [devs.live (https://devs.live)](https://devs.live)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://nin.wiki) [nin.wiki (https://nin.wiki)](https://nin.wiki)*: top 10M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://rpgrussia.com) [RPGRussia (https://rpgrussia.com)](https://rpgrussia.com)*: top 10M, forum, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://rpgrussia.com) [RPGRussia (https://rpgrussia.com)](https://rpgrussia.com)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hackerboard.de) [hackerboard.de (https://www.hackerboard.de)](https://www.hackerboard.de)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://lemmy.vg) [lemmy.vg (https://lemmy.vg)](https://lemmy.vg)*: top 10M, discussion, forum, gaming, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://tetris.wiki) [tetris.wiki (https://tetris.wiki)](https://tetris.wiki)*: top 10M, wiki*
