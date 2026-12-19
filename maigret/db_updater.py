@@ -8,6 +8,7 @@ downloads it if compatible, and caches it locally in ~/.maigret/.
 import hashlib
 import json
 import os
+import re
 import os.path as path
 import tempfile
 from datetime import datetime, timezone
@@ -48,12 +49,23 @@ STATE_PATH = path.join(MAIGRET_HOME, "autoupdate_state.json")
 BUNDLED_DB_PATH = path.join(path.dirname(path.realpath(__file__)), "resources", "data.json")
 
 
+_VERSION_RE = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?")
+
+
 def _parse_version(version_str: str) -> tuple:
-    """Parse a version string like '0.5.0' into a comparable tuple (0, 5, 0)."""
-    try:
-        return tuple(int(x) for x in version_str.strip().split("."))
-    except (ValueError, AttributeError):
+    """Parse a version string into a comparable (major, minor, patch) tuple.
+
+    Only the leading numeric release segment counts, so the spellings a real
+    install produces all compare as the release they belong to: a leading "v",
+    a PEP 440 suffix (0.6.7rc1, 0.6.7.dev3, 0.6.7.post1) and a distribution
+    revision (0.6.7-1). Splitting on dots and running int() over every part
+    made all of those unparseable, and the (0, 0, 0) fallback then made the
+    updater reject a database the running version can use.
+    """
+    match = _VERSION_RE.match((version_str or "").strip())
+    if not match:
         return (0, 0, 0)
+    return tuple(int(part or 0) for part in match.groups())
 
 
 def _ensure_maigret_home() -> None:
