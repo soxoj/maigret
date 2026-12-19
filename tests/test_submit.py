@@ -598,6 +598,159 @@ async def test_submitter_site_self_check_dns_resolver_forwarded(test_db):
         assert kwargs.get('dns_resolver') == 'threaded'
 
 
+@pytest.mark.asyncio
+async def test_check_features_manually_anti_bot_detection(settings):
+    db = MaigretDatabase()
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.get_html_response_to_compare = AsyncMock(
+        side_effect=[("<html><title>Just a moment...</title></html>", 403), ("normal", 200)]
+    )
+
+    result = await submitter.check_features_manually(
+        username="testuser",
+        url_exists="https://example.com/testuser",
+        session=MagicMock(close=AsyncMock()),
+    )
+
+    assert result[0] is None
+    assert result[1] is None
+    assert "detected, skipping" in result[2]
+    assert result[4] == 403
+
+
+@pytest.mark.asyncio
+async def test_add_site_edits_url_probe(test_db):
+    site = MaigretSite("testsite", {
+        "urlMain": "https://example.com",
+        "url": "https://example.com/user/{username}",
+        "usernameClaimed": "user1",
+        "usernameUnclaimed": "user2",
+        "checkType": "status_code",
+    })
+    args = MagicMock(cookie_file="", proxy=None)
+    submitter = Submitter(test_db, MagicMock(), logging.getLogger(), args)
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    user_inputs = [
+        "9",  # Edit url_probe
+        "https://api.example.com/users/{username}",
+        "0",  # Finish editing
+    ]
+
+    with patch("builtins.input", side_effect=user_inputs):
+        res = await submitter.add_site(site)
+
+    assert res["valid"] is True
+    assert site.url_probe == "https://api.example.com/users/{username}"
+
+
+@pytest.mark.asyncio
+async def test_dialog_merges_existing_site_with_url_probe(settings, test_db):
+    db = test_db
+    args = MagicMock(
+        cookie_file="",
+        proxy=None,
+        verbose=False,
+        db_file="test_db.json",
+        db="test_db.json",
+    )
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.detect_known_engine = AsyncMock(return_value=([], ""))
+    submitter.extract_username_dialog = MagicMock(return_value="KONAMI")
+    submitter.check_features_manually = AsyncMock(
+        return_value=(None, None, "Found", "noonewouldeverusethis7", 200, 404)
+    )
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    # Site with existing urlProbe
+    old_site = db.sites[0]
+    old_site.url_probe = "https://api.play.google.com/user/{username}"
+
+    user_inputs = [
+        "y",  # Continue
+        old_site.name,  # Pick first site
+        "",  # Keep existing urlProbe
+        "y",  # Save to Maigret DB
+        "",  # Keep site name
+        "",  # Keep tags
+    ]
+
+    with patch("builtins.input", side_effect=user_inputs):
+        result = await submitter.dialog(
+            "https://play.google.com/store/apps/developer?id=KONAMI", None
+        )
+
+    assert result is True
+    assert old_site.check_type == "status_code"
+    assert old_site.url_probe == "https://api.play.google.com/user/{username}"
+
+
+
+@pytest.mark.parametrize("platform", ["linux", "win32", "darwin"])
+@pytest.mark.parametrize("flag", ["async", "threaded"])
+def test_submitter_session_resolver_follows_the_flag_on_every_platform(test_db, monkeypatch, platform, flag):
+    # Review on #3066: --dns-resolver must decide, not the platform.
+    # ssl would try the Windows certificate store under a faked platform.
+    monkeypatch.setattr("ssl.create_default_context", lambda *a, **k: MagicMock())
+    monkeypatch.setattr("sys.platform", platform)
+    stub_args = type('Args', (object,), {'proxy': None, 'cookie_file': None, 'verbose': False, 'dns_resolver': flag})()
+    captured = {}
+
+    def fake_connector(*args, **kwargs):
+        captured['resolver'] = kwargs.get('resolver')
+        return MagicMock()
+
+    class FakeThreadedResolver:
+        pass
+
+    with patch('maigret.submit.TCPConnector', side_effect=fake_connector), patch(
+        'maigret.submit.ClientSession', MagicMock()
+    ), patch('aiohttp.ThreadedResolver', FakeThreadedResolver):
+        Submitter(test_db, MagicMock(), logging.getLogger(), stub_args)
+
+    if flag == "threaded":
+        assert isinstance(captured['resolver'], FakeThreadedResolver)
+    else:
+        assert captured.get('resolver') is None
+
+
+@pytest.mark.parametrize("platform", ["linux", "win32"])
+def test_dns_resolver_from_args_has_one_default(monkeypatch, platform):
+    from maigret.submit import DEFAULT_DNS_RESOLVER, dns_resolver_from_args
+
+    monkeypatch.setattr("sys.platform", platform)
+    assert DEFAULT_DNS_RESOLVER == "async"
+    assert dns_resolver_from_args(type('Args', (object,), {})()) == "async"
+    assert dns_resolver_from_args(type('Args', (object,), {'dns_resolver': None})()) == "async"
+    assert dns_resolver_from_args(type('Args', (object,), {'dns_resolver': 'threaded'})()) == "threaded"
+
+
+@pytest.mark.asyncio
+async def test_check_features_manually_uses_the_flag_resolver(test_db):
+    stub_args = type('Args', (object,), {'proxy': None, 'cookie_file': None, 'verbose': False, 'dns_resolver': 'async'})()
+    submitter = Submitter(test_db, MagicMock(), logging.getLogger(), stub_args)
+    seen = []
+
+    async def fake_compare(url, **kwargs):
+        seen.append(kwargs.get('dns_resolver'))
+        return "<html>page</html>", 200
+
+    with patch.object(Submitter, 'get_html_response_to_compare', side_effect=fake_compare):
+        await submitter.check_features_manually("blue", "https://example.com/blue")
+    await submitter.close()
+    assert seen == ["async", "async"]
+
+
+def test_get_html_response_to_compare_default_resolver_is_the_flag_default():
+    import inspect
+
+    from maigret.submit import DEFAULT_DNS_RESOLVER
+
+    signature = inspect.signature(Submitter.get_html_response_to_compare)
+    assert signature.parameters['dns_resolver'].default == DEFAULT_DNS_RESOLVER
+
+
 def _submitter(settings):
     args = type("Args", (object,), {"proxy": None, "cookie_file": None, "verbose": False})()
     return Submitter(MaigretDatabase(), settings, logging.getLogger("test_logger"), args)
