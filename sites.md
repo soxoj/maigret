@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-19. Maigret currently supports 28596 sites.
+The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-19. Maigret currently supports 28596 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27565/28596 = 96.39%
-- **Check types:** message 19415 (70.43%), status_code 8079 (29.31%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17815 sites (62.3%) have no country tag
+- **Enabled sites:** 27562/28593 = 96.39%
+- **Check types:** message 19415 (70.44%), status_code 8076 (29.3%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11355/27565 = 41.19% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8079/27565 = 29.31% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3276/27565 = 11.88% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27565 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11352/27562 = 41.19% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8076/27562 = 29.3% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3276/27562 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27562 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -40,7 +40,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28596 sites.
 
 - (3374)	`ru`
 - (1354)	`de`
-- (726)	`fr`
+- (725)	`fr`
 - (517)	`pl`
 - (461)	`cn`
 - (409)	`nl`
@@ -128,7 +128,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28596 sites.
 - (1599)	`coding`
 - (1353)	`wiki`
 - (966)	`hobby`
-- (946)	`NO_TAGS` (non-standard)
+- (945)	`NO_TAGS` (non-standard)
 - (894)	`auto`
 - (736)	`education`
 - (686)	`video`
@@ -28652,15 +28652,12 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://emimino.cz) [emimino.cz (https://emimino.cz)](https://emimino.cz)*: top 100M, cz*
 1. ![](https://www.google.com/s2/favicons?domain=https://enchant.cz) [enchant.cz (https://enchant.cz)](https://enchant.cz)*: top 100M, cz, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://epasslive.com) [epasslive.com (https://epasslive.com)](https://epasslive.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://es.essays.club) [es.essays.club (https://es.essays.club)](https://es.essays.club)*: top 100M, finance*
 1. ![](https://www.google.com/s2/favicons?domain=https://enevoie.ro) [enevoie.ro (https://enevoie.ro)](https://enevoie.ro)*: top 100M, ro*
 1. ![](https://www.google.com/s2/favicons?domain=https://esport.granturismo-fr.com) [esport.granturismo-fr.com (https://esport.granturismo-fr.com)](https://esport.granturismo-fr.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://etreenceinte.com) [etreenceinte.com (https://etreenceinte.com)](https://etreenceinte.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://fix.ba) [fix.ba (https://fix.ba)](https://fix.ba)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://firediy.fr) [firediy.fr (https://firediy.fr)](https://firediy.fr)*: top 100M, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://folk.sk) [folk.sk (https://folk.sk)](https://folk.sk)*: top 100M, sk*
-1. ![](https://www.google.com/s2/favicons?domain=https://forotarot.gratis) [forotarot.gratis (https://forotarot.gratis)](https://forotarot.gratis)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://fiftiz.fr) [fiftiz.fr (https://fiftiz.fr)](https://fiftiz.fr)*: top 100M, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://forcabarca.sk) [forcabarca.sk (https://forcabarca.sk)](https://forcabarca.sk)*: top 100M, sk*
 1. ![](https://www.google.com/s2/favicons?domain=https://fou-de-voyage.com) [fou-de-voyage.com (https://fou-de-voyage.com)](https://fou-de-voyage.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://francevoyance.com) [francevoyance.com (https://francevoyance.com)](https://francevoyance.com)*: top 100M*

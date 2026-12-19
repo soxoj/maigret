@@ -307269,16 +307269,6 @@
             "url": "https://www.epasslive.com/profil/{username}",
             "checkType": "status_code"
         },
-        "es.essays.club": {
-            "tags": [
-                "finance"
-            ],
-            "urlMain": "https://es.essays.club",
-            "usernameClaimed": "SAMUEL-ALMEIDA-JULIA",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://es.essays.club/perfil/{username}",
-            "checkType": "status_code"
-        },
         "enevoie.ro": {
             "tags": [
                 "ro"
@@ -307335,23 +307325,6 @@
             "usernameClaimed": "milos",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.folk.sk/uzivatel/{username}",
-            "checkType": "status_code"
-        },
-        "forotarot.gratis": {
-            "urlMain": "https://forotarot.gratis",
-            "usernameClaimed": "el-rincon-de-las-car",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.forotarot.gratis/perfil/{username}",
-            "checkType": "status_code"
-        },
-        "fiftiz.fr": {
-            "tags": [
-                "fr"
-            ],
-            "urlMain": "https://fiftiz.fr",
-            "usernameClaimed": "fiftiz_tri-last-ordr",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.fiftiz.fr/membres/{username}",
             "checkType": "status_code"
         },
         "forcabarca.sk": {
