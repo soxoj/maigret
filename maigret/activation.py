@@ -13,7 +13,7 @@ from .db_updater import MAIGRET_HOME
 
 class ParsingActivator:
     @staticmethod
-    async def twitter(site, logger, cookies={}, **kwargs):
+    async def twitter(site, logger, cookies=None, **kwargs):
         headers = dict(site.headers)
         headers.pop("x-guest-token", None)
 
@@ -29,7 +29,7 @@ class ParsingActivator:
         site.headers[site.activation.get("dst", "x-guest-token")] = guest_token
 
     @staticmethod
-    async def vimeo(site, logger, cookies={}, **kwargs):
+    async def vimeo(site, logger, cookies=None, **kwargs):
         headers = dict(site.headers)
         headers.pop("Authorization", None)
 
