@@ -307113,6 +307113,998 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.atlasobscura.com/users/{username}",
             "checkType": "status_code"
+        },
+        "40gold.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://40gold.de",
+            "usernameClaimed": "Rumala",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.40gold.de/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"hcl-profile-pic\"",
+                "class=\"hcl-profile-pic-username\""
+            ]
+        },
+        "anipassion.com": {
+            "urlMain": "https://anipassion.com",
+            "usernameClaimed": "arthur12",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://anipassion.com/membre/{username}",
+            "checkType": "status_code"
+        },
+        "bedienungsanleitung24.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://bedienungsanleitung24.de",
+            "usernameClaimed": "bienewilly",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.bedienungsanleitung24.de/nutzer/{username}",
+            "checkType": "status_code"
+        },
+        "bonvivani.sk": {
+            "tags": [
+                "sk"
+            ],
+            "urlMain": "https://bonvivani.sk",
+            "usernameClaimed": "bobka07",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bonvivani.sk/profil/{username}",
+            "checkType": "status_code"
+        },
+        "christ-sucht-christ.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://christ-sucht-christ.de",
+            "usernameClaimed": "ausHamburg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.christ-sucht-christ.de/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"user_thumbnails\"",
+                "class=\"hcl-profile-pic\""
+            ]
+        },
+        "clasicotas.org": {
+            "urlMain": "https://clasicotas.org",
+            "usernameClaimed": "joys98",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.clasicotas.org/perfil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fas fa-users\"",
+                "class=\"fas fa-user\""
+            ]
+        },
+        "coolinarika.com": {
+            "urlMain": "https://coolinarika.com",
+            "usernameClaimed": "58jaka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.coolinarika.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "cuantocabron.com": {
+            "urlMain": "https://cuantocabron.com",
+            "usernameClaimed": "callielover10",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.cuantocabron.com/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "dexonline.ro": {
+            "tags": [
+                "ro"
+            ],
+            "urlMain": "https://dexonline.ro",
+            "usernameClaimed": "alina.nec",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://dexonline.ro/utilizator/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"userProfileHeader\""
+            ]
+        },
+        "cuckold.com.ar": {
+            "tags": [
+                "ar"
+            ],
+            "urlMain": "https://cuckold.com.ar",
+            "usernameClaimed": "Asslicker_",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.cuckold.com.ar/perfil/{username}",
+            "checkType": "status_code"
+        },
+        "dontknow.net": {
+            "urlMain": "https://dontknow.net",
+            "usernameClaimed": "angel-gordo-lopez",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.dontknow.net/usuario/{username}",
+            "checkType": "status_code"
+        },
+        "eatsmarter.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://eatsmarter.de",
+            "usernameClaimed": "buerklec",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://eatsmarter.de/benutzer/{username}",
+            "checkType": "status_code"
+        },
+        "emimino.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://emimino.cz",
+            "usernameClaimed": "bublifucekk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.emimino.cz/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"user-item\"",
+                "class=\"user-item__avatar\""
+            ]
+        },
+        "enchant.cz": {
+            "tags": [
+                "cz",
+                "gaming"
+            ],
+            "urlMain": "https://enchant.cz",
+            "usernameClaimed": "DomcixCZ",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://enchant.cz/clen/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"member-info\""
+            ]
+        },
+        "epasslive.com": {
+            "urlMain": "https://epasslive.com",
+            "usernameClaimed": "holy-sabbath-band",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.epasslive.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "enevoie.ro": {
+            "tags": [
+                "ro"
+            ],
+            "urlMain": "https://enevoie.ro",
+            "usernameClaimed": "alin-popescu-7661-db",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.enevoie.ro/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"see-availability-profile\"",
+                "class=\"phonenumber-profile\""
+            ]
+        },
+        "esport.granturismo-fr.com": {
+            "urlMain": "https://esport.granturismo-fr.com",
+            "usernameClaimed": "djSkorpio72.pilote",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://esport.granturismo-fr.com/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "/user/mymenu/"
+            ]
+        },
+        "etreenceinte.com": {
+            "urlMain": "https://etreenceinte.com",
+            "usernameClaimed": "alezane",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.etreenceinte.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "fix.ba": {
+            "urlMain": "https://fix.ba",
+            "usernameClaimed": "emir-m-21",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://fix.ba/profil/{username}",
+            "checkType": "status_code"
+        },
+        "firediy.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://firediy.fr",
+            "usernameClaimed": "641bruno",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.firediy.fr/membre/{username}",
+            "checkType": "status_code"
+        },
+        "folk.sk": {
+            "tags": [
+                "sk"
+            ],
+            "urlMain": "https://folk.sk",
+            "usernameClaimed": "milos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.folk.sk/uzivatel/{username}",
+            "checkType": "status_code"
+        },
+        "forcabarca.sk": {
+            "tags": [
+                "sk"
+            ],
+            "urlMain": "https://forcabarca.sk",
+            "usernameClaimed": "BigEL",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.forcabarca.sk/profil/{username}",
+            "checkType": "status_code"
+        },
+        "fou-de-voyage.com": {
+            "urlMain": "https://fou-de-voyage.com",
+            "usernameClaimed": "astrolabe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.fou-de-voyage.com/membre/{username}",
+            "checkType": "status_code"
+        },
+        "francevoyance.com": {
+            "urlMain": "https://francevoyance.com",
+            "usernameClaimed": "mathis-228",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://francevoyance.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "frankonia-kleinanzeigen.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://frankonia-kleinanzeigen.de",
+            "usernameClaimed": "automondeo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.frankonia-kleinanzeigen.de/profil/{username}",
+            "checkType": "status_code"
+        },
+        "frivol.com": {
+            "urlMain": "https://frivol.com",
+            "usernameClaimed": "DagiSweet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.frivol.com/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "/user/profile-header/",
+                "class=\"card border-0 profile\""
+            ]
+        },
+        "freizeitparks.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://freizeitparks.de",
+            "usernameClaimed": "irrlandia",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://freizeitparks.de/profil/{username}",
+            "checkType": "status_code"
+        },
+        "galeriasavaria.hu": {
+            "tags": [
+                "hu"
+            ],
+            "urlMain": "https://galeriasavaria.hu",
+            "usernameClaimed": "alkonyat123",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://galeriasavaria.hu/felhasznalo/{username}",
+            "checkType": "status_code"
+        },
+        "gamyun.net": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://gamyun.net",
+            "usernameClaimed": "_birbilsen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://gamyun.net/uye/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"media shadow-content feed-element user-feed\""
+            ]
+        },
+        "galeriadesign.art": {
+            "urlMain": "https://galeriadesign.art",
+            "usernameClaimed": "-alisson-mota",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.galeriadesign.art/perfil/{username}",
+            "checkType": "status_code"
+        },
+        "giercownia.eu": {
+            "urlMain": "https://giercownia.eu",
+            "usernameClaimed": "metin100",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://giercownia.eu/profil/{username}",
+            "checkType": "status_code"
+        },
+        "grynaplus.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://grynaplus.pl",
+            "usernameClaimed": "fyndzol",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://grynaplus.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "gutekueche.at": {
+            "urlMain": "https://gutekueche.at",
+            "usernameClaimed": "alina-i",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.gutekueche.at/profil/{username}",
+            "checkType": "status_code"
+        },
+        "handicap-love.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://handicap-love.de",
+            "usernameClaimed": "LebenslustIch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.handicap-love.de/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"hcl-profile-pic\"",
+                "class=\"hcl-profile-pic-username\""
+            ]
+        },
+        "hejto.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://hejto.pl",
+            "usernameClaimed": "Antystres",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.hejto.pl/uzytkownik/{username}",
+            "checkType": "status_code"
+        },
+        "historietas.app": {
+            "tags": [
+                "anime"
+            ],
+            "urlMain": "https://historietas.app",
+            "usernameClaimed": "thomas-olguin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://historietas.app/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "houser.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://houser.pl",
+            "usernameClaimed": "brygida-jaslarz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://houser.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "icerik.net": {
+            "urlMain": "https://icerik.net",
+            "usernameClaimed": "acolak",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.icerik.net/profil/{username}",
+            "checkType": "status_code"
+        },
+        "ittjartam.hu": {
+            "tags": [
+                "hu"
+            ],
+            "urlMain": "https://ittjartam.hu",
+            "usernameClaimed": "fadgyasimrene",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.ittjartam.hu/profil/{username}",
+            "checkType": "status_code"
+        },
+        "iturf.fr": {
+            "tags": [
+                "education",
+                "fr"
+            ],
+            "urlMain": "https://iturf.fr",
+            "usernameClaimed": "rene-marc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.iturf.fr/profil/{username}",
+            "checkType": "status_code"
+        },
+        "jaimetagueule.com": {
+            "urlMain": "https://jaimetagueule.com",
+            "usernameClaimed": "libelule00",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.jaimetagueule.com/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"wrapper user_top\""
+            ]
+        },
+        "jecontacte.com": {
+            "urlMain": "https://jecontacte.com",
+            "usernameClaimed": "Lonseau",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://jecontacte.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "juegosenlondres2012.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://juegosenlondres2012.com",
+            "usernameClaimed": "alemiro",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.juegosenlondres2012.com/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "kochlik.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://kochlik.pl",
+            "usernameClaimed": "zbyszek62",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.kochlik.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "kanpai.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://kanpai.fr",
+            "usernameClaimed": "arcadie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.kanpai.fr/membre/{username}",
+            "checkType": "status_code"
+        },
+        "konzertn.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://konzertn.de",
+            "usernameClaimed": "davne",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://konzertn.de/nutzer/{username}",
+            "checkType": "status_code"
+        },
+        "koycegizsenin.com": {
+            "urlMain": "https://koycegizsenin.com",
+            "usernameClaimed": "nilbaytekin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://koycegizsenin.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "landscapejuicenetwork.com": {
+            "tags": [
+                "tech"
+            ],
+            "urlMain": "https://landscapejuicenetwork.com",
+            "usernameClaimed": "AndoverTurfSupplies",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://landscapejuicenetwork.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "lecoqvert.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://lecoqvert.fr",
+            "usernameClaimed": "aggelos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://lecoqvert.fr/membre/{username}",
+            "checkType": "status_code"
+        },
+        "m.ahorradororata.com": {
+            "urlMain": "https://m.ahorradororata.com",
+            "usernameClaimed": "claudiapijita",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://m.ahorradororata.com/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "m.cuantarazon.com": {
+            "urlMain": "https://m.cuantarazon.com",
+            "usernameClaimed": "manilagorila",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://m.cuantarazon.com/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "m.notengotele.com": {
+            "urlMain": "https://m.notengotele.com",
+            "usernameClaimed": "altus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://m.notengotele.com/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "makeurz.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://makeurz.fr",
+            "usernameClaimed": "azzartiste",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://makeurz.fr/profil/{username}",
+            "checkType": "status_code"
+        },
+        "map-planner.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://map-planner.fr",
+            "usernameClaimed": "juju",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.map-planner.fr/utilisateurs/{username}",
+            "checkType": "status_code"
+        },
+        "membre.mycake.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://membre.mycake.fr",
+            "usernameClaimed": "alexandraaraud-razou",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://membre.mycake.fr/membres/{username}",
+            "checkType": "status_code"
+        },
+        "loomji.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://loomji.fr",
+            "usernameClaimed": "barbouille",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.loomji.fr/membre/{username}",
+            "checkType": "status_code"
+        },
+        "mojegotowanie.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://mojegotowanie.pl",
+            "usernameClaimed": "sara",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.mojegotowanie.pl/uzytkownik/{username}",
+            "checkType": "status_code"
+        },
+        "myfootballmanager.pl": {
+            "tags": [
+                "pl",
+                "sport"
+            ],
+            "urlMain": "https://myfootballmanager.pl",
+            "usernameClaimed": "leafar98",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://myfootballmanager.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "mojpieknyogrod.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://mojpieknyogrod.pl",
+            "usernameClaimed": "alicjawroclaw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.mojpieknyogrod.pl/uzytkownik/{username}",
+            "checkType": "status_code"
+        },
+        "nahlidce.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://nahlidce.cz",
+            "usernameClaimed": "draci-hlidka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nahlidce.cz/uzivatel/{username}",
+            "checkType": "status_code"
+        },
+        "nerdarena.ro": {
+            "tags": [
+                "ro"
+            ],
+            "urlMain": "https://nerdarena.ro",
+            "usernameClaimed": "adimiclaus14",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.nerdarena.ro/utilizator/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"user-table\""
+            ]
+        },
+        "nevasport.com": {
+            "urlMain": "https://nevasport.com",
+            "usernameClaimed": "arce",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.nevasport.com/perfil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fas fa-user-friends\"",
+                "class=\"img_user\""
+            ]
+        },
+        "nutzer.paradisi.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://nutzer.paradisi.de",
+            "usernameClaimed": "dalurchi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nutzer.paradisi.de/profil/{username}",
+            "checkType": "status_code"
+        },
+        "nuevosvecinos.com": {
+            "urlMain": "https://nuevosvecinos.com",
+            "usernameClaimed": "march07",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.nuevosvecinos.com/usuario/{username}",
+            "checkType": "status_code"
+        },
+        "opinioni.it": {
+            "tags": [
+                "it"
+            ],
+            "urlMain": "https://opinioni.it",
+            "usernameClaimed": "antonellauglietta",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://opinioni.it/utenti/{username}",
+            "checkType": "status_code"
+        },
+        "orion-geschichten.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://orion-geschichten.de",
+            "usernameClaimed": "Angelo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.orion-geschichten.de/benutzer/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fa-regular fa-user\""
+            ]
+        },
+        "partenairedevoyage.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://partenairedevoyage.fr",
+            "usernameClaimed": "aude003",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://partenairedevoyage.fr/membres/{username}",
+            "checkType": "status_code"
+        },
+        "playtopia.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://playtopia.fr",
+            "usernameClaimed": "aurore221",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.playtopia.fr/utilisateurs/{username}",
+            "checkType": "status_code"
+        },
+        "plantillasdememes.com": {
+            "urlMain": "https://plantillasdememes.com",
+            "usernameClaimed": "12ert686",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.plantillasdememes.com/usuario/{username}",
+            "checkType": "status_code"
+        },
+        "priprave.net": {
+            "urlMain": "https://priprave.net",
+            "usernameClaimed": "anamari",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://priprave.net/profil/{username}",
+            "checkType": "status_code"
+        },
+        "pujcim.to": {
+            "urlMain": "https://pujcim.to",
+            "usernameClaimed": "david-ciz-hlucin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.pujcim.to/profil/{username}",
+            "checkType": "status_code"
+        },
+        "querfunk.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://querfunk.de",
+            "usernameClaimed": "chriskr",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.querfunk.de/benutzer/{username}",
+            "checkType": "status_code"
+        },
+        "rankia.mx": {
+            "tags": [
+                "mx"
+            ],
+            "urlMain": "https://rankia.mx",
+            "usernameClaimed": "alfonso-chang-lock",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.rankia.mx/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "randki24.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://randki24.pl",
+            "usernameClaimed": "aandrz",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.randki24.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "rcalbum.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://rcalbum.cz",
+            "usernameClaimed": "Dafid",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.rcalbum.cz/profil/{username}",
+            "checkType": "status_code"
+        },
+        "refresher.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://refresher.cz",
+            "usernameClaimed": "andreas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://refresher.cz/profil/{username}",
+            "checkType": "status_code"
+        },
+        "reisepartnersuchen.de": {
+            "tags": [
+                "de",
+                "travel"
+            ],
+            "urlMain": "https://reisepartnersuchen.de",
+            "usernameClaimed": "macarolini",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://reisepartnersuchen.de/mitglieder/{username}",
+            "checkType": "status_code"
+        },
+        "ridden.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://ridden.fr",
+            "usernameClaimed": "callipyge",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ridden.fr/profil/{username}",
+            "checkType": "status_code"
+        },
+        "rezerwisci.eu": {
+            "urlMain": "https://rezerwisci.eu",
+            "usernameClaimed": "msz90",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.rezerwisci.eu/profil/{username}",
+            "checkType": "status_code"
+        },
+        "risibank.fr": {
+            "tags": [
+                "fr"
+            ],
+            "urlMain": "https://risibank.fr",
+            "usernameClaimed": "Luneopti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://risibank.fr/utilisateur/{username}",
+            "checkType": "status_code"
+        },
+        "risusnovaui.phpost.es": {
+            "tags": [
+                "es"
+            ],
+            "urlMain": "https://risusnovaui.phpost.es",
+            "usernameClaimed": "MartaG",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://risusnovaui.phpost.es/perfil/{username}",
+            "checkType": "status_code"
+        },
+        "ressourceshumaines.com": {
+            "urlMain": "https://ressourceshumaines.com",
+            "usernameClaimed": "anne-marie-cuillier-kvxq3w",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.ressourceshumaines.com/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "itemtype=\"https://schema.org/Person\""
+            ]
+        },
+        "shareonimo.at": {
+            "urlMain": "https://shareonimo.at",
+            "usernameClaimed": "ahmet-rcuonq",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.shareonimo.at/profil/{username}",
+            "checkType": "status_code"
+        },
+        "skodaoctavia.cz": {
+            "tags": [
+                "cz"
+            ],
+            "urlMain": "https://skodaoctavia.cz",
+            "usernameClaimed": "andrew",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.skodaoctavia.cz/clen/{username}",
+            "checkType": "status_code"
+        },
+        "sikayet.in": {
+            "tags": [
+                "in"
+            ],
+            "urlMain": "https://sikayet.in",
+            "usernameClaimed": "ayse-4143",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://sikayet.in/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile-name-rounded-detail\""
+            ]
+        },
+        "sminkerica.com": {
+            "urlMain": "https://sminkerica.com",
+            "usernameClaimed": "Keti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://sminkerica.com/profil/{username}",
+            "checkType": "status_code"
+        },
+        "spielmit.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://spielmit.com",
+            "usernameClaimed": "adilein",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.spielmit.com/benutzer/{username}",
+            "checkType": "status_code"
+        },
+        "subastademudanzas.com": {
+            "urlMain": "https://subastademudanzas.com",
+            "usernameClaimed": "Dieguez",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.subastademudanzas.com/usuario/{username}",
+            "checkType": "status_code"
+        },
+        "tempus-vivit.net": {
+            "urlMain": "https://tempus-vivit.net",
+            "usernameClaimed": "Ariovist",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.tempus-vivit.net/profil/{username}",
+            "checkType": "status_code"
+        },
+        "todoexpertos.com": {
+            "urlMain": "https://todoexpertos.com",
+            "usernameClaimed": "ailynfernandez2",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.todoexpertos.com/usuarios/{username}",
+            "checkType": "status_code"
+        },
+        "twojaoferta.com.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://twojaoferta.com.pl",
+            "usernameClaimed": "skrzypczyktrans",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://twojaoferta.com.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "uwagiszkolne.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://uwagiszkolne.pl",
+            "usernameClaimed": "__noidupa__",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.uwagiszkolne.pl/profil/{username}",
+            "checkType": "status_code"
+        },
+        "vasevec.info": {
+            "urlMain": "https://vasevec.info",
+            "usernameClaimed": "polreich",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://vasevec.info/uzivatel/{username}",
+            "checkType": "status_code"
+        },
+        "vorablesen.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://vorablesen.de",
+            "usernameClaimed": "anian_",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.vorablesen.de/benutzer/{username}",
+            "checkType": "status_code"
+        },
+        "voetbalwedden.net": {
+            "urlMain": "https://voetbalwedden.net",
+            "usernameClaimed": "alibekir",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.voetbalwedden.net/leden/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ]
+        },
+        "wegmetdiekilos.nl": {
+            "tags": [
+                "nl"
+            ],
+            "urlMain": "https://wegmetdiekilos.nl",
+            "usernameClaimed": "alie_79",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://wegmetdiekilos.nl/gebruiker/{username}",
+            "checkType": "status_code"
+        },
+        "wiocha.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://wiocha.pl",
+            "usernameClaimed": "abcdefghijk10",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://wiocha.pl/uzytkownik/{username}",
+            "checkType": "status_code"
+        },
+        "wymiengry.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://wymiengry.pl",
+            "usernameClaimed": "Dragy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://wymiengry.pl/profil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile__rates\"",
+                "class=\"profileInfo\""
+            ]
+        },
+        "yaq.es": {
+            "tags": [
+                "es"
+            ],
+            "urlMain": "https://yaq.es",
+            "usernameClaimed": "alexgonzaleziranzo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://yaq.es/usuario/{username}",
+            "checkType": "status_code"
+        },
+        "yavendras.com": {
+            "urlMain": "https://yavendras.com",
+            "usernameClaimed": "anayna",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.yavendras.com/perfil/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"user\""
+            ]
+        },
+        "zaask.es": {
+            "tags": [
+                "es"
+            ],
+            "urlMain": "https://zaask.es",
+            "usernameClaimed": "5sense1u1",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.zaask.es/usuario/{username}",
+            "checkType": "status_code"
+        },
+        "zbieramtowszkole.pl": {
+            "tags": [
+                "pl"
+            ],
+            "urlMain": "https://zbieramtowszkole.pl",
+            "usernameClaimed": "kliceum",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.zbieramtowszkole.pl/uzytkownik/{username}",
+            "checkType": "status_code"
+        },
+        "zoolemag.com": {
+            "tags": [
+                "anime"
+            ],
+            "urlMain": "https://zoolemag.com",
+            "usernameClaimed": "wawa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://zoolemag.com/membre/{username}",
+            "checkType": "status_code"
         }
     },
     "engines": {
