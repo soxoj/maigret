@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
+The file was updated on 2026-12-19. Maigret currently supports 28592 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27563/28593 = 96.4%
-- **Check types:** message 19422 (70.46%), status_code 8070 (29.28%), response_url 71 (0.26%)
-- **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
+- **Enabled sites:** 27562/28592 = 96.4%
+- **Check types:** message 19422 (70.47%), status_code 8069 (29.28%), response_url 71 (0.26%)
+- **Countries:** 95 tagged, 17812 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11347/27563 = 41.17% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8070/27563 = 29.28% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3277/27563 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27563 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11346/27562 = 41.17% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8069/27562 = 29.28% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3277/27562 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27562 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -69,7 +69,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (586)	`/{username}`
+- (585)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -124,7 +124,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - (5946)	`discussion`
 - (3432)	`tech`
 - (1976)	`gaming`
-- (1819)	`social`
+- (1818)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
 - (966)	`hobby`
@@ -137,7 +137,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - (407)	`blog`
 - (361)	`movies`
 - (325)	`shopping`
-- (318)	`business`
+- (317)	`business`
 - (314)	`porn`
 - (292)	`news`
 
@@ -161,7 +161,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://vimeo.com) [Vimeo (https://vimeo.com)](https://vimeo.com)*: top 50, sharing, social, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tiktok.com/) [TikTok (https://www.tiktok.com/)](https://www.tiktok.com/)*: top 50, social, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://amazon.com) [Amazon (https://amazon.com)](https://amazon.com)*: top 50, shopping, us*
-1. ![](https://www.google.com/s2/favicons?domain=https://bit.ly) [Bit.ly (https://bit.ly)](https://bit.ly)*: top 50, apps, business, links, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://wordpress.com) [WordPress (https://wordpress.com)](https://wordpress.com)*: top 50, apps, blog, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://plus.google.com) [Google Plus (archived) (https://plus.google.com)](https://plus.google.com)*: top 50, archive, discussion, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://t.me/) [Telegram (https://t.me/)](https://t.me/)*: top 50, messaging, social*

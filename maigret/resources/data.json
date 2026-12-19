@@ -505,20 +505,6 @@
                 "tech"
             ]
         },
-        "Bit.ly": {
-            "tags": [
-                "apps",
-                "business",
-                "links",
-                "social"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 32,
-            "urlMain": "https://bit.ly",
-            "url": "https://bit.ly/{username}",
-            "usernameClaimed": "john",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "WordPress": {
             "tags": [
                 "apps",
