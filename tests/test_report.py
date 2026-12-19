@@ -20,6 +20,7 @@ from maigret.report import (
     filter_supposed_data,
     sort_report_by_data_points,
     _md_format_value,
+    _parse_report_datetime,
     generate_csv_report,
     generate_markdown_report,
     generate_txt_report,
@@ -1477,6 +1478,25 @@ def test_markdown_summary_escapes_untrusted_profile_values():
         assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
+def test_markdown_account_url_keeps_link_intact_for_special_characters():
+    context = _markdown_context_with_rich_ids()
+    site = context['results'][0][2]['Github']
+    site['url_user'] = 'https://example.com/u/alice(1) b'
+
+    out = generate_markdown_report(context)
+
+    assert '- **URL:** [https://example.com/u/alice(1) b](https://example.com/u/alice%281%29%20b)' in out
+
+
+def test_markdown_account_tags_are_escaped():
+    context = _markdown_context_with_rich_ids()
+    context['results'][0][2]['Github']['status'].tags = ['photo', 'x`y']
+
+    out = generate_markdown_report(context)
+
+    assert '- **Tags:** photo, x\\`y' in out
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'
@@ -1611,3 +1631,105 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     assert 'alexaimephotographycars' in str(
         list(graph.nodes(data=True))
     ), 'a username with claimed accounts disappeared from the graph'
+
+
+def test_markdown_last_seen_orders_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = '2024-12-01 10:00:00'
+    ids['updated_at'] = '9 Jan 2024'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-12-01 10:00:00' in out
+
+
+def test_markdown_last_seen_ignores_values_that_are_not_dates():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = 'zzz never'
+    ids['updated_at'] = '2024-01-02'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-01-02' in out
+    assert '**Last seen:** zzz never' not in out
+
+
+def test_markdown_last_seen_mixes_aware_and_naive_dates():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = '2024-01-02T10:00:00+05:00'
+    ids['updated_at'] = '2024-01-02 06:00:00'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-01-02 06:00:00' in out
+
+
+def test_markdown_last_seen_falls_back_to_text_when_no_date_parses():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['last_online'] = 'recently'
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** recently' in out
+
+
+def test_markdown_serialized_list_value_becomes_links():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['links'] = "['https://a.example/x', 'https://b.example/y']"
+
+    out = generate_markdown_report(context)
+
+    assert (
+        '- Links: [https://a.example/x](https://a.example/x), '
+        '[https://b.example/y](https://b.example/y)'
+    ) in out
+
+
+def test_markdown_unparseable_list_text_stays_one_escaped_value():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['links'] = "['https://a.example/x', "
+
+    out = generate_markdown_report(context)
+
+    assert "- Links: \\['https://a.example/x'," in out
+
+
+def test_markdown_username_cannot_break_heading_or_code_span():
+    context = _markdown_context_with_rich_ids()
+    context['username'] = 'al`ice\n## Injected'
+
+    out = generate_markdown_report(context)
+
+    assert '# Report by searching on username "al\\`ice ## Injected"' in out
+    assert 'matching the username ``al`ice ## Injected``.' in out
+    assert not any(line.startswith('## Injected') for line in out.splitlines())
+
+
+def test_markdown_site_heading_is_single_escaped_line():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Gi[t]\nhub'] = data.pop('Github')
+
+    out = generate_markdown_report(context)
+
+    assert '### Gi\\[t\\] hub' in out
+
+
+def test_md_format_value_unhashable_repr_does_not_raise():
+    """A repr holding an unhashable value inside a set raises TypeError from the
+    literal parse; the value is shown as the text it is instead."""
+    assert _md_format_value("['a', {['x']}]") == r"\['a', {​\['x'\]}\]".replace("\u200b", "")
+
+
+def test_parse_report_datetime_ignores_a_value_with_no_date():
+    """A bare time parses as today, which would let an undated value outrank a
+    dated one."""
+    assert _parse_report_datetime("10:30") is None
+    assert _parse_report_datetime("2024-12-01") is not None
+    assert _parse_report_datetime("9 Jan 2024") is not None
