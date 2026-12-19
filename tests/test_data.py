@@ -1069,6 +1069,91 @@ def test_kharkovforum_absence_wins_over_presence(default_db):
     )
 
 
+def _rpgrussia_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["RPGRussia"]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username=username
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_rpgrussia_configuration(default_db):
+    """The re-enabled entry probes the XenForo member search and anchors on
+    the Russian login wall instead of the notable members list (#3794)."""
+    site = default_db.sites_dict["RPGRussia"]
+    assert not site.disabled
+    assert site.engine == "XenForo"
+    assert site.check_type == "message"
+    assert site.ignore403
+    assert site.url_main == "https://rpgrussia.com"
+    assert "Забыли пароль" in site.presense_strs
+    assert "Выдающиеся пользователи" in site.absence_strs
+    assert (
+        site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username="adam"
+        )
+        == "https://rpgrussia.com/members/?username=adam"
+    )
+
+
+def test_rpgrussia_existing_user_is_claimed(default_db):
+    """An existing username redirects the member search to the login-walled
+    profile page (#3794)."""
+    body = (
+        "<html><head><title>Войти | RPG Russia</title></head><body>"
+        "Войти Регистрация "
+        '<a href="/login/lost-password">Забыли пароль?</a>'
+        "</body></html>"
+    )
+    assert _rpgrussia_status(default_db, body, 403, "adam") == MaigretCheckStatus.CLAIMED
+
+
+def test_rpgrussia_missing_user_is_available(default_db):
+    """An unknown username stays on the notable members list (#3794)."""
+    body = (
+        "<html><head><title>Выдающиеся пользователи | RPG Russia</title></head><body>"
+        "Выдающиеся пользователи Зарегистрированные пользователи Войти Регистрация"
+        "</body></html>"
+    )
+    assert (
+        _rpgrussia_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_rpgrussia_unexpected_page_is_not_claimed(default_db):
+    """A page without either marker must not read as a found account."""
+    body = "<html><head><title>RPG Russia</title></head><body>Форум</body></html>"
+    assert (
+        _rpgrussia_status(default_db, body, 200, "qZXbT-uQ7RDl")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_rpgrussia_absence_wins_over_presence(default_db):
+    """A page carrying both markers reads as not found: the absence marker
+    decides, so a login link inside a results page cannot flip the outcome."""
+    body = (
+        "<html><head><title>Выдающиеся пользователи | RPG Russia</title></head><body>"
+        "Выдающиеся пользователи "
+        '<a href="/login/lost-password">Забыли пароль?</a>'
+        "</body></html>"
+    )
+    assert (
+        _rpgrussia_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
 def _pedsovet_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
