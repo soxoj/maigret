@@ -3380,7 +3380,8 @@
             "alexaRank": 882,
             "protection": [
                 "cf_firewall"
-            ]
+            ],
+            "disabled": true
         },
         "LonelyPlanet": {
             "disabled": true,
@@ -9111,13 +9112,17 @@
             "regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$",
             "checkType": "message",
             "absenceStrs": [
-                "Sorry, no account with that name was found."
+                "\"User not found\""
             ],
             "alexaRank": 4591,
             "urlMain": "https://www.kongregate.com/",
             "url": "https://www.kongregate.com/accounts/{username}",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "urlProbe": "https://www.kongregate.com/api/user_info.json?username={username}",
+            "presenseStrs": [
+                "\"success\":true"
+            ]
         },
         "Freesound": {
             "tags": [
@@ -16608,21 +16613,33 @@
                 "parenting",
                 "ru"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
             "urlMain": "https://blog.7ya.ru",
             "url": "https://blog.7ya.ru/{username}/",
             "usernameClaimed": "trotter",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "журнал на baby.ru"
+            ],
+            "absenceStrs": [
+                "<title>Бэби.ру - советы для родителей"
+            ]
         },
         "club.7ya.ru": {
             "tags": [
                 "ru"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
             "urlMain": "https://club.7ya.ru",
             "url": "https://club.7ya.ru/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "журнал на baby.ru"
+            ],
+            "absenceStrs": [
+                "<title>Бэби.ру - советы для родителей"
+            ]
         },
         "ManifoldMarkets": {
             "checkType": "message",
@@ -43881,7 +43898,10 @@
             "usernameClaimed": "מישהו12",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://mitmachim.top/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "<title>אימות משתמש": "Bot protection (NodeBB shield)"
+            }
         },
         "offroad-forum.de": {
             "tags": [
@@ -44736,7 +44756,10 @@
             "usernameClaimed": "cubase",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://f2.freeivr.co.il/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "<title>אימות משתמש": "Bot protection (NodeBB shield)"
+            }
         },
         "forum.antichat.io": {
             "tags": [
@@ -67225,10 +67248,13 @@
                 "tech"
             ],
             "urlMain": "https://forum.domoticz.com",
-            "usernameClaimed": "CopyCatz",
+            "usernameClaimed": "gizmocuz",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://forum.domoticz.com/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "url": "https://forum.domoticz.com/search.php?author={username}",
+            "checkType": "message",
+            "absenceStrs": [
+                "No suitable matches were found."
+            ]
         },
         "forum.duniter.org": {
             "tags": [
@@ -72199,7 +72225,10 @@
             "usernameClaimed": "uaa_audio_books",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "http://audio-drama.com/doku.php/directory/u/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "absenceStrs": [
+                "This topic does not exist yet"
+            ]
         },
         "gefragt.net": {
             "tags": [
@@ -90487,7 +90516,10 @@
             "usernameClaimed": "Thriftymaid",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://answermug.com/profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "<title>We're sorry!</title>": "Site error"
+            }
         },
         "aphan.africa": {
             "tags": [
@@ -122975,7 +123007,10 @@
             "usernameClaimed": "ExAUR",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://webdiabet.ru/forum/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "document.cookie='beget=begetok'": "Hosting cookie check (Beget)"
+            }
         },
         "zdorovih.net/forum": {
             "tags": [
@@ -178560,19 +178595,28 @@
             "engine": "DLE",
             "urlMain": "https://french-stream.net",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<title>Verification...</title>": "Bot protection"
+            }
         },
         "fs15.lol": {
             "engine": "DLE",
             "urlMain": "https://fs15.lol",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<title>Verification...</title>": "Bot protection"
+            }
         },
         "fs26.lol": {
             "engine": "DLE",
             "urlMain": "https://fs26.lol",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<title>Verification...</title>": "Bot protection"
+            }
         },
         "gaysex.cloud": {
             "engine": "Misskey",
@@ -194942,7 +194986,8 @@
             "usernameClaimed": "achrafvic",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://minerband.com/profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "minato-sansin-mcp.com": {
             "urlMain": "https://minato-sansin-mcp.com",
@@ -211458,7 +211503,10 @@
             "tags": [
                 "be",
                 "forum"
-            ]
+            ],
+            "errors": {
+                "Call to undefined function shell_exec()": "Site error"
+            }
         },
         "kskheistsupportersforum.be": {
             "engine": "phpBB/Search",
@@ -255733,7 +255781,10 @@
             "tags": [
                 "ca",
                 "forum"
-            ]
+            ],
+            "errors": {
+                "you are banned from using this forum": "Forum ban (CleanTalk)"
+            }
         },
         "beneluxnaturephoto.net/forumf": {
             "urlSubpath": "/forumf",
@@ -255756,7 +255807,11 @@
             "tags": [
                 "forum",
                 "medicine"
-            ]
+            ],
+            "errors": {
+                "<title>Checking your browser before accessing. Just a moment...</title>": "Bot protection",
+                "Call to undefined function shell_exec()": "Site error"
+            }
         },
         "bergerpyrenees.fr": {
             "engine": "SMF",
@@ -267353,7 +267408,11 @@
             "tags": [
                 "forum",
                 "tech"
-            ]
+            ],
+            "errors": {
+                "<title>Checking your browser before accessing. Just a moment...</title>": "Bot protection",
+                "Call to undefined function shell_exec()": "Site error"
+            }
         },
         "theprodigy.info/forum": {
             "urlSubpath": "/forum",
@@ -306478,7 +306537,10 @@
             "tags": [
                 "forum",
                 "ir"
-            ]
+            ],
+            "errors": {
+                "بدلیل ترافیک زیاد سایت": "Server overloaded"
+            }
         },
         "forum.tavria.org.ua": {
             "engine": "vBulletin",
