@@ -2452,3 +2452,28 @@ def test_append_get_params_no_params_keeps_url():
     from maigret.checking import _append_get_params
 
     assert _append_get_params("https://x.test/user/bob", {}) == "https://x.test/user/bob"
+
+
+def test_extract_ids_data_passes_request_url_when_supported(monkeypatch):
+    """Schemes that read a search API need the URL that was asked for."""
+    import maigret.checking as checking_mod
+
+    seen = {}
+
+    def extract_with_url(html, request_url=None):
+        seen['url'] = request_url
+        return {'uid': '1'}
+
+    monkeypatch.setattr(checking_mod, 'extract', extract_with_url)
+    out = extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://f.example/api/users?filter[q]=x')
+    assert out == {'uid': '1'}
+    assert seen['url'] == 'https://f.example/api/users?filter[q]=x'
+
+
+def test_extract_ids_data_without_request_url_support(monkeypatch):
+    """socid_extractor 0.1.1 has no request_url argument; it must still be called."""
+    import maigret.checking as checking_mod
+
+    monkeypatch.setattr(checking_mod, 'extract', lambda html: {'uid': '2'})
+    assert extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://x.example/') == {'uid': '2'}
+

@@ -44,6 +44,54 @@ def _is_blank(value) -> bool:
     )
 
 
+def _as_list(value):
+    """A list socid_extractor returned as its repr ("['a', 'b']") becomes a list.
+
+    socid_extractor stringifies every field, so a list arrives as Python list
+    syntax; reports would print the brackets and quotes. Anything else, a
+    bracketed string that is not a list literal included, is returned as is.
+    """
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            try:
+                parsed = ast.literal_eval(stripped)
+            except (ValueError, SyntaxError, MemoryError, RecursionError):
+                return value
+            if isinstance(parsed, list):
+                return parsed
+    return value
+
+
+def _is_internal_field(name) -> bool:
+    """socid_extractor's own bookkeeping, e.g. "_extractor" (the scheme name)."""
+    return isinstance(name, str) and name.startswith("_")
+
+
+LAST_SEEN_FIELDS = ("last_online", "latest_activity_at", "updated_at")
+
+
+def _parse_report_date(value) -> Optional[datetime]:
+    """An extracted date as an aware datetime, or None if it does not parse.
+
+    Profiles give dates in every format and language ("2022-09-21T14:40:39Z",
+    "19.03.2025, 13:49", "Vandaag 17:20"); only parsed values can be ordered.
+    A date without a timezone is read as UTC so it compares with the rest.
+    """
+    if _is_blank(value):
+        return None
+    try:
+        parsed = parse_datetime_str(str(value), tzinfos=ADDITIONAL_TZINFO)
+    except Exception as e:
+        logging.debug(
+            "Problems with converting datetime %s: %s", value, str(e), exc_info=True
+        )
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
 def filter_supposed_data(data):
     allowed_fields = ["fullname", "gender", "location", "age"]
 
@@ -541,6 +589,7 @@ def _md_format_value(value) -> str:
     backticks would change how the rest of the line renders. Links keep
     working, with the characters that end a link destination encoded.
     """
+    value = _as_list(value)
     if isinstance(value, list):
         return ", ".join(_md_format_value(v) for v in value)
     s = " ".join(str(value).split())
@@ -558,11 +607,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     countries = context.get("countries_tuple_list", [])
     interests = context.get("interests_tuple_list", [])
     first_seen = context.get("first_seen")
+    last_seen = context.get("last_seen")
     results = context.get("results", [])
 
     # Collect ALL values for key fields across all accounts
     all_fields: Dict[str, list] = {}
-    last_seen = None
     for _, _, data in results:
         for _, v in data.items():
             if not v.get("found") or v.get("is_similar"):
@@ -581,15 +630,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
                     if val:
                         all_fields.setdefault(out_field, [])
                         # A list value is several values, not one "['a', 'b']"
+                        val = _as_list(val)
                         for item in val if isinstance(val, list) else [val]:
                             val_str = str(item)
                             if not _is_blank(item) and val_str not in all_fields[out_field]:
                                 all_fields[out_field].append(val_str)
-            # Track last_seen
-            for ts_field in ("last_online", "latest_activity_at", "updated_at"):
-                ts = ids_data.get(ts_field)
-                if ts and (last_seen is None or str(ts) > str(last_seen)):
-                    last_seen = ts
 
     lines = []
     lines.append(f"# Report by searching on username \"{username}\"\n")
@@ -651,7 +696,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             ids_data = v.get("ids_data", {})
             if ids_data:
                 for field, value in ids_data.items():
-                    if field == "image" or _is_blank(value):
+                    if (
+                        field == "image"
+                        or _is_internal_field(field)
+                        or _is_blank(value)
+                    ):
                         continue
                     title = CaseConverter.snake_to_title(field)
                     lines.append(f"- {title}: {_md_format_value(value)}")
@@ -715,6 +764,7 @@ def generate_report_template(is_pdf: bool):
     template = Template(template_content, autoescape=True)
     template.globals["title"] = CaseConverter.snake_to_title  # type: ignore
     template.globals["detect_link"] = enrich_link_str  # type: ignore
+    template.globals["as_list"] = _as_list  # type: ignore
     return template, css_content
 
 
@@ -756,6 +806,8 @@ def generate_report_context(username_results: list):
 
     first_seen = None
     first_seen_dt = None
+    last_seen = None
+    last_seen_dt = None
 
     # moved here to speed up the launch of Maigret
     import pycountry
@@ -778,31 +830,22 @@ def generate_report_context(username_results: list):
                 dictionary["ids_data"] = status.ids_data
                 extended_info_count += 1
 
-                # detect first seen
+                # detect first seen. Compare parsed datetimes, not raw
+                # strings: an unparseable value used to stick and poison
+                # every later comparison.
                 created_at = status.ids_data.get("created_at")
-                if created_at:
-                    # Compare parsed datetimes, not raw strings: an
-                    # unparseable first value used to stick in first_seen
-                    # and poison every later comparison, so the report
-                    # displayed it instead of the earliest real date.
-                    try:
-                        new_time = parse_datetime_str(
-                            created_at, tzinfos=ADDITIONAL_TZINFO
-                        )
-                        # A date without a timezone cannot be ordered against
-                        # one with a timezone, so read it as UTC.
-                        if new_time.tzinfo is None:
-                            new_time = new_time.replace(tzinfo=timezone.utc)
-                        if first_seen_dt is None or new_time < first_seen_dt:
-                            first_seen_dt = new_time
-                            first_seen = created_at
-                    except Exception as e:
-                        logging.debug(
-                            "Problems with converting datetime %s: %s",
-                            created_at,
-                            str(e),
-                            exc_info=True,
-                        )
+                new_time = _parse_report_date(created_at)
+                if new_time and (first_seen_dt is None or new_time < first_seen_dt):
+                    first_seen_dt = new_time
+                    first_seen = created_at
+
+                # detect last seen the same way
+                for ts_field in LAST_SEEN_FIELDS:
+                    ts = status.ids_data.get(ts_field)
+                    ts_time = _parse_report_date(ts)
+                    if ts_time and (last_seen_dt is None or ts_time > last_seen_dt):
+                        last_seen_dt = ts_time
+                        last_seen = ts
 
                 for k, v in status.ids_data.items():
                     # suppose target data
@@ -864,6 +907,7 @@ def generate_report_context(username_results: list):
         "brief": brief,
         "results": username_results,
         "first_seen": first_seen,
+        "last_seen": last_seen,
         "interests_tuple_list": tuple_sort(interests_list),
         "countries_tuple_list": tuple_sort(countries_lists),
         "supposed_data": filtered_supposed_data,
