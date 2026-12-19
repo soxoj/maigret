@@ -1461,3 +1461,74 @@ def test_dtf_configuration(default_db):
     assert site.url == "https://dtf.ru/{username}"
     assert site.presense_strs == ["— блог на DTF"]
     assert site.absence_strs == ["<h1>Аккаунт удален</h1>"]
+
+
+def _pogovorim_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Pogovorim"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (
+            site.url_probe.format(**fields)
+            if site.url_probe
+            else site.url.format(**fields)
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_pogovorim_existing_user_is_claimed(default_db):
+    """A real profile page heads its details with "Профиль пользователя <name>"
+    (#3794)."""
+    body = (
+        "<html><head><title>Ver &raquo; Советы и лайфхаки</title></head><body>"
+        '<div class="news-header">Профиль пользователя Ver</div>'
+        '<ul class="userinfo"></ul></body></html>'
+    )
+    assert _pogovorim_status(default_db, body, 200, "Ver") == MaigretCheckStatus.CLAIMED
+
+
+def test_pogovorim_unknown_name_is_available(default_db):
+    """An unknown name gets a 200 page that says the user was not found."""
+    body = (
+        "<html><head><title>zq7x9k2m4p1 &raquo; Советы и лайфхаки</title></head><body>"
+        '<div class="news-text">Пользователь с таким именем не найден.</div>'
+        "</body></html>"
+    )
+    assert (
+        _pogovorim_status(default_db, body, 200, "zq7x9k2m4p1")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_pogovorim_page_without_profile_header_is_not_claimed(default_db):
+    """The profile URL answers 200 for every name and the title repeats the
+    requested name, so a page without the profile heading must not read as a
+    found account (#3794)."""
+    body = (
+        "<html><head><title>d8f0a9c3b1e2 &raquo; Советы и лайфхаки</title></head>"
+        '<body><div class="news-text">Загрузка...</div></body></html>'
+    )
+    assert (
+        _pogovorim_status(default_db, body, 200, "d8f0a9c3b1e2")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_pogovorim_configuration(default_db):
+    site = default_db.sites_dict["Pogovorim"]
+    assert not site.disabled
+    assert site.url == "https://pogovorim.by/user/{username}/"
+    assert site.presense_strs == ['<div class="news-header">Профиль пользователя ']
+    assert site.absence_strs == ["Пользователь с таким именем не найден."]
