@@ -62,6 +62,7 @@ def test_same_tick_searches_keep_independent_job_records(isolated_web):
 def test_same_tick_searches_keep_results_and_reports_separate(
     isolated_web, monkeypatch, tmp_path, reverse_completion
 ):
+    pytest.importorskip("pyvis")  # asserts on the combined graph file
     async def local_search(username, options, query_notify=None):
         url = f"https://profiles.example/{username}"
         return {
