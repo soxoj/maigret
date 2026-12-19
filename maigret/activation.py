@@ -1,3 +1,4 @@
+import ipaddress
 import json
 import os
 import os.path as path
@@ -7,6 +8,7 @@ from http.cookies import Morsel
 from typing import Dict
 
 from aiohttp import ClientSession, CookieJar
+from yarl import URL
 
 from .db_updater import MAIGRET_HOME
 
@@ -184,13 +186,21 @@ class ParsingActivator:
             logger.warning(f"Weibo activation failed: no SUB/SUBP in {body[:120]!r}")
 
 
+def _is_ip_address(host):
+    """Whether a cookie file names a bare IP address instead of a host name."""
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return True
+
+
 def import_aiohttp_cookies(cookiestxt_filename):
     cookies_obj = MozillaCookieJar(cookiestxt_filename)
     cookies_obj.load(ignore_discard=True, ignore_expires=True)
 
     cookies = CookieJar()
 
-    cookies_list = []
     # Iterate the jar itself rather than its internal {domain: {path: {name}}}
     # mapping: picking a single path bucket per domain silently dropped every
     # cookie stored under the domain's other paths.
@@ -200,11 +210,29 @@ def import_aiohttp_cookies(cookiestxt_filename):
         # which used to reach the wire as the literal string "None".
         value = cookie.value or ""
         c.set(cookie.name, value, value)
-        c["domain"] = cookie.domain
         c["path"] = cookie.path
-        cookies_list.append((cookie.name, c))
+        if cookie.secure:
+            c["secure"] = True
 
-    cookies.update_cookies(cookies_list)
+        # A Netscape file records the include-subdomains column as
+        # domain_specified, so an entry whose domain has no leading dot is a
+        # host-only cookie. Only a domain cookie may carry a Domain attribute:
+        # giving one to a host-only entry is what let a cookie saved for one
+        # host travel to its subdomains. A host-only entry instead keeps no
+        # Domain attribute and is handed to aiohttp with the origin it was
+        # saved from, which is how the jar records the host-only flag.
+        host = cookie.domain.lstrip(".")
+        if cookie.domain_specified or not host or _is_ip_address(host):
+            # aiohttp refuses an IP address as a cookie origin, and such a
+            # host has no subdomains to scope against, so the domain stays.
+            c["domain"] = cookie.domain
+            origin = URL()
+        else:
+            origin = URL.build(
+                scheme="https" if cookie.secure else "http", host=host
+            )
+
+        cookies.update_cookies([(cookie.name, c)], response_url=origin)
 
     return cookies
 
