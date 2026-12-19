@@ -140,6 +140,11 @@ TEMPORARY_ERRORS_TYPES = [
     'DNS query failed',
     'Webgate unavailable',
     'HTTP',
+    # A 5xx is the server's own "try again later" and TROUBLESHOOTING.md tells
+    # the user to rerun with --retries exactly for it, but without this entry
+    # get_failed_sites dropped such a site as permanent and the documented
+    # rerun never included it.
+    'Server',
     'Proxy',
     'Interrupted',
     'Connection lost',
