@@ -1464,7 +1464,7 @@ def test_markdown_summary_escapes_untrusted_profile_values():
     ids_data['fullname'] = 'Alice [x](https://evil.example)'
     ids_data['location'] = 'Berlin\n## Injected heading'
     ids_data['bio'] = 'line one\n\n# Fake section\n`code`'
-    ids_data['last_online'] = '2024-01-02\n- injected'
+    context['last_seen'] = '2024-01-02\n- injected'
 
     out = generate_markdown_report(context)
     summary = out[out.index('## Summary'):out.index('## Accounts found')]
@@ -1611,3 +1611,54 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     assert 'alexaimephotographycars' in str(
         list(graph.nodes(data=True))
     ), 'a username with claimed accounts disappeared from the graph'
+
+
+def _username_results_with_ids(*ids_datas):
+    results = _username_results_with_created_at(*(None for _ in ids_datas))
+    for (site, v), ids_data in zip(results[0][2].items(), ids_datas):
+        v['status'].ids_data = ids_data
+        v['ids_data'] = ids_data
+    return results
+
+
+def test_report_context_last_seen_compares_dates_not_strings():
+    """A localised value used to win the string comparison ("V" > "2")."""
+    context = generate_report_context(_username_results_with_ids(
+        {'latest_activity_at': '2025-03-19T13:49:00Z'},
+        {'last_online': 'Vandaag 17:20'},
+        {'updated_at': '2024-01-02'},
+    ))
+    assert context['last_seen'] == '2025-03-19T13:49:00Z'
+
+    out = generate_markdown_report(context)
+    assert '**Last seen:** 2025-03-19T13:49:00Z' in out
+
+
+def test_report_context_last_seen_absent_when_nothing_parses():
+    context = generate_report_context(_username_results_with_ids({'last_online': 'Vandaag 17:20'}))
+    assert context['last_seen'] is None
+    assert '**Last seen:**' not in generate_markdown_report(context)
+
+
+def test_reports_render_socid_list_strings_and_skip_internal_fields(tmp_path):
+    """socid_extractor returns lists as their repr and names its scheme in _extractor."""
+    ids = {
+        'forums': "['Anstoss 1-3', 'News']",
+        'links': "['https://a.example/x', 'https://b.example/y']",
+        'bio': '[not a list',
+        '_extractor': 'phpBB',
+    }
+    context = generate_report_context(_username_results_with_ids(ids))
+
+    md = generate_markdown_report(context)
+    assert '- Forums: Anstoss 1-3, News' in md
+    assert '[https://a.example/x](https://a.example/x), [https://b.example/y](https://b.example/y)' in md
+    assert '- Bio: \\[not a list' in md
+    assert 'xtractor' not in md
+
+    html_file = tmp_path / 'report.html'
+    save_html_report(str(html_file), context)
+    page = html_file.read_text()
+    assert 'Anstoss 1-3, News' in page
+    assert '&#39;Anstoss' not in page and "['Anstoss" not in page
+    assert 'xtractor' not in page
