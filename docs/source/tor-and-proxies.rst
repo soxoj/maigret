@@ -28,6 +28,17 @@ The same split applies to ``--i2p-proxy``: it is consulted only for ``.i2p`` hos
 
 Defaults: ``--tor-proxy`` defaults to ``socks5://127.0.0.1:9050`` and ``--i2p-proxy`` to ``http://127.0.0.1:4444``. ``--proxy`` has no default. Maigret does **not** launch ``tor`` or an I2P router for you — start the daemon first.
 
+Searching only darknet sites: ``--darknet``
+-------------------------------------------
+
+To check a username on the ``.onion`` and ``.i2p`` sites only, start your Tor (and, if you want I2P sites, I2P) daemon and run:
+
+.. code-block:: console
+
+   maigret <username> --darknet --timeout 60
+
+Before the search Maigret connects to the Tor and I2P gateways (``--tor-proxy`` and ``--i2p-proxy``). If one is not running, you get a single warning and its sites are skipped, rather than one connection error per site. ``--darknet`` cannot be combined with ``--tags`` or ``--site``. Use it only for lawful, public-source research.
+
 Tor Browser vs system ``tor``: port numbers
 -------------------------------------------
 

@@ -150,6 +150,13 @@ silently skipped.
 sites in the database **(default: http://127.0.0.1:4444)**. Same
 "only matching protocol" rule as ``--tor-proxy``.
 
+``--darknet`` - Search **only** the ``.onion`` (Tor) and ``.i2p`` (I2P)
+sites in the database, whatever their rank. It cannot be combined with
+``--tags`` or ``--site``. Before the search Maigret opens a TCP connection to
+each gateway it needs. If a gateway is not running, it prints one warning and
+marks that gateway's sites as skipped, instead of failing site by site.
+The same check runs when you select Tor or I2P sites with ``--tags tor``.
+
 Maigret does not start the Tor or I2P daemon for you — launch it first.
 For a full walkthrough (Tor Browser vs system ``tor`` port numbers,
 Tails OS recipe, timeout/retry tuning), see :doc:`tor-and-proxies`.
