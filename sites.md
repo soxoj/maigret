@@ -18,22 +18,22 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27565/28593 = 96.4%
-- **Check types:** message 19418 (70.44%), status_code 8076 (29.3%), response_url 71 (0.26%)
+- **Enabled sites:** 27563/28593 = 96.4%
+- **Check types:** message 19422 (70.46%), status_code 8070 (29.28%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11352/27565 = 41.18% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8076/27565 = 29.3% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3276/27565 = 11.88% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27565 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11347/27563 = 41.17% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8070/27563 = 29.28% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3277/27563 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27563 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5637
+- **Sites with probing:** 5638
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 249 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -107,7 +107,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - `NodeBB`: 77/78 (98.7%)
 - `BuddyPress`: 73/75 (97.3%)
 - `MediaWikiJson/wiki`: 29/30 (96.7%)
-- `engine404`: 17/23 (73.9%)
+- `engine404`: 16/23 (69.6%)
 - `Vanilla`: 22/23 (95.7%)
 - `Chevereto`: 21/22 (95.5%)
 - `op.gg`: 15/15 (100.0%)
@@ -288,7 +288,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://bitbucket.org/) [BitBucket (https://bitbucket.org/)](https://bitbucket.org/)*: top 1K, apps, business, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://last.fm/) [last.fm (https://last.fm/)](https://last.fm/)*: top 1K, music, social, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.gumroad.com/) [Gumroad (https://www.gumroad.com/)](https://www.gumroad.com/)*: top 1K, apps, business, freelance, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://upwork.com) [Upwork (https://upwork.com)](https://upwork.com)*: top 1K, business, freelance, networking*
+1. ![](https://www.google.com/s2/favicons?domain=https://upwork.com) [Upwork (https://upwork.com)](https://upwork.com)*: top 1K, business, freelance, networking*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.yumpu.com) [Yumpu (https://www.yumpu.com)](https://www.yumpu.com)*: top 1K, archive, documents, stock*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://pypi.org/) [PyPi (https://pypi.org/)](https://pypi.org/)*: top 1K, apps, coding, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.douban.com) [Douban (https://www.douban.com)](https://www.douban.com)*: top 1K, books, cn*
@@ -18038,7 +18038,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://milestoneeducation.co.uk) [milestoneeducation.co.uk (https://milestoneeducation.co.uk)](https://milestoneeducation.co.uk)*: top 100M, gb*
 1. ![](https://www.google.com/s2/favicons?domain=https://millersburgpaws.com) [millersburgpaws.com (https://millersburgpaws.com)](https://millersburgpaws.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://mindyourlogic.com) [mindyourlogic.com (https://mindyourlogic.com)](https://mindyourlogic.com)*: top 100M, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://minerband.com) [minerband.com (https://minerband.com)](https://minerband.com)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://minerband.com) [minerband.com (https://minerband.com)](https://minerband.com)*: top 100M, crypto*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://minato-sansin-mcp.com) [minato-sansin-mcp.com (https://minato-sansin-mcp.com)](https://minato-sansin-mcp.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://msbeautifulfeetworld.com) [msbeautifulfeetworld.com (https://msbeautifulfeetworld.com)](https://msbeautifulfeetworld.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://mukken.com) [mukken.com (https://mukken.com)](https://mukken.com)*: top 100M, music*
