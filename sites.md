@@ -18,16 +18,16 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27562/28593 = 96.39%
-- **Check types:** message 19415 (70.44%), status_code 8076 (29.3%), response_url 71 (0.26%)
+- **Enabled sites:** 27563/28593 = 96.4%
+- **Check types:** message 19416 (70.44%), status_code 8076 (29.3%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11352/27562 = 41.19% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8076/27562 = 29.3% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3276/27562 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27562 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11352/27563 = 41.19% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8076/27563 = 29.3% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3276/27563 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27563 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -69,7 +69,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (584)	`/{username}`
+- (585)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -351,7 +351,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://pcgamer.com) [PCGamer (https://pcgamer.com)](https://pcgamer.com)*: top 5K, gaming, news*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.instapaper.com/) [Instapaper (https://www.instapaper.com/)](https://www.instapaper.com/)*: top 5K, apps, reading, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dreamstime.com) [Dreamstime (https://www.dreamstime.com)](https://www.dreamstime.com)*: top 5K, art, photo, stock*
-1. ![](https://www.google.com/s2/favicons?domain=https://vc.ru) [VC.ru (https://vc.ru)](https://vc.ru)*: top 5K, business, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://vc.ru) [VC.ru (https://vc.ru)](https://vc.ru)*: top 5K, business, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://opensea.io) [OpenSea (https://opensea.io)](https://opensea.io)*: top 5K, art, crypto, nft*
 1. ![](https://www.google.com/s2/favicons?domain=https://speakerdeck.com) [Speakerdeck (https://speakerdeck.com)](https://speakerdeck.com)*: top 5K, education, sharing*
 1. ![](https://www.google.com/s2/favicons?domain=http://wikimapia.org) [WikimapiaProfile (http://wikimapia.org)](http://wikimapia.org)*: top 5K, maps, ru*
