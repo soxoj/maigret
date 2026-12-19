@@ -164,6 +164,15 @@ make lint       # flake / mypy
 make test       # pytest with coverage
 ```
 
+## GitHub Actions workflows
+
+`.github/workflows/actions.lock` is GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies): it records the commit of every action the workflows use. Never edit it by hand. After you add a workflow or change a `uses:` line, regenerate it with the `actions-lock` GitHub CLI extension and commit it with your change:
+
+```bash
+gh extension install github/gh-actions-lock   # once
+gh actions-lock
+```
+
 ## Submitting changes
 
 Open a [GitHub PR](https://github.com/soxoj/maigret/pulls) against `main`. Always write a clear log message:
