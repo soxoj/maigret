@@ -10,7 +10,7 @@ import re
 import socket
 import tempfile
 import zipfile
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -27,6 +27,18 @@ from .utils import is_country_tag, CaseConverter, enrich_link_str
 
 
 ADDITIONAL_TZINFO = {"CDT": gettz("America/Chicago")}
+
+
+def _parse_report_datetime(value):
+    """Parse a report timestamp into an aware datetime.
+
+    Values without a timezone are read as UTC so that they compare with
+    offset-aware values instead of raising TypeError.
+    """
+    dt = parse_datetime_str(str(value), tzinfos=ADDITIONAL_TZINFO)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 SUPPORTED_JSON_REPORT_FORMATS = [
     "simple",
     "ndjson",
@@ -570,7 +582,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
                 if not ts:
                     continue
                 try:
-                    ts_dt = parse_datetime_str(str(ts), tzinfos=ADDITIONAL_TZINFO)
+                    ts_dt = _parse_report_datetime(ts)
                     if last_seen_dt is None or ts_dt > last_seen_dt:
                         last_seen, last_seen_dt = ts, ts_dt
                 except Exception:
@@ -774,9 +786,7 @@ def generate_report_context(username_results: list):
                     # and poison every later comparison, so the report
                     # displayed it instead of the earliest real date.
                     try:
-                        new_time = parse_datetime_str(
-                            created_at, tzinfos=ADDITIONAL_TZINFO
-                        )
+                        new_time = _parse_report_datetime(created_at)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at
