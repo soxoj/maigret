@@ -1006,3 +1006,23 @@ def test_live_page_sends_token_header_on_stop(client, web_app, monkeypatch):
     monkeypatch.setitem(web_app.live_jobs, 'job1', {'queue': None})
     page = client.get('/live/job1').get_data(as_text=True)
     assert "'X-CSRF-Token': \"test-token\"" in page
+
+
+def test_load_settings_coerces_numeric_strings(web_app):
+    """A settings file written with numeric strings works on main and must keep
+    working: they are coerced, not dropped for their defaults."""
+    with open(web_app.app.config['SETTINGS_FILE'], 'w', encoding='utf-8') as f:
+        json.dump({'timeout': '30', 'top_sites': '50'}, f)
+
+    settings = web_app.load_settings()
+    assert settings['timeout'] == 30
+    assert settings['top_sites'] == 50
+
+
+def test_load_settings_handles_a_very_large_timeout(web_app):
+    """A 400-digit integer loads on main; it must not raise OverflowError here."""
+    with open(web_app.app.config['SETTINGS_FILE'], 'w', encoding='utf-8') as f:
+        f.write('{"timeout": ' + '9' * 400 + '}')
+
+    settings = web_app.load_settings()
+    assert settings['timeout'] == int('9' * 400)
