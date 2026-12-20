@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
+The file was updated on 2026-12-20. Maigret currently supports 28680 sites.
 
 ## Contents
 
@@ -18,7 +18,7 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27656/28683 = 96.42%
+- **Enabled sites:** 27656/28680 = 96.43%
 - **Check types:** message 19439 (70.29%), status_code 8145 (29.45%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17889 sites (62.37%) have no country tag
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 
 ### Top 15 countries
 
-- (3382)	`ru`
+- (3379)	`ru`
 - (1354)	`de`
 - (725)	`fr`
 - (517)	`pl`
@@ -68,7 +68,7 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 - (822)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (675)	`/{username}`
+- (674)	`/{username}`
 - (613)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -1275,7 +1275,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://legend001.com) [legend001.com/bbs (http://legend001.com)](http://legend001.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://tilde.club) [tilde.club (https://tilde.club)](https://tilde.club)*: top 10M, hobby, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://physicsoverflow.org) [physicsoverflow.org (https://physicsoverflow.org)](https://physicsoverflow.org)*: top 10M, discussion, q&a*
-1. ![](https://www.google.com/s2/favicons?domain=https://mama.ru) [Mama (https://mama.ru)](https://mama.ru)*: top 10M, parenting, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://massagerepublic.com) [massagerepublic.com (https://massagerepublic.com)](https://massagerepublic.com)*: top 10M, ae, dating, erotic*
 1. ![](https://www.google.com/s2/favicons?domain=https://getmyuni.com/) [GetMyUni (https://getmyuni.com/)](https://getmyuni.com/)*: top 10M, education, in*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://dota2.ru/) [Dota2 (https://dota2.ru/)](https://dota2.ru/)*: top 10M, gaming, ru*
@@ -2117,7 +2116,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.data-medics.com) [data-medics.com (https://www.data-medics.com)](https://www.data-medics.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://pixelexit.com) [pixelexit.com (https://pixelexit.com)](https://pixelexit.com)*: top 10M, design, discussion, forum, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://toobnix.org) [toobnix.org (https://toobnix.org)](https://toobnix.org)*: top 10M, streaming, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.marykay.ru) [www.marykay.ru (https://www.marykay.ru)](https://www.marykay.ru)*: top 10M, fashion, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://foreignpolicynews.org) [foreignpolicynews.org/forums (https://foreignpolicynews.org)](https://foreignpolicynews.org)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://actisense.com) [actisense.com (https://actisense.com)](https://actisense.com)*: top 10M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://omoimot.ru/) [Omoimot (https://omoimot.ru/)](https://omoimot.ru/)*: top 10M, auto, ru*
@@ -2134,7 +2132,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://litecointalk.io) [litecointalk.io (https://litecointalk.io)](https://litecointalk.io)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://adybov.ru/forum) [adybov.ru/forum (https://adybov.ru/forum)](https://adybov.ru/forum)*: top 10M, discussion, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://pkgbuild.com) [pkgbuild.com (https://pkgbuild.com)](https://pkgbuild.com)*: top 10M, blog*
-1. ![](https://www.google.com/s2/favicons?domain=https://astrogalaxy.ru) [Astrogalaxy (https://astrogalaxy.ru)](https://astrogalaxy.ru)*: top 10M, ru, science*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://qingye.world) [qingye.world (https://qingye.world)](https://qingye.world)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nucastle.co.uk/) [nucastle.co.uk (https://www.nucastle.co.uk/)](https://www.nucastle.co.uk/)*: top 10M, discussion, forum, gb, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://chinwag.org) [chinwag.org (https://chinwag.org)](https://chinwag.org)*: top 10M, mastodon, social*
