@@ -1461,3 +1461,76 @@ def test_dtf_configuration(default_db):
     assert site.url == "https://dtf.ru/{username}"
     assert site.presense_strs == ["— блог на DTF"]
     assert site.absence_strs == ["<h1>Аккаунт удален</h1>"]
+
+
+def _medikforum_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Medikforum"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (
+            site.url_probe.format(**fields)
+            if site.url_probe
+            else site.url.format(**fields)
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_medikforum_existing_user_is_claimed(default_db):
+    """A real profile page heads its details with "Пользователь: <name>" (#3794)."""
+    body = (
+        "<html><head><title>HoRRoR MedikForum.ru</title></head><body>"
+        '<td align="left" class="ntitle">Пользователь: HoRRoR</td>'
+        "</body></html>"
+    )
+    assert (
+        _medikforum_status(default_db, body, 200, "HoRRoR")
+        == MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_medikforum_unknown_name_is_available(default_db):
+    """An unknown name gets a 404 page that says the user was not found."""
+    body = (
+        "<html><head><title>adam MedikForum.ru</title></head><body>"
+        '<div class="error">Пользователь с таким именем не найден.</div>'
+        "</body></html>"
+    )
+    assert (
+        _medikforum_status(default_db, body, 404, "adam")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_medikforum_old_search_404_is_not_claimed(default_db):
+    """The retired forum author search answered 404 for every name; a page
+    without the profile heading must not read as a found account (#3794)."""
+    body = (
+        "<html><head><title>404 Not Found</title></head><body>"
+        "<h1>Not Found</h1><p>The requested URL was not found on this server.</p>"
+        "</body></html>"
+    )
+    assert (
+        _medikforum_status(default_db, body, 404, "d8f0a9c3b1e2")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_medikforum_configuration(default_db):
+    site = default_db.sites_dict["Medikforum"]
+    assert not site.disabled
+    assert site.url == "https://www.medikforum.ru/user/{username}/"
+    assert site.presense_strs == ['class="ntitle">Пользователь: ']
+    assert site.absence_strs == ["Пользователь с таким именем не найден."]
