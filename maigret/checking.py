@@ -436,6 +436,7 @@ class AiodnsDomainResolver(CheckerBase):
 
 
 from curl_cffi import CurlError
+from curl_cffi.requests.exceptions import Timeout as CurlTimeout
 from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
 
 
@@ -494,7 +495,11 @@ class CurlCffiChecker(CheckerBase):
                         'impersonate': self.browser_emulate,
                     }
                     if self.payload and self.method.lower() == 'post':
-                        kwargs['json'] = self.payload
+                        # same body encoding as SimpleAiohttpChecker
+                        if headers.get('Content-Type') == 'application/x-www-form-urlencoded':
+                            kwargs['data'] = self.payload
+                        else:
+                            kwargs['json'] = self.payload
 
                     if self.method.lower() == 'post':
                         response = await session.post(**kwargs)
@@ -518,6 +523,10 @@ class CurlCffiChecker(CheckerBase):
             except KeyboardInterrupt:
                 return None, 0, CheckError("Interrupted")
             except CurlError as e:
+                # libcurl error 28 (operation timed out) is a timeout, not a
+                # connection failure, and a retry would only double the wait
+                if isinstance(e, CurlTimeout) or getattr(e, 'code', None) == 28:
+                    return None, 0, CheckError("Request timeout", str(e))
                 if attempt < connect_retries:
                     self.logger.debug(f"curl_cffi connection error, retrying: {e}")
                     continue
@@ -1229,6 +1238,23 @@ def make_site_result(
     return results_site
 
 
+def _activation_proxy(checker) -> Optional[str]:
+    """Proxy for an activation follow-up request, in python_socks spelling.
+
+    The checker's own proxy is the route the profile check just used, and
+    the activation request must take the same exit: an IP-bound token or
+    cookie minted through a different route can fail the retried check, and
+    a direct fallback exposes the caller's address. CurlCffiChecker stores
+    the libcurl spelling, so translate it back for python_socks. Checkers
+    without a proxy (webgate, mocks) return None and the activator keeps
+    environment routing.
+    """
+    proxy = getattr(checker, 'proxy', None)
+    if isinstance(checker, CurlCffiChecker):
+        proxy = normalize_proxy_scheme(proxy, PYTHON_SOCKS_TRANSPORT)
+    return proxy
+
+
 async def check_site_for_username(
     site, username, options: Dict[str, Any], logger, query_notify, *args, **kwargs
 ) -> Tuple[str, SiteResult]:
@@ -1266,6 +1292,7 @@ async def check_site_for_username(
                     url=checker.url,
                     timeout=options['timeout'],
                     html=html_text,
+                    proxy=_activation_proxy(checker),
                 )
             except AttributeError:
                 logger.warning(
