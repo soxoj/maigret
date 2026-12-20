@@ -308359,17 +308359,6 @@
             "url": "https://dprofile.ru/{username}",
             "checkType": "status_code"
         },
-        "entej.com": {
-            "urlMain": "https://entej.com",
-            "usernameClaimed": "yasser_mcse",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.entej.com/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "/user/browse/",
-                "class=\"row page-margin profile wo_user_profile\""
-            ]
-        },
         "figure-skaters.ru": {
             "tags": [
                 "ru"
