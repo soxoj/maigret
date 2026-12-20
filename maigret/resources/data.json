@@ -24651,15 +24651,17 @@
                 "ru"
             ],
             "checkType": "message",
+            "presenseStrs": [
+                "<div class=\"news-header\">Профиль пользователя "
+            ],
             "absenceStrs": [
-                "Подходящих тем или сообщений не найдено."
+                "Пользователь с таким именем не найден."
             ],
             "alexaRank": 476715,
             "urlMain": "https://pogovorim.by",
-            "url": "https://pogovorim.by/forum/search.php?keywords=&terms=all&author={username}",
-            "usernameClaimed": "nikola",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "url": "https://pogovorim.by/user/{username}/",
+            "usernameClaimed": "Ver",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Goldroyal": {
             "tags": [

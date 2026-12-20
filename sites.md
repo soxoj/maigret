@@ -18,16 +18,16 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27654/28683 = 96.41%
-- **Check types:** message 19438 (70.29%), status_code 8145 (29.45%), response_url 71 (0.26%)
+- **Enabled sites:** 27655/28683 = 96.42%
+- **Check types:** message 19439 (70.29%), status_code 8145 (29.45%), response_url 71 (0.26%)
 - **Countries:** 95 tagged, 17889 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11437/27654 = 41.36% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8145/27654 = 29.45% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3292/27654 = 11.9% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27654 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11437/27655 = 41.36% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8145/27655 = 29.45% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3292/27655 = 11.9% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27655 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -65,7 +65,7 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1258)	`{urlMain}/u/{username} (Flarum)`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (821)	`/user/{username}`
+- (822)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (676)	`/{username}`
@@ -2047,7 +2047,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://chiase.org) [chiase.org (https://chiase.org)](https://chiase.org)*: top 10M, discussion, forum, sharing, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://zagony.ru) [Zagony (https://zagony.ru)](https://zagony.ru)*: top 10M, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://peertube.stream) [peertube.stream (https://peertube.stream)](https://peertube.stream)*: top 10M, streaming, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://pogovorim.by) [Pogovorim (https://pogovorim.by)](https://pogovorim.by)*: top 10M, by, hobby, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://pogovorim.by) [Pogovorim (https://pogovorim.by)](https://pogovorim.by)*: top 10M, by, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://abileweb.com) [abileweb.com/forums (https://abileweb.com)](https://abileweb.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://symptome.ch) [symptome.ch (https://symptome.ch)](https://symptome.ch)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.richardpryor.com) [richardpryor.com (https://www.richardpryor.com)](https://www.richardpryor.com)*: top 10M, forum*
