@@ -8,7 +8,7 @@ import logging
 import sys
 from typing import Optional, List, Dict, Any, Tuple
 
-from .utils import CaseConverter, URLMatcher, is_country_tag
+from .utils import CaseConverter, URLMatcher, decode_percent_username, is_country_tag
 
 logger = logging.getLogger(__name__)
 
@@ -263,6 +263,10 @@ class MaigretSite:
         if _id is None:
             return None
         _type = self.type
+        if _type == "username":
+            # A link on a profile page spells a non-ASCII name percent-encoded;
+            # searched as is, it would be encoded again (#459).
+            _id = decode_percent_username(_id)
 
         return _id, _type
 
