@@ -1304,6 +1304,11 @@ async def check_site_for_username(
                     f"Failed activation {method} for site {site.name}: {str(e)}",
                     exc_info=True,
                 )
+                # The activation is what the site needs before it answers for
+                # this username, so a failed one is evidence of nothing: the
+                # response that asked for it is not a "not found". Report the
+                # failure instead of matching against that response.
+                response = None, 0, CheckError("Activation", str(e))
             else:
                 merged = dict(checker.headers or {})
                 merged.update(site.headers)
