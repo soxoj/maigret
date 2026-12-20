@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
+The file was updated on 2026-12-20. Maigret currently supports 28593 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27563/28593 = 96.4%
-- **Check types:** message 19422 (70.46%), status_code 8070 (29.28%), response_url 71 (0.26%)
+- **Enabled sites:** 27564/28593 = 96.4%
+- **Check types:** message 19422 (70.46%), status_code 8070 (29.28%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17813 sites (62.3%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11347/27563 = 41.17% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8070/27563 = 29.28% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3277/27563 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27563 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11347/27564 = 41.17% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8070/27564 = 29.28% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3277/27564 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27564 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -69,7 +69,7 @@ The file was updated on 2026-12-19. Maigret currently supports 28593 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (613)	`/profile/{username}`
-- (586)	`/{username}`
+- (585)	`/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -1551,7 +1551,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://writtent.com/forum) [writtent.com/forum (https://writtent.com/forum)](https://writtent.com/forum)*: top 10M, discussion, forum, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.indeleiderstrui.nl) [InDeLeiderstrui (https://www.indeleiderstrui.nl)](https://www.indeleiderstrui.nl)*: top 10M, news, nl, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://ww2aircraft.net/forum/) [ww2aircraft.net (https://ww2aircraft.net/forum/)](https://ww2aircraft.net/forum/)*: top 10M, forum, military*
-1. ![](https://www.google.com/s2/favicons?domain=https://hackenproof.com/arbin) [Hackenproof (https://hackenproof.com/arbin)](https://hackenproof.com/arbin)*: top 10M, ua*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://hackenproof.com) [Hackenproof (https://hackenproof.com)](https://hackenproof.com)*: top 10M, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-mixer.win) [wiki-mixer.win (https://wiki-mixer.win)](https://wiki-mixer.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-fusion.win) [wiki-fusion.win (https://wiki-fusion.win)](https://wiki-fusion.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://tellonym.me/) [Tellonym.me (https://tellonym.me/)](https://tellonym.me/)*: top 10M, de, sa*
