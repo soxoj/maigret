@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
 
 ## Contents
 
@@ -18,27 +18,27 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28078/29106 = 96.47%
-- **Check types:** message 19643 (69.96%), status_code 8363 (29.78%), response_url 72 (0.26%)
+- **Enabled sites:** 28079/29105 = 96.47%
+- **Check types:** message 19644 (69.96%), status_code 8363 (29.78%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 18185 sites (62.48%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11726/28078 = 41.76% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8363/28078 = 29.78% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3363/28078 = 11.98% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28078 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11726/28079 = 41.76% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8363/28079 = 29.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3363/28079 = 11.98% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28079 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5639
+- **Sites with probing:** 5640
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 277 (tls_fingerprint 137, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
 
-- (3399)	`ru`
+- (3398)	`ru`
 - (1364)	`de`
 - (737)	`fr`
 - (522)	`pl`
@@ -59,7 +59,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1893)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1892)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
-- `XenForo`: 1776/1893 (93.8%)
+- `XenForo`: 1776/1892 (93.9%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -125,7 +125,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 - (3483)	`tech`
 - (2009)	`gaming`
 - (1836)	`social`
-- (1603)	`coding`
+- (1602)	`coding`
 - (1353)	`wiki`
 - (1010)	`NO_TAGS` (non-standard)
 - (976)	`hobby`
@@ -1212,7 +1212,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://journa.host) [journa.host (https://journa.host)](https://journa.host)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://xiaodingdong.store) [xiaodingdong.store (https://xiaodingdong.store)](https://xiaodingdong.store)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://msx.org) [msx.org (https://msx.org)](https://msx.org)*: top 10M, discussion, forum, gaming, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://tproger.ru) [Tproger (https://tproger.ru)](https://tproger.ru)*: top 10M, coding, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://fjsoft.at/forum) [fjsoft.at/forum (https://fjsoft.at/forum)](https://fjsoft.at/forum)*: top 10M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://noc.social) [noc.social (https://noc.social)](https://noc.social)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://openembedded.org) [openembedded.org (https://openembedded.org)](https://openembedded.org)*: top 10M, coding, tech, wiki*
@@ -1696,7 +1695,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum-mechanika.pl) [forum-mechanika.pl (https://forum-mechanika.pl)](https://forum-mechanika.pl)*: top 10M, auto, discussion, forum, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://startrek.website) [startrek.website (https://startrek.website)](https://startrek.website)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://pawb.social) [pawb.social (https://pawb.social)](https://pawb.social)*: top 10M, discussion, forum, lemmy, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.hipforums.com/) [Hipforums (https://www.hipforums.com/)](https://www.hipforums.com/)*: top 10M, forum, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.hipforums.com/) [Hipforums (https://www.hipforums.com/)](https://www.hipforums.com/)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.rusfishing.ru) [Rusfishing (https://www.rusfishing.ru)](https://www.rusfishing.ru)*: top 10M, hobby, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://hexbear.net) [hexbear.net (https://hexbear.net)](https://hexbear.net)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.thefedoralounge.com) [thefedoralounge.com (https://www.thefedoralounge.com)](https://www.thefedoralounge.com)*: top 10M, forum*

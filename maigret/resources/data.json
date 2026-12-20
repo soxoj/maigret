@@ -20218,25 +20218,6 @@
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Tproger": {
-            "tags": [
-                "coding",
-                "ru"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "<meta property=\"og:url\" content=\"https://tproger.ru/author/"
-            ],
-            "absenceStrs": [
-                "<title>404"
-            ],
-            "alexaRank": 112016,
-            "urlMain": "https://tproger.ru",
-            "url": "https://tproger.ru/author/{username}/",
-            "usernameClaimed": "NickPrice",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
         "Gamblejoe": {
             "disabled": true,
             "tags": [
@@ -23007,11 +22988,18 @@
                 "forum",
                 "ru"
             ],
-            "disabled": true,
-            "engine": "XenForo",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":\"{username}\""
+            ],
+            "absenceStrs": [
+                "{\"results\":[]}"
+            ],
             "alexaRank": 304503,
             "urlMain": "https://www.hipforums.com/",
-            "usernameClaimed": "adam",
+            "url": "https://www.hipforums.com/forum/members/?username={username}",
+            "urlProbe": "https://www.hipforums.com/forum/members/find?q={username}&_xfResponseType=json",
+            "usernameClaimed": "drumminmama",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "4gameforum": {
