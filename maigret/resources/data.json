@@ -22236,23 +22236,13 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Hackenproof": {
-            "disabled": true,
-            "protection": [
-                "cf_js_challenge"
-            ],
             "tags": [
                 "ua"
             ],
-            "checkType": "message",
-            "presenseStrs": [
-                "Stats"
-            ],
-            "absenceStrs": [
-                "Top hackers of"
-            ],
+            "checkType": "response_url",
             "alexaRank": 243108,
-            "urlMain": "https://hackenproof.com/arbin",
-            "url": "https://hackenproof.com/{username}",
+            "urlMain": "https://hackenproof.com",
+            "url": "https://hackenproof.com/hackers/{username}",
             "usernameClaimed": "arbin",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },

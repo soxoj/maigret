@@ -18,16 +18,16 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27655/28683 = 96.42%
-- **Check types:** message 19439 (70.29%), status_code 8145 (29.45%), response_url 71 (0.26%)
+- **Enabled sites:** 27656/28683 = 96.42%
+- **Check types:** message 19439 (70.29%), status_code 8145 (29.45%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17889 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11437/27655 = 41.36% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8145/27655 = 29.45% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3292/27655 = 11.9% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27655 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11437/27656 = 41.35% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8145/27656 = 29.45% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3292/27656 = 11.9% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27656 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -68,7 +68,7 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 - (822)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (676)	`/{username}`
+- (675)	`/{username}`
 - (613)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -1551,7 +1551,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://writtent.com/forum) [writtent.com/forum (https://writtent.com/forum)](https://writtent.com/forum)*: top 10M, discussion, forum, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.indeleiderstrui.nl) [InDeLeiderstrui (https://www.indeleiderstrui.nl)](https://www.indeleiderstrui.nl)*: top 10M, news, nl, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://ww2aircraft.net/forum/) [ww2aircraft.net (https://ww2aircraft.net/forum/)](https://ww2aircraft.net/forum/)*: top 10M, forum, military*
-1. ![](https://www.google.com/s2/favicons?domain=https://hackenproof.com/arbin) [Hackenproof (https://hackenproof.com/arbin)](https://hackenproof.com/arbin)*: top 10M, ua*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://hackenproof.com) [Hackenproof (https://hackenproof.com)](https://hackenproof.com)*: top 10M, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-mixer.win) [wiki-mixer.win (https://wiki-mixer.win)](https://wiki-mixer.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-fusion.win) [wiki-fusion.win (https://wiki-fusion.win)](https://wiki-fusion.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://tellonym.me/) [Tellonym.me (https://tellonym.me/)](https://tellonym.me/)*: top 10M, de, sa*
