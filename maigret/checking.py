@@ -1223,12 +1223,56 @@ def make_site_result(
     return results_site
 
 
+PROXY_POLICIES = ('always', 'retry', 'censorship')
+
+
+def effective_proxy_policy(site, options):
+    """The proxy policy that applies to this site.
+
+    A site entry may carry its own `proxyPolicy`; otherwise the command-line
+    value applies. `always` is the historical behaviour: when a proxy is
+    configured, every request goes through it.
+    """
+    policy = (getattr(site, 'proxy_policy', '') or options.get('proxy_policy') or 'always')
+    policy = str(policy).strip().lower()
+    return policy if policy in PROXY_POLICIES else 'always'
+
+
+def proxy_retry_wanted(result, policy):
+    """Whether a failed direct check should be retried through the proxy.
+
+    `retry` retries any failed request; `censorship` retries only when the
+    site answered with a censorship page, which is the case a different
+    egress point actually fixes.
+    """
+    if not result:
+        return False
+    status = result.get('status')
+    if status is None or status.status != MaigretCheckStatus.UNKNOWN:
+        return False
+    if policy == 'retry':
+        return True
+    if policy == 'censorship':
+        return bool(status.error) and status.error.type == 'Censorship'
+    return False
+
+
 async def check_site_for_username(
     site, username, options: Dict[str, Any], logger, query_notify, *args, **kwargs
 ) -> Tuple[str, SiteResult]:
     keywords = kwargs.get('keywords')
+    policy = effective_proxy_policy(site, options)
+    # retry/censorship try the direct connection first and only fall back to
+    # the proxy, so build the first attempt with the direct checker.
+    direct_first = bool(options.get('proxy')) and policy in ('retry', 'censorship')
+    first_options = options
+    if direct_first:
+        first_options = dict(options)
+        first_options['checkers'] = dict(
+            options['checkers'], **{'': options['direct_checker']}
+        )
     default_result = make_site_result(
-        site, username, options, logger, retry=kwargs.get('retry'), keywords=keywords
+        site, username, first_options, logger, retry=kwargs.get('retry'), keywords=keywords
     )
     if default_result.get("status"):
         query_notify.update(default_result["status"], site.similar_search)
@@ -1288,6 +1332,26 @@ async def check_site_for_username(
     response_result = process_site_result(
         response, query_notify, logger, default_result, site
     )
+
+    # A direct attempt that failed may succeed through the proxy: the site may
+    # block this address or be censored from it. One retry only, through the
+    # configured proxy, with the same site and username.
+    if direct_first and proxy_retry_wanted(response_result, policy):
+        proxied = make_site_result(
+            site, username, options, logger, retry=kwargs.get('retry'), keywords=keywords
+        )
+        proxied_checker = proxied.get('checker')
+        if proxied_checker and not proxied.get('status'):
+            logger.info(
+                f"Retrying {site.name} through the proxy (policy: {policy})"
+            )
+            proxied_response = await proxied_checker.check()
+            retried = process_site_result(
+                proxied_response, query_notify, logger, proxied, site
+            )
+            if retried.get('status') is not None:
+                retried['proxy_retry'] = True
+                response_result = retried
 
     # The executor may stop waiting during optional enrichment. Keep its
     # fallback in sync with the primary result so a confirmed profile is not
@@ -1360,6 +1424,7 @@ async def maigret(
     cloudflare_bypass: Optional[Dict[str, Any]] = None,
     keywords=None,
     dns_resolver: str = 'async',
+    proxy_policy: str = 'always',
     output_container: Optional[Dict[str, SiteResult]] = None,
     *args,
     **kwargs,
@@ -1426,6 +1491,12 @@ async def maigret(
             proxy=proxy, cookie_jar=cookie_jar, logger=logger, dns_resolver=dns_resolver
         )
 
+    def direct_checker():
+        # No proxy: the first attempt for the retry/censorship proxy policies.
+        return SimpleAiohttpChecker(
+            proxy=None, cookie_jar=cookie_jar, logger=logger, dns_resolver=dns_resolver
+        )
+
     def tor_checker():
         if not tor_proxy:
             return CheckerMock()
@@ -1475,6 +1546,8 @@ async def maigret(
     options["forced"] = forced
     options["cloudflare_bypass"] = cloudflare_bypass
     options["proxy"] = proxy
+    options["proxy_policy"] = proxy_policy
+    options["direct_checker"] = direct_checker
 
     # results from analysis of all sites
     # When the caller wants to read partial results after a Ctrl+C
