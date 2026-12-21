@@ -123,6 +123,13 @@ def test_rate_limit_wait_covers_the_forms_sites_send():
     assert rate_limit_wait(503, {"Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"}) is None
     assert rate_limit_wait(429, {"Retry-After": "120"}) is None
     assert rate_limit_wait(503, {}) is None
+    # "NaN" and "inf" parse as floats; a sleep on either never completes, so a
+    # malformed header must be a no, not a hang
+    assert rate_limit_wait(429, {"Retry-After": "NaN"}) is None
+    assert rate_limit_wait(429, {"Retry-After": "nan"}) is None
+    assert rate_limit_wait(429, {"Retry-After": "inf"}) is None
+    assert rate_limit_wait(429, {"Retry-After": "-inf"}) is None
+    assert rate_limit_wait(503, {"Retry-After": "NaN"}) is None
 
 
 @pytest.mark.slow
