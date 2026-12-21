@@ -298,3 +298,26 @@ async def test_a_challenge_served_to_the_proxy_is_activated_too(monkeypatch):
     # one activation per path, and each follow-up request goes back out
     assert calls == ['direct', 'direct', 'proxied', 'proxied']
     assert len(activations) == 2
+
+
+@pytest.mark.asyncio
+async def test_enrichment_follows_the_route_that_answered(monkeypatch):
+    # A site that only answers through the proxy: the follow-up requests for
+    # the profile page and its ids must go the same way, or a censored site
+    # comes back as a bare profile with nothing extracted.
+    import maigret.checking as checking
+
+    used = {}
+
+    async def fake_mutations(checker, site, results_info, options, logger, query_notify=None):
+        used['checker'] = checker
+
+    monkeypatch.setattr(checking, 'run_url_mutations', fake_mutations)
+    options, calls = make_options([CENSORED], [CLAIMED_PAGE], policy='censorship')
+    options['enrich'] = True
+
+    result = await run_check(make_site(), options)
+
+    assert result['status'].status == MaigretCheckStatus.CLAIMED
+    assert result.get('proxy_retry') is True
+    assert used['checker'].label == 'proxied'
