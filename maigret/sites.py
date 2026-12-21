@@ -265,8 +265,12 @@ class MaigretSite:
         _type = self.type
         if _type == "username":
             # A link on a profile page spells a non-ASCII name percent-encoded;
-            # searched as is, it would be encoded again (#459).
-            _id = decode_percent_username(_id)
+            # searched as is, it would be encoded again (#459). An escaped "/"
+            # stays escaped: quote_username() keeps "/" as a path separator, so
+            # the decoded name would lead to a different page.
+            decoded = decode_percent_username(_id)
+            if "/" not in decoded:
+                _id = decoded
 
         return _id, _type
 

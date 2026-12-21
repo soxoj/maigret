@@ -1007,6 +1007,21 @@ def test_extract_id_from_url_decodes_percent_encoded_username():
     }
 
 
+def test_extract_id_from_url_keeps_percent_encoded_slash():
+    """quote_username() leaves "/" as is, so "a/b" would be requested as another path."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    assert site.extract_id_from_url("https://example.com/users/a%2Fb") == (
+        "a%2Fb",
+        "username",
+    )
+
+
 def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
     id_site = MaigretSite(
         "Example ID",
