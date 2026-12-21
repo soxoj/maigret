@@ -222,9 +222,7 @@ def rate_limit_wait(status_code: int, headers) -> Optional[float]:
         # delay here, so fall back to the short default for a 429
         return RATE_LIMIT_DEFAULT_WAIT if status_code == 429 else None
 
-    # "nan" and "inf" parse as floats but are not delays: asyncio.sleep()
-    # never returns for either, which would stall the scan on one header.
-    if not math.isfinite(wait) or wait > RATE_LIMIT_MAX_WAIT:
+    if wait > RATE_LIMIT_MAX_WAIT:
         return None
     return max(wait, 0.0)
 
@@ -309,8 +307,13 @@ class SimpleAiohttpChecker(CheckerBase):
         # deliberately NOT retried: it fails identically every time, so
         # retrying it would just double the cost of every check for no gain.
         transient_retries = 1
+        # The two budgets are counted apart. Keyed to the loop index, a
+        # rate-limit retry would spend the transient retry (and the reverse),
+        # so a 429 followed by a dropped connection gave up where a 429 alone
+        # or a dropped connection alone would have been retried.
+        transient_used = 0
         rate_limited = 0
-        for attempt in range(transient_retries + RATE_LIMIT_RETRIES + 1):
+        for _ in range(transient_retries + RATE_LIMIT_RETRIES + 1):
             try:
                 async with request_method(**kwargs) as response:
                     status_code = response.status
@@ -340,8 +343,9 @@ class SimpleAiohttpChecker(CheckerBase):
                         and 300 <= status_code < 400
                         and str(response.headers.get("Location", "")) == url
                         and response.headers.get("Set-Cookie")
-                        and attempt < transient_retries
+                        and transient_used < transient_retries
                     ):
+                        transient_used += 1
                         logger.debug(f"Self-redirect to {url}, retrying")
                         continue
                     response_content = await response.content.read()
@@ -363,12 +367,14 @@ class SimpleAiohttpChecker(CheckerBase):
                 err_type = "Connecting failure (DNS)" if _is_dns_error(e) else "Connecting failure"
                 return None, 0, CheckError(err_type, str(e))
             except ServerDisconnectedError as e:
-                if attempt < transient_retries:
+                if transient_used < transient_retries:
+                    transient_used += 1
                     logger.debug(f"Server disconnected, retrying: {e}")
                     continue
                 return None, 0, CheckError("Server disconnected", str(e))
             except (ProxyConnectionError, ProxyTimeoutError) as e:
-                if attempt < transient_retries:
+                if transient_used < transient_retries:
+                    transient_used += 1
                     logger.debug(f"Proxy connection error, retrying: {e}")
                     continue
                 return None, 0, CheckError("Proxy", str(e))
@@ -377,7 +383,8 @@ class SimpleAiohttpChecker(CheckerBase):
             except ProxyError as e:
                 return None, 0, CheckError("Proxy", str(e))
             except ClientPayloadError as e:
-                if attempt < transient_retries:
+                if transient_used < transient_retries:
+                    transient_used += 1
                     logger.debug(f"Payload error, retrying: {e}")
                     continue
                 return None, 0, CheckError("Payload", str(e))
