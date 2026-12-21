@@ -1295,6 +1295,64 @@ def proxy_retry_wanted(result, policy):
     return False
 
 
+async def _activation_follow_up(site, checker, html_text, options, logger):
+    """Run the site's activation when the page asks for it, then re-request.
+
+    Returns None when there is nothing to do (no activation, no marker on the
+    page, or a method this build does not have), and the follow-up response
+    otherwise. A failed activation returns an "Activation" error response
+    instead of re-requesting: the response that asked for it is not evidence
+    about the username.
+
+    Both the direct attempt and the proxied fallback go through here: a
+    challenge page served to the proxy needs the same activation as one served
+    to the direct connection.
+    """
+    act = site.activation
+    if not (act and html_text):
+        return None
+    marks = act.get("marks") or []
+    if not marks or not any(m in html_text for m in marks):
+        return None
+
+    method = act["method"]
+    try:
+        activate_fun = getattr(ParsingActivator(), method)
+        await activate_fun(
+            site,
+            logger,
+            url=checker.url,
+            timeout=options['timeout'],
+            html=html_text,
+            proxy=_activation_proxy(checker),
+        )
+    except AttributeError:
+        logger.warning(
+            f"Activation method {method} for site {site.name} not found!",
+            exc_info=True,
+        )
+        return None
+    except Exception as e:
+        logger.warning(
+            f"Failed activation {method} for site {site.name}: {str(e)}",
+            exc_info=True,
+        )
+        return None, 0, CheckError("Activation", str(e))
+
+    merged = dict(checker.headers or {})
+    merged.update(site.headers)
+    checker.prepare(
+        url=checker.url,
+        headers=merged,
+        allow_redirects=checker.allow_redirects,
+        timeout=checker.timeout,
+        method=checker.method,
+        payload=getattr(checker, 'payload', None),
+        encoding=site.encoding,
+    )
+    return await checker.check()
+
+
 async def check_site_for_username(
     site, username, options: Dict[str, Any], logger, query_notify, *args, **kwargs
 ) -> Tuple[str, SiteResult]:
@@ -1330,49 +1388,9 @@ async def check_site_for_username(
     html_text = response[0] if response and response[0] else ""
 
     # Retry once after token-style activation (e.g. Twitter guest token refresh).
-    act = site.activation
-    if act and html_text:
-        marks = act.get("marks") or []
-        if marks and any(m in html_text for m in marks):
-            method = act["method"]
-            try:
-                activate_fun = getattr(ParsingActivator(), method)
-                await activate_fun(
-                    site,
-                    logger,
-                    url=checker.url,
-                    timeout=options['timeout'],
-                    html=html_text,
-                    proxy=_activation_proxy(checker),
-                )
-            except AttributeError:
-                logger.warning(
-                    f"Activation method {method} for site {site.name} not found!",
-                    exc_info=True,
-                )
-            except Exception as e:
-                logger.warning(
-                    f"Failed activation {method} for site {site.name}: {str(e)}",
-                    exc_info=True,
-                )
-                # The activation is what the site needs before it answers for
-                # this username, so a failed one is evidence of nothing: the
-                # response that asked for it is not a "not found". Report the
-                # failure instead of matching against that response.
-                response = None, 0, CheckError("Activation", str(e))
-            else:
-                merged = dict(checker.headers or {})
-                merged.update(site.headers)
-                checker.prepare(
-                    url=checker.url,
-                    headers=merged,
-                    allow_redirects=checker.allow_redirects,
-                    timeout=checker.timeout,
-                    method=checker.method,
-                    payload=getattr(checker, 'payload', None),
-                    encoding=site.encoding,
-                )
-                response = await checker.check()
+    activated = await _activation_follow_up(site, checker, html_text, options, logger)
+    if activated is not None:
+        response = activated
 
     response_result = process_site_result(
         response, query_notify, logger, default_result, site
@@ -1391,16 +1409,20 @@ async def check_site_for_username(
                 f"Retrying {site.name} through the proxy (policy: {policy})"
             )
             proxied_response = await proxied_checker.check()
+            proxied_html = (
+                proxied_response[0] if proxied_response and proxied_response[0] else ""
+            )
+            proxied_activated = await _activation_follow_up(
+                site, proxied_checker, proxied_html, options, logger
+            )
+            if proxied_activated is not None:
+                proxied_response = proxied_activated
             retried = process_site_result(
                 proxied_response, query_notify, logger, proxied, site
             )
             if retried.get('status') is not None:
                 retried['proxy_retry'] = True
                 response_result = retried
-                # Enrichment asks the same host for the profile page and its
-                # ids: it has to follow the route that answered, or a site
-                # reached only through the proxy comes back without them.
-                checker = proxied_checker
 
     # The executor may stop waiting during optional enrichment. Keep its
     # fallback in sync with the primary result so a confirmed profile is not
