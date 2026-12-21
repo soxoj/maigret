@@ -337,6 +337,10 @@ class Submitter:
         """
         if result.get('false_positives'):
             return False, 'false_positive'
+        if result.get('blocked'):
+            # The site refused the check itself, so nothing about the entry was
+            # verified. Adding it would put an unchecked entry in the database.
+            return False, 'blocked'
         if result.get('disabled'):
             return False, 'checks_failed'
         return True, ''
@@ -356,6 +360,12 @@ class Submitter:
                     f"{Fore.RED}[!] The check for {site.name} reports a profile for "
                     f"every username ('{probe}' was claimed too), so it cannot tell "
                     f"real accounts apart. Not adding it.{Style.RESET_ALL}"
+                )
+            elif reason == 'blocked':
+                print(
+                    f"{Fore.RED}[!] {site.name} refused the check itself "
+                    f"({result['blocked'][0]}), so the entry cannot be verified. "
+                    f"Not adding it.{Style.RESET_ALL}"
                 )
             else:
                 print(f"Checks failed for {site.name}, please, verify them manually.")
