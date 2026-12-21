@@ -260,3 +260,60 @@ async def test_submit_still_accepts_a_healthy_entry(httpserver, monkeypatch):
 
     assert result == {'valid': True}
     assert 'Loopback' in db.sites_dict
+
+
+@pytest.mark.asyncio
+async def test_an_entry_no_name_can_be_generated_for_is_reported_as_not_probed(
+    httpserver, monkeypatch
+):
+    # A pattern the generator cannot satisfy (uppercase only, a dot) leaves the
+    # entry as unverified as it was: it must say so, not pass as checked.
+    httpserver.expect_request('/alice').respond_with_data('profile-card', status=200)
+    httpserver.expect_request('/missing').respond_with_data(
+        'no such member', status=200
+    )
+    fixed_probes(monkeypatch, [])
+    site = make_site(httpserver.url_for('/{username}'))
+    db = MaigretDatabase()
+    db.update_site(site)
+
+    result = await site_self_check(
+        site,
+        logging.getLogger(__name__),
+        asyncio.Semaphore(1),
+        db,
+        silent=True,
+        auto_disable=True,
+    )
+
+    assert result['issues'] == []
+    assert result['false_positives'] == []
+    assert result['not_probed'] == ['the username pattern accepts no generated name']
+    assert {request.path for request, _ in httpserver.log} == {'/alice', '/missing'}
+
+
+@pytest.mark.asyncio
+async def test_a_probe_the_site_refused_is_reported_as_not_probed(
+    httpserver, monkeypatch
+):
+    httpserver.expect_request('/alice').respond_with_data('profile-card', status=200)
+    httpserver.expect_request('/missing').respond_with_data(
+        'no such member', status=200
+    )
+    httpserver.expect_request('/probeone').respond_with_data('boom', status=500)
+    fixed_probes(monkeypatch, ['probeone'])
+    site = make_site(httpserver.url_for('/{username}'))
+    db = MaigretDatabase()
+    db.update_site(site)
+
+    result = await site_self_check(
+        site,
+        logging.getLogger(__name__),
+        asyncio.Semaphore(1),
+        db,
+        silent=True,
+        auto_disable=True,
+    )
+
+    assert result['false_positives'] == []
+    assert result['not_probed'] == ['the site refused the probe request']
