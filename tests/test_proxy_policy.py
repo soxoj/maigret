@@ -13,6 +13,7 @@ import pytest
 from maigret.checking import (
     check_site_for_username,
     effective_proxy_policy,
+    make_site_result,
     proxy_retry_wanted,
 )
 from maigret.result import MaigretCheckStatus
@@ -188,3 +189,19 @@ def test_proxy_retry_wanted_only_for_failures():
     claimed = {'status': type('S', (), {'status': MaigretCheckStatus.CLAIMED})()}
     assert proxy_retry_wanted(claimed, 'retry') is False
     assert proxy_retry_wanted({}, 'retry') is False
+
+
+def test_tls_impersonation_sites_follow_the_same_policy():
+    # Sites that need TLS impersonation use a different transport, and the
+    # policy has to reach it too: direct first under retry/censorship.
+    site = make_site(protection=['tls_fingerprint'])
+    logger = logging.getLogger(__name__)
+
+    direct_options, _ = make_options([], [], policy='retry')
+    direct_options['direct_first'] = True
+    direct = make_site_result(site, 'alice', direct_options, logger)
+    assert direct['checker'].proxy is None
+
+    proxied_options, _ = make_options([], [], policy='always')
+    proxied = make_site_result(site, 'alice', proxied_options, logger)
+    assert proxied['checker'].proxy == 'http://127.0.0.1:9'
