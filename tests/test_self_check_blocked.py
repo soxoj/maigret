@@ -12,6 +12,7 @@ import logging
 
 import pytest
 
+from maigret import checking
 from maigret.checking import self_check_blocked, site_self_check
 from maigret.errors import CheckError
 from maigret.sites import MaigretDatabase, MaigretSite
@@ -94,3 +95,43 @@ def test_only_refusals_count_as_blocked():
     assert self_check_blocked(CheckError('Site-specific', 'profile is gone')) is None
     assert self_check_blocked(CheckError('Unexpected', 'boom')) is None
     assert self_check_blocked(None) is None
+
+
+@pytest.mark.asyncio
+async def test_a_blocked_control_does_not_become_a_false_positive_verdict(
+    httpserver, monkeypatch
+):
+    """The probe must not judge an entry whose baseline pair never ran.
+
+    The claimed control is refused (403), so the pair was never compared. A
+    probe that answers CLAIMED then used to turn "unverified" into "this entry
+    claims every name", which is a verdict the evidence does not support - and
+    with auto-disable on, it disabled the entry.
+    """
+    httpserver.expect_request('/alice').respond_with_data('Forbidden', status=403)
+    httpserver.expect_request('/missing').respond_with_data(
+        'no such member', status=200
+    )
+    httpserver.expect_request('/probeone').respond_with_data(
+        'profile-card', status=200
+    )
+    monkeypatch.setattr(
+        checking, 'make_probe_usernames', lambda count, **kwargs: ['probeone']
+    )
+
+    changes = await site_self_check(
+        make_site(httpserver.url_for('/{username}')),
+        logging.getLogger(__name__),
+        asyncio.Semaphore(1),
+        MaigretDatabase(),
+        silent=True,
+        auto_disable=True,
+        probes=1,
+    )
+
+    assert changes['blocked'], 'the refusal should be reported'
+    assert changes['issues'] == []
+    assert changes['false_positives'] == []
+    assert changes['disabled'] is False
+    # the probe never ran: there was nothing verified to probe
+    assert '/probeone' not in [request.path for request, _ in httpserver.log]
