@@ -222,6 +222,10 @@ def rate_limit_wait(status_code: int, headers) -> Optional[float]:
         # delay here, so fall back to the short default for a 429
         return RATE_LIMIT_DEFAULT_WAIT if status_code == 429 else None
 
+    if not math.isfinite(wait):
+        # "NaN" and "inf" parse as floats, and a sleep scheduled on either
+        # never completes: a malformed header would hang the whole scan.
+        return None
     if wait > RATE_LIMIT_MAX_WAIT:
         return None
     return max(wait, 0.0)
