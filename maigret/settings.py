@@ -26,6 +26,7 @@ class Settings:
     ignore_ids_list: List
     reports_path: str
     proxy_url: str
+    proxy_policy: str
     tor_proxy_url: str
     i2p_proxy_url: str
     domain_search: bool
