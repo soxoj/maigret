@@ -1124,7 +1124,10 @@ def make_site_result(
             logger=logger,
             browser_emulate='chrome',
             cookie_jar=options.get('curl_cookie_jar'),
-            proxy=options.get('proxy'),
+            # retry/censorship take the direct route first for the TLS
+            # impersonation path too, otherwise the policy would silently
+            # apply only to sites that do not need it.
+            proxy=None if options.get('direct_first') else options.get('proxy'),
         )
     else:
         checker = make_protocol_checker(options, site.protocol)
@@ -1266,7 +1269,9 @@ def effective_proxy_policy(site, options):
     value applies. `always` is the historical behaviour: when a proxy is
     configured, every request goes through it.
     """
-    policy = (getattr(site, 'proxy_policy', '') or options.get('proxy_policy') or 'always')
+    policy = (
+        getattr(site, 'proxy_policy', '') or options.get('proxy_policy') or 'always'
+    )
     policy = str(policy).strip().lower()
     return policy if policy in PROXY_POLICIES else 'always'
 
@@ -1304,6 +1309,7 @@ async def check_site_for_username(
         first_options['checkers'] = dict(
             options['checkers'], **{'': options['direct_checker']}
         )
+        first_options['direct_first'] = True
     default_result = make_site_result(
         site, username, first_options, logger, retry=kwargs.get('retry'), keywords=keywords
     )
