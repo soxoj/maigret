@@ -320,11 +320,12 @@ def setup_arguments_parser(settings: Settings):
         action="store",
         dest="proxy_policy",
         choices=('always', 'retry', 'censorship'),
-        default='always',
+        default=getattr(settings, 'proxy_policy', 'always'),
         help="When a proxy is set, how to use it: 'always' sends every request "
         "through it, 'retry' tries a direct connection first and falls back to "
         "the proxy on failure, 'censorship' falls back only on a censorship "
-        "page. An entry's own proxyPolicy wins over this.",
+        "page. An entry's own proxyPolicy wins over this, and proxy_policy in "
+        "settings.json sets the default.",
     )
     parser.add_argument(
         "--proxy",
