@@ -4,6 +4,8 @@ Every question the CLI asks assumes a person at a terminal. With stdin
 redirected there is nobody to answer, and the run used to die on the first
 question with an EOFError traceback - after the work was already done and with
 its result thrown away.
+
+Regression tests for #3722.
 """
 
 import json
