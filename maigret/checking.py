@@ -222,7 +222,9 @@ def rate_limit_wait(status_code: int, headers) -> Optional[float]:
         # delay here, so fall back to the short default for a 429
         return RATE_LIMIT_DEFAULT_WAIT if status_code == 429 else None
 
-    if wait > RATE_LIMIT_MAX_WAIT:
+    # "nan" and "inf" parse as floats but are not delays: asyncio.sleep()
+    # never returns for either, which would stall the scan on one header.
+    if not math.isfinite(wait) or wait > RATE_LIMIT_MAX_WAIT:
         return None
     return max(wait, 0.0)
 
