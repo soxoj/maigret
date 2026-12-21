@@ -192,6 +192,41 @@ def build_cloudflare_bypass_config(
     }
 
 
+# A rate-limited check is not a missing account. Sites behind a strict limiter
+# answer the first request with 429 and the real one a moment later, so one
+# bounded re-ask recovers the result instead of reporting the site as an error.
+# A limiter that asks for a long wait is honoured as a no: waiting minutes per
+# site would stall a scan of thousands of them.
+RATE_LIMIT_RETRIES = 1
+RATE_LIMIT_MAX_WAIT = 10.0
+RATE_LIMIT_DEFAULT_WAIT = 1.0
+
+
+def rate_limit_wait(status_code: int, headers) -> Optional[float]:
+    """Seconds to wait before re-asking a rate-limited site, or None to give up.
+
+    Only 429, and a 503 that names a wait, are retried: a bare 503 is usually a
+    site that is down, and re-asking it only doubles the load.
+    """
+    if status_code not in (429, 503):
+        return None
+
+    raw = headers.get("Retry-After") if headers is not None else None
+    if raw is None:
+        return RATE_LIMIT_DEFAULT_WAIT if status_code == 429 else None
+
+    try:
+        wait = float(str(raw).strip())
+    except (TypeError, ValueError):
+        # the HTTP-date form of Retry-After: no cheap way to turn it into a
+        # delay here, so fall back to the short default for a 429
+        return RATE_LIMIT_DEFAULT_WAIT if status_code == 429 else None
+
+    if wait > RATE_LIMIT_MAX_WAIT:
+        return None
+    return max(wait, 0.0)
+
+
 class CheckerBase:
     def __init__(self, *args, **kwargs):
         self.logger = kwargs.get('logger', Mock())
@@ -272,10 +307,23 @@ class SimpleAiohttpChecker(CheckerBase):
         # deliberately NOT retried: it fails identically every time, so
         # retrying it would just double the cost of every check for no gain.
         transient_retries = 1
-        for attempt in range(transient_retries + 1):
+        rate_limited = 0
+        for attempt in range(transient_retries + RATE_LIMIT_RETRIES + 1):
             try:
                 async with request_method(**kwargs) as response:
                     status_code = response.status
+                    if rate_limited < RATE_LIMIT_RETRIES:
+                        wait = rate_limit_wait(
+                            status_code, getattr(response, "headers", None)
+                        )
+                        if wait is not None:
+                            rate_limited += 1
+                            logger.debug(
+                                f"Rate limited ({status_code}) on {url}, "
+                                f"retrying in {wait:.1f}s"
+                            )
+                            await asyncio.sleep(wait)
+                            continue
                     # A response_url check runs with redirects disabled, so any
                     # 3xx reads as "user not found". Some sites intermittently
                     # bounce a request back to the SAME url to plant a session
