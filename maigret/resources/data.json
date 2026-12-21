@@ -19265,19 +19265,6 @@
                 "professional"
             ]
         },
-        "EuroFootball": {
-            "tags": [
-                "ru",
-                "sport"
-            ],
-            "checkType": "response_url",
-            "alexaRank": 90436,
-            "urlMain": "https://www.euro-football.ru",
-            "url": "https://www.euro-football.ru/user/{username}",
-            "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
         "Govloop": {
             "tags": [
                 "business",
