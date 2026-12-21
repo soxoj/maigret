@@ -315,6 +315,18 @@ def setup_arguments_parser(settings: Settings):
         help="If using multiple usernames, the output of the results will be saved to this folder.",
     )
     parser.add_argument(
+        "--proxy-policy",
+        metavar='POLICY',
+        action="store",
+        dest="proxy_policy",
+        choices=('always', 'retry', 'censorship'),
+        default='always',
+        help="When a proxy is set, how to use it: 'always' sends every request "
+        "through it, 'retry' tries a direct connection first and falls back to "
+        "the proxy on failure, 'censorship' falls back only on a censorship "
+        "page. An entry's own proxyPolicy wins over this.",
+    )
+    parser.add_argument(
         "--proxy",
         "-p",
         metavar='PROXY_URL',
@@ -1164,6 +1176,7 @@ async def main():
             site_dict=dict(sites_to_check),
             query_notify=query_notify,
             proxy=args.proxy,
+            proxy_policy=args.proxy_policy,
             tor_proxy=args.tor_proxy,
             i2p_proxy=args.i2p_proxy,
             timeout=args.timeout,
