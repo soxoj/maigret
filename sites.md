@@ -19,19 +19,19 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 ### Coverage
 
 - **Enabled sites:** 27739/28766 = 96.43%
-- **Check types:** message 19446 (70.1%), status_code 8221 (29.64%), response_url 72 (0.26%)
+- **Check types:** message 19447 (70.11%), status_code 8220 (29.63%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11520/27739 = 41.53% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8221/27739 = 29.64% (existence inferred from the HTTP code alone)
+- **Weak-signal checks:** 11519/27739 = 41.53% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8220/27739 = 29.63% (existence inferred from the HTTP code alone)
 - **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
 - **Message checks without presence markers:** 292/27739 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5638
+- **Sites with probing:** 5639
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
