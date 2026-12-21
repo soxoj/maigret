@@ -1,6 +1,8 @@
 # Standard library imports
 import ast
 import asyncio
+import functools
+import inspect
 import logging
 import math
 import os
@@ -35,7 +37,13 @@ from .errors import CheckError
 from .executors import AsyncioQueueGeneratorExecutor
 from .result import MaigretCheckResult, MaigretCheckStatus, KeywordMatchStatus, SiteResult
 from .sites import MaigretDatabase, MaigretSite
-from .utils import ascii_data_display, get_random_user_agent, is_plausible_username
+from .utils import (
+    ascii_data_display,
+    get_random_user_agent,
+    has_dot_segment,
+    is_plausible_username,
+    quote_username,
+)
 
 
 _DNS_ERROR_MARKERS = (
@@ -430,6 +438,7 @@ class AiodnsDomainResolver(CheckerBase):
 
 
 from curl_cffi import CurlError
+from curl_cffi.requests.exceptions import Timeout as CurlTimeout
 from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
 
 
@@ -488,7 +497,11 @@ class CurlCffiChecker(CheckerBase):
                         'impersonate': self.browser_emulate,
                     }
                     if self.payload and self.method.lower() == 'post':
-                        kwargs['json'] = self.payload
+                        # same body encoding as SimpleAiohttpChecker
+                        if headers.get('Content-Type') == 'application/x-www-form-urlencoded':
+                            kwargs['data'] = self.payload
+                        else:
+                            kwargs['json'] = self.payload
 
                     if self.method.lower() == 'post':
                         response = await session.post(**kwargs)
@@ -512,6 +525,10 @@ class CurlCffiChecker(CheckerBase):
             except KeyboardInterrupt:
                 return None, 0, CheckError("Interrupted")
             except CurlError as e:
+                # libcurl error 28 (operation timed out) is a timeout, not a
+                # connection failure, and a retry would only double the wait
+                if isinstance(e, CurlTimeout) or getattr(e, 'code', None) == 28:
+                    return None, 0, CheckError("Request timeout", str(e))
                 if attempt < connect_retries:
                     self.logger.debug(f"curl_cffi connection error, retrying: {e}")
                     continue
@@ -798,6 +815,58 @@ def _marker_in(marker, html_text, username):
     return marker in html_text
 
 
+def _page_names_user(html_text: str, username: str) -> bool:
+    """The username stands in the page title, or anywhere in a response that
+    is not an HTML page (an API answer). A page that only echoes the request
+    in its body, like a login wall with a return link, does not count."""
+    if not html_text or not username:
+        return False
+    name = re.compile(
+        r"(?<![a-z0-9])" + re.escape(username) + r"(?![a-z0-9])", re.IGNORECASE
+    )
+    title = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.S | re.I)
+    if title:
+        return bool(name.search(title.group(1)))
+    if "<html" in html_text[:2000].lower():
+        return False
+    return bool(name.search(html_text))
+
+
+def get_confidence(
+    site: MaigretSite,
+    status_code,
+    has_profile_data: bool,
+    html_text: str = "",
+    username: str = "",
+) -> str:
+    """How much evidence stands behind a claimed account.
+
+    high   -- profile data was extracted from the page, or the page passed
+              both a profile marker and a "not found" marker in a 2xx response
+    medium -- the page passed a profile marker only, or the check had no
+              marker but the response names the user (see _page_names_user)
+    low    -- a status code, a redirect or a missing "not found" text alone,
+              a similar-name search, or a page that came with an error status
+    """
+    if has_profile_data:
+        return "high"
+    is_ok = status_code is not None and 200 <= status_code < 300
+    if not is_ok or site.similar_search:
+        return "low"
+    marker_required = site.presense_strs and site.check_type in (
+        "message",
+        "response_url",
+    )
+    if marker_required:
+        # absenceStrs are consulted by the message check only
+        if site.absence_strs and site.check_type == "message":
+            return "high"
+        return "medium"
+    if _page_names_user(html_text, username):
+        return "medium"
+    return "low"
+
+
 def process_site_result(
     response, query_notify, logger, results_info: SiteResult, site: MaigretSite
 ):
@@ -953,13 +1022,18 @@ def process_site_result(
     extracted_ids_data = {}
 
     if is_parsing_enabled and result.status == MaigretCheckStatus.CLAIMED:
-        extracted_ids_data = extract_ids_data(html_text, logger, site)
+        extracted_ids_data = extract_ids_data(html_text, logger, site, url_probe)
         if extracted_ids_data:
             new_usernames = parse_usernames(extracted_ids_data, logger)
             results_info = update_results_info(
                 results_info, extracted_ids_data, new_usernames
             )
             result.ids_data = extracted_ids_data
+
+    if result.status == MaigretCheckStatus.CLAIMED:
+        result.confidence = get_confidence(
+            site, status_code, bool(extracted_ids_data), html_text, username
+        )
 
     # Save status of request
     results_info["status"] = result
@@ -1022,7 +1096,7 @@ def make_site_result(
 
     # URL of user on site (if it exists)
     url = site.url.format(
-        urlMain=site.url_main, urlSubpath=site.url_subpath, username=quote(username)
+        urlMain=site.url_main, urlSubpath=site.url_subpath, username=quote_username(username)
     )
 
     # workaround to prevent slash errors
@@ -1114,7 +1188,7 @@ def make_site_result(
             url_probe = url_probe.format(
                 urlMain=site.url_main,
                 urlSubpath=site.url_subpath,
-                username=quote(username),
+                username=quote_username(username),
             )
 
         url_probe = _append_get_params(url_probe, site.get_params)
@@ -1166,6 +1240,23 @@ def make_site_result(
     return results_site
 
 
+def _activation_proxy(checker) -> Optional[str]:
+    """Proxy for an activation follow-up request, in python_socks spelling.
+
+    The checker's own proxy is the route the profile check just used, and
+    the activation request must take the same exit: an IP-bound token or
+    cookie minted through a different route can fail the retried check, and
+    a direct fallback exposes the caller's address. CurlCffiChecker stores
+    the libcurl spelling, so translate it back for python_socks. Checkers
+    without a proxy (webgate, mocks) return None and the activator keeps
+    environment routing.
+    """
+    proxy = getattr(checker, 'proxy', None)
+    if isinstance(checker, CurlCffiChecker):
+        proxy = normalize_proxy_scheme(proxy, PYTHON_SOCKS_TRANSPORT)
+    return proxy
+
+
 async def check_site_for_username(
     site, username, options: Dict[str, Any], logger, query_notify, *args, **kwargs
 ) -> Tuple[str, SiteResult]:
@@ -1203,6 +1294,7 @@ async def check_site_for_username(
                     url=checker.url,
                     timeout=options['timeout'],
                     html=html_text,
+                    proxy=_activation_proxy(checker),
                 )
             except AttributeError:
                 logger.warning(
@@ -1214,6 +1306,11 @@ async def check_site_for_username(
                     f"Failed activation {method} for site {site.name}: {str(e)}",
                     exc_info=True,
                 )
+                # The activation is what the site needs before it answers for
+                # this username, so a failed one is evidence of nothing: the
+                # response that asked for it is not a "not found". Report the
+                # failure instead of matching against that response.
+                response = None, 0, CheckError("Activation", str(e))
             else:
                 merged = dict(checker.headers or {})
                 merged.update(site.headers)
@@ -1353,6 +1450,19 @@ async def maigret(
         query_notify = Mock()
 
     query_notify.start(username, id_type)
+
+    # A name with a "." or ".." segment cannot be asked about: every HTTP
+    # client resolves the segment as a path step, so ".." reaches the site
+    # root and "a/../b" reaches "/b" while the report still prints the name's
+    # own URL. No account is named that, so refuse it before any request. This
+    # is the entry point the CLI, the web app and --submit all go through.
+    if id_type == "username" and has_dot_segment(username):
+        logger.warning(
+            f'Skip a search by username "{username}": a "." or ".." path '
+            'segment is resolved as a path step, so the request would leave '
+            'the profile path. Nothing was requested.'
+        )
+        return {}
 
     cookie_jar = None
     curl_cookie_jar = None
@@ -1851,8 +1961,21 @@ async def self_check(
     }
 
 
-def extract_ids_data(html_text, logger, site) -> Dict:
+@functools.lru_cache(maxsize=None)
+def _takes_request_url(func) -> bool:
     try:
+        return "request_url" in inspect.signature(func).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def extract_ids_data(html_text, logger, site, url=None) -> Dict:
+    # socid_extractor 0.1.2 added request_url: schemes that query a search API
+    # (e.g. Flarum's /api/users?filter[q]=) need it to pick the exact match out
+    # of the results. 0.1.1, still allowed by the pin, has no such argument.
+    try:
+        if url and _takes_request_url(extract):
+            return extract(html_text, request_url=url)
         return extract(html_text)
     except Exception as e:
         logger.warning(f"Error while parsing {site.name}: {e}", exc_info=True)
@@ -1990,7 +2113,7 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
                 )
                 continue
 
-            extra = extract_ids_data(html_text, logger, site)
+            extra = extract_ids_data(html_text, logger, site, mut_url)
             if not extra:
                 notify(
                     f"{site.name}: {mut_url} → status={status_code}, "

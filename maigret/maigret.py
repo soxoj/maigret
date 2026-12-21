@@ -62,7 +62,13 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree, report_filename_part
+from .utils import (
+    close_name_matches,
+    decode_percent_username,
+    get_dict_ascii_tree,
+    has_dot_segment,
+    report_filename_part,
+)
 from .settings import Settings
 from .permutator import Permute
 
@@ -131,6 +137,7 @@ AGENTS_HELP = (
     "  USERNAME is positional, there is no --username flag.\n"
     "  --print-errors tells a blocked or failed check from a real miss.\n"
     "  [?] results are similar-name guesses, not confirmed accounts.\n"
+    "  --confidence tags each account high, medium or low; check low ones.\n"
     "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
     "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
     "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
@@ -468,6 +475,13 @@ def setup_arguments_parser(settings: Settings):
         help="Print errors messages: connection, captcha, site country ban, etc.",
     )
     output_group.add_argument(
+        "--confidence",
+        action="store_true",
+        default=False,
+        help="Show a confidence level (high, medium, low) for every found "
+        "account. The level is always written to JSON reports.",
+    )
+    output_group.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -673,6 +687,61 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
         return False
 
 
+def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
+    """Site names and source names that ``--site`` can match."""
+    names: List[str] = []
+    seen = set()
+    for site in db.sites:
+        for value in (site.name, site.source):
+            if not value:
+                continue
+            key = value.lower()
+            if key not in seen:
+                names.append(value)
+                seen.add(key)
+    return names
+
+
+def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
+    """Values that ``--tags`` can match: tags, engines, protocols, and 'disabled'."""
+    names: List[str] = []
+    seen = set()
+
+    def add(value):
+        if not value:
+            return
+        key = str(value).lower()
+        if key not in seen:
+            names.append(str(value))
+            seen.add(key)
+
+    add("disabled")
+    for tag in db._tags:
+        add(tag)
+    for engine in db.engines:
+        add(engine.name)
+    for site in db.sites:
+        for tag in site.tags:
+            add(tag)
+        if isinstance(site.engine, str):
+            add(site.engine)
+        add(site.protocol)
+    return names
+
+
+def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
+    """Name unknown --site/--tags values and suggest close matches."""
+    known_lower = {item.lower() for item in known}
+    for value in values:
+        if value.lower() in known_lower:
+            continue
+        message = f"Unknown {kind}: {value}"
+        suggestions = close_name_matches(value, known)
+        if suggestions:
+            message += f". Did you mean {', '.join(suggestions)}?"
+        query_notify.warning(message)
+
+
 def format_run_flags(args) -> List[str]:
     """Render the active search filters as CLI-style flags for report headers.
 
@@ -764,11 +833,16 @@ async def main():
     # easily (maigret "alice " or an empty variable expanded into an argument),
     # and a value that is only whitespace is not a username: it used to be
     # searched for like any other.
-    usernames = {
-        u.strip(): args.id_type
-        for u in (u.strip() for u in args.username)
-        if u and u not in ['-'] and u not in args.ignore_ids_list
-    }
+    usernames = {}
+    for raw in args.username:
+        u = raw.strip()
+        if not u or u == '-':
+            continue
+        # A name pasted URL-encoded is searched as the real name (#459)
+        name = decode_percent_username(u) if args.id_type == 'username' else u
+        if u in args.ignore_ids_list or name in args.ignore_ids_list:
+            continue
+        usernames[name] = args.id_type
     original_usernames = ""
     if args.permute and len(usernames) > 1 and args.id_type == 'username':
         original_usernames = " ".join(usernames.keys())
@@ -780,8 +854,10 @@ async def main():
     # Added after permutation on purpose: a file can hold thousands of names and
     # ids of several types, and permuting those makes no sense.
     for value, id_type in input_entries:
-        if value not in args.ignore_ids_list:
-            targets[(value, id_type or args.id_type)] = None
+        id_type = id_type or args.id_type
+        name = decode_percent_username(value) if id_type == 'username' else value
+        if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
+            targets[(name, id_type)] = None
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
@@ -841,6 +917,7 @@ async def main():
         skip_check_errors=not args.print_check_errors,
         color=not args.no_color,
         silent=args.ai,
+        show_confidence=args.confidence,
     )
 
     if args.enrich:
@@ -888,6 +965,15 @@ async def main():
     )
 
     site_data = get_top_sites_for_id(args.id_type)
+
+    if args.site_list:
+        _warn_unknown_filters(
+            query_notify, "site", args.site_list, _known_site_identifiers(db)
+        )
+    if args.tags:
+        _warn_unknown_filters(
+            query_notify, "tag", args.tags, _known_tag_identifiers(db)
+        )
 
     if args.new_site_to_submit:
         submitter = Submitter(db=db, logger=logger, settings=settings, args=args)
@@ -1110,6 +1196,18 @@ async def main():
             )
             query_notify.warning(
                 f'Found unsupported URL characters: {pretty_chars_str}, skip search by username "{username}"'
+            )
+            continue
+
+        # A name with a "." or ".." segment is resolved as a path step by every
+        # HTTP client, so the request would leave the profile path the site
+        # template asks for: ".." lands on the site root, "a/../b" on "/b".
+        # The %-decode above runs first, so a pasted "%2E%2E" is caught here.
+        if id_type == 'username' and has_dot_segment(username):
+            query_notify.warning(
+                f'Skip a search by username "{username}": a "." or ".." path '
+                'segment is resolved as a path step, so the request would leave '
+                'the profile path.'
             )
             continue
 
