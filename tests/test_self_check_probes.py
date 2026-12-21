@@ -192,3 +192,71 @@ async def test_self_check_reports_false_positive_sites(httpserver, monkeypatch):
     assert result['false_positives'] == ['Loopback']
     assert result['total_issues'] == 1
     assert site.disabled is False
+
+
+def make_submitter(db):
+    from unittest.mock import MagicMock
+
+    from maigret.settings import Settings
+    from maigret.submit import Submitter
+
+    settings = Settings()
+    settings.load()
+    args = MagicMock(cookie_file="", proxy=None, verbose=False, timeout=10)
+    args.dns_resolver = 'async'
+    return Submitter(db, settings, logging.getLogger(__name__), args)
+
+
+@pytest.mark.asyncio
+async def test_submit_refuses_an_entry_that_claims_any_name(httpserver, monkeypatch):
+    # --submit used to accept this entry: the recorded pair looks right, and
+    # only a fresh name shows the check answers CLAIMED for everything.
+    httpserver.expect_request('/alice').respond_with_data('profile-card', status=200)
+    httpserver.expect_request('/missing').respond_with_data(
+        'no such member', status=200
+    )
+    httpserver.expect_request('/probeone').respond_with_data('profile-card', status=200)
+    fixed_probes(monkeypatch, ['probeone'])
+    site = make_site(httpserver.url_for('/{username}'))
+    db = MaigretDatabase()
+    submitter = make_submitter(db)
+
+    # The recorded pair on its own passes, which is what --submit relied on.
+    pair_only = await site_self_check(
+        site,
+        logging.getLogger(__name__),
+        asyncio.Semaphore(1),
+        db,
+        silent=True,
+        probes=0,
+    )
+    assert pair_only['issues'] == []
+    assert pair_only['false_positives'] == []
+    assert submitter.self_check_verdict(pair_only) == (True, '')
+
+    result = await submitter.add_site(site)
+
+    assert result == {'valid': False, 'reason': 'false_positive'}
+    assert site.name not in db.sites_dict
+
+
+@pytest.mark.asyncio
+async def test_submit_still_accepts_a_healthy_entry(httpserver, monkeypatch):
+    httpserver.expect_request('/alice').respond_with_data('profile-card', status=200)
+    httpserver.expect_request('/missing').respond_with_data(
+        'no such member', status=200
+    )
+    httpserver.expect_request('/probeone').respond_with_data(
+        'no such member', status=200
+    )
+    fixed_probes(monkeypatch, ['probeone'])
+    site = make_site(httpserver.url_for('/{username}'))
+    db = MaigretDatabase()
+    submitter = make_submitter(db)
+    # The editing dialog asks for a field number; 0 finishes it.
+    monkeypatch.setattr('builtins.input', lambda *a, **k: '0')
+
+    result = await submitter.add_site(site)
+
+    assert result == {'valid': True}
+    assert 'Loopback' in db.sites_dict
