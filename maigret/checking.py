@@ -1367,6 +1367,11 @@ async def debug_ip_request(checker, logger):
         logger.debug(f"IP requesting {check_error.type}: {check_error.desc}")
 
 
+async def _retry_pause(delay: float) -> None:
+    """Wait between retry passes. A seam so tests do not sit out the pause."""
+    await asyncio.sleep(delay)
+
+
 def get_failed_sites(results: Dict[str, SiteResult]) -> List[str]:
     sites = []
     for sitename, r in results.items():
@@ -1608,9 +1613,18 @@ async def maigret(
             break
 
         if attempts:
-            query_notify.warning(
-                f'Restarting checks for {len(sites)} sites... ({attempts} attempts left)'
+            # A site that just answered 5xx or dropped the connection is asked
+            # again straight away otherwise, which mostly earns another 5xx.
+            # Wait a moment first, and a little longer on each further pass.
+            delay = min(
+                RETRY_BACKOFF_SECONDS * 2 ** (retries - attempts),
+                RETRY_BACKOFF_MAX_SECONDS,
             )
+            query_notify.warning(
+                f'Restarting checks for {len(sites)} sites in {delay:g}s... '
+                f'({attempts} attempts left)'
+            )
+            await _retry_pause(delay)
 
     # notify caller that all queries are finished
     query_notify.finish()
@@ -1983,6 +1997,13 @@ def extract_ids_data(html_text, logger, site, url=None) -> Dict:
 
 
 MAX_MUTATIONS_PER_SITE = 3
+
+# How long to wait before re-asking sites that failed for a reason that can
+# clear (a 5xx, a dropped connection). The first pass waits RETRY_BACKOFF_
+# SECONDS, each further pass doubles it, and the wait is capped so a scan with
+# many --retries does not sit still for minutes.
+RETRY_BACKOFF_SECONDS = 2.0
+RETRY_BACKOFF_MAX_SECONDS = 10.0
 
 
 def _domain_tail(host: str) -> str:
