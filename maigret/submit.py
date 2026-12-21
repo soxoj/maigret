@@ -6,7 +6,7 @@ import logging
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from aiohttp import ClientSession, TCPConnector
+from aiohttp import ClientSession, ClientTimeout, TCPConnector
 from colorama import Fore, Style
 
 from .activation import import_aiohttp_cookies
@@ -30,6 +30,8 @@ class Submitter:
     SEPARATORS = "\"'\n"
 
     TOP_FEATURES = 5
+    # Fallback when neither --timeout nor settings supply a usable number.
+    DEFAULT_REQUEST_TIMEOUT = 30
     URL_RE = re.compile(r"https?://(www\.)?")
 
     def __init__(self, db: MaigretDatabase, settings: Settings, logger, args):
@@ -56,11 +58,31 @@ class Submitter:
         ssl_context.verify_mode = __import__('ssl').CERT_NONE
         connector = ProxyConnector.from_url(proxy) if proxy else TCPConnector(ssl=ssl_context)
         self.session = ClientSession(
-            connector=connector, trust_env=True, cookie_jar=cookie_jar
+            connector=connector,
+            trust_env=True,
+            cookie_jar=cookie_jar,
+            timeout=ClientTimeout(total=self.request_timeout()),
         )
         # Kept so ad-hoc fetches (engine detection, manual feature checks) can
         # go through SimpleAiohttpChecker with the same cookies as the session.
         self.cookie_jar = cookie_jar
+
+    def request_timeout(self) -> float:
+        """The per-request timeout for the requests --submit makes itself.
+
+        Submit mode builds its own session instead of going through
+        checking.py, so --timeout has to be applied here as well. Without it a
+        single unresponsive site blocks the dialog indefinitely.
+        """
+        for candidate in (
+            getattr(self.args, "timeout", None),
+            getattr(self.settings, "timeout", None),
+        ):
+            # args is a MagicMock in tests and a Namespace in real use; only a
+            # real positive number means anything here.
+            if isinstance(candidate, (int, float)) and not isinstance(candidate, bool) and candidate > 0:
+                return float(candidate)
+        return float(self.DEFAULT_REQUEST_TIMEOUT)
 
     async def close(self):
         await self.session.close()
@@ -158,7 +180,9 @@ class Submitter:
     @staticmethod
     def extract_username_dialog(url):
         url_parts = url.rstrip("/").split("/")
-        supposed_username = url_parts[-1].strip('@')
+        # The last path segment is the supposed username; drop any query
+        # string or fragment that came along with the pasted URL.
+        supposed_username = url_parts[-1].split("?", 1)[0].split("#", 1)[0].strip('@')
         entered_username = input(
             f"{Fore.GREEN}[?] Is \"{supposed_username}\" a valid username? If not, write it manually: {Style.RESET_ALL}"
         )
@@ -219,15 +243,29 @@ class Submitter:
     ]:
 
         random_username = generate_random_username()
-        url_of_non_existing_account = url_exists.lower().replace(
-            username.lower(), random_username
+        username_in_url = re.compile(re.escape(username), re.IGNORECASE)
+        if not username or not username_in_url.search(url_exists):
+            # Without the name in the URL both requests would fetch the same
+            # page and the comparison would be of a page against itself.
+            return (
+                None,
+                None,
+                f'The username "{username}" is not in the URL {url_exists}',
+                random_username,
+                None,
+                None,
+            )
+        # Replace only the username: the rest of the URL can be case-sensitive.
+        url_of_non_existing_account = username_in_url.sub(
+            lambda _: random_username, url_exists
         )
 
+        caller_session = session
         try:
             # No session handed in: fetch through SimpleAiohttpChecker (issue
             # #2668). A session that WAS handed in belongs to the caller, so
             # it is never closed here.
-            if session is None:
+            if caller_session is None:
                 first_html_response, first_status = (
                     await self.get_html_response_to_compare(
                         url_exists,
@@ -251,13 +289,13 @@ class Submitter:
             else:
                 first_html_response, first_status = (
                     await self.get_html_response_to_compare(
-                        url_exists, session, follow_redirects, headers
+                        url_exists, caller_session, follow_redirects, headers
                     )
                 )
                 second_html_response, second_status = (
                     await self.get_html_response_to_compare(
                         url_of_non_existing_account,
-                        session,
+                        caller_session,
                         follow_redirects,
                         headers,
                     )
@@ -268,6 +306,10 @@ class Submitter:
                 exc_info=True,
             )
             return None, None, str(e), random_username, None, None
+        finally:
+            # A session the caller handed in belongs to the caller. The
+            # submitter's own session is closed by close(), not here.
+            pass
 
         self.logger.info(f"URL with existing account: {url_exists}")
         self.logger.info(
@@ -429,8 +471,10 @@ class Submitter:
                     f"Enter new value for {field} (current: {current_value}): "
                 ).strip()
 
-                if field in ['tags', 'presense_strs', 'absence_strs']:
-                    new_value = list(map(str.strip, new_value.split(',')))  # type: ignore[assignment]
+                if new_value and field in ['tags', 'presense_strs', 'absence_strs']:
+                    new_value = [  # type: ignore[assignment]
+                        item.strip() for item in new_value.split(',') if item.strip()
+                    ]
 
                 if new_value:
                     setattr(site, field, new_value)
