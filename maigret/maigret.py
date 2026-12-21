@@ -816,6 +816,11 @@ async def main():
     # Make prompts
     if args.proxy is not None:
         print("Using the proxy: " + args.proxy)
+    if args.with_domains and args.proxy:
+        print(
+            "Warning: domain checks (--with-domains) are skipped: DNS lookups "
+            "cannot go through the proxy."
+        )
 
 
     if args.parse_url:
