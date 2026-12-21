@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-21. Maigret currently supports 28767 sites.
+The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-21. Maigret currently supports 28767 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27740/28767 = 96.43%
-- **Check types:** message 19446 (70.1%), status_code 8222 (29.64%), response_url 72 (0.26%)
+- **Enabled sites:** 27739/28766 = 96.43%
+- **Check types:** message 19446 (70.1%), status_code 8221 (29.64%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11521/27740 = 41.53% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8222/27740 = 29.64% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3299/27740 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27740 = 1.05% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11520/27739 = 41.53% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8221/27739 = 29.64% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27739 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -43,7 +43,7 @@ The file was updated on 2026-12-21. Maigret currently supports 28767 sites.
 - (725)	`fr`
 - (517)	`pl`
 - (462)	`cn`
-- (412)	`nl`
+- (411)	`nl`
 - (352)	`it`
 - (315)	`gb`
 - (251)	`ua`
@@ -28838,7 +28838,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://blockminer.net) [blockminer.net (https://blockminer.net)](https://blockminer.net)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://chessdada.com) [chessdada.com (https://chessdada.com)](https://chessdada.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://coachup.com) [coachup.com (https://coachup.com)](https://coachup.com)*: top 100M, education*
-1. ![](https://www.google.com/s2/favicons?domain=https://craft2style.nl) [craft2style.nl (https://craft2style.nl)](https://craft2style.nl)*: top 100M, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://creatorfans.co) [creatorfans.co (https://creatorfans.co)](https://creatorfans.co)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://d-word.com) [d-word.com (https://d-word.com)](https://d-word.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://cs.onclass.com) [cs.onclass.com (https://cs.onclass.com)](https://cs.onclass.com)*: top 100M*

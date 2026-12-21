@@ -309109,16 +309109,6 @@
             "url": "https://www.coachup.com/coaches/{username}",
             "checkType": "status_code"
         },
-        "craft2style.nl": {
-            "tags": [
-                "nl"
-            ],
-            "urlMain": "https://craft2style.nl",
-            "usernameClaimed": "Lillytjuhh",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://craft2style.nl/player/{username}",
-            "checkType": "status_code"
-        },
         "creatorfans.co": {
             "urlMain": "https://creatorfans.co",
             "usernameClaimed": "harunouri",
