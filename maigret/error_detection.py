@@ -36,8 +36,16 @@ def detect_error_page(
         return CheckError("Access denied", f"403 status code, {errors.PROXY_RECOMMENDATION}")
     if status_code == 401:
         return CheckError("Login required", "401 status code")
+    if status_code == 407:
+        # The proxy itself refused the request. Reading it as "no such user"
+        # blamed the site for a credentials problem on the user's side.
+        return CheckError("Proxy", "407 proxy authentication required")
     if status_code == 429:
         return CheckError("Rate limited", "429 status code")
+    if status_code == 451:
+        # Blocked for legal reasons (geo or court order): the page says
+        # nothing about whether the account exists.
+        return CheckError("Access denied", "451 unavailable for legal reasons")
     if status_code == 999:
         # LinkedIn's "Request denied", served to blocked clients for existing
         # and non-existing profiles alike. Falling through to the checkType
