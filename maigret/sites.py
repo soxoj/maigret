@@ -125,6 +125,8 @@ class MaigretSite:
     protection: List[str] = []
     # Alternative hosts, one is picked at random when a check is retried
     mirrors: List[str] = []
+    # Per-site override of --proxy-policy: always, retry or censorship
+    proxy_policy = ""
     # Site fields this class does not declare, filled in at load time
     unknown_fields: List[str] = []
 
