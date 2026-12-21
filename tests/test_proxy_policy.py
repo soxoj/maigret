@@ -205,3 +205,15 @@ def test_tls_impersonation_sites_follow_the_same_policy():
     proxied_options, _ = make_options([], [], policy='always')
     proxied = make_site_result(site, 'alice', proxied_options, logger)
     assert proxied['checker'].proxy == 'http://127.0.0.1:9'
+
+
+def test_proxy_retry_flag_stays_out_of_the_json_report():
+    # The flag explains a scan decision; it is not part of the report schema.
+    from maigret.report import _result_for_json
+
+    result = {
+        'status': type('S', (), {'json': lambda self: {'status': 'Claimed'}})(),
+        'proxy_retry': True,
+        'username': 'alice',
+    }
+    assert 'proxy_retry' not in _result_for_json(result)
