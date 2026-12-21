@@ -7,6 +7,7 @@ re-ask fixes it, and a limiter that asks for a long wait is honoured as a no
 rather than stalling the scan.
 """
 
+import asyncio
 import logging
 import time
 from unittest.mock import Mock
@@ -83,6 +84,26 @@ async def test_a_long_retry_after_is_not_waited_out(httpserver):
 
 
 @pytest.mark.asyncio
+async def test_a_retry_after_that_is_not_a_delay_does_not_stall_the_scan(httpserver):
+    # "nan" passes a plain float() and comparison against the cap, and
+    # asyncio.sleep(nan) never returns: the check has to finish without it.
+    httpserver.expect_request("/alice").respond_with_data(
+        "slow down", status=429, headers={"Retry-After": "nan"}
+    )
+
+    started = time.monotonic()
+    _, status, error = await asyncio.wait_for(
+        make_checker(httpserver.url_for("/alice")).check(), timeout=5
+    )
+    elapsed = time.monotonic() - started
+
+    assert status == 429
+    assert error is None
+    assert requests_seen(httpserver) == ["/alice"]
+    assert elapsed < 2
+
+
+@pytest.mark.asyncio
 async def test_a_bare_503_is_not_retried(httpserver):
     httpserver.expect_request("/alice").respond_with_data("down", status=503)
 
@@ -122,6 +143,11 @@ def test_rate_limit_wait_covers_the_forms_sites_send():
     assert rate_limit_wait(503, {"Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"}) is None
     assert rate_limit_wait(429, {"Retry-After": "120"}) is None
     assert rate_limit_wait(503, {}) is None
+    # a float that is not a delay: asyncio.sleep() never returns for these
+    assert rate_limit_wait(429, {"Retry-After": "nan"}) is None
+    assert rate_limit_wait(429, {"Retry-After": "inf"}) is None
+    assert rate_limit_wait(503, {"Retry-After": "-inf"}) is None
+    assert rate_limit_wait(429, {"Retry-After": "1e400"}) is None
 
 
 @pytest.mark.slow
