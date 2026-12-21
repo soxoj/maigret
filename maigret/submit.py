@@ -75,9 +75,9 @@ class Submitter:
             skip_errors=False,
             cloudflare_bypass=getattr(self, 'cloudflare_bypass', None),
             dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
-            # --submit checks one candidate the user is watching; keep its
-            # dialog at the two recorded names.
-            probes=0,
+            # The recorded pair alone accepts an entry whose check reports a
+            # profile for any name; probe one fresh name before adding it.
+            probes=1,
         )
         return changes
 
@@ -327,6 +327,20 @@ class Submitter:
             second_status,
         )
 
+    @staticmethod
+    def self_check_verdict(result):
+        """Whether a candidate entry may be added after its self-check.
+
+        A check that claims a random username cannot tell real accounts from
+        missing ones, so the entry is refused at creation instead of being
+        added and quietly reporting a profile for every name.
+        """
+        if result.get('false_positives'):
+            return False, 'false_positive'
+        if result.get('disabled'):
+            return False, 'checks_failed'
+        return True, ''
+
     async def add_site(self, site):
         sem = asyncio.Semaphore(1)
         print(
@@ -334,11 +348,20 @@ class Submitter:
         )
 
         result = await self.site_self_check(site, sem)
-        if result["disabled"]:
-            print(f"Checks failed for {site.name}, please, verify them manually.")
+        accepted, reason = self.self_check_verdict(result)
+        if not accepted:
+            if reason == 'false_positive':
+                probe = result['false_positives'][0]
+                print(
+                    f"{Fore.RED}[!] The check for {site.name} reports a profile for "
+                    f"every username ('{probe}' was claimed too), so it cannot tell "
+                    f"real accounts apart. Not adding it.{Style.RESET_ALL}"
+                )
+            else:
+                print(f"Checks failed for {site.name}, please, verify them manually.")
             return {
                 "valid": False,
-                "reason": "checks_failed",
+                "reason": reason,
             }
 
         while True:
@@ -589,7 +612,8 @@ class Submitter:
         for s in sites:
             chosen_site = s
             result = await self.site_self_check(s, sem)
-            if not result["disabled"]:
+            accepted, _ = self.self_check_verdict(result)
+            if accepted:
                 found = True
                 break
 
