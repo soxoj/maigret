@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-21. Maigret currently supports 28683 sites.
+The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-21. Maigret currently supports 28683 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27656/28683 = 96.42%
-- **Check types:** message 19440 (70.29%), status_code 8144 (29.45%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 17889 sites (62.37%) have no country tag
+- **Enabled sites:** 27739/28766 = 96.43%
+- **Check types:** message 19447 (70.11%), status_code 8220 (29.63%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11436/27656 = 41.35% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8144/27656 = 29.45% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3292/27656 = 11.9% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27656 = 1.06% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11519/27739 = 41.53% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8220/27739 = 29.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27739 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,19 +38,19 @@ The file was updated on 2026-12-21. Maigret currently supports 28683 sites.
 
 ### Top 15 countries
 
-- (3382)	`ru`
-- (1354)	`de`
+- (3387)	`ru`
+- (1355)	`de`
 - (725)	`fr`
 - (517)	`pl`
 - (462)	`cn`
-- (409)	`nl`
-- (351)	`it`
+- (411)	`nl`
+- (352)	`it`
 - (315)	`gb`
 - (251)	`ua`
 - (229)	`cz`
 - (204)	`es`
 - (179)	`tr`
-- (169)	`br`
+- (170)	`br`
 - (147)	`ro`
 - (138)	`se`
 
@@ -122,18 +122,18 @@ The file was updated on 2026-12-21. Maigret currently supports 28683 sites.
 
 - (19341)	`forum`
 - (5946)	`discussion`
-- (3450)	`tech`
-- (1978)	`gaming`
+- (3452)	`tech`
+- (1986)	`gaming`
 - (1820)	`social`
 - (1599)	`coding`
 - (1353)	`wiki`
-- (978)	`NO_TAGS` (non-standard)
+- (1010)	`NO_TAGS` (non-standard)
 - (966)	`hobby`
-- (895)	`auto`
-- (739)	`education`
+- (896)	`auto`
+- (744)	`education`
 - (686)	`video`
-- (589)	`sport`
-- (569)	`music`
+- (590)	`sport`
+- (580)	`music`
 - (407)	`blog`
 - (362)	`movies`
 - (325)	`shopping`
@@ -28830,3 +28830,86 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://yubnub.social) [yubnub.social (https://yubnub.social)](https://yubnub.social)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://yuture.com) [yuture.com (https://yuture.com)](https://yuture.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://zerfoon.net) [zerfoon.net (https://zerfoon.net)](https://zerfoon.net)*: top 100M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://artistpassions.com) [artistpassions.com (https://artistpassions.com)](https://artistpassions.com)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://askee.ru) [askee.ru (https://askee.ru)](https://askee.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://avto.guru) [avto.guru (https://avto.guru)](https://avto.guru)*: top 100M, auto*
+1. ![](https://www.google.com/s2/favicons?domain=https://bbc.pokerth.net) [bbc.pokerth.net (https://bbc.pokerth.net)](https://bbc.pokerth.net)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://blood.ovh) [blood.ovh (https://blood.ovh)](https://blood.ovh)*: top 100M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://blockminer.net) [blockminer.net (https://blockminer.net)](https://blockminer.net)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://chessdada.com) [chessdada.com (https://chessdada.com)](https://chessdada.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://coachup.com) [coachup.com (https://coachup.com)](https://coachup.com)*: top 100M, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://creatorfans.co) [creatorfans.co (https://creatorfans.co)](https://creatorfans.co)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://d-word.com) [d-word.com (https://d-word.com)](https://d-word.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://cs.onclass.com) [cs.onclass.com (https://cs.onclass.com)](https://cs.onclass.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://displate.com) [displate.com (https://displate.com)](https://displate.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://easypodcast.it) [easypodcast.it (https://easypodcast.it)](https://easypodcast.it)*: top 100M, it*
+1. ![](https://www.google.com/s2/favicons?domain=https://echio.co) [echio.co (https://echio.co)](https://echio.co)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://ecoagtube.org) [ecoagtube.org (https://ecoagtube.org)](https://ecoagtube.org)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://ekorki.net) [ekorki.net (https://ekorki.net)](https://ekorki.net)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://eusl.gg) [eusl.gg (https://eusl.gg)](https://eusl.gg)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://etutors.ng) [etutors.ng (https://etutors.ng)](https://etutors.ng)*: top 100M, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://evowow.com) [evowow.com (https://evowow.com)](https://evowow.com)*: top 100M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://fantist.com) [fantist.com (https://fantist.com)](https://fantist.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://fans4u.com) [fans4u.com (https://fans4u.com)](https://fans4u.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://filipinaloves.com) [filipinaloves.com (https://filipinaloves.com)](https://filipinaloves.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://findatutor.co.nz) [findatutor.co.nz (https://findatutor.co.nz)](https://findatutor.co.nz)*: top 100M, education, nz*
+1. ![](https://www.google.com/s2/favicons?domain=https://flyordie.com) [flyordie.com (https://flyordie.com)](https://flyordie.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://freelancermap.de) [freelancermap.de (https://freelancermap.de)](https://freelancermap.de)*: top 100M, de*
+1. ![](https://www.google.com/s2/favicons?domain=https://game.tokenlordsrpg.com) [game.tokenlordsrpg.com (https://game.tokenlordsrpg.com)](https://game.tokenlordsrpg.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://gigstarter.nl) [gigstarter.nl (https://gigstarter.nl)](https://gigstarter.nl)*: top 100M, music, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://goalsproleague.com) [goalsproleague.com (https://goalsproleague.com)](https://goalsproleague.com)*: top 100M, books*
+1. ![](https://www.google.com/s2/favicons?domain=https://graffiti-unlimited.com) [graffiti-unlimited.com (https://graffiti-unlimited.com)](https://graffiti-unlimited.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://halmgaard.com) [halmgaard.com (https://halmgaard.com)](https://halmgaard.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://heylangu.com) [heylangu.com (https://heylangu.com)](https://heylangu.com)*: top 100M, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://hiphop.world) [hiphop.world (https://hiphop.world)](https://hiphop.world)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://hitotoki.org) [hitotoki.org (https://hitotoki.org)](https://hitotoki.org)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://huaidj.club) [huaidj.club (https://huaidj.club)](https://huaidj.club)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://inkartists.com) [inkartists.com (https://inkartists.com)](https://inkartists.com)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://jammamusic.com) [jammamusic.com (https://jammamusic.com)](https://jammamusic.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://kachiclash.com) [kachiclash.com (https://kachiclash.com)](https://kachiclash.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://leafmc.life) [leafmc.life (https://leafmc.life)](https://leafmc.life)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://live-cs.ru) [live-cs.ru (https://live-cs.ru)](https://live-cs.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://loveconnet.com) [loveconnet.com (https://loveconnet.com)](https://loveconnet.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://ltx.fan) [ltx.fan (https://ltx.fan)](https://ltx.fan)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://lundao.pub) [lundao.pub (https://lundao.pub)](https://lundao.pub)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://magma.com) [magma.com (https://magma.com)](https://magma.com)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://menuscouter.com) [menuscouter.com (https://menuscouter.com)](https://menuscouter.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://modtale.net) [modtale.net (https://modtale.net)](https://modtale.net)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://morethanfanz.com) [morethanfanz.com (https://morethanfanz.com)](https://morethanfanz.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://muslate.com) [muslate.com (https://muslate.com)](https://muslate.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://myfavoritebands.com) [myfavoritebands.com (https://myfavoritebands.com)](https://myfavoritebands.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://mymentor.life) [mymentor.life (https://mymentor.life)](https://mymentor.life)*: top 100M, books*
+1. ![](https://www.google.com/s2/favicons?domain=https://naebula.app) [naebula.app (https://naebula.app)](https://naebula.app)*: top 100M, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://nightmistlegacy.com) [nightmistlegacy.com (https://nightmistlegacy.com)](https://nightmistlegacy.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://nimkat.org) [nimkat.org (https://nimkat.org)](https://nimkat.org)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://onlinepianoteachers.com) [onlinepianoteachers.com (https://onlinepianoteachers.com)](https://onlinepianoteachers.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://ord.net) [ord.net (https://ord.net)](https://ord.net)*: top 100M, crypto*
+1. ![](https://www.google.com/s2/favicons?domain=https://openclipart.org) [openclipart.org (https://openclipart.org)](https://openclipart.org)*: top 100M, art*
+1. ![](https://www.google.com/s2/favicons?domain=https://parentplaza.nl) [parentplaza.nl (https://parentplaza.nl)](https://parentplaza.nl)*: top 100M, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://pemonlist.com) [pemonlist.com (https://pemonlist.com)](https://pemonlist.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://playbridge.jp) [playbridge.jp (https://playbridge.jp)](https://playbridge.jp)*: top 100M, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://quizine.antytle.com) [quizine.antytle.com (https://quizine.antytle.com)](https://quizine.antytle.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://roguedepot.com) [roguedepot.com (https://roguedepot.com)](https://roguedepot.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://safecreative.org) [safecreative.org (https://safecreative.org)](https://safecreative.org)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://schemaverse.com) [schemaverse.com (https://schemaverse.com)](https://schemaverse.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://scifi.sk) [scifi.sk (https://scifi.sk)](https://scifi.sk)*: top 100M, sk*
+1. ![](https://www.google.com/s2/favicons?domain=https://sims4pack.ru) [sims4pack.ru (https://sims4pack.ru)](https://sims4pack.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://skyliba.com) [skyliba.com (https://skyliba.com)](https://skyliba.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://spozz.club) [spozz.club (https://spozz.club)](https://spozz.club)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://streamersclub.com.br) [streamersclub.com.br (https://streamersclub.com.br)](https://streamersclub.com.br)*: top 100M, br*
+1. ![](https://www.google.com/s2/favicons?domain=https://sweatpals.com) [sweatpals.com (https://sweatpals.com)](https://sweatpals.com)*: top 100M, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://tattme.app) [tattme.app (https://tattme.app)](https://tattme.app)*: top 100M, books*
+1. ![](https://www.google.com/s2/favicons?domain=https://tattoodo.com) [tattoodo.com (https://tattoodo.com)](https://tattoodo.com)*: top 100M, books*
+1. ![](https://www.google.com/s2/favicons?domain=https://teamplay26.ru) [teamplay26.ru (https://teamplay26.ru)](https://teamplay26.ru)*: top 100M, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://threeding.com) [threeding.com (https://threeding.com)](https://threeding.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://ticktime.media) [ticktime.media (https://ticktime.media)](https://ticktime.media)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://toonpool.com) [toonpool.com (https://toonpool.com)](https://toonpool.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://trackmania.events) [trackmania.events (https://trackmania.events)](https://trackmania.events)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://tunelark.com) [tunelark.com (https://tunelark.com)](https://tunelark.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://tunecore.co.jp) [tunecore.co.jp (https://tunecore.co.jp)](https://tunecore.co.jp)*: top 100M, jp*
+1. ![](https://www.google.com/s2/favicons?domain=https://tworoles.com) [tworoles.com (https://tworoles.com)](https://tworoles.com)*: top 100M, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://vanilla-game.ru) [vanilla-game.ru (https://vanilla-game.ru)](https://vanilla-game.ru)*: top 100M, gaming, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://voqlr.com) [voqlr.com (https://voqlr.com)](https://voqlr.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://wedj.com) [wedj.com (https://wedj.com)](https://wedj.com)*: top 100M, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://works.lightvn.net) [works.lightvn.net (https://works.lightvn.net)](https://works.lightvn.net)*: top 100M, books*
+1. ![](https://www.google.com/s2/favicons?domain=https://zero-vr.com) [zero-vr.com (https://zero-vr.com)](https://zero-vr.com)*: top 100M*
