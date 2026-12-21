@@ -9712,7 +9712,21 @@
         "Velog": {
             "url": "https://velog.io/@{username}/posts",
             "urlMain": "https://velog.io/",
-            "checkType": "status_code",
+            "urlProbe": "https://v2.velog.io/graphql",
+            "checkType": "message",
+            "requestMethod": "POST",
+            "requestPayload": {
+                "query": "{ user(username: \"{username}\") { id username } }"
+            },
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "presenseStrs": [
+                "\"user\":{\"id\":"
+            ],
+            "absenceStrs": [
+                "\"user\":null"
+            ],
             "usernameClaimed": "qlgks1",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "alexaRank": 6440,
@@ -309030,6 +309044,768 @@
             "usernameClaimed": "codelattice",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://zerfoon.net/{username}",
+            "checkType": "status_code"
+        },
+        "artistpassions.com": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://artistpassions.com",
+            "usernameClaimed": "darcangel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://artistpassions.com/dating/{username}",
+            "checkType": "status_code"
+        },
+        "askee.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://askee.ru",
+            "usernameClaimed": "Efacsen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://askee.ru/people/{username}",
+            "checkType": "status_code"
+        },
+        "avto.guru": {
+            "tags": [
+                "auto"
+            ],
+            "urlMain": "https://avto.guru",
+            "usernameClaimed": "mahina",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://avto.guru/seller/{username}",
+            "checkType": "status_code"
+        },
+        "bbc.pokerth.net": {
+            "urlMain": "https://bbc.pokerth.net",
+            "usernameClaimed": "CheckMate",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://bbc.pokerth.net/player/{username}",
+            "checkType": "status_code"
+        },
+        "blood.ovh": {
+            "tags": [
+                "tech"
+            ],
+            "urlMain": "https://blood.ovh",
+            "usernameClaimed": "cameron22",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://blood.ovh/player/{username}",
+            "checkType": "status_code"
+        },
+        "blockminer.net": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://blockminer.net",
+            "usernameClaimed": "007AzmirLive",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://blockminer.net/player/{username}",
+            "checkType": "status_code"
+        },
+        "chessdada.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://chessdada.com",
+            "usernameClaimed": "younismalghani",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://chessdada.com/player/{username}",
+            "checkType": "status_code"
+        },
+        "coachup.com": {
+            "tags": [
+                "education"
+            ],
+            "urlMain": "https://coachup.com",
+            "usernameClaimed": "alyciaw",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.coachup.com/coaches/{username}",
+            "checkType": "status_code"
+        },
+        "creatorfans.co": {
+            "urlMain": "https://creatorfans.co",
+            "usernameClaimed": "harunouri",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://creatorfans.co/creators/{username}",
+            "checkType": "status_code"
+        },
+        "d-word.com": {
+            "urlMain": "https://d-word.com",
+            "usernameClaimed": "adriek",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.d-word.com/people/{username}",
+            "checkType": "status_code"
+        },
+        "cs.onclass.com": {
+            "urlMain": "https://cs.onclass.com",
+            "usernameClaimed": "fami61",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://cs.onclass.com/tutors/{username}",
+            "checkType": "status_code"
+        },
+        "displate.com": {
+            "urlMain": "https://displate.com",
+            "usernameClaimed": "AshlieHenningsArt",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://displate.com/artist/{username}",
+            "checkType": "status_code"
+        },
+        "easypodcast.it": {
+            "tags": [
+                "it"
+            ],
+            "urlMain": "https://easypodcast.it",
+            "usernameClaimed": "AlexD75",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.easypodcast.it/people/{username}",
+            "checkType": "status_code"
+        },
+        "echio.co": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://echio.co",
+            "usernameClaimed": "coflo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.echio.co/artist/{username}",
+            "checkType": "status_code"
+        },
+        "ecoagtube.org": {
+            "urlMain": "https://ecoagtube.org",
+            "usernameClaimed": "angeline",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.ecoagtube.org/channel/{username}",
+            "checkType": "status_code"
+        },
+        "ekorki.net": {
+            "urlMain": "https://ekorki.net",
+            "usernameClaimed": "ania173",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ekorki.net/teacher/{username}",
+            "checkType": "status_code"
+        },
+        "eusl.gg": {
+            "urlMain": "https://eusl.gg",
+            "usernameClaimed": "kurt",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.eusl.gg/player/{username}",
+            "checkType": "status_code"
+        },
+        "etutors.ng": {
+            "tags": [
+                "education"
+            ],
+            "urlMain": "https://etutors.ng",
+            "usernameClaimed": "akano",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.etutors.ng/tutor/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ]
+        },
+        "evowow.com": {
+            "tags": [
+                "tech"
+            ],
+            "urlMain": "https://evowow.com",
+            "usernameClaimed": "Avrelia",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.evowow.com/player/{username}",
+            "checkType": "status_code"
+        },
+        "fantist.com": {
+            "urlMain": "https://fantist.com",
+            "usernameClaimed": "fuu.nail",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://fantist.com/artists/{username}",
+            "checkType": "status_code"
+        },
+        "fans4u.com": {
+            "urlMain": "https://fans4u.com",
+            "usernameClaimed": "amirahaddad",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://fans4u.com/creator/{username}",
+            "checkType": "status_code"
+        },
+        "filipinaloves.com": {
+            "urlMain": "https://filipinaloves.com",
+            "usernameClaimed": "Quirino",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://filipinaloves.com/dating/{username}",
+            "checkType": "status_code"
+        },
+        "findatutor.co.nz": {
+            "tags": [
+                "education",
+                "nz"
+            ],
+            "urlMain": "https://findatutor.co.nz",
+            "usernameClaimed": "rzhuge",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.findatutor.co.nz/tutor/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile-card\""
+            ]
+        },
+        "flyordie.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://flyordie.com",
+            "usernameClaimed": "diegoca",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.flyordie.com/players/{username}",
+            "checkType": "status_code"
+        },
+        "freelancermap.de": {
+            "tags": [
+                "de"
+            ],
+            "urlMain": "https://freelancermap.de",
+            "usernameClaimed": "balge",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.freelancermap.de/freelancer/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ]
+        },
+        "game.tokenlordsrpg.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://game.tokenlordsrpg.com",
+            "usernameClaimed": "anunnaki",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://game.tokenlordsrpg.com/player/{username}",
+            "checkType": "status_code"
+        },
+        "gigstarter.nl": {
+            "tags": [
+                "music",
+                "nl"
+            ],
+            "urlMain": "https://gigstarter.nl",
+            "usernameClaimed": "grooving",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.gigstarter.nl/artists/{username}",
+            "checkType": "status_code"
+        },
+        "goalsproleague.com": {
+            "tags": [
+                "books"
+            ],
+            "urlMain": "https://goalsproleague.com",
+            "usernameClaimed": "d_borgata",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.goalsproleague.com/players/{username}",
+            "checkType": "status_code"
+        },
+        "graffiti-unlimited.com": {
+            "urlMain": "https://graffiti-unlimited.com",
+            "usernameClaimed": "cerk277",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://graffiti-unlimited.com/writer/{username}",
+            "checkType": "status_code"
+        },
+        "halmgaard.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://halmgaard.com",
+            "usernameClaimed": "Froggi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://halmgaard.com/players/{username}",
+            "checkType": "status_code"
+        },
+        "heylangu.com": {
+            "tags": [
+                "education"
+            ],
+            "urlMain": "https://heylangu.com",
+            "usernameClaimed": "Face2Face",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://heylangu.com/teacher/{username}",
+            "checkType": "status_code"
+        },
+        "hiphop.world": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://hiphop.world",
+            "usernameClaimed": "7liwa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://hiphop.world/artist/{username}",
+            "checkType": "status_code"
+        },
+        "hitotoki.org": {
+            "urlMain": "https://hitotoki.org",
+            "usernameClaimed": "apeezy21",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://hitotoki.org/people/{username}",
+            "checkType": "status_code"
+        },
+        "huaidj.club": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://huaidj.club",
+            "usernameClaimed": "ingested",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://huaidj.club/artists/{username}",
+            "checkType": "status_code"
+        },
+        "inkartists.com": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://inkartists.com",
+            "usernameClaimed": "aiviskptattoo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.inkartists.com/artist/{username}",
+            "checkType": "status_code"
+        },
+        "jammamusic.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://jammamusic.com",
+            "usernameClaimed": "chasingdeerband",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://jammamusic.com/artists/{username}",
+            "checkType": "status_code"
+        },
+        "kachiclash.com": {
+            "urlMain": "https://kachiclash.com",
+            "usernameClaimed": "bigstank26",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://kachiclash.com/player/{username}",
+            "checkType": "status_code"
+        },
+        "leafmc.life": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://leafmc.life",
+            "usernameClaimed": "cvhbnm8_bn56",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://leafmc.life/player/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"profile-avatar\"",
+                "class=\"profile-info\""
+            ]
+        },
+        "live-cs.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://live-cs.ru",
+            "usernameClaimed": "100walle100",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://live-cs.ru/people/{username}",
+            "checkType": "status_code"
+        },
+        "loveconnet.com": {
+            "urlMain": "https://loveconnet.com",
+            "usernameClaimed": "adelaide",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://loveconnet.com/dating/{username}",
+            "checkType": "status_code"
+        },
+        "ltx.fan": {
+            "urlMain": "https://ltx.fan",
+            "usernameClaimed": "Maevaasinaloa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ltx.fan/creator/{username}",
+            "checkType": "status_code"
+        },
+        "lundao.pub": {
+            "urlMain": "https://lundao.pub",
+            "usernameClaimed": "yezang",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.lundao.pub/people/{username}",
+            "checkType": "status_code"
+        },
+        "magma.com": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://magma.com",
+            "usernameClaimed": "a_tune_for_a_weevil",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://magma.com/artist/{username}",
+            "checkType": "status_code"
+        },
+        "menuscouter.com": {
+            "urlMain": "https://menuscouter.com",
+            "usernameClaimed": "abby",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://menuscouter.com/people/{username}",
+            "checkType": "status_code"
+        },
+        "modtale.net": {
+            "urlMain": "https://modtale.net",
+            "usernameClaimed": "11L",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://modtale.net/creator/{username}",
+            "checkType": "status_code"
+        },
+        "morethanfanz.com": {
+            "urlMain": "https://morethanfanz.com",
+            "usernameClaimed": "calilove",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://morethanfanz.com/creators/{username}",
+            "checkType": "status_code"
+        },
+        "muslate.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://muslate.com",
+            "usernameClaimed": "D18Studios",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.muslate.com/artists/{username}",
+            "checkType": "status_code"
+        },
+        "myfavoritebands.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://myfavoritebands.com",
+            "usernameClaimed": "besmaya",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.myfavoritebands.com/artists/{username}",
+            "checkType": "status_code"
+        },
+        "mymentor.life": {
+            "tags": [
+                "books"
+            ],
+            "urlMain": "https://mymentor.life",
+            "usernameClaimed": "blanca",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://mymentor.life/coaches/{username}",
+            "checkType": "status_code"
+        },
+        "naebula.app": {
+            "tags": [
+                "photo"
+            ],
+            "urlMain": "https://naebula.app",
+            "usernameClaimed": "steindfr",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://naebula.app/photographer/{username}",
+            "checkType": "status_code"
+        },
+        "nightmistlegacy.com": {
+            "urlMain": "https://nightmistlegacy.com",
+            "usernameClaimed": "Kasumi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nightmistlegacy.com/players/{username}",
+            "checkType": "status_code"
+        },
+        "nimkat.org": {
+            "urlMain": "https://nimkat.org",
+            "usernameClaimed": "teacheramitis",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://nimkat.org/teacher/{username}",
+            "checkType": "status_code"
+        },
+        "onlinepianoteachers.com": {
+            "urlMain": "https://onlinepianoteachers.com",
+            "usernameClaimed": "diane",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://onlinepianoteachers.com/teacher/{username}",
+            "checkType": "status_code"
+        },
+        "ord.net": {
+            "tags": [
+                "crypto"
+            ],
+            "urlMain": "https://ord.net",
+            "usernameClaimed": "bitcoinparasite",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ord.net/creator/{username}",
+            "checkType": "status_code"
+        },
+        "openclipart.org": {
+            "tags": [
+                "art"
+            ],
+            "urlMain": "https://openclipart.org",
+            "usernameClaimed": "matrs",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://openclipart.org/artist/{username}",
+            "checkType": "status_code"
+        },
+        "parentplaza.nl": {
+            "tags": [
+                "nl"
+            ],
+            "urlMain": "https://parentplaza.nl",
+            "usernameClaimed": "tjrida",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.parentplaza.nl/profiel/{username}",
+            "checkType": "status_code"
+        },
+        "pemonlist.com": {
+            "urlMain": "https://pemonlist.com",
+            "usernameClaimed": "Fawxu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://pemonlist.com/player/{username}",
+            "checkType": "status_code"
+        },
+        "playbridge.jp": {
+            "tags": [
+                "jp"
+            ],
+            "urlMain": "https://playbridge.jp",
+            "usernameClaimed": "fumiya",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://playbridge.jp/streamers/{username}",
+            "checkType": "status_code"
+        },
+        "quizine.antytle.com": {
+            "urlMain": "https://quizine.antytle.com",
+            "usernameClaimed": "metatron000",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://quizine.antytle.com/channel/{username}",
+            "checkType": "status_code"
+        },
+        "roguedepot.com": {
+            "urlMain": "https://roguedepot.com",
+            "usernameClaimed": "DrummerJacob",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://roguedepot.com/creator/{username}",
+            "checkType": "status_code"
+        },
+        "safecreative.org": {
+            "urlMain": "https://safecreative.org",
+            "usernameClaimed": "XulioRodriguez",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.safecreative.org/creators/{username}",
+            "checkType": "status_code"
+        },
+        "schemaverse.com": {
+            "tags": [
+                "gaming"
+            ],
+            "urlMain": "https://schemaverse.com",
+            "usernameClaimed": "mtrooper",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://schemaverse.com/player/{username}",
+            "checkType": "status_code"
+        },
+        "scifi.sk": {
+            "tags": [
+                "sk"
+            ],
+            "urlMain": "https://scifi.sk",
+            "usernameClaimed": "kadas97",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.scifi.sk/fans/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fas fa-user-plus\"",
+                "class=\"fas fa-user\""
+            ]
+        },
+        "sims4pack.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://sims4pack.ru",
+            "usernameClaimed": "4w25",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://sims4pack.ru/creators/{username}",
+            "checkType": "status_code"
+        },
+        "skyliba.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://skyliba.com",
+            "usernameClaimed": "hassan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://skyliba.com/artists/{username}",
+            "checkType": "status_code"
+        },
+        "spozz.club": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://spozz.club",
+            "usernameClaimed": "adewale",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://spozz.club/artist/{username}",
+            "checkType": "status_code"
+        },
+        "streamersclub.com.br": {
+            "tags": [
+                "br"
+            ],
+            "urlMain": "https://streamersclub.com.br",
+            "usernameClaimed": "alessandro_mjwah",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://streamersclub.com.br/streamers/{username}",
+            "checkType": "status_code"
+        },
+        "sweatpals.com": {
+            "tags": [
+                "sport"
+            ],
+            "urlMain": "https://sweatpals.com",
+            "usernameClaimed": "abbyyjulianne",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://sweatpals.com/host/{username}",
+            "checkType": "status_code"
+        },
+        "tattme.app": {
+            "tags": [
+                "books"
+            ],
+            "urlMain": "https://tattme.app",
+            "usernameClaimed": "JetMadeTattoo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://tattme.app/artists/{username}",
+            "checkType": "status_code"
+        },
+        "tattoodo.com": {
+            "tags": [
+                "books"
+            ],
+            "urlMain": "https://tattoodo.com",
+            "usernameClaimed": "abner_14",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.tattoodo.com/artists/{username}",
+            "checkType": "status_code"
+        },
+        "teamplay26.ru": {
+            "tags": [
+                "ru"
+            ],
+            "urlMain": "https://teamplay26.ru",
+            "usernameClaimed": "kolesnikov_n",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://teamplay26.ru/players/{username}",
+            "checkType": "status_code"
+        },
+        "threeding.com": {
+            "urlMain": "https://threeding.com",
+            "usernameClaimed": "moontower3d",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.threeding.com/designer/{username}",
+            "checkType": "status_code"
+        },
+        "ticktime.media": {
+            "urlMain": "https://ticktime.media",
+            "usernameClaimed": "ailsaabell",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://ticktime.media/creator/{username}",
+            "checkType": "status_code"
+        },
+        "toonpool.com": {
+            "urlMain": "https://toonpool.com",
+            "usernameClaimed": "bekesijoe_609",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.toonpool.com/artists/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "/user/collections/",
+                "class=\"commentAll commentProfile\""
+            ]
+        },
+        "trackmania.events": {
+            "urlMain": "https://trackmania.events",
+            "usernameClaimed": "bobo247_",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://trackmania.events/players/{username}",
+            "checkType": "status_code"
+        },
+        "tunelark.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://tunelark.com",
+            "usernameClaimed": "ash",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.tunelark.com/teachers/{username}",
+            "checkType": "status_code"
+        },
+        "tunecore.co.jp": {
+            "tags": [
+                "jp"
+            ],
+            "urlMain": "https://tunecore.co.jp",
+            "usernameClaimed": "aquamarine",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.tunecore.co.jp/artists/{username}",
+            "checkType": "status_code"
+        },
+        "tworoles.com": {
+            "tags": [
+                "education"
+            ],
+            "urlMain": "https://tworoles.com",
+            "usernameClaimed": "kelvinmanuelzabala",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.tworoles.com/people/{username}",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"fa fa-user\"",
+                "class=\"fa fa-users\""
+            ]
+        },
+        "vanilla-game.ru": {
+            "tags": [
+                "gaming",
+                "ru"
+            ],
+            "urlMain": "https://vanilla-game.ru",
+            "usernameClaimed": "12POOP22",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://vanilla-game.ru/players/{username}",
+            "checkType": "status_code"
+        },
+        "voqlr.com": {
+            "tags": [
+                "music"
+            ],
+            "urlMain": "https://voqlr.com",
+            "usernameClaimed": "eriice",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.voqlr.com/artist/{username}",
+            "checkType": "status_code"
+        },
+        "wedj.com": {
+            "tags": [
+                "photo"
+            ],
+            "urlMain": "https://wedj.com",
+            "usernameClaimed": "brooksphoto",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://wedj.com/photographers/{username}",
+            "checkType": "status_code"
+        },
+        "works.lightvn.net": {
+            "tags": [
+                "books"
+            ],
+            "urlMain": "https://works.lightvn.net",
+            "usernameClaimed": "StarGazer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://works.lightvn.net/creator/{username}",
+            "checkType": "status_code"
+        },
+        "zero-vr.com": {
+            "urlMain": "https://zero-vr.com",
+            "usernameClaimed": "cccccal",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "url": "https://www.zero-vr.com/players/{username}",
             "checkType": "status_code"
         }
     },

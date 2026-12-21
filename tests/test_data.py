@@ -1605,3 +1605,68 @@ def test_pogovorim_configuration(default_db):
     assert site.url == "https://pogovorim.by/user/{username}/"
     assert site.presense_strs == ['<div class="news-header">Профиль пользователя ']
     assert site.absence_strs == ["Пользователь с таким именем не найден."]
+
+
+def _velog_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Velog"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (
+            site.url_probe.format(**fields)
+            if site.url_probe
+            else site.url.format(**fields)
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_velog_existing_user_is_claimed(default_db):
+    """The GraphQL API returns the user object for a real account (#3826)."""
+    body = (
+        '{"data":{"user":{"id":"c7507240-093b-11ea-9aae-a58a86bb0520",'
+        '"username":"qlgks1"}}}'
+    )
+    assert _velog_status(default_db, body, 200, "qlgks1") == MaigretCheckStatus.CLAIMED
+
+
+def test_velog_unknown_name_is_available(default_db):
+    """The GraphQL API answers 200 with "user":null for an unknown name, while
+    the profile page itself answers 200 for every name (#3826)."""
+    body = '{"data":{"user":null}}'
+    assert (
+        _velog_status(default_db, body, 200, "yygzexulopkkuk")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_velog_response_without_user_object_is_not_claimed(default_db):
+    """A 200 response that carries neither the user object nor the null marker
+    must not read as a found account (#3826)."""
+    body = '{"errors":[{"message":"Unexpected error"}]}'
+    assert (
+        _velog_status(default_db, body, 200, "rafucjgebbxz")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_velog_configuration(default_db):
+    site = default_db.sites_dict["Velog"]
+    assert not site.disabled
+    assert site.url == "https://velog.io/@{username}/posts"
+    assert site.url_probe == "https://v2.velog.io/graphql"
+    assert site.request_method == "POST"
+    assert site.check_type == "message"
+    assert site.presense_strs == ['"user":{"id":']
+    assert site.absence_strs == ['"user":null']
