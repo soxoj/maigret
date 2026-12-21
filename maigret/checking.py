@@ -1423,6 +1423,10 @@ async def check_site_for_username(
             if retried.get('status') is not None:
                 retried['proxy_retry'] = True
                 response_result = retried
+                # Enrichment asks the same host for the profile page and its
+                # ids: it has to follow the route that answered, or a site
+                # reached only through the proxy comes back without them.
+                checker = proxied_checker
 
     # The executor may stop waiting during optional enrichment. Keep its
     # fallback in sync with the primary result so a confirmed profile is not
