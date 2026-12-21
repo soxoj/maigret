@@ -141,6 +141,10 @@ ERRORS_TYPES = {
 TEMPORARY_ERRORS_TYPES = [
     'Rate limited',
     'Request timeout',
+    # A 5xx is the site's own trouble and clears on its own: --retries used to
+    # skip exactly the sites most likely to answer on a second try.
+    'Server',
+    'Server disconnected',
     'Unknown',
     'Request failed',
     'Connecting failure',
