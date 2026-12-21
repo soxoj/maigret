@@ -75,6 +75,9 @@ class Submitter:
             skip_errors=False,
             cloudflare_bypass=getattr(self, 'cloudflare_bypass', None),
             dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
+            # --submit checks one candidate the user is watching; keep its
+            # dialog at the two recorded names.
+            probes=0,
         )
         return changes
 
