@@ -46,6 +46,9 @@ async def test_disabled_recovery_real_http(
         silent=True,
         no_progressbar=True,
         auto_disable=True,
+        # This test pins the two recorded requests; the random-username probe
+        # has its own tests in test_self_check_probes.py.
+        probes=0,
     )
     assert site.disabled is expected_disabled
     assert result['needs_update'] is (not expected_disabled)
