@@ -219,24 +219,82 @@ def test_proxy_retry_flag_stays_out_of_the_json_report():
     assert 'proxy_retry' not in _result_for_json(result)
 
 
+CHALLENGE = ('please complete the challenge', 403, None)
+
+
+class PoppingChecker(FakeChecker):
+    """Answers from its own queue, so both paths get their own sequence."""
+
+    def __init__(self, responses, label, calls, default):
+        super().__init__(responses, label, calls)
+        self.default = default
+
+    async def check(self):
+        self.calls.append(self.label)
+        return self.responses.pop(0) if self.responses else self.default
+
+
+def make_queued_options(direct_responses, proxied_responses, policy='retry'):
+    calls = []
+
+    def factory(responses, label):
+        def build():
+            return PoppingChecker(list(responses), label, calls, CLAIMED_PAGE)
+
+        return build
+
+    options = {
+        'cookies': None,
+        'curl_cookie_jar': None,
+        'checkers': {
+            '': factory(proxied_responses, 'proxied'),
+            'tor': factory([], 'tor'),
+            'dns': factory([], 'dns'),
+            'i2p': factory([], 'i2p'),
+        },
+        'direct_checker': factory(direct_responses, 'direct'),
+        'parsing': False,
+        'enrich': False,
+        'enrich_requests': 0,
+        'timeout': 5,
+        'id_type': 'username',
+        'forced': True,
+        'cloudflare_bypass': None,
+        'proxy': 'http://127.0.0.1:9',
+        'proxy_policy': policy,
+    }
+    return options, calls
+
+
 @pytest.mark.asyncio
-async def test_enrichment_follows_the_route_that_answered(monkeypatch):
-    # A site that only answers through the proxy: the follow-up requests for
-    # the profile page and its ids must go the same way, or a censored site
-    # comes back as a bare profile with nothing extracted.
-    import maigret.checking as checking
+async def test_a_challenge_served_to_the_proxy_is_activated_too(monkeypatch):
+    """The proxied fallback must run the site's activation, not just re-send.
 
-    used = {}
+    A challenge page asks for a token before the site answers for a username.
+    The direct attempt ran activation and still got a challenge, so the policy
+    fell back to the proxy - and that response was processed straight, so the
+    second challenge was read as the site's answer and the result went UNKNOWN.
+    """
+    activations = []
 
-    async def fake_mutations(checker, site, results_info, options, logger, query_notify=None):
-        used['checker'] = checker
+    class FakeActivator:
+        async def wikimapia(self, site, logger, **kwargs):
+            activations.append(kwargs.get('proxy'))
 
-    monkeypatch.setattr(checking, 'run_url_mutations', fake_mutations)
-    options, calls = make_options([CENSORED], [CLAIMED_PAGE], policy='censorship')
-    options['enrich'] = True
+    monkeypatch.setattr('maigret.checking.ParsingActivator', FakeActivator)
 
-    result = await run_check(make_site(), options)
+    site = make_site(
+        checkType='status_code', activation={'method': 'wikimapia', 'marks': ['challenge']}
+    )
+    options, calls = make_queued_options(
+        direct_responses=[CHALLENGE, CHALLENGE],
+        proxied_responses=[CHALLENGE, CLAIMED_PAGE],
+    )
 
-    assert result['status'].status == MaigretCheckStatus.CLAIMED
+    result = await run_check(site, options)
+
+    assert result['status'].status == MaigretCheckStatus.CLAIMED, result['status']
     assert result.get('proxy_retry') is True
-    assert used['checker'].label == 'proxied'
+    # one activation per path, and each follow-up request goes back out
+    assert calls == ['direct', 'direct', 'proxied', 'proxied']
+    assert len(activations) == 2
