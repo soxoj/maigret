@@ -338,3 +338,15 @@ def test_agents_block_fits_a_terminal():
 
     assert AGENTS_DOCS_URL in AGENTS_HELP
     assert max(len(l) for l in AGENTS_HELP.splitlines()) <= 80
+
+
+def test_proxy_policy_default_comes_from_settings():
+    from maigret.maigret import setup_arguments_parser
+    from maigret.settings import Settings
+
+    settings = Settings()
+    settings.load()
+    settings.proxy_policy = 'censorship'
+    parser = setup_arguments_parser(settings)
+
+    assert parser.parse_args('username'.split()).proxy_policy == 'censorship'
