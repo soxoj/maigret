@@ -1720,6 +1720,7 @@ async def site_self_check(
         "false_positives": [],
         "probes": [],
         "blocked": [],
+        "not_probed": [],
     }
 
     try:
@@ -1833,7 +1834,12 @@ async def site_self_check(
                 avoid=(site.username_claimed, site.username_unclaimed),
                 regex_check=site.regex_check,
             )
+            # A probe that never produced a verdict leaves the entry exactly as
+            # unverified as it was before: say so instead of letting it pass.
+            verdicts = 0
+            skipped = []
             if len(probe_names) < probe_count:
+                skipped.append('the username pattern accepts no generated name')
                 logger.debug(
                     f"Only {len(probe_names)} of {probe_count} probe names fit "
                     f"{site.name}'s username pattern"
@@ -1858,6 +1864,7 @@ async def site_self_check(
                     )
 
                 if site.name not in probe_results:
+                    skipped.append('the probe did not run for this entry')
                     logger.debug(
                         f"Probe '{probe}' did not run for {site.name} (wrong id_type?)"
                     )
@@ -1867,6 +1874,7 @@ async def site_self_check(
                 if probe_status.status == MaigretCheckStatus.ILLEGAL:
                     # The name does not fit this entry, so the check was never
                     # exercised and the probe says nothing about it.
+                    skipped.append('the entry rejected the probe name')
                     logger.debug(
                         f"Probe '{probe}' skipped for {site.name}: {probe_status.context}"
                     )
@@ -1874,12 +1882,14 @@ async def site_self_check(
                 if probe_status.status == MaigretCheckStatus.UNKNOWN:
                     # A refused or failed request is not evidence about the
                     # check itself.
+                    skipped.append('the site refused the probe request')
                     logger.debug(
                         f"Probe '{probe}' errored on {site.name}: {probe_status.context}"
                     )
                     changes["probes"].append(probe)
                     continue
 
+                verdicts += 1
                 changes["probes"].append(probe)
                 if probe_status.status == MaigretCheckStatus.CLAIMED:
                     changes["false_positives"].append(probe)
@@ -1896,6 +1906,13 @@ async def site_self_check(
                     )
                     if auto_disable:
                         changes["disabled"] = True
+
+            if verdicts == 0:
+                reason = skipped[0] if skipped else 'no probe name was available'
+                changes["not_probed"].append(reason)
+                logger.info(
+                    f"{site.name} could not be probed ({reason}), the entry is unverified"
+                )
 
         logger.info(f"Site {site.name} checking is finished")
 
@@ -1946,6 +1963,8 @@ async def site_self_check(
                     print(f"    -> {rec}")
             if changes["probes"]:
                 print(f"  Probed names: {', '.join(changes['probes'])}")
+            if changes["not_probed"]:
+                print(f"  Not probed: {'; '.join(changes['not_probed'])}")
 
         # Only modify site if auto_disable is enabled
         if auto_disable and changes["disabled"] != site.disabled:
@@ -2068,6 +2087,7 @@ async def self_check(
         r['site_name'] for r in all_results if r.get('false_positives')
     ]
     blocked_sites = [r['site_name'] for r in all_results if r.get('blocked')]
+    not_probed_sites = [r['site_name'] for r in all_results if r.get('not_probed')]
 
     if auto_disable and total_disabled:
         if total_disabled >= 0:
@@ -2096,6 +2116,15 @@ async def self_check(
             + (f" and {more} more" if more > 0 else "")
         )
 
+    if not_probed_sites and not silent:
+        shown = ', '.join(not_probed_sites[:5])
+        more = len(not_probed_sites) - 5
+        print(
+            f"\n{len(not_probed_sites)} site(s) could not be probed, so their "
+            f"checks stay unverified instead of passing: {shown}"
+            + (f" and {more} more" if more > 0 else "")
+        )
+
     if false_positive_sites and not silent:
         shown = ', '.join(false_positive_sites[:5])
         more = len(false_positive_sites) - 5
@@ -2119,6 +2148,7 @@ async def self_check(
         'total_issues': total_issues,
         'false_positives': false_positive_sites,
         'blocked': blocked_sites,
+        'not_probed': not_probed_sites,
     }
 
 
