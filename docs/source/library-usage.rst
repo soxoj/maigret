@@ -106,6 +106,7 @@ The same proxy / Tor / I2P flags the CLI exposes are plain keyword arguments:
        site_dict=sites,
        logger=logger,
        proxy="socks5://127.0.0.1:1080",
+       proxy_policy="retry",                  # always (default), retry, censorship
        tor_proxy="socks5://127.0.0.1:9050",   # used for .onion sites
        i2p_proxy="http://127.0.0.1:4444",     # used for .i2p sites
        timeout=30,
@@ -122,6 +123,7 @@ Full function signature
        logger,
        query_notify=None,
        proxy=None,
+       proxy_policy="always",
        tor_proxy=None,
        i2p_proxy=None,
        timeout=30,

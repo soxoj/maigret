@@ -28,6 +28,13 @@ The same split applies to ``--i2p-proxy``: it is consulted only for ``.i2p`` hos
 
 Defaults: ``--tor-proxy`` defaults to ``socks5://127.0.0.1:9050`` and ``--i2p-proxy`` to ``http://127.0.0.1:4444``. ``--proxy`` has no default. Maigret does **not** launch ``tor`` or an I2P router for you — start the daemon first.
 
+A proxy that intermittently fails (an exit node that drops, a gateway that
+rate-limits) does not have to mean a run full of UNKNOWNs: ``--proxy-policy
+retry`` tries the direct connection first and falls back to the proxy only
+when that attempt fails, and ``--proxy-policy censorship`` does the same only
+for sites that answer with a censorship page. See
+:doc:`command-line-options` for the details and the per-site override.
+
 Tor Browser vs system ``tor``: port numbers
 -------------------------------------------
 
