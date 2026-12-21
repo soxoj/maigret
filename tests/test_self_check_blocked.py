@@ -18,6 +18,19 @@ from maigret.errors import CheckError
 from maigret.sites import MaigretDatabase, MaigretSite
 
 
+def make_submitter(db):
+    from unittest.mock import MagicMock
+
+    from maigret.settings import Settings
+    from maigret.submit import Submitter
+
+    settings = Settings()
+    settings.load()
+    args = MagicMock(cookie_file="", proxy=None, verbose=False, timeout=10)
+    args.dns_resolver = 'async'
+    return Submitter(db, settings, logging.getLogger(__name__), args)
+
+
 def make_site(url, **overrides):
     data = {
         'url': url,
@@ -135,3 +148,21 @@ async def test_a_blocked_control_does_not_become_a_false_positive_verdict(
     assert changes['disabled'] is False
     # the probe never ran: there was nothing verified to probe
     assert '/probeone' not in [request.path for request, _ in httpserver.log]
+
+
+@pytest.mark.asyncio
+async def test_submit_refuses_an_entry_whose_check_was_refused(httpserver):
+    """A refused check is not a passed one in --submit either.
+
+    Once a refusal stopped counting as an issue, an entry whose site answered
+    403 to everything reached the submitter as "no issues" and was added, even
+    though nothing about it had been verified.
+    """
+    httpserver.expect_request('/alice').respond_with_data('Forbidden', status=403)
+    httpserver.expect_request('/missing').respond_with_data('Forbidden', status=403)
+
+    submitter = make_submitter(MaigretDatabase())
+    result = await submitter.add_site(make_site(httpserver.url_for('/{username}')))
+
+    assert result == {'valid': False, 'reason': 'blocked'}
+    assert submitter.db.sites_dict == {}
