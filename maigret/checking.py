@@ -1654,6 +1654,36 @@ def make_probe_usernames(
     return names
 
 
+# The site refused the request itself: a bot check, a login wall, a rate
+# limiter or a censoring proxy. The entry's check never ran, so a refusal says
+# nothing about whether the entry is right. Counting it as a broken check
+# sends a maintainer after something that is not his problem, which is what
+# happens when --self-check runs from a datacenter address.
+SELF_CHECK_BLOCKED_ERRORS = {
+    "Access denied",
+    "Login required",
+    "Rate limited",
+    "Bot protection",
+    "Captcha",
+    "Censorship",
+    "Request blocked",
+}
+
+
+def self_check_blocked(result) -> Optional[str]:
+    """Why a self-check result is a refusal rather than a disagreement."""
+    error = getattr(result, "error", None)
+    if error is None and hasattr(result, "type"):
+        error = result
+    if not error:
+        return None
+    error_type = getattr(error, "type", "") or ""
+    if error_type not in SELF_CHECK_BLOCKED_ERRORS:
+        return None
+    desc = getattr(error, "desc", "") or ""
+    return f"{error_type} ({desc})" if desc else error_type
+
+
 async def site_self_check(
     site: MaigretSite,
     logger: logging.Logger,
@@ -1689,6 +1719,7 @@ async def site_self_check(
         "recommendations": [],
         "false_positives": [],
         "probes": [],
+        "blocked": [],
     }
 
     try:
@@ -1744,7 +1775,16 @@ async def site_self_check(
             if site_status == status:
                 successful_checks += 1
             else:
-                if site_status == MaigretCheckStatus.UNKNOWN:
+                if site_status == MaigretCheckStatus.UNKNOWN and self_check_blocked(result):
+                    # The site said no to this client. The check never got its
+                    # chance, so it is reported apart from the broken entries.
+                    blocked_reason = self_check_blocked(result)
+                    changes["blocked"].append(f"{username}: {blocked_reason}")
+                    logger.info(
+                        f"{site.name} refused the check of {username} "
+                        f"({blocked_reason}), the entry itself is unverified"
+                    )
+                elif site_status == MaigretCheckStatus.UNKNOWN:
                     msgs = site.absence_strs
                     etype = site.check_type
                     error_msg = f"Error checking {username}: {result.context}"
@@ -2027,6 +2067,7 @@ async def self_check(
     false_positive_sites = [
         r['site_name'] for r in all_results if r.get('false_positives')
     ]
+    blocked_sites = [r['site_name'] for r in all_results if r.get('blocked')]
 
     if auto_disable and total_disabled:
         if total_disabled >= 0:
@@ -2044,6 +2085,16 @@ async def self_check(
         print(f"\nFound issues in {total_issues} sites (auto-disable is OFF)")
         print("Use --auto-disable to automatically disable failing sites")
         print("Use --diagnose to see detailed diagnosis for each site")
+
+    if blocked_sites and not silent:
+        shown = ', '.join(blocked_sites[:5])
+        more = len(blocked_sites) - 5
+        print(
+            f"\n{len(blocked_sites)} site(s) refused the check itself "
+            f"(bot protection, login wall, rate limit or censorship), so their "
+            f"entries stay unverified rather than broken: {shown}"
+            + (f" and {more} more" if more > 0 else "")
+        )
 
     if false_positive_sites and not silent:
         shown = ', '.join(false_positive_sites[:5])
@@ -2067,6 +2118,7 @@ async def self_check(
         'results': all_results,
         'total_issues': total_issues,
         'false_positives': false_positive_sites,
+        'blocked': blocked_sites,
     }
 
 
