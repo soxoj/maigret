@@ -341,6 +341,10 @@ class Submitter:
             # The site refused the check itself, so nothing about the entry was
             # verified. Adding it would put an unchecked entry in the database.
             return False, 'blocked'
+        if result.get('not_probed'):
+            # The pair passed, but the probe that would catch a check claiming
+            # every name never ran, so the entry is only half checked.
+            return False, 'not_probed'
         if result.get('disabled'):
             return False, 'checks_failed'
         return True, ''
@@ -360,6 +364,12 @@ class Submitter:
                     f"{Fore.RED}[!] The check for {site.name} reports a profile for "
                     f"every username ('{probe}' was claimed too), so it cannot tell "
                     f"real accounts apart. Not adding it.{Style.RESET_ALL}"
+                )
+            elif reason == 'not_probed':
+                print(
+                    f"{Fore.RED}[!] {site.name} could not be probed with a fresh "
+                    f"name ({result['not_probed'][0]}), so the entry is only half "
+                    f"checked. Not adding it.{Style.RESET_ALL}"
                 )
             elif reason == 'blocked':
                 print(
