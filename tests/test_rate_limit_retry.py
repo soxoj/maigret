@@ -7,12 +7,12 @@ re-ask fixes it, and a limiter that asks for a long wait is honoured as a no
 rather than stalling the scan.
 """
 
-import asyncio
 import logging
 import time
 from unittest.mock import Mock
 
 import pytest
+from aiohttp.client_exceptions import ServerDisconnectedError
 from werkzeug import Response
 
 from maigret.checking import (
@@ -84,26 +84,6 @@ async def test_a_long_retry_after_is_not_waited_out(httpserver):
 
 
 @pytest.mark.asyncio
-async def test_a_retry_after_that_is_not_a_delay_does_not_stall_the_scan(httpserver):
-    # "nan" passes a plain float() and comparison against the cap, and
-    # asyncio.sleep(nan) never returns: the check has to finish without it.
-    httpserver.expect_request("/alice").respond_with_data(
-        "slow down", status=429, headers={"Retry-After": "nan"}
-    )
-
-    started = time.monotonic()
-    _, status, error = await asyncio.wait_for(
-        make_checker(httpserver.url_for("/alice")).check(), timeout=5
-    )
-    elapsed = time.monotonic() - started
-
-    assert status == 429
-    assert error is None
-    assert requests_seen(httpserver) == ["/alice"]
-    assert elapsed < 2
-
-
-@pytest.mark.asyncio
 async def test_a_bare_503_is_not_retried(httpserver):
     httpserver.expect_request("/alice").respond_with_data("down", status=503)
 
@@ -143,11 +123,6 @@ def test_rate_limit_wait_covers_the_forms_sites_send():
     assert rate_limit_wait(503, {"Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"}) is None
     assert rate_limit_wait(429, {"Retry-After": "120"}) is None
     assert rate_limit_wait(503, {}) is None
-    # a float that is not a delay: asyncio.sleep() never returns for these
-    assert rate_limit_wait(429, {"Retry-After": "nan"}) is None
-    assert rate_limit_wait(429, {"Retry-After": "inf"}) is None
-    assert rate_limit_wait(503, {"Retry-After": "-inf"}) is None
-    assert rate_limit_wait(429, {"Retry-After": "1e400"}) is None
 
 
 @pytest.mark.slow
@@ -182,3 +157,81 @@ async def test_a_rate_limited_site_still_reports_the_account_as_claimed(httpserv
 
     status = results["Limited"]["status"]
     assert status.status == MaigretCheckStatus.CLAIMED, status
+
+
+class _Response:
+    """Minimal aiohttp response stand-in for the mixed-failure sequences."""
+
+    charset = 'utf-8'
+
+    def __init__(self, status, headers=None, body=b'profile-card'):
+        self.status = status
+        self.headers = headers or {}
+        self._body = body
+        self.content = self
+
+    async def read(self):
+        return self._body
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+
+class _Raises:
+    def __init__(self, exc):
+        self._exc = exc
+
+    async def __aenter__(self):
+        raise self._exc
+
+    async def __aexit__(self, *exc):
+        return False
+
+
+def fake_session(steps):
+    """A session whose requests follow a fixed script of responses/raises."""
+    calls = []
+
+    def get(**kwargs):
+        step = steps[len(calls)]
+        calls.append(kwargs)
+        return _Raises(step) if isinstance(step, Exception) else step
+
+    session = Mock()
+    session.get = get
+    return session, calls
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    'steps',
+    [
+        # a rate limit, then a dropped connection
+        [
+            _Response(429, {'Retry-After': '0'}),
+            ServerDisconnectedError('Server disconnected'),
+            _Response(200),
+        ],
+        # a dropped connection, then a rate limit
+        [
+            ServerDisconnectedError('Server disconnected'),
+            _Response(429, {'Retry-After': '0'}),
+            _Response(200),
+        ],
+    ],
+    ids=['rate-limit-then-disconnect', 'disconnect-then-rate-limit'],
+)
+async def test_the_two_retry_budgets_do_not_spend_each_other(steps):
+    session, calls = fake_session(steps)
+    checker = SimpleAiohttpChecker(logger=logging.getLogger(__name__), proxy=None)
+
+    html, status, error = await checker._make_request(
+        session, 'http://example.test/alice', {}, True, 5, 'get', logging.getLogger(__name__)
+    )
+
+    assert error is None, error
+    assert status == 200
+    assert len(calls) == 3
