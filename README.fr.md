@@ -125,7 +125,7 @@ pip install maigret
 maigret VOTRE_NOM_DUTILISATEUR
 ```
 
-Rien à installer ? Essayez le [bot Telegram communautaire](https://maigret.app/readme-en) ou un [shell cloud](#cloud-shells).
+Rien à installer ? Essayez le [bot Telegram communautaire](https://maigret.app/readme-fr) ou un [shell cloud](#cloud-shells).
 
 Vous préférez une interface web ? Voir [comment la lancer](#web-interface).
 
@@ -184,7 +184,7 @@ Maigret est un outil en ligne de commande que l'on peut lancer à la main, mais 
 
 Vous avez déjà suivi les étapes [En une minute](#one-minute) ? C'est tout bon. Voici les autres méthodes possibles.
 
-Vous ne voulez rien installer ? Utilisez le [bot Telegram communautaire](https://maigret.app/readme-en).
+Vous ne voulez rien installer ? Utilisez le [bot Telegram communautaire](https://maigret.app/readme-fr).
 
 ### Windows
 
