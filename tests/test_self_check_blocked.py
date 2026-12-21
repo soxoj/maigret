@@ -166,3 +166,30 @@ async def test_submit_refuses_an_entry_whose_check_was_refused(httpserver):
 
     assert result == {'valid': False, 'reason': 'blocked'}
     assert submitter.db.sites_dict == {}
+
+
+@pytest.mark.asyncio
+async def test_submit_refuses_an_entry_the_probe_could_not_check(
+    httpserver, monkeypatch
+):
+    """A pair that passes but a probe that never ran is not a verified entry.
+
+    The recorded controls answer correctly, then the fresh-name probe is
+    refused. Nothing shows the check tells names apart, so the submitter must
+    not save the entry on the strength of the pair alone.
+    """
+    httpserver.expect_request('/alice').respond_with_data('profile-card', status=200)
+    httpserver.expect_request('/missing').respond_with_data(
+        'no such member', status=200
+    )
+    httpserver.expect_request('/probeone').respond_with_data('Forbidden', status=403)
+    monkeypatch.setattr(
+        checking, 'make_probe_usernames', lambda count, **kwargs: ['probeone']
+    )
+
+    db = MaigretDatabase()
+    submitter = make_submitter(db)
+    result = await submitter.add_site(make_site(httpserver.url_for('/{username}')))
+
+    assert result == {'valid': False, 'reason': 'not_probed'}
+    assert db.sites_dict == {}
