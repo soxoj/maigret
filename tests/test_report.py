@@ -1662,3 +1662,8 @@ def test_reports_render_socid_list_strings_and_skip_internal_fields(tmp_path):
     assert 'Anstoss 1-3, News' in page
     assert '&#39;Anstoss' not in page and "['Anstoss" not in page
     assert 'xtractor' not in page
+
+
+def test_md_format_value_keeps_list_literal_that_does_not_evaluate():
+    """ast.literal_eval raises TypeError for an unhashable set element."""
+    assert _md_format_value("['a', {['x']}]") == "\\['a', {\\['x'\\]}\\]"

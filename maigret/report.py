@@ -56,7 +56,13 @@ def _as_list(value):
         if stripped.startswith("[") and stripped.endswith("]"):
             try:
                 parsed = ast.literal_eval(stripped)
-            except (ValueError, SyntaxError, MemoryError, RecursionError):
+            except (
+                ValueError,
+                TypeError,  # e.g. an unhashable set element: "{['x']}"
+                SyntaxError,
+                MemoryError,
+                RecursionError,
+            ):
                 return value
             if isinstance(parsed, list):
                 return parsed

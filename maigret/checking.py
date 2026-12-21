@@ -1,8 +1,6 @@
 # Standard library imports
 import ast
 import asyncio
-import functools
-import inspect
 import logging
 import math
 import os
@@ -1013,7 +1011,7 @@ def process_site_result(
     extracted_ids_data = {}
 
     if is_parsing_enabled and result.status == MaigretCheckStatus.CLAIMED:
-        extracted_ids_data = extract_ids_data(html_text, logger, site, url_probe)
+        extracted_ids_data = extract_ids_data(html_text, logger, site)
         if extracted_ids_data:
             new_usernames = parse_usernames(extracted_ids_data, logger)
             results_info = update_results_info(
@@ -1929,21 +1927,8 @@ async def self_check(
     }
 
 
-@functools.lru_cache(maxsize=None)
-def _takes_request_url(func) -> bool:
+def extract_ids_data(html_text, logger, site) -> Dict:
     try:
-        return "request_url" in inspect.signature(func).parameters
-    except (TypeError, ValueError):
-        return False
-
-
-def extract_ids_data(html_text, logger, site, url=None) -> Dict:
-    # socid_extractor 0.1.2 added request_url: schemes that query a search API
-    # (e.g. Flarum's /api/users?filter[q]=) need it to pick the exact match out
-    # of the results. 0.1.1, still allowed by the pin, has no such argument.
-    try:
-        if url and _takes_request_url(extract):
-            return extract(html_text, request_url=url)
         return extract(html_text)
     except Exception as e:
         logger.warning(f"Error while parsing {site.name}: {e}", exc_info=True)
@@ -2081,7 +2066,7 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
                 )
                 continue
 
-            extra = extract_ids_data(html_text, logger, site, mut_url)
+            extra = extract_ids_data(html_text, logger, site)
             if not extra:
                 notify(
                     f"{site.name}: {mut_url} → status={status_code}, "
