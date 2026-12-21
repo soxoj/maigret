@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
+The file was updated on 2026-12-21. Maigret currently supports 28683 sites.
 
 ## Contents
 
@@ -19,19 +19,19 @@ The file was updated on 2026-12-20. Maigret currently supports 28683 sites.
 ### Coverage
 
 - **Enabled sites:** 27656/28683 = 96.42%
-- **Check types:** message 19439 (70.29%), status_code 8145 (29.45%), response_url 72 (0.26%)
+- **Check types:** message 19440 (70.29%), status_code 8144 (29.45%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17889 sites (62.37%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11437/27656 = 41.35% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8145/27656 = 29.45% (existence inferred from the HTTP code alone)
+- **Weak-signal checks:** 11436/27656 = 41.35% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8144/27656 = 29.45% (existence inferred from the HTTP code alone)
 - **Message checks missing a string:** 3292/27656 = 11.9% (presence or absence strings, not both)
 - **Message checks without presence markers:** 292/27656 = 1.06% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5638
+- **Sites with probing:** 5639
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)

@@ -9712,7 +9712,21 @@
         "Velog": {
             "url": "https://velog.io/@{username}/posts",
             "urlMain": "https://velog.io/",
-            "checkType": "status_code",
+            "urlProbe": "https://v2.velog.io/graphql",
+            "checkType": "message",
+            "requestMethod": "POST",
+            "requestPayload": {
+                "query": "{ user(username: \"{username}\") { id username } }"
+            },
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "presenseStrs": [
+                "\"user\":{\"id\":"
+            ],
+            "absenceStrs": [
+                "\"user\":null"
+            ],
             "usernameClaimed": "qlgks1",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "alexaRank": 6440,
