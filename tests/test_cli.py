@@ -45,6 +45,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'confidence': False,
     'print_not_found': False,
     'proxy': None,
+    'proxy_policy': 'always',
     'reports_sorting': 'default',
     'retries': 0,
     'self_check': False,
@@ -127,6 +128,21 @@ def test_args_self_check_mode(argparser):
         assert getattr(args, arg) == want_args[arg]
 
 
+def test_args_proxy_policy(argparser):
+    args = argparser.parse_args('--proxy-policy retry username'.split())
+
+    assert args.proxy_policy == 'retry'
+
+
+def test_args_proxy_policy_default(argparser):
+    args = argparser.parse_args('username'.split())
+
+    assert args.proxy_policy == 'always'
+
+
+def test_args_proxy_policy_rejects_unknown(argparser):
+    with pytest.raises(SystemExit):
+        argparser.parse_args('--proxy-policy sometimes username'.split())
 def test_args_multiple_sites(argparser):
     args = argparser.parse_args(
         '--site GitHub VK --site PornHub --site Taringa,Steam'.split()
