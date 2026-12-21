@@ -84,6 +84,23 @@ class Submitter:
                 return float(candidate)
         return float(self.DEFAULT_REQUEST_TIMEOUT)
 
+    def request_timeout(self) -> float:
+        """The per-request timeout for the requests --submit makes itself.
+
+        Submit mode builds its own session instead of going through
+        checking.py, so --timeout has to be applied here as well. Without it a
+        single unresponsive site blocks the dialog indefinitely.
+        """
+        for candidate in (
+            getattr(self.args, "timeout", None),
+            getattr(self.settings, "timeout", None),
+        ):
+            # args is a MagicMock in tests and a Namespace in real use; only a
+            # real positive number means anything here.
+            if isinstance(candidate, (int, float)) and not isinstance(candidate, bool) and candidate > 0:
+                return float(candidate)
+        return float(self.DEFAULT_REQUEST_TIMEOUT)
+
     async def close(self):
         await self.session.close()
 
