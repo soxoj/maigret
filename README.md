@@ -24,6 +24,11 @@
         <img alt="Maigret documentation" src="https://img.shields.io/readthedocs/maigret?style=flat-square&label=docs" />
     </a>
   </div>
+  <div>
+    <a href="https://trendshift.io/repositories/12333">
+        <img alt="Maigret on Trendshift: #1 repository of the day" src="https://trendshift.io/api/badge/repositories/12333" width="182" height="40" />
+    </a>
+  </div>
   <br>
   <div>
     <img src="https://raw.githubusercontent.com/soxoj/maigret/main/static/maigret.png" height="300" alt="Maigret logo"/>
