@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-22. Maigret currently supports 29000 sites.
+The file was updated on 2026-12-22. Maigret currently supports 28998 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-22. Maigret currently supports 29000 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27972/29000 = 96.46%
-- **Check types:** message 19600 (70.07%), status_code 8300 (29.67%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18140 sites (62.55%) have no country tag
+- **Enabled sites:** 27970/28998 = 96.45%
+- **Check types:** message 19598 (70.07%), status_code 8300 (29.67%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18138 sites (62.55%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11619/27972 = 41.54% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8300/27972 = 29.67% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3319/27972 = 11.87% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27972 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11618/27970 = 41.54% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8300/27970 = 29.67% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3318/27970 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27970 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -59,7 +59,7 @@ The file was updated on 2026-12-22. Maigret currently supports 29000 sites.
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1894)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1893)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-22. Maigret currently supports 29000 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
-- `XenForo`: 1777/1894 (93.8%)
+- `XenForo`: 1776/1893 (93.8%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -120,8 +120,8 @@ The file was updated on 2026-12-22. Maigret currently supports 29000 sites.
 
 ### Top 20 tags
 
-- (19497)	`forum`
-- (6122)	`discussion`
+- (19495)	`forum`
+- (6120)	`discussion`
 - (3477)	`tech`
 - (2003)	`gaming`
 - (1820)	`social`
@@ -29078,7 +29078,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://supernature-forum.de) [supernature-forum.de (https://supernature-forum.de)](https://supernature-forum.de)*: top 100M, de, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://swipeat.co) [swipeat.co (https://swipeat.co)](https://swipeat.co)*: top 100M, cooking, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://talk.reefbuilders.com) [talk.reefbuilders.com (https://talk.reefbuilders.com)](https://talk.reefbuilders.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://tarantulaforum.com) [tarantulaforum.com (https://tarantulaforum.com)](https://tarantulaforum.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://teknolojiforum.com) [teknolojiforum.com (https://teknolojiforum.com)](https://teknolojiforum.com)*: top 100M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://teenhut.net) [teenhut.net (https://teenhut.net)](https://teenhut.net)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://telegaertnerelektronik.answerbase.com) [telegaertnerelektronik.answerbase.com (https://telegaertnerelektronik.answerbase.com)](https://telegaertnerelektronik.answerbase.com)*: top 100M*
@@ -29146,4 +29145,3 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://verificationacademy.com) [verificationacademy.com (https://verificationacademy.com)](https://verificationacademy.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://octobercms.com) [octobercms.com (https://octobercms.com)](https://octobercms.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://extensions.gnome.org) [extensions.gnome.org (https://extensions.gnome.org)](https://extensions.gnome.org)*: top 100M, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.mobcustom.com) [forum.mobcustom.com (https://forum.mobcustom.com)](https://forum.mobcustom.com)*: top 100M, discussion, forum*

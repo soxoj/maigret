@@ -311613,16 +311613,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "XenForo"
         },
-        "tarantulaforum.com": {
-            "tags": [
-                "discussion",
-                "forum"
-            ],
-            "urlMain": "https://tarantulaforum.com",
-            "usernameClaimed": "Arachnoclown",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
-        },
         "teknolojiforum.com": {
             "tags": [
                 "discussion",
@@ -312336,21 +312326,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://extensions.gnome.org/accounts/profile/{username}",
             "checkType": "status_code"
-        },
-        "forum.mobcustom.com": {
-            "tags": [
-                "discussion",
-                "forum"
-            ],
-            "urlMain": "https://forum.mobcustom.com",
-            "usernameClaimed": "afasse",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://forum.mobcustom.com/d/u/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "class=\"user-crawler\"",
-                "class='username'"
-            ]
         }
     },
     "engines": {
