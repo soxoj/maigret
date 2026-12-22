@@ -33,7 +33,7 @@ The file was updated on 2026-12-22. Maigret currently supports 28766 sites.
 
 - **Sites with probing:** 5639
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 249 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 15, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries

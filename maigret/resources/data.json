@@ -3378,7 +3378,7 @@
             "usernameClaimed": "dmytro1serebrych1udata",
             "alexaRank": 882,
             "protection": [
-                "cf_firewall"
+                "tls_fingerprint"
             ],
             "checkType": "message",
             "presenseStrs": [
