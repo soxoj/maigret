@@ -1034,28 +1034,48 @@ async def main():
     if args.stats:
         print(db.get_db_stats())
 
+    # The reports directory is only needed when a report is going to be
+    # written. A run that writes none (--stats, --self-check, a scan with no
+    # report flags) must not fail because the folder is unusable.
+    will_write_report = any(
+        (
+            args.xmind,
+            args.csv,
+            args.txt,
+            args.json,
+            args.html,
+            args.pdf,
+            args.md,
+            args.graph,
+            args.neo4j,
+        )
+    )
+
     report_dir = path.join(os.getcwd(), args.folderoutput)
 
-    # Make reports folder if it does not exist
-    try:
-        os.makedirs(report_dir, exist_ok=True)
-    except OSError as e:
-        logger.error(str(e))
-        _warn_unusable_reports_dir(
-            query_notify, report_dir, _reports_directory_problem(report_dir, e)
-        )
-        sys.exit(2)
+    if will_write_report:
+        # Make reports folder if it does not exist
+        try:
+            os.makedirs(report_dir, exist_ok=True)
+        except OSError as e:
+            logger.error(str(e))
+            _warn_unusable_reports_dir(
+                query_notify, report_dir, _reports_directory_problem(report_dir, e)
+            )
+            sys.exit(2)
 
-    # An existing directory can still be unusable, and finding that out when
-    # the first report is written turns into a traceback after the whole scan
-    # has run. Check before the search starts.
-    if not os.path.isdir(report_dir):
-        _warn_unusable_reports_dir(query_notify, report_dir, 'it is not a directory')
-        sys.exit(2)
+        # An existing directory can still be unusable, and finding that out
+        # when the first report is written turns into a traceback after the
+        # whole scan has run. Check before the search starts.
+        if not os.path.isdir(report_dir):
+            _warn_unusable_reports_dir(
+                query_notify, report_dir, 'it is not a directory'
+            )
+            sys.exit(2)
 
-    if not _reports_dir_is_writable(report_dir):
-        _warn_unusable_reports_dir(query_notify, report_dir, 'it is not writable')
-        sys.exit(2)
+        if not _reports_dir_is_writable(report_dir):
+            _warn_unusable_reports_dir(query_notify, report_dir, 'it is not writable')
+            sys.exit(2)
 
     # Define one report filename template
     # The template goes through str.format below, so braces in the folder name
