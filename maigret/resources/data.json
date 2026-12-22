@@ -16215,6 +16215,20 @@
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
+        "TabNews": {
+            "tags": [
+                "br",
+                "coding",
+                "discussion",
+                "pt"
+            ],
+            "checkType": "status_code",
+            "requestHeadOnly": true,
+            "urlMain": "https://www.tabnews.com.br/",
+            "url": "https://www.tabnews.com.br/{username}",
+            "usernameClaimed": "filipedeschamps",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
         "Filmow": {
             "tags": [
                 "br",
@@ -18435,12 +18449,15 @@
                 "de",
                 "finance"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 64677,
             "urlMain": "https://www.ariva.de/",
             "url": "https://www.ariva.de/profil/{username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "<title>{username} - ARIVA.DE</title>"
+            ]
         },
         "discuss.flarum.org": {
             "urlMain": "https://discuss.flarum.org",
@@ -24680,7 +24697,8 @@
             "alexaRank": 482962,
             "urlMain": "http://goldroyal.net",
             "usernameClaimed": "anton33",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Warframe Market": {
             "url": "https://warframe.market/profile/{username}",
@@ -159548,7 +159566,8 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 373065
+            "alexaRank": 373065,
+            "disabled": true
         },
         "bgiphone.com": {
             "engine": "Invision",
