@@ -116,14 +116,25 @@ class MaigretCheckResult:
         self.context = context
         # Every container is copied: the caller keeps its own list or dict and
         # the result stays a snapshot of it.  Tags in particular come straight
-        # from site.tags, which the checker edits during a run.
-        self.ids_data = copy.deepcopy(ids_data) if ids_data is not None else None
+        # from site.tags, which the checker edits during a run.  ids_data goes
+        # through its property setter, because the checker assigns it after
+        # construction as well.
+        self.ids_data = ids_data
         self.tags = list(tags) if tags else []
         self.error = error
         self.keywords = list(keywords) if keywords else []
         # "high" / "medium" / "low" for a claimed account, see get_confidence()
         self.confidence = None
         self.keyword_match_status = keyword_match_status or KeywordMatchStatus.NO_KEYWORDS
+
+    @property
+    def ids_data(self):
+        """Profile data extracted from the site; the result owns its own copy."""
+        return self._ids_data
+
+    @ids_data.setter
+    def ids_data(self, value):
+        self._ids_data = copy.deepcopy(value) if value is not None else None
 
     def json(self):
         return {
