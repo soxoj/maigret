@@ -16220,6 +16220,20 @@
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
+        "TabNews": {
+            "tags": [
+                "br",
+                "coding",
+                "discussion",
+                "pt"
+            ],
+            "checkType": "status_code",
+            "requestHeadOnly": true,
+            "urlMain": "https://www.tabnews.com.br/",
+            "url": "https://www.tabnews.com.br/{username}",
+            "usernameClaimed": "filipedeschamps",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
         "Filmow": {
             "tags": [
                 "br",
