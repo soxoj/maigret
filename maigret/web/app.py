@@ -28,6 +28,7 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
+from maigret.utils import decode_percent_username, has_dot_segment
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -480,8 +481,15 @@ def process_search_task(usernames, options, timestamp):
 def parse_usernames(form):
     usernames_input = form.get('usernames', '').strip()
     usernames = [
-        u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()
+        decode_percent_username(u.strip())
+        for u in usernames_input.replace(',', ' ').split()
+        if u.strip()
     ]
+    # A name with a "." or ".." segment is resolved as a path step by the HTTP
+    # client, so the request would leave the site's profile path; no account is
+    # named that, so it is dropped before the scan. The %-decode above runs
+    # first, so a pasted "%2E%2E" is caught here too.
+    usernames = [u for u in usernames if not has_dot_segment(u)]
     # the same name twice would be searched twice and listed twice in the results
     return list(dict.fromkeys(usernames))
 
@@ -567,6 +575,10 @@ def run_stream_job(job_id, usernames, options):
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:
             logging.error(f"Error building reports for live scan {job_id}: {str(e)}")
+            # The browser is told the scan is done either way, so without this
+            # a failed report build read as "Completed — nothing to analyze"
+            # and the results were gone with only a server-side log line.
+            done_event['error'] = str(e)
     job['done_event'] = done_event
     job['queue'].put(done_event)
     if job.get('stream_disconnected'):
@@ -646,8 +658,15 @@ def scan_stop(job_id):
     job['cancelled'] = True
     loop = job.get('loop')
     task = job.get('task')
-    if loop and task:
-        loop.call_soon_threadsafe(task.cancel)
+    # The worker closes its loop as soon as the last check returns and only
+    # then builds the reports, so a Stop click during report building reached
+    # a closed loop and answered 500 instead of acknowledging. Cancel only
+    # what is still running, and treat a loop that closes in between as done.
+    if loop and task and not task.done():
+        try:
+            loop.call_soon_threadsafe(task.cancel)
+        except RuntimeError:
+            pass
     return {'ok': True}
 
 
