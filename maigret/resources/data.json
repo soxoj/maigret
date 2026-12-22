@@ -3372,16 +3372,21 @@
                 "freelance",
                 "networking"
             ],
-            "engine": "engine404",
-            "urlMain": "https://upwork.com",
-            "url": "https://upwork.com/fl/{username}",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "usernameClaimed": "admin",
+            "urlMain": "https://www.upwork.com/",
+            "url": "https://www.upwork.com/freelancers/{username}",
+            "usernameUnclaimed": "zxqkvmwplrta",
+            "usernameClaimed": "dmytro1serebrych1udata",
             "alexaRank": 882,
             "protection": [
-                "cf_firewall"
+                "tls_fingerprint"
             ],
-            "disabled": true
+            "checkType": "message",
+            "presenseStrs": [
+                "| Upwork</title>"
+            ],
+            "absenceStrs": [
+                "only available to Upwork customers"
+            ]
         },
         "LonelyPlanet": {
             "disabled": true,

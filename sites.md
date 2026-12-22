@@ -18,22 +18,22 @@ The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27738/28767 = 96.42%
-- **Check types:** message 19447 (70.11%), status_code 8219 (29.63%), response_url 72 (0.26%)
+- **Enabled sites:** 27739/28767 = 96.43%
+- **Check types:** message 19448 (70.11%), status_code 8219 (29.63%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11518/27738 = 41.52% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8219/27738 = 29.63% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3299/27738 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27738 = 1.05% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11518/27739 = 41.52% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8219/27739 = 29.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27739 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
 - **Sites with probing:** 5639
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 248 (tls_fingerprint 108, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -107,8 +107,8 @@ The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 - `NodeBB`: 77/78 (98.7%)
 - `BuddyPress`: 73/75 (97.3%)
 - `MediaWikiJson/wiki`: 29/30 (96.7%)
-- `engine404`: 16/23 (69.6%)
 - `Vanilla`: 22/23 (95.7%)
+- `engine404`: 16/22 (72.7%)
 - `Chevereto`: 21/22 (95.5%)
 - `op.gg`: 15/15 (100.0%)
 - `MediaWikiJson/mediawiki`: 15/15 (100.0%)
@@ -288,7 +288,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://bitbucket.org/) [BitBucket (https://bitbucket.org/)](https://bitbucket.org/)*: top 1K, apps, business, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://last.fm/) [last.fm (https://last.fm/)](https://last.fm/)*: top 1K, music, social, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.gumroad.com/) [Gumroad (https://www.gumroad.com/)](https://www.gumroad.com/)*: top 1K, apps, business, freelance, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://upwork.com) [Upwork (https://upwork.com)](https://upwork.com)*: top 1K, business, freelance, networking*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.upwork.com/) [Upwork (https://www.upwork.com/)](https://www.upwork.com/)*: top 1K, business, freelance, networking*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.yumpu.com) [Yumpu (https://www.yumpu.com)](https://www.yumpu.com)*: top 1K, archive, documents, stock*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://pypi.org/) [PyPi (https://pypi.org/)](https://pypi.org/)*: top 1K, apps, coding, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.douban.com) [Douban (https://www.douban.com)](https://www.douban.com)*: top 1K, books, cn*
