@@ -30,7 +30,7 @@ def domain_site():
     )
 
 
-async def search(retries=0, check_domains=True):
+async def search(retries=0, check_domains=True, proxy=None):
     return await checking.maigret(
         "synthetic",
         {"Domain": domain_site()},
@@ -40,6 +40,7 @@ async def search(retries=0, check_domains=True):
         check_domains=check_domains,
         retries=retries,
         timeout=1,
+        proxy=proxy,
     )
 
 
@@ -119,6 +120,26 @@ async def test_domain_checks_remain_opt_in(resolver):
     results = await search(check_domains=False)
     assert results["Domain"]["status"].status == MaigretCheckStatus.ILLEGAL
     resolver.query.assert_not_awaited()
+
+
+async def test_dns_checks_are_skipped_when_a_proxy_is_set(resolver, caplog):
+    """A DNS lookup cannot go through a proxy, so it must not run at all."""
+    with caplog.at_level(logging.WARNING):
+        results = await search(proxy="http://127.0.0.1:8080")
+
+    resolver.query.assert_not_awaited()
+    assert results["Domain"]["status"].status == MaigretCheckStatus.ILLEGAL
+    warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
+    assert len(warnings) == 1, [r.getMessage() for r in warnings]
+    assert "proxy" in warnings[0].getMessage()
+
+
+async def test_no_proxy_warning_when_domain_checks_are_not_requested(resolver, caplog):
+    with caplog.at_level(logging.WARNING):
+        await search(check_domains=False, proxy="http://127.0.0.1:8080")
+
+    resolver.query.assert_not_awaited()
+    assert [r for r in caplog.records if r.levelno == logging.WARNING] == []
 
 
 def test_domain_query_advice_does_not_offer_http_only_resolver_flag():
