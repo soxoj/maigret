@@ -4,6 +4,7 @@ This module defines various objects for recording the results of queries.
 """
 
 import asyncio
+import copy
 from enum import Enum
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, TypedDict
 
@@ -70,7 +71,7 @@ class MaigretCheckResult:
         query_time=None,
         context=None,
         error=None,
-        tags=[],
+        tags=None,
         keywords=None,
         keyword_match_status=None
     ):
@@ -95,6 +96,8 @@ class MaigretCheckResult:
                                   Default of None.
         ids_data               -- Extracted from website page info about other
                                   usernames and inner ids.
+        tags                   -- List of tags of the site the result is for.
+                                  Default of None.
         keywords               -- List of keywords to search for in page content.
                                   Default of None.
         keyword_match_status   -- Enumeration of type KeywordMatchStatus()
@@ -111,11 +114,27 @@ class MaigretCheckResult:
         self.status = status
         self.query_time = query_time
         self.context = context
+        # Every container is copied: the caller keeps its own list or dict and
+        # the result stays a snapshot of it.  Tags in particular come straight
+        # from site.tags, which the checker edits during a run.  ids_data goes
+        # through its property setter, because the checker assigns it after
+        # construction as well.
         self.ids_data = ids_data
-        self.tags = tags
+        self.tags = list(tags) if tags else []
         self.error = error
-        self.keywords = keywords or []
+        self.keywords = list(keywords) if keywords else []
+        # "high" / "medium" / "low" for a claimed account, see get_confidence()
+        self.confidence = None
         self.keyword_match_status = keyword_match_status or KeywordMatchStatus.NO_KEYWORDS
+
+    @property
+    def ids_data(self):
+        """Profile data extracted from the site; the result owns its own copy."""
+        return self._ids_data
+
+    @ids_data.setter
+    def ids_data(self, value):
+        self._ids_data = copy.deepcopy(value) if value is not None else None
 
     def json(self):
         return {
@@ -124,6 +143,7 @@ class MaigretCheckResult:
             "url": self.site_url_user,
             "status": str(self.status),
             "ids": self.ids_data or {},
+            "confidence": self.confidence,
             "tags": self.tags,
             "keywords": self.keywords,
             "keyword_match_status": str(self.keyword_match_status)
