@@ -43,6 +43,19 @@ def _silence_stdout() -> None:
     finally:
         os.close(devnull)
 
+def _handle_write_error(error: OSError) -> None:
+    """A reader that went away is expected; any other write failure is not.
+
+    A full disk (ENOSPC) or an I/O error means the output the user asked for
+    was not written, and it has to surface instead of being read as a closed
+    pipe and dropped.
+    """
+    if error.errno in (errno.EPIPE, errno.EBADF):
+        _silence_stdout()
+        return
+    raise error
+
+
 def _write_stdout(text: str) -> None:
     """sys.stdout.write() that survives the reader closing the pipe."""
     if _STDOUT_GONE:
@@ -50,10 +63,7 @@ def _write_stdout(text: str) -> None:
     try:
         sys.stdout.write(text)
     except OSError as e:
-        if e.errno in (errno.EPIPE, errno.EBADF):
-            _silence_stdout()
-        else:
-            raise
+        _handle_write_error(e)
     except ValueError:
         _silence_stdout()
 
@@ -422,13 +432,12 @@ def _print_encodable(text: str) -> None:
         encoding = getattr(sys.stdout, "encoding", None) or "ascii"
         try:
             print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
-        except (OSError, ValueError):
+        except OSError as e:
+            _handle_write_error(e)
+        except ValueError:
             _silence_stdout()
     except OSError as e:
-        if e.errno in (errno.EPIPE, errno.EBADF):
-            _silence_stdout()
-        else:
-            raise
+        _handle_write_error(e)
     except ValueError:
         _silence_stdout()
 

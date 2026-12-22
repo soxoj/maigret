@@ -112,3 +112,56 @@ def test_a_real_io_error_is_not_swallowed(monkeypatch):
 
     with pytest.raises(OSError):
         notify_module._print_encodable("hello")
+
+
+class _AsciiStdoutWithAFailingWrite:
+    """stdout whose encoding cannot hold the text, and whose write then fails
+    for a real reason, the way a redirected run behaves when the filesystem
+    fills up mid-scan."""
+
+    encoding = "ascii"
+
+    def __init__(self, error):
+        self.error = error
+
+    def write(self, text):
+        text.encode("ascii")  # raises UnicodeEncodeError for non-ASCII text
+        raise self.error
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+
+def test_non_ascii_retry_keeps_a_real_write_error(monkeypatch):
+    """The retry after UnicodeEncodeError caught every OSError, so a full disk
+    on the second write was treated as a closed pipe: silent, and the rest of
+    the run's output dropped. Only EPIPE/EBADF mean the reader went away."""
+    monkeypatch.setattr(notify_module, "_STDOUT_GONE", False, raising=False)
+    monkeypatch.setattr(
+        sys,
+        "stdout",
+        _AsciiStdoutWithAFailingWrite(OSError(errno.ENOSPC, "No space left on device")),
+    )
+
+    with pytest.raises(OSError) as raised:
+        notify_module._print_encodable("привет")
+
+    assert raised.value.errno == errno.ENOSPC
+    assert notify_module._STDOUT_GONE is False
+
+
+def test_non_ascii_retry_on_a_closed_pipe_stays_quiet(monkeypatch):
+    """The same retry path, with the reader gone: that one is expected."""
+    monkeypatch.setattr(notify_module, "_STDOUT_GONE", False, raising=False)
+    monkeypatch.setattr(
+        sys,
+        "stdout",
+        _AsciiStdoutWithAFailingWrite(BrokenPipeError(errno.EPIPE, "Broken pipe")),
+    )
+
+    notify_module._print_encodable("привет")
+
+    assert notify_module._STDOUT_GONE is True
