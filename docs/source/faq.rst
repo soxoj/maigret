@@ -97,6 +97,11 @@ The flag is marked **experimental**: DNS-only checks can flag parking
 domains and catch-all wildcards as if the username were registered, so
 treat hits as a lead rather than confirmation.
 
+DNS lookups cannot go through a proxy, so ``--with-domains`` is skipped
+when ``--proxy`` is set: those queries would otherwise reach your own
+resolver directly and leak every name you look up. Maigret prints one
+warning at the start of the run when both flags are given.
+
 If your task is wider DNS reconnaissance — subdomain enumeration, WHOIS
 history, typo-squatting — Maigret is the wrong tool. Established
 alternatives:
