@@ -410,6 +410,65 @@ async def test_dialog_replace_site(settings, test_db):
         assert site.absence_strs != []
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    'entered_name,saved_name',
+    [('Renamed', 'Renamed'), ('Mirror', 'Example')],
+)
+async def test_dialog_updates_disabled_site(settings, entered_name, saved_name):
+    db = MaigretDatabase()
+    db.load_from_json(
+        {
+            "sites": {
+                "Example": {
+                    "url": "https://example.com/{username}",
+                    "urlMain": "https://example.com",
+                    "usernameClaimed": "old",
+                    "usernameUnclaimed": "unclaimed",
+                    "checkType": "message",
+                    "absenceStrs": ["Not found"],
+                    "source": "Parent",
+                    "disabled": True,
+                },
+                "Mirror": {
+                    "url": "https://mirror.test/{username}",
+                    "urlMain": "https://mirror.test",
+                    "usernameClaimed": "old",
+                    "usernameUnclaimed": "unclaimed",
+                    "checkType": "status_code",
+                    "source": "Example",
+                },
+            },
+            "engines": {},
+            "tags": [],
+        }
+    )
+    args = MagicMock(
+        cookie_file="",
+        proxy=None,
+        verbose=False,
+        db_file="test_db.json",
+    )
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.detect_known_engine = AsyncMock(return_value=([], ""))
+    submitter.extract_username_dialog = MagicMock(return_value="claimed")
+    submitter.check_features_manually = AsyncMock(
+        return_value=(None, None, "Found", "unclaimed", 200, 404)
+    )
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False})
+
+    with patch('builtins.input', side_effect=['y', '', 'y', entered_name, '']):
+        result = await submitter.dialog("https://example.com/claimed", None)
+
+    assert result is True
+    assert sorted(db.sites_dict) == sorted([saved_name, "Mirror"])
+    site = db.sites_dict[saved_name]
+    assert site.username_claimed == "claimed"
+    assert site.disabled is False
+    assert site.source == "Parent"
+    assert db.sites_dict["Mirror"].source == saved_name
+
+
 @pytest.mark.slow
 @pytest.mark.asyncio
 async def test_dialog_adds_site_negative(settings):

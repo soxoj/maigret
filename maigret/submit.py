@@ -654,8 +654,14 @@ class Submitter:
             or default_site_name
         )
         if new_name != default_site_name:
-            self.logger.info(f"New site name is {new_name}")
-            chosen_site.name = new_name
+            if old_site and any(s.name == new_name for s in self.db.sites):
+                print(
+                    f'{Fore.RED}[!] Site "{new_name}" already exists, keeping the name "{default_site_name}".{Style.RESET_ALL}'
+                )
+                new_name = default_site_name
+            else:
+                self.logger.info(f"New site name is {new_name}")
+                chosen_site.name = new_name
 
         default_tags_str = ""
         if old_site:
@@ -694,11 +700,23 @@ class Submitter:
                 new_value = getattr(stripped_site, field)
                 if field == 'tags' and not new_tags:
                     continue
+                if field == 'source' and not new_value:
+                    continue
                 if str(old_value) != str(new_value):
                     print(
                         f"{Fore.YELLOW}[*] '{display_name}' updated: {Fore.RED}{old_value} {Fore.YELLOW}to {Fore.GREEN}{new_value}{Style.RESET_ALL}"
                     )
                 old_site.__dict__[field] = new_value
+
+            # The new check has just passed, so the site can be enabled again
+            if old_site.disabled:
+                print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
+                old_site.disabled = False
+            if new_name != old_site.name:
+                for site in self.db.sites:
+                    if site.source == old_site.name:
+                        site.source = new_name
+                old_site.name = new_name
 
         # update the site
         final_site = old_site if old_site else stripped_site
