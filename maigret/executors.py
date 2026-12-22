@@ -26,6 +26,27 @@ class AsyncioQueueGeneratorExecutor:
         if exc is not None:
             self.logger.debug(f"Timed-out/cancelled check task raised: {exc}")
 
+    def _check_outcome(self, query_task, kwargs):
+        """Turn a finished check into the result it contributes.
+
+        Whatever the check did to itself (raised, cancelled itself, or
+        cancelled a task of its own and awaited it), this worker survives and
+        reports the check's default, because one bad check must not stop the
+        scan. Only the cancellation of the worker itself stops it, and that
+        surfaces from the awaits in worker(), never from here.
+        """
+        try:
+            return query_task.result()
+        except asyncio.CancelledError:
+            # CancelledError is a BaseException, so before this it walked
+            # straight past worker()'s Exception handler, killed the worker
+            # and silently dropped every query still queued behind it.
+            self.logger.debug("Check was cancelled, using its default result")
+            return kwargs.get('default')
+        except BaseException as e:  # noqa: BLE001 - a check must not stop the scan
+            self.logger.error(f"Error in worker: {e}", exc_info=True)
+            return kwargs.get('default')
+
     async def worker(self):
         """Process tasks from the queue and put results into the results queue."""
         while True:
@@ -37,43 +58,50 @@ class AsyncioQueueGeneratorExecutor:
             query_task = None
             kwargs = {}
             try:
-                f, args, kwargs = task
-                query_future = f(*args, **kwargs)
-                query_task = asyncio.create_task(query_future)
+                try:
+                    f, args, kwargs = task
+                    query_future = f(*args, **kwargs)
+                    query_task = asyncio.create_task(query_future)
 
-                # Deliberately asyncio.wait(), not wait_for(): wait_for's
-                # cancel-on-timeout path awaits the cancelled task's own
-                # cleanup (e.g. closing an aiohttp/curl_cffi session) before
-                # returning. A site that holds its connection open without
-                # completing (bot protection doing exactly this) can make
-                # that cleanup itself take far longer than `timeout`, which
-                # blocks this worker — and the whole scan's progress — well
-                # past the configured timeout. asyncio.wait() returns the
-                # moment the deadline hits regardless of how long the task
-                # takes to actually unwind; we let that happen in the
-                # background instead of waiting on it here.
-                done, _ = await asyncio.wait({query_task}, timeout=self.timeout)
+                    # Deliberately asyncio.wait(), not wait_for(): wait_for's
+                    # cancel-on-timeout path awaits the cancelled task's own
+                    # cleanup (e.g. closing an aiohttp/curl_cffi session)
+                    # before returning. A site that holds its connection open
+                    # without completing (bot protection doing exactly this)
+                    # can make that cleanup itself take far longer than
+                    # `timeout`, which blocks this worker — and the whole
+                    # scan's progress — well past the configured timeout.
+                    # asyncio.wait() returns the moment the deadline hits
+                    # regardless of how long the task takes to actually
+                    # unwind; we let that happen in the background instead of
+                    # waiting on it here.
+                    done, _ = await asyncio.wait(
+                        {query_task}, timeout=self.timeout
+                    )
+                except asyncio.CancelledError:
+                    # This worker itself was cancelled (Ctrl+C / Stop button —
+                    # see run()'s finally). Its cancellation surfaces from the
+                    # awaits above, while a check that cancels itself surfaces
+                    # from query_task.result() in _check_outcome(), so the two
+                    # are never confused: this branch re-raises so the worker
+                    # stops, and it delivers no result for the query it was
+                    # holding.
+                    if query_task is not None and not query_task.done():
+                        query_task.cancel()
+                        query_task.add_done_callback(self._log_late_task_result)
+                    raise
+                except Exception as e:
+                    self.logger.error(f"Error in worker: {e}", exc_info=True)
+                    if 'default' in kwargs:
+                        await self._results.put(kwargs['default'])
+                    continue
+
                 if query_task in done:
-                    result = query_task.result()
+                    await self._results.put(self._check_outcome(query_task, kwargs))
                 else:
                     query_task.cancel()
                     query_task.add_done_callback(self._log_late_task_result)
-                    result = kwargs.get('default')
-                await self._results.put(result)
-            except asyncio.CancelledError:
-                # The worker itself was cancelled (Ctrl+C / Stop button —
-                # see run()'s finally). Request cancellation of whatever
-                # query was in flight, but don't wait on it for the same
-                # reason as above, then let the cancellation propagate so
-                # this worker actually stops.
-                if query_task is not None and not query_task.done():
-                    query_task.cancel()
-                    query_task.add_done_callback(self._log_late_task_result)
-                raise
-            except Exception as e:
-                self.logger.error(f"Error in worker: {e}", exc_info=True)
-                if 'default' in kwargs:
-                    await self._results.put(kwargs['default'])
+                    await self._results.put(kwargs.get('default'))
             finally:
                 self.queue.task_done()
 
