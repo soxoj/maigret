@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-22. Maigret currently supports 28763 sites.
+The file was updated on 2026-12-22. Maigret currently supports 28764 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-22. Maigret currently supports 28763 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27739/28763 = 96.44%
-- **Check types:** message 19447 (70.11%), status_code 8220 (29.63%), response_url 72 (0.26%)
+- **Enabled sites:** 27740/28764 = 96.44%
+- **Check types:** message 19447 (70.1%), status_code 8221 (29.64%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11519/27739 = 41.53% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8220/27739 = 29.63% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27739 = 1.05% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11520/27740 = 41.53% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8221/27740 = 29.64% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27740 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 292/27740 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -50,7 +50,7 @@ The file was updated on 2026-12-22. Maigret currently supports 28763 sites.
 - (229)	`cz`
 - (204)	`es`
 - (179)	`tr`
-- (170)	`br`
+- (171)	`br`
 - (147)	`ro`
 - (138)	`se`
 
@@ -68,7 +68,7 @@ The file was updated on 2026-12-22. Maigret currently supports 28763 sites.
 - (822)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (674)	`/{username}`
+- (675)	`/{username}`
 - (613)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -121,11 +121,11 @@ The file was updated on 2026-12-22. Maigret currently supports 28763 sites.
 ### Top 20 tags
 
 - (19341)	`forum`
-- (5946)	`discussion`
+- (5947)	`discussion`
 - (3452)	`tech`
 - (1986)	`gaming`
 - (1820)	`social`
-- (1599)	`coding`
+- (1600)	`coding`
 - (1353)	`wiki`
 - (1010)	`NO_TAGS` (non-standard)
 - (966)	`hobby`
@@ -3336,6 +3336,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://moscow.flamp.ru/) [MoscowFlamp (https://moscow.flamp.ru/)](https://moscow.flamp.ru/)*: top 100M, forum, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.nameberry.com) [forum.nameberry.com (https://forum.nameberry.com)](https://forum.nameberry.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.finance.ua) [forum.finance.ua (https://forum.finance.ua)](https://forum.finance.ua)*: top 100M, forum, ua*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.tabnews.com.br/) [TabNews (https://www.tabnews.com.br/)](https://www.tabnews.com.br/)*: top 100M, br, coding, discussion, pt*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.ykt.ru) [forum.ykt.ru (https://forum.ykt.ru)](https://forum.ykt.ru)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.nxp.com) [Nxp (https://community.nxp.com)](https://community.nxp.com)*: top 100M, be*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.ignitioncasino.eu) [forum.ignitioncasino.eu (https://forum.ignitioncasino.eu)](https://forum.ignitioncasino.eu)*: top 100M, forum, gambling*
