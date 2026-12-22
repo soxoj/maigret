@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
+The file was updated on 2026-12-22. Maigret currently supports 28766 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27739/28767 = 96.43%
-- **Check types:** message 19448 (70.11%), status_code 8219 (29.63%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
+- **Enabled sites:** 27738/28766 = 96.43%
+- **Check types:** message 19448 (70.11%), status_code 8218 (29.63%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 17957 sites (62.42%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11518/27739 = 41.52% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8219/27739 = 29.63% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27739 = 1.05% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11517/27738 = 41.52% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8218/27738 = 29.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27738 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27738 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5639
+- **Sites with probing:** 5638
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -102,7 +102,7 @@ The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 - `phpBB`: 239/247 (96.8%)
 - `vBulletin`: 117/212 (55.2%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
-- `Lemmy`: 142/144 (98.6%)
+- `Lemmy`: 141/143 (98.6%)
 - `MediaWiki`: 92/94 (97.9%)
 - `NodeBB`: 77/78 (98.7%)
 - `BuddyPress`: 73/75 (97.3%)
@@ -120,11 +120,11 @@ The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 
 ### Top 20 tags
 
-- (19341)	`forum`
-- (5947)	`discussion`
+- (19340)	`forum`
+- (5946)	`discussion`
 - (3452)	`tech`
 - (1986)	`gaming`
-- (1820)	`social`
+- (1819)	`social`
 - (1600)	`coding`
 - (1353)	`wiki`
 - (1010)	`NO_TAGS` (non-standard)
@@ -140,12 +140,6 @@ The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 - (318)	`business`
 - (314)	`porn`
 - (292)	`news`
-
-
-
-## List of supported sites (search methods)
-
-Rank data fetched from Majestic Million by domains.
 
 1. ![](https://www.google.com/s2/favicons?domain=https://www.facebook.com/) [Facebook (https://www.facebook.com/)](https://www.facebook.com/)*: top 2, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.youtube.com/) [YouTube (https://www.youtube.com/)](https://www.youtube.com/)*: top 3, social, streaming, video*
@@ -2593,7 +2587,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://boi.pub) [boi.pub (https://boi.pub)](https://boi.pub)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.homemodelenginemachinist.com) [homemodelenginemachinist.com (https://www.homemodelenginemachinist.com)](https://www.homemodelenginemachinist.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://pokefarm.com) [PokeFarm (https://pokefarm.com)](https://pokefarm.com)*: top 10M, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://realbitcoin.cash) [realbitcoin.cash (https://realbitcoin.cash)](https://realbitcoin.cash)*: top 10M, crypto, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://minecraft-statistic.net) [Minecraft-statistic (https://minecraft-statistic.net)](https://minecraft-statistic.net)*: top 10M, gaming, ru, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://theparacast.com/forum) [theparacast.com/forum (https://theparacast.com/forum)](https://theparacast.com/forum)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://xfamily.org) [xfamily.org (https://xfamily.org)](https://xfamily.org)*: top 10M, wiki*

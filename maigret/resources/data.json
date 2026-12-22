@@ -71935,20 +71935,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Lemmy"
         },
-        "realbitcoin.cash": {
-            "tags": [
-                "crypto",
-                "discussion",
-                "forum",
-                "lemmy",
-                "social"
-            ],
-            "urlMain": "https://realbitcoin.cash",
-            "usernameClaimed": "CashDragon",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Lemmy",
-            "alexaRank": 870109
-        },
         "selfhosted.forum": {
             "tags": [
                 "discussion",
