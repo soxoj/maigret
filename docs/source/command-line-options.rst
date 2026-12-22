@@ -197,6 +197,8 @@ path (``.ddns.net``, ``.com``, ``.pro``, ``.me``, ``.biz``, ``.email``,
 ``.guru``). DNS-only hits can include parking domains and catch-all
 wildcards, so treat results as a lead rather than confirmation.
 See the :doc:`FAQ entry on DNS domain checks <faq>`.
+A DNS query cannot go through a proxy, so these checks are skipped when
+``--proxy`` is set and Maigret warns once at the start of the run.
 
 ``--cloudflare-bypass`` *(experimental)* - Route checks for sites tagged
 ``protection: ["cf_js_challenge"]`` / ``["cf_firewall"]`` / ``["webgate"]``
