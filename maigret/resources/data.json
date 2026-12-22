@@ -18454,12 +18454,15 @@
                 "de",
                 "finance"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 64677,
             "urlMain": "https://www.ariva.de/",
             "url": "https://www.ariva.de/profil/{username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "<title>{username} - ARIVA.DE</title>"
+            ]
         },
         "discuss.flarum.org": {
             "urlMain": "https://discuss.flarum.org",
@@ -24699,7 +24702,8 @@
             "alexaRank": 482962,
             "urlMain": "http://goldroyal.net",
             "usernameClaimed": "anton33",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "Warframe Market": {
             "url": "https://warframe.market/profile/{username}",
@@ -159567,7 +159571,8 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 373065
+            "alexaRank": 373065,
+            "disabled": true
         },
         "bgiphone.com": {
             "engine": "Invision",
