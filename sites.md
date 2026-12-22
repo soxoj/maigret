@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
+The file was updated on 2026-12-22. Maigret currently supports 28767 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27739/28766 = 96.43%
-- **Check types:** message 19447 (70.11%), status_code 8220 (29.63%), response_url 72 (0.26%)
+- **Enabled sites:** 27738/28767 = 96.42%
+- **Check types:** message 19447 (70.11%), status_code 8219 (29.63%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11519/27739 = 41.53% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8220/27739 = 29.63% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27739 = 1.05% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11518/27738 = 41.52% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8219/27738 = 29.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27738 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27738 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -50,7 +50,7 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 - (229)	`cz`
 - (204)	`es`
 - (179)	`tr`
-- (170)	`br`
+- (171)	`br`
 - (147)	`ro`
 - (138)	`se`
 
@@ -68,7 +68,7 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 - (822)	`/user/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (675)	`/{username}`
+- (676)	`/{username}`
 - (613)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -98,9 +98,9 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 - `PeerTube`: 401/403 (99.5%)
 - `Misskey`: 394/394 (100.0%)
 - `Mastodon`: 374/377 (99.2%)
-- `bbPress`: 245/252 (97.2%)
+- `bbPress`: 244/252 (96.8%)
 - `phpBB`: 239/247 (96.8%)
-- `vBulletin`: 118/212 (55.7%)
+- `vBulletin`: 117/212 (55.2%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `Lemmy`: 142/144 (98.6%)
 - `MediaWiki`: 92/94 (97.9%)
@@ -121,11 +121,11 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 ### Top 20 tags
 
 - (19341)	`forum`
-- (5946)	`discussion`
+- (5947)	`discussion`
 - (3452)	`tech`
 - (1986)	`gaming`
 - (1820)	`social`
-- (1599)	`coding`
+- (1600)	`coding`
 - (1353)	`wiki`
 - (1010)	`NO_TAGS` (non-standard)
 - (966)	`hobby`
@@ -1856,7 +1856,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://dissenter.com/) [Dissenter (https://dissenter.com/)](https://dissenter.com/)*: top 10M, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://lemmy.wtf) [lemmy.wtf (https://lemmy.wtf)](https://lemmy.wtf)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://theportalwiki.com) [theportalwiki.com (https://theportalwiki.com)](https://theportalwiki.com)*: top 10M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://ivrpa.org) [ivrpa.org/forums (https://ivrpa.org)](https://ivrpa.org)*: top 10M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://ivrpa.org) [ivrpa.org/forums (https://ivrpa.org)](https://ivrpa.org)*: top 10M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://freimaurer-wiki.de) [freimaurer-wiki.de (https://freimaurer-wiki.de)](https://freimaurer-wiki.de)*: top 10M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://frisbeegolfradat.fi) [frisbeegolfradat.fi (https://frisbeegolfradat.fi)](https://frisbeegolfradat.fi)*: top 10M, fi, social, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://brighteon.social) [brighteon.social (https://brighteon.social)](https://brighteon.social)*: top 10M, mastodon, social*
@@ -2058,7 +2058,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://www.footballforums.net) [Footballforums (http://www.footballforums.net)](http://www.footballforums.net)*: top 10M, forum, gb*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://remix64.com) [remix64.com (https://remix64.com)](https://remix64.com)*: top 10M, discussion, forum, gaming, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://debian-fr.org) [debian-fr.org (https://debian-fr.org)](https://debian-fr.org)*: top 10M, discussion, forum, fr, tech*
-1. ![](https://www.google.com/s2/favicons?domain=http://goldroyal.net) [Goldroyal (http://goldroyal.net)](http://goldroyal.net)*: top 10M, bd, by, forum, ru, ua, ve*
+1. ![](https://www.google.com/s2/favicons?domain=http://goldroyal.net) [Goldroyal (http://goldroyal.net)](http://goldroyal.net)*: top 10M, bd, by, forum, ru, ua, ve*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://adrenalfatiguesolution.com) [adrenalfatiguesolution.com/forums (https://adrenalfatiguesolution.com)](https://adrenalfatiguesolution.com)*: top 10M, forum, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.flowgrow.de) [flowgrow.de (https://www.flowgrow.de)](https://www.flowgrow.de)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://laserpointerforums.com) [laserpointerforums.com (https://laserpointerforums.com)](https://laserpointerforums.com)*: top 10M, forum*
@@ -3339,6 +3339,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://moscow.flamp.ru/) [MoscowFlamp (https://moscow.flamp.ru/)](https://moscow.flamp.ru/)*: top 100M, forum, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.nameberry.com) [forum.nameberry.com (https://forum.nameberry.com)](https://forum.nameberry.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.finance.ua) [forum.finance.ua (https://forum.finance.ua)](https://forum.finance.ua)*: top 100M, forum, ua*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.tabnews.com.br/) [TabNews (https://www.tabnews.com.br/)](https://www.tabnews.com.br/)*: top 100M, br, coding, discussion, pt*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.ykt.ru) [forum.ykt.ru (https://forum.ykt.ru)](https://forum.ykt.ru)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.nxp.com) [Nxp (https://community.nxp.com)](https://community.nxp.com)*: top 100M, be*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.ignitioncasino.eu) [forum.ignitioncasino.eu (https://forum.ignitioncasino.eu)](https://forum.ignitioncasino.eu)*: top 100M, forum, gambling*
