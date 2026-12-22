@@ -76,6 +76,17 @@ def test_index_renders(client):
     assert '<form' in body
 
 
+
+def test_saved_site_names_are_not_rendered_as_markup(client, web_app):
+    # A saved site name is data. It used to go through innerHTML, so a
+    # "site" of <img onerror=...> ran script on every page of the UI.
+    with open(web_app.app.config['SETTINGS_FILE'], 'w') as f:
+        json.dump({'site_list': ['<img src=x onerror=alert(1)>']}, f)
+    body = client.get('/').get_data(as_text=True)
+    assert '\\u003cimg src=x onerror=alert(1)\\u003e' in body
+    assert 'innerHTML = `${site}' not in body
+
+
 def test_search_empty_input_redirects_to_index(client):
     resp = client.post('/search', data={'usernames': ''})
     assert resp.status_code == 302
