@@ -1474,6 +1474,18 @@ async def maigret(
         curl_cookie_jar = MozillaCookieJar(cookies)
         curl_cookie_jar.load(ignore_discard=True, ignore_expires=True)
 
+    # --with-domains resolves names through DNS, and a DNS query cannot travel
+    # over an HTTP or SOCKS proxy: it goes straight to the system resolver, so
+    # the proxy the user asked for never sees it. Say so once, then skip the
+    # domain checks instead of quietly working around the proxy.
+    if check_domains and proxy:
+        logger.warning(
+            'Domain checks are off for this run: --with-domains resolves names '
+            'through DNS, which cannot go through a proxy, so those lookups '
+            'would bypass --proxy. Use one flag or the other.'
+        )
+        check_domains = False
+
     def clearweb_checker():
         return SimpleAiohttpChecker(
             proxy=proxy, cookie_jar=cookie_jar, logger=logger, dns_resolver=dns_resolver
