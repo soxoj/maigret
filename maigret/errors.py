@@ -108,6 +108,15 @@ COMMON_ERRORS = {
     'cdn.sedo.com/c7r/domain-details/': CheckError(
         'Site-specific', 'Domain is parked for sale (Sedo)'
     ),
+    # More JS challenges that answer HTTP 200 on every path, so status_code and
+    # absence-only checks read every username as found: CrowdSec AppSec
+    # (goosetalk.com), XenShield for XenForo (niketalk.com), SuperJS
+    # (pari-ot-internet.com) and the Cloudron bot wall, which any app hosted
+    # on Cloudron can switch on (forum.cloudron.io).
+    '/crowdsec-internal/challenge/': CheckError('Bot protection', 'CrowdSec challenge'),
+    '<meta name="xenshield-challenge"': CheckError('Bot protection', 'XenShield challenge'),
+    '/__superjs/js-challenge.js': CheckError('Bot protection', 'SuperJS challenge'),
+    '/_cloudron/bot/static/': CheckError('Bot protection', 'Cloudron Sphinx challenge'),
 }
 
 PROXY_RECOMMENDATION = (

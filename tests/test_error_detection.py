@@ -161,3 +161,20 @@ def test_451_is_an_error_not_an_absence():
     # ignore403 is about 403 only
     assert detect_error_page("", 451, {}, ignore_403=True) is not None
     assert detect_error_page("", 404, {}, ignore_403=False) is None
+
+
+def test_more_js_challenges_are_bot_protection():
+    # Each answers HTTP 200 for every username, so without a marker every
+    # name read as found (goosetalk.com, niketalk.com, pari-ot-internet.com,
+    # forum.cloudron.io).
+    pages = {
+        "CrowdSec challenge": '<script src="/crowdsec-internal/challenge/fpscanner.js"></script>',
+        "XenShield challenge": '<meta name="xenshield-challenge" content="1"><title>Verifying your browser</title>',
+        "SuperJS challenge": '<title>SuperJS check</title><script src="/__superjs/js-challenge.js" defer></script>',
+        "Cloudron Sphinx challenge": '<link rel="stylesheet" href="/_cloudron/bot/static/page.css">',
+    }
+    for desc, page in pages.items():
+        err = detect_error_page(page, 200, {}, ignore_403=False)
+        assert err is not None, desc
+        assert err.type == "Bot protection"
+        assert err.desc == desc
