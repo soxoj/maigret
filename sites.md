@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
+The file was updated on 2026-12-22. Maigret currently supports 28766 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27739/28766 = 96.43%
-- **Check types:** message 19447 (70.11%), status_code 8220 (29.63%), response_url 72 (0.26%)
+- **Enabled sites:** 27737/28766 = 96.42%
+- **Check types:** message 19447 (70.11%), status_code 8218 (29.63%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 17958 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11519/27739 = 41.53% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8220/27739 = 29.63% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3299/27739 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 292/27739 = 1.05% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11517/27737 = 41.52% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8218/27737 = 29.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3299/27737 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27737 = 1.05% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -98,9 +98,9 @@ The file was updated on 2026-12-21. Maigret currently supports 28766 sites.
 - `PeerTube`: 401/403 (99.5%)
 - `Misskey`: 394/394 (100.0%)
 - `Mastodon`: 374/377 (99.2%)
-- `bbPress`: 245/252 (97.2%)
+- `bbPress`: 244/252 (96.8%)
 - `phpBB`: 239/247 (96.8%)
-- `vBulletin`: 118/212 (55.7%)
+- `vBulletin`: 117/212 (55.2%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
 - `Lemmy`: 142/144 (98.6%)
 - `MediaWiki`: 92/94 (97.9%)
@@ -1856,7 +1856,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://dissenter.com/) [Dissenter (https://dissenter.com/)](https://dissenter.com/)*: top 10M, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://lemmy.wtf) [lemmy.wtf (https://lemmy.wtf)](https://lemmy.wtf)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://theportalwiki.com) [theportalwiki.com (https://theportalwiki.com)](https://theportalwiki.com)*: top 10M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://ivrpa.org) [ivrpa.org/forums (https://ivrpa.org)](https://ivrpa.org)*: top 10M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://ivrpa.org) [ivrpa.org/forums (https://ivrpa.org)](https://ivrpa.org)*: top 10M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://freimaurer-wiki.de) [freimaurer-wiki.de (https://freimaurer-wiki.de)](https://freimaurer-wiki.de)*: top 10M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://frisbeegolfradat.fi) [frisbeegolfradat.fi (https://frisbeegolfradat.fi)](https://frisbeegolfradat.fi)*: top 10M, fi, social, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://brighteon.social) [brighteon.social (https://brighteon.social)](https://brighteon.social)*: top 10M, mastodon, social*
@@ -2058,7 +2058,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://www.footballforums.net) [Footballforums (http://www.footballforums.net)](http://www.footballforums.net)*: top 10M, forum, gb*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://remix64.com) [remix64.com (https://remix64.com)](https://remix64.com)*: top 10M, discussion, forum, gaming, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://debian-fr.org) [debian-fr.org (https://debian-fr.org)](https://debian-fr.org)*: top 10M, discussion, forum, fr, tech*
-1. ![](https://www.google.com/s2/favicons?domain=http://goldroyal.net) [Goldroyal (http://goldroyal.net)](http://goldroyal.net)*: top 10M, bd, by, forum, ru, ua, ve*
+1. ![](https://www.google.com/s2/favicons?domain=http://goldroyal.net) [Goldroyal (http://goldroyal.net)](http://goldroyal.net)*: top 10M, bd, by, forum, ru, ua, ve*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://adrenalfatiguesolution.com) [adrenalfatiguesolution.com/forums (https://adrenalfatiguesolution.com)](https://adrenalfatiguesolution.com)*: top 10M, forum, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.flowgrow.de) [flowgrow.de (https://www.flowgrow.de)](https://www.flowgrow.de)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://laserpointerforums.com) [laserpointerforums.com (https://laserpointerforums.com)](https://laserpointerforums.com)*: top 10M, forum*
