@@ -75,6 +75,18 @@ def test_suspended_and_parked_sites_are_errors_not_accounts():
     assert "parked" in parked.desc
 
 
+def test_parklogic_parked_domain_is_an_error_not_an_account():
+    err = detect_error_page(
+        '("https://router.parklogic.com/api/v3/user?username=someone",t).then()',
+        200,
+        {},
+        ignore_403=False,
+    )
+
+    assert err.type == "Site-specific"
+    assert "parked" in err.desc
+
+
 def test_linkedin_999_is_an_error_not_an_absence():
     # LinkedIn serves 999 to blocked clients for existing and non-existing
     # profiles alike. Passing it through to the status_code branch reported
