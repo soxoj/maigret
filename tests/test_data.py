@@ -1069,6 +1069,91 @@ def test_kharkovforum_absence_wins_over_presence(default_db):
     )
 
 
+def _rpgrussia_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["RPGRussia"]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username=username
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_rpgrussia_configuration(default_db):
+    """The re-enabled entry probes the XenForo member search and anchors on
+    the Russian login wall instead of the notable members list (#3794)."""
+    site = default_db.sites_dict["RPGRussia"]
+    assert not site.disabled
+    assert site.engine == "XenForo"
+    assert site.check_type == "message"
+    assert site.ignore403
+    assert site.url_main == "https://rpgrussia.com"
+    assert "Забыли пароль" in site.presense_strs
+    assert "Выдающиеся пользователи" in site.absence_strs
+    assert (
+        site.url.format(
+            urlMain=site.url_main, urlSubpath=site.url_subpath, username="adam"
+        )
+        == "https://rpgrussia.com/members/?username=adam"
+    )
+
+
+def test_rpgrussia_existing_user_is_claimed(default_db):
+    """An existing username redirects the member search to the login-walled
+    profile page (#3794)."""
+    body = (
+        "<html><head><title>Войти | RPG Russia</title></head><body>"
+        "Войти Регистрация "
+        '<a href="/login/lost-password">Забыли пароль?</a>'
+        "</body></html>"
+    )
+    assert _rpgrussia_status(default_db, body, 403, "adam") == MaigretCheckStatus.CLAIMED
+
+
+def test_rpgrussia_missing_user_is_available(default_db):
+    """An unknown username stays on the notable members list (#3794)."""
+    body = (
+        "<html><head><title>Выдающиеся пользователи | RPG Russia</title></head><body>"
+        "Выдающиеся пользователи Зарегистрированные пользователи Войти Регистрация"
+        "</body></html>"
+    )
+    assert (
+        _rpgrussia_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_rpgrussia_unexpected_page_is_not_claimed(default_db):
+    """A page without either marker must not read as a found account."""
+    body = "<html><head><title>RPG Russia</title></head><body>Форум</body></html>"
+    assert (
+        _rpgrussia_status(default_db, body, 200, "qZXbT-uQ7RDl")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_rpgrussia_absence_wins_over_presence(default_db):
+    """A page carrying both markers reads as not found: the absence marker
+    decides, so a login link inside a results page cannot flip the outcome."""
+    body = (
+        "<html><head><title>Выдающиеся пользователи | RPG Russia</title></head><body>"
+        "Выдающиеся пользователи "
+        '<a href="/login/lost-password">Забыли пароль?</a>'
+        "</body></html>"
+    )
+    assert (
+        _rpgrussia_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
 def _pedsovet_status(default_db, body, http_status, username):
     from unittest.mock import Mock
 
@@ -1240,3 +1325,348 @@ def test_opennet_configuration(default_db):
     assert site.headers == {"Cookie": "btime=1.1"}
     assert site.presense_strs == ["<tr><td>Публикации </td></tr>"]
     assert site.absence_strs == ["Имя участника не найдено"]
+
+def _vc_ru_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["VC.ru"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_vc_ru_existing_blog_is_claimed(default_db):
+    """A personal blog page is titled "... @id — блог на vc.ru" (#3794)."""
+    body = (
+        "<html><head><title>Александр Горный @id744127 — блог на vc.ru</title>"
+        '<meta property="og:title" content="Александр Горный @id744127 — блог на vc.ru">'
+        "</head><body><h1>Александр Горный</h1></body></html>"
+    )
+    assert _vc_ru_status(default_db, body, 200, "id744127") == MaigretCheckStatus.CLAIMED
+
+
+def test_vc_ru_deleted_account_is_not_claimed(default_db):
+    """A deleted account keeps the blog title but its heading reads
+    "Аккаунт удален", so it must not count as a found account (#3794)."""
+    body = (
+        "<html><head><title>Аккаунт удален @id1 — блог на vc.ru</title></head>"
+        '<body><div class="subsite-card__name"><h1>Аккаунт удален</h1></div>'
+        "</body></html>"
+    )
+    assert _vc_ru_status(default_db, body, 200, "id1") != MaigretCheckStatus.CLAIMED
+
+
+def test_vc_ru_community_is_not_claimed(default_db):
+    """Community pages share the /{username} path and answer 200, but they are
+    titled "... (@name) — Сообщество на vc.ru" (#3794)."""
+    body = (
+        "<html><head><title>Дизайн (@design) — Сообщество на vc.ru</title></head>"
+        "<body></body></html>"
+    )
+    assert _vc_ru_status(default_db, body, 200, "design") != MaigretCheckStatus.CLAIMED
+
+
+def test_vc_ru_unknown_name_is_available(default_db):
+    """An unknown name gets the 404 page, which has no blog marker."""
+    body = "<html><head></head><body>Страница не найдена</body></html>"
+    assert (
+        _vc_ru_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_vc_ru_configuration(default_db):
+    site = default_db.sites_dict["VC.ru"]
+    assert not site.disabled
+    assert site.url == "https://vc.ru/{username}"
+    assert site.presense_strs == ["— блог на vc.ru"]
+    assert site.absence_strs == ["<h1>Аккаунт удален</h1>"]
+
+def _dtf_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["DTF"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields) if site.url_probe else site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_dtf_existing_blog_is_claimed(default_db):
+    """A personal blog page is titled "... @id — блог на DTF" (#3794)."""
+    body = (
+        "<html><head><title>Luk @id744127 — блог на DTF</title>"
+        '<meta property="og:title" content="Luk @id744127 — блог на DTF">'
+        "</head><body><h1>Luk</h1></body></html>"
+    )
+    assert _dtf_status(default_db, body, 200, "id744127") == MaigretCheckStatus.CLAIMED
+
+
+def test_dtf_deleted_account_is_not_claimed(default_db):
+    """Same platform as VC.ru: a deleted account keeps the blog title but its
+    heading reads "Аккаунт удален", so it must not count as found (#3794)."""
+    body = (
+        "<html><head><title>Аккаунт удален @id1 — блог на DTF</title></head>"
+        '<body><div class="subsite-card__name"><h1>Аккаунт удален</h1></div>'
+        "</body></html>"
+    )
+    assert _dtf_status(default_db, body, 200, "id1") != MaigretCheckStatus.CLAIMED
+
+
+def test_dtf_community_is_not_claimed(default_db):
+    """Community pages share the /{username} path and answer 200, but they are
+    titled "... (@name) — Сообщество на DTF" (#3794)."""
+    body = (
+        "<html><head><title>Офтоп (@flood) — Сообщество на DTF</title></head>"
+        "<body></body></html>"
+    )
+    assert _dtf_status(default_db, body, 200, "flood") != MaigretCheckStatus.CLAIMED
+
+
+def test_dtf_unknown_name_is_available(default_db):
+    """An unknown name gets the 404 page, which has no blog marker."""
+    body = "<html><head></head><body>Страница не найдена</body></html>"
+    assert (
+        _dtf_status(default_db, body, 404, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_dtf_configuration(default_db):
+    site = default_db.sites_dict["DTF"]
+    assert not site.disabled
+    assert site.url == "https://dtf.ru/{username}"
+    assert site.presense_strs == ["— блог на DTF"]
+    assert site.absence_strs == ["<h1>Аккаунт удален</h1>"]
+
+
+def _medikforum_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Medikforum"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (
+            site.url_probe.format(**fields)
+            if site.url_probe
+            else site.url.format(**fields)
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_medikforum_existing_user_is_claimed(default_db):
+    """A real profile page heads its details with "Пользователь: <name>" (#3794)."""
+    body = (
+        "<html><head><title>HoRRoR MedikForum.ru</title></head><body>"
+        '<td align="left" class="ntitle">Пользователь: HoRRoR</td>'
+        "</body></html>"
+    )
+    assert (
+        _medikforum_status(default_db, body, 200, "HoRRoR")
+        == MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_medikforum_unknown_name_is_available(default_db):
+    """An unknown name gets a 404 page that says the user was not found."""
+    body = (
+        "<html><head><title>adam MedikForum.ru</title></head><body>"
+        '<div class="error">Пользователь с таким именем не найден.</div>'
+        "</body></html>"
+    )
+    assert (
+        _medikforum_status(default_db, body, 404, "adam")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_medikforum_old_search_404_is_not_claimed(default_db):
+    """The retired forum author search answered 404 for every name; a page
+    without the profile heading must not read as a found account (#3794)."""
+    body = (
+        "<html><head><title>404 Not Found</title></head><body>"
+        "<h1>Not Found</h1><p>The requested URL was not found on this server.</p>"
+        "</body></html>"
+    )
+    assert (
+        _medikforum_status(default_db, body, 404, "d8f0a9c3b1e2")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_medikforum_configuration(default_db):
+    site = default_db.sites_dict["Medikforum"]
+    assert not site.disabled
+    assert site.url == "https://www.medikforum.ru/user/{username}/"
+    assert site.presense_strs == ['class="ntitle">Пользователь: ']
+    assert site.absence_strs == ["Пользователь с таким именем не найден."]
+
+
+def _pogovorim_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Pogovorim"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (
+            site.url_probe.format(**fields)
+            if site.url_probe
+            else site.url.format(**fields)
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_pogovorim_existing_user_is_claimed(default_db):
+    """A real profile page heads its details with "Профиль пользователя <name>"
+    (#3794)."""
+    body = (
+        "<html><head><title>Ver &raquo; Советы и лайфхаки</title></head><body>"
+        '<div class="news-header">Профиль пользователя Ver</div>'
+        '<ul class="userinfo"></ul></body></html>'
+    )
+    assert _pogovorim_status(default_db, body, 200, "Ver") == MaigretCheckStatus.CLAIMED
+
+
+def test_pogovorim_unknown_name_is_available(default_db):
+    """An unknown name gets a 200 page that says the user was not found."""
+    body = (
+        "<html><head><title>zq7x9k2m4p1 &raquo; Советы и лайфхаки</title></head><body>"
+        '<div class="news-text">Пользователь с таким именем не найден.</div>'
+        "</body></html>"
+    )
+    assert (
+        _pogovorim_status(default_db, body, 200, "zq7x9k2m4p1")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_pogovorim_page_without_profile_header_is_not_claimed(default_db):
+    """The profile URL answers 200 for every name and the title repeats the
+    requested name, so a page without the profile heading must not read as a
+    found account (#3794)."""
+    body = (
+        "<html><head><title>d8f0a9c3b1e2 &raquo; Советы и лайфхаки</title></head>"
+        '<body><div class="news-text">Загрузка...</div></body></html>'
+    )
+    assert (
+        _pogovorim_status(default_db, body, 200, "d8f0a9c3b1e2")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_pogovorim_configuration(default_db):
+    site = default_db.sites_dict["Pogovorim"]
+    assert not site.disabled
+    assert site.url == "https://pogovorim.by/user/{username}/"
+    assert site.presense_strs == ['<div class="news-header">Профиль пользователя ']
+    assert site.absence_strs == ["Пользователь с таким именем не найден."]
+
+
+def _velog_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Velog"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": (
+            site.url_probe.format(**fields)
+            if site.url_probe
+            else site.url.format(**fields)
+        ),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_velog_existing_user_is_claimed(default_db):
+    """The GraphQL API returns the user object for a real account (#3826)."""
+    body = (
+        '{"data":{"user":{"id":"c7507240-093b-11ea-9aae-a58a86bb0520",'
+        '"username":"qlgks1"}}}'
+    )
+    assert _velog_status(default_db, body, 200, "qlgks1") == MaigretCheckStatus.CLAIMED
+
+
+def test_velog_unknown_name_is_available(default_db):
+    """The GraphQL API answers 200 with "user":null for an unknown name, while
+    the profile page itself answers 200 for every name (#3826)."""
+    body = '{"data":{"user":null}}'
+    assert (
+        _velog_status(default_db, body, 200, "yygzexulopkkuk")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_velog_response_without_user_object_is_not_claimed(default_db):
+    """A 200 response that carries neither the user object nor the null marker
+    must not read as a found account (#3826)."""
+    body = '{"errors":[{"message":"Unexpected error"}]}'
+    assert (
+        _velog_status(default_db, body, 200, "rafucjgebbxz")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_velog_configuration(default_db):
+    site = default_db.sites_dict["Velog"]
+    assert not site.disabled
+    assert site.url == "https://velog.io/@{username}/posts"
+    assert site.url_probe == "https://v2.velog.io/graphql"
+    assert site.request_method == "POST"
+    assert site.check_type == "message"
+    assert site.presense_strs == ['"user":{"id":']
+    assert site.absence_strs == ['"user":null']
