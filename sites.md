@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28078/29106 = 96.47%
-- **Check types:** message 19643 (69.96%), status_code 8363 (29.78%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18185 sites (62.48%) have no country tag
+- **Enabled sites:** 28077/29105 = 96.47%
+- **Check types:** message 19643 (69.96%), status_code 8362 (29.78%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18184 sites (62.48%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11726/28078 = 41.76% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8363/28078 = 29.78% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3363/28078 = 11.98% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28078 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11725/28077 = 41.76% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8362/28077 = 29.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3363/28077 = 11.98% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28077 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -65,7 +65,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (862)	`/user/{username}`
-- (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
+- (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`/{username}`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
@@ -88,7 +88,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
 - `Flarum`: 1256/1260 (99.7%)
-- `DLE`: 822/828 (99.3%)
+- `DLE`: 821/827 (99.3%)
 - `Gitea`: 706/741 (95.3%)
 - `uCoz`: 601/709 (84.8%)
 - `MediaWikiJson`: 556/565 (98.4%)
@@ -127,7 +127,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 - (1836)	`social`
 - (1603)	`coding`
 - (1353)	`wiki`
-- (1010)	`NO_TAGS` (non-standard)
+- (1009)	`NO_TAGS` (non-standard)
 - (976)	`hobby`
 - (900)	`auto`
 - (753)	`education`
@@ -15840,7 +15840,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://online.obstbaumschnittschule.de) [online.obstbaumschnittschule.de (https://online.obstbaumschnittschule.de)](https://online.obstbaumschnittschule.de)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://onx.knowledgetube.click) [onx.knowledgetube.click (https://onx.knowledgetube.click)](https://onx.knowledgetube.click)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://oo.nfthost.net) [oo.nfthost.net (https://oo.nfthost.net)](https://oo.nfthost.net)*: top 100M, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://open.net.az) [open.net.az (https://open.net.az)](https://open.net.az)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://open.obak-key.com) [open.obak-key.com (https://open.obak-key.com)](https://open.obak-key.com)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://openmedia.edunext.eu) [openmedia.edunext.eu (https://openmedia.edunext.eu)](https://openmedia.edunext.eu)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://openmedia.edunova.it) [openmedia.edunova.it (https://openmedia.edunova.it)](https://openmedia.edunova.it)*: top 100M, video*
