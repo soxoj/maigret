@@ -57,6 +57,12 @@ REMOVED_HACKS = [
     ("Movieforums", "la"),
     ("Letsbeef", "vi"),
     ("OP.GG LoL Middle East", "me"),
+    # Never applied, and must not be: these zones are spelling, not geography.
+    ("b-t.cr", "cr"),
+    ("buildx.do", "do"),
+    ("cax.do", "do"),
+    ("research.kas.pa", "pa"),
+    ("fedi.yijia.ma", "ma"),
 ]
 
 
