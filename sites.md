@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 28997 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-23. Maigret currently supports 28997 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27969/28997 = 96.45%
-- **Check types:** message 19597 (70.07%), status_code 8300 (29.68%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18137 sites (62.55%) have no country tag
+- **Enabled sites:** 28051/29079 = 96.46%
+- **Check types:** message 19616 (69.93%), status_code 8363 (29.81%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18188 sites (62.55%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11618/27969 = 41.54% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8300/27969 = 29.68% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3318/27969 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27969 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11698/28051 = 41.7% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8363/28051 = 29.81% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3335/28051 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28051 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,44 +38,44 @@ The file was updated on 2026-12-23. Maigret currently supports 28997 sites.
 
 ### Top 15 countries
 
-- (3397)	`ru`
-- (1360)	`de`
-- (733)	`fr`
-- (519)	`pl`
+- (3399)	`ru`
+- (1362)	`de`
+- (736)	`fr`
+- (521)	`pl`
 - (463)	`cn`
-- (411)	`nl`
-- (354)	`it`
-- (319)	`gb`
+- (414)	`nl`
+- (356)	`it`
+- (324)	`gb`
 - (252)	`ua`
-- (230)	`cz`
+- (231)	`cz`
 - (206)	`es`
 - (181)	`tr`
-- (171)	`br`
-- (148)	`ro`
-- (139)	`se`
+- (172)	`br`
+- (149)	`ro`
+- (141)	`se`
 
 
 ### Top 20 profile URLs
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1892)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1894)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1260)	`{urlMain}/u/{username} (Flarum)`
-- (852)	`/user/{username}`
+- (862)	`/user/{username}`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (741)	`{urlMain}/{username} (Gitea)`
+- (709)	`/{username}`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (676)	`/{username}`
-- (621)	`/profile/{username}`
+- (626)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (503)	`{urlMain}/{username} (GitLab)`
-- (499)	`/@{username}`
-- (419)	`/u/{username}`
+- (502)	`/@{username}`
+- (422)	`/u/{username}`
 - (403)	`{urlMain}/a/{username} (PeerTube)`
 
 
@@ -83,7 +83,7 @@ The file was updated on 2026-12-23. Maigret currently supports 28997 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
-- `XenForo`: 1775/1892 (93.8%)
+- `XenForo`: 1777/1894 (93.8%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -120,24 +120,24 @@ The file was updated on 2026-12-23. Maigret currently supports 28997 sites.
 
 ### Top 20 tags
 
-- (19494)	`forum`
-- (6119)	`discussion`
-- (3477)	`tech`
-- (2002)	`gaming`
-- (1820)	`social`
-- (1600)	`coding`
+- (19500)	`forum`
+- (6121)	`discussion`
+- (3481)	`tech`
+- (2009)	`gaming`
+- (1835)	`social`
+- (1603)	`coding`
 - (1353)	`wiki`
 - (1018)	`NO_TAGS` (non-standard)
-- (970)	`hobby`
+- (975)	`hobby`
 - (900)	`auto`
-- (748)	`education`
-- (686)	`video`
-- (593)	`sport`
-- (582)	`music`
-- (409)	`blog`
-- (365)	`movies`
-- (325)	`shopping`
-- (321)	`business`
+- (752)	`education`
+- (687)	`video`
+- (596)	`sport`
+- (587)	`music`
+- (415)	`blog`
+- (367)	`movies`
+- (327)	`shopping`
+- (324)	`business`
 - (314)	`porn`
 - (293)	`news`
 
@@ -29144,3 +29144,85 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://verificationacademy.com) [verificationacademy.com (https://verificationacademy.com)](https://verificationacademy.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://octobercms.com) [octobercms.com (https://octobercms.com)](https://octobercms.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://extensions.gnome.org) [extensions.gnome.org (https://extensions.gnome.org)](https://extensions.gnome.org)*: top 100M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://mapstr.com) [mapstr.com (https://mapstr.com)](https://mapstr.com)*: top 100M, maps, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://gamebuino.com) [gamebuino.com (https://gamebuino.com)](https://gamebuino.com)*: top 100M, coding, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://rockit.it) [rockit.it (https://rockit.it)](https://rockit.it)*: top 100M, it, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://maiotaku.com) [maiotaku.com (https://maiotaku.com)](https://maiotaku.com)*: top 100M, anime, dating*
+1. ![](https://www.google.com/s2/favicons?domain=https://theomnibuzz.com) [theomnibuzz.com (https://theomnibuzz.com)](https://theomnibuzz.com)*: top 100M, blog, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://uniquethis.com) [uniquethis.com (https://uniquethis.com)](https://uniquethis.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://paper.wf) [paper.wf (https://paper.wf)](https://paper.wf)*: top 100M, blog, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://faceparty.com) [faceparty.com (https://faceparty.com)](https://faceparty.com)*: top 100M, gb, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://music.apple.com) [music.apple.com (https://music.apple.com)](https://music.apple.com)*: top 100M, music, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://link.me) [link.me (https://link.me)](https://link.me)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://99freelas.com.br) [99freelas.com.br (https://99freelas.com.br)](https://99freelas.com.br)*: top 100M, br, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://adsfare.com) [adsfare.com (https://adsfare.com)](https://adsfare.com)*: top 100M, classified*
+1. ![](https://www.google.com/s2/favicons?domain=https://audiotool.com) [audiotool.com (https://audiotool.com)](https://audiotool.com)*: top 100M, music*
+1. ![](https://www.google.com/s2/favicons?domain=https://beeyou.tv) [beeyou.tv (https://beeyou.tv)](https://beeyou.tv)*: top 100M, social, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://cancerchat.cancerresearchuk.org) [cancerchat.cancerresearchuk.org (https://cancerchat.cancerresearchuk.org)](https://cancerchat.cancerresearchuk.org)*: top 100M, forum, gb, medicine*
+1. ![](https://www.google.com/s2/favicons?domain=https://corca.app) [corca.app (https://corca.app)](https://corca.app)*: top 100M, documents, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://connect.symfony.com) [connect.symfony.com (https://connect.symfony.com)](https://connect.symfony.com)*: top 100M, coding, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://drogues-info-service.fr) [drogues-info-service.fr (https://drogues-info-service.fr)](https://drogues-info-service.fr)*: top 100M, fr, medicine*
+1. ![](https://www.google.com/s2/favicons?domain=https://erdos.sdslabs.co) [erdos.sdslabs.co (https://erdos.sdslabs.co)](https://erdos.sdslabs.co)*: top 100M, education, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://forums.bwzone.eu) [forums.bwzone.eu (https://forums.bwzone.eu)](https://forums.bwzone.eu)*: top 100M, bg, forum, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://freedating.co.uk) [freedating.co.uk (https://freedating.co.uk)](https://freedating.co.uk)*: top 100M, dating, gb*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.theknightonline.com) [forum.theknightonline.com (https://forum.theknightonline.com)](https://forum.theknightonline.com)*: top 100M, discussion, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://gotoquiz.com) [gotoquiz.com (https://gotoquiz.com)](https://gotoquiz.com)*: top 100M, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://growkudos.com) [growkudos.com (https://growkudos.com)](https://growkudos.com)*: top 100M, research, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://in-christ.net) [in-christ.net (https://in-christ.net)](https://in-christ.net)*: top 100M, id, religion*
+1. ![](https://www.google.com/s2/favicons?domain=https://live.warthunder.com) [live.warthunder.com (https://live.warthunder.com)](https://live.warthunder.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://live.vkvideo.ru) [live.vkvideo.ru (https://live.vkvideo.ru)](https://live.vkvideo.ru)*: top 100M, gaming, ru, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://lyko.com) [lyko.com (https://lyko.com)](https://lyko.com)*: top 100M, se, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://makeagif.com) [makeagif.com (https://makeagif.com)](https://makeagif.com)*: top 100M, photo, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://matri.ro) [matri.ro (https://matri.ro)](https://matri.ro)*: top 100M, dating, ro*
+1. ![](https://www.google.com/s2/favicons?domain=https://mlmbaza.com) [mlmbaza.com (https://mlmbaza.com)](https://mlmbaza.com)*: top 100M, business, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://onkpoker.nl) [onkpoker.nl (https://onkpoker.nl)](https://onkpoker.nl)*: top 100M, gambling, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://opowiadania.pl) [opowiadania.pl (https://opowiadania.pl)](https://opowiadania.pl)*: top 100M, books, pl, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://osdire.com) [osdire.com (https://osdire.com)](https://osdire.com)*: top 100M, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://partennis.com) [partennis.com (https://partennis.com)](https://partennis.com)*: top 100M, fr, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://play.chessbase.com) [play.chessbase.com (https://play.chessbase.com)](https://play.chessbase.com)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://profielen.homo.nl) [profielen.homo.nl (https://profielen.homo.nl)](https://profielen.homo.nl)*: top 100M, dating, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://profile.sap.com) [profile.sap.com (https://profile.sap.com)](https://profile.sap.com)*: top 100M, business, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://raffall.com) [raffall.com (https://raffall.com)](https://raffall.com)*: top 100M, gb, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://social.art-inpa.com) [social.art-inpa.com (https://social.art-inpa.com)](https://social.art-inpa.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://swedishdatingnet.com) [swedishdatingnet.com (https://swedishdatingnet.com)](https://swedishdatingnet.com)*: top 100M, dating, se*
+1. ![](https://www.google.com/s2/favicons?domain=https://transsingle.com) [transsingle.com (https://transsingle.com)](https://transsingle.com)*: top 100M, dating*
+1. ![](https://www.google.com/s2/favicons?domain=https://vrforum.de) [vrforum.de (https://vrforum.de)](https://vrforum.de)*: top 100M, de, discussion, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://wmasg.com) [wmasg.com (https://wmasg.com)](https://wmasg.com)*: top 100M, hobby, pl*
+1. ![](https://www.google.com/s2/favicons?domain=https://youtrust.jp) [youtrust.jp (https://youtrust.jp)](https://youtrust.jp)*: top 100M, career, jp, networking*
+1. ![](https://www.google.com/s2/favicons?domain=https://blockdit.com) [blockdit.com (https://blockdit.com)](https://blockdit.com)*: top 100M, blog, social, th*
+1. ![](https://www.google.com/s2/favicons?domain=https://pixelfed.uno) [pixelfed.uno (https://pixelfed.uno)](https://pixelfed.uno)*: top 100M, it, photo, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://gettr.com) [gettr.com (https://gettr.com)](https://gettr.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.vultr.com) [community.vultr.com (https://community.vultr.com)](https://community.vultr.com)*: top 100M, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://community.hodinkee.com) [community.hodinkee.com (https://community.hodinkee.com)](https://community.hodinkee.com)*: top 100M, forum, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://fabble.cc) [fabble.cc (https://fabble.cc)](https://fabble.cc)*: top 100M, 3d, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://fablabs.io) [fablabs.io (https://fablabs.io)](https://fablabs.io)*: top 100M, 3d, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://fueler.io) [fueler.io (https://fueler.io)](https://fueler.io)*: top 100M, career*
+1. ![](https://www.google.com/s2/favicons?domain=https://metaldevastationradio.com) [metaldevastationradio.com (https://metaldevastationradio.com)](https://metaldevastationradio.com)*: top 100M, music, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://nintendo-master.com) [nintendo-master.com (https://nintendo-master.com)](https://nintendo-master.com)*: top 100M, fr, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://noti.st) [noti.st (https://noti.st)](https://noti.st)*: top 100M, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://purekonect.com) [purekonect.com (https://purekonect.com)](https://purekonect.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://startupxplore.com) [startupxplore.com (https://startupxplore.com)](https://startupxplore.com)*: top 100M, business, finance*
+1. ![](https://www.google.com/s2/favicons?domain=https://tapas.io) [tapas.io (https://tapas.io)](https://tapas.io)*: top 100M, books, reading*
+1. ![](https://www.google.com/s2/favicons?domain=https://wakelet.com) [wakelet.com (https://wakelet.com)](https://wakelet.com)*: top 100M, bookmarks, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://writeupcafe.com) [writeupcafe.com (https://writeupcafe.com)](https://writeupcafe.com)*: top 100M, blog, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://justpaste.it) [justpaste.it (https://justpaste.it)](https://justpaste.it)*: top 100M, sharing, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://bytesize.me) [bytesize.me (https://bytesize.me)](https://bytesize.me)*: top 100M, links*
+1. ![](https://www.google.com/s2/favicons?domain=https://chirp.me) [chirp.me (https://chirp.me)](https://chirp.me)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://celebisland.com) [celebisland.com (https://celebisland.com)](https://celebisland.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://ekademia.com) [ekademia.com (https://ekademia.com)](https://ekademia.com)*: top 100M, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://edna.cz) [edna.cz (https://edna.cz)](https://edna.cz)*: top 100M, cz, movies*
+1. ![](https://www.google.com/s2/favicons?domain=https://givey.com) [givey.com (https://givey.com)](https://givey.com)*: top 100M, gb, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://grepmed.com) [grepmed.com (https://grepmed.com)](https://grepmed.com)*: top 100M, medicine, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://haikudeck.com) [haikudeck.com (https://haikudeck.com)](https://haikudeck.com)*: top 100M, design, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://iskcondesiretree.com) [iskcondesiretree.com (https://iskcondesiretree.com)](https://iskcondesiretree.com)*: top 100M, in, religion*
+1. ![](https://www.google.com/s2/favicons?domain=https://longbets.org) [longbets.org (https://longbets.org)](https://longbets.org)*: top 100M, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://nicheless.blog) [nicheless.blog (https://nicheless.blog)](https://nicheless.blog)*: top 100M, blog*
+1. ![](https://www.google.com/s2/favicons?domain=https://pearltrees.com) [pearltrees.com (https://pearltrees.com)](https://pearltrees.com)*: top 100M, bookmarks, sharing*
+1. ![](https://www.google.com/s2/favicons?domain=https://portfolium.com) [portfolium.com (https://portfolium.com)](https://portfolium.com)*: top 100M, career, education*
+1. ![](https://www.google.com/s2/favicons?domain=https://scener.com) [scener.com (https://scener.com)](https://scener.com)*: top 100M, movies, streaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://socialmobie.com) [socialmobie.com (https://socialmobie.com)](https://socialmobie.com)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://spinninrecords.com) [spinninrecords.com (https://spinninrecords.com)](https://spinninrecords.com)*: top 100M, music, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://tealfeed.com) [tealfeed.com (https://tealfeed.com)](https://tealfeed.com)*: top 100M, blog, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://teratail.com) [teratail.com (https://teratail.com)](https://teratail.com)*: top 100M, coding, jp, q&a*
+1. ![](https://www.google.com/s2/favicons?domain=https://united.fitness) [united.fitness (https://united.fitness)](https://united.fitness)*: top 100M, de, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://wisgoon.com) [wisgoon.com (https://wisgoon.com)](https://wisgoon.com)*: top 100M, ir, photo, social*
