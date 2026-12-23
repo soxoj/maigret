@@ -313333,6 +313333,538 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wisgoon.com/{username}",
             "checkType": "status_code"
+        },
+        "Vinted BE": {
+            "tags": [
+                "be",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.be/",
+            "url": "https://www.vinted.be/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted BG": {
+            "tags": [
+                "bg",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.bg/",
+            "url": "https://www.vinted.bg/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted ES": {
+            "tags": [
+                "es",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.es/",
+            "url": "https://www.vinted.es/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted FR": {
+            "tags": [
+                "fashion",
+                "fr",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.fr/",
+            "url": "https://www.vinted.fr/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted IT": {
+            "tags": [
+                "fashion",
+                "it",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.it/",
+            "url": "https://www.vinted.it/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted LU": {
+            "tags": [
+                "fashion",
+                "lu",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.lu/",
+            "url": "https://www.vinted.lu/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted NL": {
+            "tags": [
+                "fashion",
+                "nl",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.nl/",
+            "url": "https://www.vinted.nl/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted PT": {
+            "tags": [
+                "fashion",
+                "pt",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.pt/",
+            "url": "https://www.vinted.pt/member/general/search?search_text={username}",
+            "usernameClaimed": "outlet_19",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted AT": {
+            "tags": [
+                "at",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.at/",
+            "url": "https://www.vinted.at/member/general/search?search_text={username}",
+            "usernameClaimed": "vintage___queen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted DE": {
+            "tags": [
+                "de",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.de/",
+            "url": "https://www.vinted.de/member/general/search?search_text={username}",
+            "usernameClaimed": "vintage___queen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted IE": {
+            "tags": [
+                "fashion",
+                "ie",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.ie/",
+            "url": "https://www.vinted.ie/member/general/search?search_text={username}",
+            "usernameClaimed": "vintage___queen",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted CZ": {
+            "tags": [
+                "cz",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.cz/",
+            "url": "https://www.vinted.cz/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted DK": {
+            "tags": [
+                "dk",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.dk/",
+            "url": "https://www.vinted.dk/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted EE": {
+            "tags": [
+                "ee",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.ee/",
+            "url": "https://www.vinted.ee/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted FI": {
+            "tags": [
+                "fashion",
+                "fi",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.fi/",
+            "url": "https://www.vinted.fi/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted HR": {
+            "tags": [
+                "fashion",
+                "hr",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.hr/",
+            "url": "https://www.vinted.hr/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted HU": {
+            "tags": [
+                "fashion",
+                "hu",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.hu/",
+            "url": "https://www.vinted.hu/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted LT": {
+            "tags": [
+                "fashion",
+                "lt",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.lt/",
+            "url": "https://www.vinted.lt/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted LV": {
+            "tags": [
+                "fashion",
+                "lv",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.lv/",
+            "url": "https://www.vinted.lv/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted PL": {
+            "tags": [
+                "fashion",
+                "pl",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.pl/",
+            "url": "https://www.vinted.pl/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted RO": {
+            "tags": [
+                "fashion",
+                "ro",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.ro/",
+            "url": "https://www.vinted.ro/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted SE": {
+            "tags": [
+                "fashion",
+                "se",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.se/",
+            "url": "https://www.vinted.se/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted SI": {
+            "tags": [
+                "fashion",
+                "shopping",
+                "si"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.si/",
+            "url": "https://www.vinted.si/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted SK": {
+            "tags": [
+                "fashion",
+                "shopping",
+                "sk"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.sk/",
+            "url": "https://www.vinted.sk/member/general/search?search_text={username}",
+            "usernameClaimed": "mode-sti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted GB": {
+            "tags": [
+                "fashion",
+                "gb",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.co.uk/",
+            "url": "https://www.vinted.co.uk/member/general/search?search_text={username}",
+            "usernameClaimed": "second_bloom",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted AU": {
+            "tags": [
+                "au",
+                "fashion",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.com.au/",
+            "url": "https://www.vinted.com.au/member/general/search?search_text={username}",
+            "usernameClaimed": "second_bloom",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted GR": {
+            "tags": [
+                "fashion",
+                "gr",
+                "shopping"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.gr/",
+            "url": "https://www.vinted.gr/member/general/search?search_text={username}",
+            "usernameClaimed": "modeandmood123",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "Vinted US": {
+            "tags": [
+                "fashion",
+                "shopping",
+                "us"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "data-testid=\"profile-username\">{username}</span>"
+            ],
+            "regexCheck": "^[A-Za-z0-9._-]+$",
+            "urlMain": "https://www.vinted.com/",
+            "url": "https://www.vinted.com/member/general/search?search_text={username}",
+            "usernameClaimed": "mode101fan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         }
     },
     "engines": {
