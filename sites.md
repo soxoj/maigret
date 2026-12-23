@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29197 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-23. Maigret currently supports 29197 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28172/29197 = 96.49%
-- **Check types:** message 19663 (69.8%), status_code 8437 (29.95%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18266 sites (62.56%) have no country tag
+- **Enabled sites:** 28173/29198 = 96.49%
+- **Check types:** message 19664 (69.8%), status_code 8437 (29.95%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18267 sites (62.56%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11809/28172 = 41.92% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8437/28172 = 29.95% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3372/28172 = 11.97% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28172 = 1.03% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11809/28173 = 41.92% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8437/28173 = 29.95% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3372/28173 = 11.97% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28173 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -66,7 +66,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29197 sites.
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (746)	`/{username}`
+- (747)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (633)	`/profile/{username}`
@@ -885,6 +885,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://freedomdefined.org) [freedomdefined.org (https://freedomdefined.org)](https://freedomdefined.org)*: top 100K, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://promptbase.com) [PromptBase (https://promptbase.com)](https://promptbase.com)*: top 100K, apps, llm, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://okaywan.com) [okaywan.com (https://okaywan.com)](https://okaywan.com)*: top 100K, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://guns.lol/) [guns.lol (https://guns.lol/)](https://guns.lol/)*: top 100K, links*
 1. ![](https://www.google.com/s2/favicons?domain=https://spletnik.ru/) [Spletnik (https://spletnik.ru/)](https://spletnik.ru/)*: top 100K, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://virgool.io/) [Virgool (https://virgool.io/)](https://virgool.io/)*: top 100K, blog, ir*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://tuchong.com/) [Tuchong (https://tuchong.com/)](https://tuchong.com/)*: top 100K, cn, photo*

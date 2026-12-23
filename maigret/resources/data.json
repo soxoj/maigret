@@ -313911,6 +313911,26 @@
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
+        "guns.lol": {
+            "errors": {
+                "Please wait a moment": "Rate limited"
+            },
+            "tags": [
+                "links"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                " | guns.lol</title>"
+            ],
+            "absenceStrs": [
+                "Username not found"
+            ],
+            "alexaRank": 36553,
+            "urlMain": "https://guns.lol/",
+            "url": "https://guns.lol/{username}",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
         "Cara": {
             "tags": [
                 "art",
