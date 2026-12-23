@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-22. Maigret currently supports 28998 sites.
+The file was updated on 2026-12-23. Maigret currently supports 28997 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-22. Maigret currently supports 28998 sites.
 
 ### Coverage
 
-- **Enabled sites:** 27970/28998 = 96.45%
-- **Check types:** message 19598 (70.07%), status_code 8300 (29.67%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18138 sites (62.55%) have no country tag
+- **Enabled sites:** 27969/28997 = 96.45%
+- **Check types:** message 19597 (70.07%), status_code 8300 (29.68%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18137 sites (62.55%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11618/27970 = 41.54% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8300/27970 = 29.67% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3318/27970 = 11.86% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/27970 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11618/27969 = 41.54% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8300/27969 = 29.68% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3318/27969 = 11.86% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/27969 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -59,7 +59,7 @@ The file was updated on 2026-12-22. Maigret currently supports 28998 sites.
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1893)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1892)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-22. Maigret currently supports 28998 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
-- `XenForo`: 1776/1893 (93.8%)
+- `XenForo`: 1775/1892 (93.8%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -120,10 +120,10 @@ The file was updated on 2026-12-22. Maigret currently supports 28998 sites.
 
 ### Top 20 tags
 
-- (19495)	`forum`
-- (6120)	`discussion`
+- (19494)	`forum`
+- (6119)	`discussion`
 - (3477)	`tech`
-- (2003)	`gaming`
+- (2002)	`gaming`
 - (1820)	`social`
 - (1600)	`coding`
 - (1353)	`wiki`
@@ -29004,7 +29004,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://foroseguros.net) [foroseguros.net (https://foroseguros.net)](https://foroseguros.net)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://flysat.org) [flysat.org (https://flysat.org)](https://flysat.org)*: top 100M, discussion, forum, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://frozenincarbonite.org) [frozenincarbonite.org (https://frozenincarbonite.org)](https://frozenincarbonite.org)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forums.cimsp.com) [forums.cimsp.com (https://forums.cimsp.com)](https://forums.cimsp.com)*: top 100M, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://gartenforum.gartenjournal.net) [gartenforum.gartenjournal.net (https://gartenforum.gartenjournal.net)](https://gartenforum.gartenjournal.net)*: top 100M, discussion, forum, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://gdzyuka.ru) [gdzyuka.ru (https://gdzyuka.ru)](https://gdzyuka.ru)*: top 100M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.online-sweepstakes.com) [forum.online-sweepstakes.com (https://forum.online-sweepstakes.com)](https://forum.online-sweepstakes.com)*: top 100M, discussion, forum*
