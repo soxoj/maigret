@@ -32242,6 +32242,7 @@
             "disabled": true
         },
         "Opelclub": {
+            "disabled": true,
             "tags": [
                 "auto",
                 "ru"
@@ -41298,6 +41299,9 @@
         },
         "wikiapiary.com": {
             "checkType": "status_code",
+            "errors": {
+                "<title>Applying edge configuration</title>": "Site is reloading its configuration"
+            },
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wikiapiary.com/wiki/User:{username}",

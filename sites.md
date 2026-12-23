@@ -18,16 +18,16 @@ The file was updated on 2026-12-23. Maigret currently supports 29100 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28078/29100 = 96.49%
-- **Check types:** message 19644 (69.96%), status_code 8362 (29.78%), response_url 72 (0.26%)
+- **Enabled sites:** 28077/29100 = 96.48%
+- **Check types:** message 19643 (69.96%), status_code 8362 (29.78%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 18184 sites (62.49%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11725/28078 = 41.76% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8362/28078 = 29.78% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3363/28078 = 11.98% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28078 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11724/28077 = 41.76% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8362/28077 = 29.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3362/28077 = 11.97% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/28077 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -3833,7 +3833,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=) [Olx.pl ()]()*: top 100M, business, classified, pl, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://onanistov.net) [OnanistovNet (https://onanistov.net)](https://onanistov.net)*: top 100M, erotic, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.oncoforum.ru) [Oncoforum (https://www.oncoforum.ru)](https://www.oncoforum.ru)*: top 100M, forum, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=http://www.opelclub.ru) [Opelclub (http://www.opelclub.ru)](http://www.opelclub.ru)*: top 100M, auto, ru*
+1. ![](https://www.google.com/s2/favicons?domain=http://www.opelclub.ru) [Opelclub (http://www.opelclub.ru)](http://www.opelclub.ru)*: top 100M, auto, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://otechie.com) [Otechie (https://otechie.com)](https://otechie.com)*: top 100M, blog, education, finance, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://ourdjtalk.com/) [OurDJTalk (https://ourdjtalk.com/)](https://ourdjtalk.com/)*: top 100M, discussion, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=) [Ourfreedombook ()]()*: top 100M, books, discussion*
