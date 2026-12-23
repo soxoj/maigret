@@ -42,6 +42,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'pdf': False,
     'permute': False,
     'print_check_errors': False,
+    'confidence': False,
     'print_not_found': False,
     'proxy': None,
     'reports_sorting': 'default',
