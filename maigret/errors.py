@@ -72,6 +72,9 @@ COMMON_ERRORS = {
         'Just a moment: bot redirect challenge', 'Cloudflare'
     ),
     'SlardarWAF': CheckError('Bot protection', 'WAF challenge'),
+    # Ukrainian ISP blocklist: a 92-byte 200 page that redirects there, so a
+    # status_code site reads every username as claimed (molbuk.ua).
+    'blocklist.net.ua/check': CheckError('Request blocked', 'blocklist.net.ua'),
     # Anubis proof-of-work interstitial: serves HTTP 200 on every path, so
     # without this marker every username reads as claimed (joyreactor.cc).
     '/.within.website/x/': CheckError('Bot protection', 'Anubis challenge'),
