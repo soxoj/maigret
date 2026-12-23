@@ -3329,24 +3329,20 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Yumpu": {
-            "disabled": true,
-            "absenceStrs": [
-                "float-left"
-            ],
-            "presenseStrs": [
-                "yp-grid-mag-container yp-content-container"
-            ],
             "url": "https://www.yumpu.com/user/{username}",
             "urlMain": "https://www.yumpu.com",
             "usernameClaimed": "26vadim.ivanov26",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "checkType": "message",
+            "checkType": "status_code",
             "alexaRank": 895,
             "tags": [
                 "archive",
                 "documents",
                 "stock"
-            ]
+            ],
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "Douban": {
             "absenceStrs": [
@@ -5340,15 +5336,17 @@
             ]
         },
         "pushok.ucoz.ru": {
-            "disabled": true,
             "engine": "uCoz",
-            "urlMain": "http://pushok.ucoz.ru",
+            "urlMain": "https://pushok.ucoz.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "alex",
             "tags": [
                 "forum",
                 "hobby",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Доступ запрещен"
             ]
         },
         "pskovfaunaclub.ucoz.ru": {
@@ -6348,7 +6346,6 @@
             ]
         },
         "famouspeople.ucoz.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://famouspeople.ucoz.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -6358,6 +6355,9 @@
                 "forum",
                 "news",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Доступ запрещен"
             ]
         },
         "foxrecord.ucoz.ru": {
@@ -6459,7 +6459,6 @@
             ]
         },
         "5i8.ucoz.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://5i8.ucoz.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -6467,6 +6466,12 @@
             "tags": [
                 "forum",
                 "ru"
+            ],
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            },
+            "presenseStrs": [
+                "Вам сюды нельзя"
             ]
         },
         "bashteplovent.ucoz.ru": {
@@ -7512,15 +7517,7 @@
                 "porn",
                 "video"
             ],
-            "disabled": true,
-            "checkType": "message",
-            "presenseStrs": [
-                "profileInformation"
-            ],
-            "absenceStrs": [
-                "Error Page Not Found",
-                "cannot be found"
-            ],
+            "checkType": "status_code",
             "alexaRank": 2508,
             "urlMain": "https://pornhub.com/",
             "url": "https://pornhub.com/users/{username}",
@@ -8571,13 +8568,15 @@
             ]
         },
         "duz.ucoz.com": {
-            "disabled": true,
             "engine": "uCoz",
-            "urlMain": "http://duz.ucoz.com",
+            "urlMain": "https://duz.ucoz.com",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "admin",
             "tags": [
                 "az"
+            ],
+            "presenseStrs": [
+                "Доступ запрещен"
             ]
         },
         "lesbeyanka.ucoz.com": {
@@ -10020,10 +10019,9 @@
             "url": "https://www.setlist.fm/user/{username}",
             "usernameClaimed": "bendobrin",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true,
-            "protection": [
-                "aws_waf_js_challenge"
-            ]
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "boards.straightdope.com": {
             "urlMain": "https://boards.straightdope.com",
@@ -10197,7 +10195,6 @@
             ]
         },
         "ikorovka.ucoz.net": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://ikorovka.ucoz.net",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -10206,6 +10203,9 @@
                 "forum",
                 "ru",
                 "social"
+            ],
+            "presenseStrs": [
+                "<title>Страница пользователя"
             ]
         },
         "rabotenka.ucoz.net": {
@@ -10498,7 +10498,6 @@
             ]
         },
         "wowpaksi.clan.su": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://wowpaksi.clan.su",
             "usernameClaimed": "alex",
@@ -10507,6 +10506,9 @@
                 "forum",
                 "gaming",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Гостям запрещено просматривать данную страницу"
             ]
         },
         "ilan.clan.su": {
@@ -11931,7 +11933,6 @@
             ]
         },
         "coins.my1.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://coins.my1.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -11940,6 +11941,9 @@
                 "forum",
                 "hobby",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Доступ запрещен"
             ]
         },
         "tsibulskiy.my1.ru": {
@@ -13179,13 +13183,15 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "CGTrader": {
-            "disabled": true,
             "protection": [
                 "aws_waf_js_challenge"
             ],
             "url": "https://www.cgtrader.com/{username}",
             "urlMain": "https://www.cgtrader.com",
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "3D Model Designer | CGTrader</title>"
+            ],
             "regexCheck": "^[^.]*?$",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -13871,7 +13877,6 @@
             ]
         },
         "soundfactory.ucoz.org": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://soundfactory.ucoz.org",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -13881,6 +13886,9 @@
                 "hobby",
                 "music",
                 "ru"
+            ],
+            "presenseStrs": [
+                "class=\"user_avatar\""
             ]
         },
         "pmpkbirsk.ucoz.org": {
@@ -13963,7 +13971,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Hackerearth": {
-            "disabled": true,
             "protection": [
                 "custom_bot_protection"
             ],
@@ -13979,7 +13986,7 @@
                 "404. URL not found."
             ],
             "presenseStrs": [
-                "Points"
+                "Developer Profile on HackerEarth"
             ],
             "urlMain": "https://www.hackerearth.com",
             "url": "https://www.hackerearth.com/@{username}",
@@ -15075,9 +15082,8 @@
             "urlMain": "https://portfoliobox.net",
             "url": "https://{username}.portfoliobox.net",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "usernameClaimed": "red",
-            "alexaRank": 20421,
-            "disabled": true
+            "usernameClaimed": "mike",
+            "alexaRank": 20421
         },
         "Smule": {
             "protection": [
@@ -15471,8 +15477,10 @@
             "url": "https://heroesworld.ru/user/{username}/",
             "usernameClaimed": "hwkeeper",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true,
-            "alexaRank": 193905
+            "alexaRank": 193905,
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "Terraria Forums": {
             "url": "https://forums.terraria.org/index.php?search/42798315/&c[users]={username}&o=relevance",
@@ -15850,9 +15858,8 @@
             "alexaRank": 24961,
             "urlMain": "http://phrack.org",
             "url": "http://phrack.org/author_{username}.html",
-            "usernameClaimed": "Dispater",
+            "usernameClaimed": "dispater",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true,
             "tags": [
                 "archive",
                 "forum",
@@ -16759,7 +16766,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Smogon": {
-            "disabled": true,
             "protection": [
                 "custom_bot_protection"
             ],
@@ -16768,13 +16774,19 @@
             ],
             "checkType": "message",
             "absenceStrs": [
-                "The specified member cannot be found."
+                "cannot be found. Please enter a member"
             ],
             "alexaRank": 40856,
             "urlMain": "https://www.smogon.com",
             "url": "https://www.smogon.com/forums/members/?username={username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "template-member_view"
+            ],
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "Steamidfinder": {
             "tags": [
@@ -17505,19 +17517,11 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "TNAFlix": {
-            "checkType": "message",
-            "absenceStrs": [
-                "Not Found"
-            ],
-            "presenseStrs": [
-                "profile-header",
-                "onerror="
-            ],
+            "checkType": "status_code",
             "url": "https://www.tnaflix.com/profile/{username}",
             "urlMain": "https://www.tnaflix.com",
             "usernameClaimed": "luna92",
             "usernameUnclaimed": "krjmekrmlp",
-            "disabled": true,
             "alexaRank": 50960,
             "tags": [
                 "porn"
@@ -21078,25 +21082,16 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Liinks": {
-            "disabled": true,
             "tags": [
                 "apps",
                 "business",
                 "links",
                 "social"
             ],
-            "checkType": "message",
-            "presenseStrs": [
-                "user",
-                " thumbnail"
-            ],
-            "absenceStrs": [
-                "_fs_namespace",
-                " CUSTOM_HOSTNAME"
-            ],
+            "checkType": "status_code",
             "url": "https://www.liinks.co/{username}",
             "urlMain": "https://www.liinks.co",
-            "usernameClaimed": "blue",
+            "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "alexaRank": 185056
         },
@@ -22175,18 +22170,24 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "EduGeek": {
-            "disabled": true,
             "tags": [
                 "education",
                 "forum",
                 "gb",
                 "tech"
             ],
+            "absenceStrs": [
+                "<title>Sorry, we could not find that!"
+            ],
             "engine": "vBulletin",
             "urlMain": "https://www.edugeek.net",
+            "url": "{urlMain}/member.php?membername={username}",
             "usernameClaimed": "witch",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 239950
+            "alexaRank": 239950,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "justmj.ru": {
             "engine": "uCoz",
@@ -22618,11 +22619,10 @@
                 "Пользователь не зарегистрирован и не имеет профиля для просмотра."
             ],
             "alexaRank": 276182,
-            "urlMain": "http://www.biketrials.ru",
-            "url": "http://www.biketrials.ru/live/member.php?username={username}",
+            "urlMain": "http://biketrials.ru",
+            "url": "http://biketrials.ru/live/member.php?username={username}",
             "usernameClaimed": "temka",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "boards.insidethestar.com": {
             "urlMain": "https://boards.insidethestar.com",
@@ -24841,18 +24841,23 @@
             ]
         },
         "Gays": {
-            "disabled": true,
             "tags": [
                 "dating",
                 "geosocial",
                 "social"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 540925,
             "urlMain": "https://www.gays.com",
             "url": "https://www.gays.com/p/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "\"queryKey\":[\"user\",\"profile\",\"{username}\"]"
+            ],
+            "absenceStrs": [
+                "<title>Gays.com - online dating community for men seeking men"
+            ]
         },
         "IssueHunt": {
             "tags": [
@@ -25022,15 +25027,17 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "avto.dzerghinsk.org": {
-            "disabled": true,
             "tags": [
                 "auto",
                 "ua"
             ],
             "engine": "uCoz",
-            "urlMain": "http://avto.dzerghinsk.org",
+            "urlMain": "https://avto.dzerghinsk.org",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "usernameClaimed": "alex"
+            "usernameClaimed": "alex",
+            "presenseStrs": [
+                "<title>Профиль "
+            ]
         },
         "Prodaman": {
             "tags": [
@@ -25149,7 +25156,9 @@
             "url": "https://www.aqa.ru/forum/member.php?action=viewpro&member={username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "headers": {
+                "Cookie": "aqa_ok=1"
+            }
         },
         "Byte": {
             "tags": [
@@ -25274,7 +25283,6 @@
             "disabled": true
         },
         "stripchat.global": {
-            "disabled": true,
             "presenseStrs": [
                 "profile email",
                 "setVersionName",
@@ -25295,6 +25303,9 @@
                 "dating",
                 "social",
                 "webcam"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "tigerfan.com": {
@@ -25576,18 +25587,14 @@
             "usernameUnclaimed": "noonewouldeverusethis77777"
         },
         "All Things Worn": {
-            "disabled": true,
             "url": "https://www.allthingsworn.com/profile/{username}",
             "urlMain": "https://www.allthingsworn.com",
-            "checkType": "message",
-            "absenceStrs": [
-                "Sell Used Panties"
-            ],
+            "checkType": "response_url",
             "usernameClaimed": "pink",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "alexaRank": 607726,
             "protection": [
-                "cf_js_challenge"
+                "tls_fingerprint"
             ],
             "tags": [
                 "classified",
@@ -26786,14 +26793,14 @@
             ],
             "checkType": "message",
             "absenceStrs": [
+                "No suitable matches were found.",
                 "Подходящих тем или сообщений не найдено."
             ],
             "alexaRank": 783751,
             "urlMain": "http://mathhelpplanet.com",
             "url": "http://mathhelpplanet.com/search.php?keywords=&terms=all&author={username}",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "usernameClaimed": "mad_math",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Matrix": {
             "tags": [
@@ -27177,7 +27184,9 @@
                 "forum",
                 "gaming"
             ],
-            "disabled": true
+            "headers": {
+                "Referer": "http://forum.caravelgames.com/"
+            }
         },
         "Painters-online": {
             "tags": [
@@ -30157,13 +30166,15 @@
             ],
             "checkType": "message",
             "absenceStrs": [
-                "<title>Firework</title>"
+                ">Firework</title>"
             ],
             "urlMain": "https://fireworktv.com",
             "url": "https://fireworktv.com/ch/{username}",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "presenseStrs": [
+                "- Firework</title>"
+            ]
         },
         "Flbord": {
             "disabled": true,
@@ -34239,7 +34250,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Warhammergames": {
-            "disabled": true,
             "tags": [
                 "gaming",
                 "ru",
@@ -34248,7 +34258,10 @@
             "engine": "uCoz",
             "urlMain": "https://warhammergames.ru",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "blakf\">Пользователь: </div>"
+            ]
         },
         "Watchmemore.com": {
             "checkType": "message",
@@ -35262,14 +35275,16 @@
                 "gaming"
             ],
             "checkType": "message",
-            "absenceStrs": [
-                "<title>Euer Online Casino Forum Deutschland - PlaytimeNetwork</title>"
-            ],
-            "urlMain": "https://forum.playtime-forum.info",
-            "url": "https://forum.playtime-forum.info/members/?username={username}",
+            "urlMain": "https://www.playtime-forum.info/forum",
+            "url": "https://www.playtime-forum.info/forum/members/?username={username}",
             "usernameClaimed": "Glumbi",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
+            "presenseStrs": [
+                "memberHeader-content"
+            ],
+            "absenceStrs": [
+                "Namhafte Mitglieder"
+            ]
         },
         "privateinvestor2000.com": {
             "disabled": true,
@@ -35891,7 +35906,6 @@
             ]
         },
         "auto63.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://auto63.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -35901,6 +35915,9 @@
                 "business",
                 "forum",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Доступ запрещен"
             ]
         },
         "wedding-image.ru": {
@@ -36576,14 +36593,16 @@
             ]
         },
         "metod-psv.ru": {
-            "disabled": true,
             "engine": "uCoz",
-            "urlMain": "http://metod-psv.ru",
+            "urlMain": "https://metod-psv.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "admin",
             "tags": [
                 "education",
                 "ru"
+            ],
+            "presenseStrs": [
+                "<title>Нет доступа"
             ]
         },
         "sefirut.ru": {
@@ -36935,7 +36954,6 @@
             ]
         },
         "wm-maximum.ru": {
-            "disabled": true,
             "engine": "uCoz",
             "urlMain": "http://wm-maximum.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -36945,6 +36963,9 @@
                 "finance",
                 "forum",
                 "ru"
+            ],
+            "presenseStrs": [
+                "<title>В доступе отказано."
             ]
         },
         "ukrelektrik.com": {
@@ -37567,7 +37588,6 @@
             ]
         },
         "zornet.ru": {
-            "disabled": true,
             "tags": [
                 "coding",
                 "ru"
@@ -37575,7 +37595,10 @@
             "engine": "uCoz",
             "urlMain": "http://zornet.ru",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "usernameClaimed": "red"
+            "usernameClaimed": "red",
+            "presenseStrs": [
+                "<title>Страница пользователя"
+            ]
         },
         "na-sochi.ru": {
             "engine": "uCoz",
@@ -37640,15 +37663,17 @@
             "disabled": true
         },
         "masseffect-universe.com": {
-            "disabled": true,
             "engine": "uCoz",
-            "urlMain": "http://masseffect-universe.com",
+            "urlMain": "https://masseffect-universe.com",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "alex",
             "tags": [
                 "forum",
                 "gaming",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Профиль пользователя"
             ]
         },
         "ufive.ru": {
@@ -40863,7 +40888,8 @@
         "rationalwiki.org": {
             "checkType": "status_code",
             "headers": {
-                "Cookie": "Yogsototh_opened_the_gate=1"
+                "Cookie": "Yogsototh_opened_the_gate=1",
+                "User-Agent": "curl/8.6.0"
             },
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -40872,8 +40898,7 @@
                 "discussion",
                 "education",
                 "wiki"
-            ],
-            "disabled": true
+            ]
         },
         "raymanpc.com": {
             "checkType": "status_code",
@@ -42626,7 +42651,7 @@
         "Polymarket": {
             "url": "https://polymarket.com/@{username}",
             "urlMain": "https://polymarket.com",
-            "checkType": "status_code",
+            "checkType": "message",
             "usernameClaimed": "shayne",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
@@ -42635,7 +42660,9 @@
                 "trading"
             ],
             "alexaRank": 9166,
-            "disabled": true
+            "presenseStrs": [
+                "on Polymarket</title>"
+            ]
         },
         "Zora": {
             "url": "https://zora.co/@{username}",
@@ -45682,13 +45709,12 @@
                 "ru",
                 "wiki"
             ],
-            "urlMain": "https://cyclowiki.org",
+            "urlMain": "https://cyclowiki.su",
             "usernameClaimed": "Liker",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://cyclowiki.org/wiki/User:{username}",
+            "url": "https://cyclowiki.su/wiki/User:{username}",
             "checkType": "status_code",
-            "alexaRank": 28076,
-            "disabled": true
+            "alexaRank": 28076
         },
         "es.vikidia.org": {
             "tags": [
@@ -61567,13 +61593,8 @@
             "engine": "DiscourseJson"
         },
         "deepcomputing.discourse.group": {
-            "disabled": true,
-            "tags": [
-                "discussion",
-                "forum"
-            ],
             "urlMain": "https://deepcomputing.discourse.group",
-            "usernameClaimed": "luyu-wu",
+            "usernameClaimed": "DeepComputing",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "DiscourseJson"
         },
@@ -75278,7 +75299,9 @@
             "usernameClaimed": "hmartel",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Gitea",
-            "disabled": true
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "git.donsz.nl": {
             "disabled": true,
@@ -93881,7 +93904,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.techniarabia.com/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
-            "disabled": true
+            "headers": {
+                "User-Agent": "curl/8.6.0"
+            }
         },
         "techfirmbd.com": {
             "tags": [
@@ -140688,12 +140713,11 @@
         "forum.thierryvanoffe.com": {
             "engine": "Discourse",
             "urlMain": "https://forum.thierryvanoffe.com",
-            "usernameClaimed": "Thierry",
+            "usernameClaimed": "apgroult",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "cf_js_challenge"
             ]

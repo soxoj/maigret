@@ -114,12 +114,14 @@ def test_planetaexcel_does_not_pin_bot_user_agent(default_db):
     assert not (site.headers or {}).get("User-Agent")
 
 
-def test_cgtrader_disabled_behind_aws_waf(default_db):
-    """CGTrader answers every profile URL, real or not, with an AWS WAF
-    challenge (HTTP 202, empty body, x-amzn-waf-action: challenge), which a
-    status_code check reads as a found account (#3163)."""
+def test_cgtrader_waf_challenge_is_not_a_found_account(default_db):
+    """CGTrader sometimes answers every profile URL, real or not, with an AWS
+    WAF challenge (HTTP 202, empty body), which a status_code check read as a
+    found account (#3163). A presence marker from the profile title keeps an
+    empty challenge from counting as a hit."""
     site = default_db.sites_dict["CGTrader"]
-    assert site.disabled is True
+    assert site.check_type == "message"
+    assert site.presense_strs
     assert "aws_waf_js_challenge" in site.protection
 
 
