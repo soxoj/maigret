@@ -16,18 +16,6 @@ URL_RE = re.compile(r"https?://(www\.)?")
 TIMEOUT = 200
 
 
-def fetch_main_page(url, timeout=5):
-    """Fetch a site's main page, returning None on any request error.
-
-    The old bare except also swallowed KeyboardInterrupt, which made a
-    hanging sweep impossible to stop with Ctrl+C.
-    """
-    try:
-        return requests.get(url, timeout=timeout)
-    except requests.RequestException:
-        return None
-
-
 async def maigret_check(site, site_data, username, status, logger):
     query_notify = Mock()
     logger.debug(f'Checking {site}...')
@@ -65,7 +53,7 @@ async def maigret_check(site, site_data, username, status, logger):
     return site_data
 
 
-async def check_and_add_maigret_site(site_data, semaphore, logger, ok_usernames, bad_usernames, ok_sites):
+async def check_and_add_maigret_site(site_data, semaphore, logger, ok_usernames, bad_usernames):
     async with semaphore:
         sitename = site_data.name
         positive = False
@@ -100,41 +88,9 @@ async def check_and_add_maigret_site(site_data, semaphore, logger, ok_usernames,
             ok_sites.append(site_data)
 
 
-def run_site_checks(new_sites, logger, ok_usernames, bad_usernames, progress=None):
-    """Check candidate sites concurrently and return the ones that pass.
-
-    The old loop iterated asyncio.as_completed without ever running the
-    loop, then awaited only the last future, so the checks never ran.
-    Gather every task inside asyncio.run instead; a task that raises is
-    collected as an exception result and does not cancel the rest.
-    """
-    ok_sites = []
-
-    async def runner():
-        sem = asyncio.Semaphore(20)
-        tasks = []
-        for site in new_sites:
-            f = asyncio.ensure_future(
-                check_and_add_maigret_site(
-                    site, sem, logger, ok_usernames, bad_usernames, ok_sites
-                )
-            )
-            if progress is not None:
-                f.add_done_callback(lambda _f: progress())
-            tasks.append(f)
-        await asyncio.gather(*tasks, return_exceptions=True)
-
-    asyncio.run(runner())
-    return ok_sites
-
-
-def make_parser():
-    return ArgumentParser(formatter_class=RawDescriptionHelpFormatter
-                          )
-
-
-def parse_args(argv=None):
-    parser = make_parser()
+if __name__ == '__main__':
+    parser = ArgumentParser(formatter_class=RawDescriptionHelpFormatter
+                            )
     parser.add_argument("--base", "-b", metavar="BASE_FILE",
                         dest="base_file", default="maigret/resources/data.json",
                         help="JSON file with sites data to update.")
@@ -185,14 +141,7 @@ def parse_args(argv=None):
                         help="File with base site URLs"
                         )
 
-    args = parser.parse_args(argv)
-    if args.top <= 0:
-        parser.error(f"--top must be a positive number, got {args.top}")
-    return args
-
-
-if __name__ == '__main__':
-    args = parse_args()
+    args = parser.parse_args()
 
     log_level = logging.ERROR
     if args.debug:
@@ -255,7 +204,11 @@ if __name__ == '__main__':
             'name': domain_raw,
         }
 
-        r = fetch_main_page(main_page_url)
+        try:
+            r = requests.get(main_page_url, timeout=5)
+        except:
+            r = None
+            pass
 
         detected_engines = []
 
@@ -305,7 +258,22 @@ if __name__ == '__main__':
             print(s.url_main)
         sys.exit(0)
 
-    with alive_progress(len(new_sites), title='Checking sites') as progress:
-        ok_sites = run_site_checks(new_sites, logger, ok_usernames, bad_usernames, progress=progress)
+    sem = asyncio.Semaphore(20)
+    loop = asyncio.get_event_loop()
+
+    ok_sites = []
+    tasks = []
+    for site in new_sites:
+        check_coro = check_and_add_maigret_site(site, sem, logger, ok_usernames, bad_usernames)
+        future = asyncio.ensure_future(check_coro)
+        tasks.append(future)
+
+    with alive_progress(len(tasks), title='Checking sites') as progress:
+        for f in asyncio.as_completed(tasks):
+            progress()
+        try:
+            loop.run_until_complete(f)
+        except asyncio.exceptions.TimeoutError:
+            pass
 
     print(f'Found and saved {len(ok_sites)} sites!')
