@@ -34,12 +34,20 @@ def _parse_report_datetime(value):
     """Parse a report timestamp into an aware datetime.
 
     Values without a timezone are read as UTC so that they compare with
-    offset-aware values instead of raising TypeError.
+    offset-aware values instead of raising TypeError. A value with no date
+    in it, such as a bare time ("10:30"), is rejected: dateutil would fill
+    in today's date and make it look like the newest timestamp.
     """
-    dt = parse_datetime_str(str(value), tzinfos=ADDITIONAL_TZINFO)
+    dt = parse_datetime_str(
+        str(value), default=datetime(1, 1, 1), tzinfos=ADDITIONAL_TZINFO
+    )
+    if dt.year == 1 and dt.month == 1 and dt.day == 1:
+        raise ValueError(f"No date in timestamp: {value!r}")
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt
+
+
 SUPPORTED_JSON_REPORT_FORMATS = [
     "simple",
     "ndjson",
