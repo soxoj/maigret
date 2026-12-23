@@ -302,7 +302,11 @@ class SimpleAiohttpChecker(CheckerBase):
                         # a bogus charset label in Content-Type must not hide the page
                         decoded_content = response_content.decode("utf-8", "ignore")
 
-                    error = CheckError("Connection lost") if status_code == 0 else None
+                    error = (
+                        CheckError("Connection lost")
+                        if status_code == 0
+                        else errors.detect_by_headers(response.headers)
+                    )
                     logger.debug(decoded_content)
 
                     return decoded_content, status_code, error
@@ -517,7 +521,11 @@ class CurlCffiChecker(CheckerBase):
 
                     self.logger.debug(decoded_content)
 
-                    error = CheckError("Connection lost") if status_code == 0 else None
+                    error = (
+                        CheckError("Connection lost")
+                        if status_code == 0
+                        else errors.detect_by_headers(response.headers)
+                    )
                     return decoded_content, status_code, error
 
             except asyncio.TimeoutError as e:

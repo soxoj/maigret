@@ -57,6 +57,29 @@ async def test_checking_by_status_code(httpserver, local_test_db):
 
 
 @pytest.mark.slow
+@pytest.mark.parametrize(
+    'action,error_type', [('challenge', 'Bot protection'), ('captcha', 'Captcha')]
+)
+@pytest.mark.parametrize('protection', [[], ['tls_fingerprint']])
+@pytest.mark.asyncio
+async def test_aws_waf_header_is_not_a_found_account(
+    httpserver, local_test_db, protection, action, error_type
+):
+    """AWS WAF answers every username with HTTP 202 and an empty body, and names
+    the challenge only in a header (sketchfab.com)."""
+    sites_dict = {'StatusCode': local_test_db.sites_dict['StatusCode']}
+    sites_dict['StatusCode'].protection = protection
+    site_result_except(
+        httpserver, 'claimed', status=202, headers={'x-amzn-waf-action': action}
+    )
+
+    result = await search('claimed', site_dict=sites_dict, logger=Mock())
+    status = result['StatusCode']['status']
+    assert status.status == MaigretCheckStatus.UNKNOWN
+    assert status.error.type == error_type
+
+
+@pytest.mark.slow
 @pytest.mark.asyncio
 async def test_checking_by_message_positive_full(httpserver, local_test_db):
     sites_dict = local_test_db.sites_dict
@@ -624,6 +647,7 @@ async def test_radioscanner_decodes_raw_windows_1251_bytes(default_db):
 
     class _RawResponseCM:
         status = 200
+        headers: dict = {}
         charset = None
 
         class _Content:
@@ -941,6 +965,7 @@ class _FakeCurlResponse:
     def __init__(self, text="ok", status_code=200):
         self.text = text
         self.status_code = status_code
+        self.headers = {}
 
 
 class _FakeCurlSession:
@@ -1827,6 +1852,7 @@ class _RaisingPayloadCM:
 
 class _OkResponseCM:
     status = 200
+    headers: dict = {}
     charset = 'utf-8'
 
     class _Content:
