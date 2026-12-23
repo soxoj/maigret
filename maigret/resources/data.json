@@ -1597,7 +1597,8 @@
             ],
             "errors": {
                 "Our systems have detected unusual traffic": "Google rate-limit / captcha",
-                "/sorry/index": "Google rate-limit / captcha"
+                "/sorry/index": "Google rate-limit / captcha",
+                "sgsync-verification": "Google verification interstitial"
             },
             "tags": [
                 "education",
@@ -1800,10 +1801,7 @@
                 "reading",
                 "social"
             ],
-            "checkType": "message",
-            "presenseStrs": [
-                "og:type\" content=\"profile\""
-            ],
+            "checkType": "status_code",
             "alexaRank": 259,
             "urlMain": "https://www.goodreads.com/",
             "url": "https://www.goodreads.com/{username}",
@@ -14684,7 +14682,8 @@
             "urlMain": "https://www.nkj.ru/",
             "url": "https://www.nkj.ru/forum/user/{username}/",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "igromania": {
             "disabled": true,
