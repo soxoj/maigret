@@ -2476,3 +2476,54 @@ def test_extract_ids_data_without_request_url_support(monkeypatch):
 
     monkeypatch.setattr(checking_mod, 'extract', lambda html: {'uid': '2'})
     assert extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://x.example/') == {'uid': '2'}
+
+
+def _dns_error(message):
+    from aiohttp.client_exceptions import ClientConnectorDNSError
+
+    class _Dns(ClientConnectorDNSError):
+        def __init__(self, msg):
+            Exception.__init__(self, msg)
+
+        def __str__(self):
+            return self.args[0]
+
+    return _Dns(message)
+
+
+@pytest.mark.asyncio
+async def test_simple_aiohttp_checker_retries_dns_timeout():
+    from maigret.checking import SimpleAiohttpChecker
+
+    calls, fake_get = _fake_get_raising_then_ok(
+        lambda: _dns_error("Cannot connect to host x:443 ssl:default [Timeout while contacting DNS servers]")
+    )
+    session = Mock()
+    session.get = fake_get
+
+    checker = SimpleAiohttpChecker(logger=Mock())
+    text, status, error = await checker._make_request(
+        session, 'http://example.com', {}, True, 5, 'get', Mock()
+    )
+
+    assert len(calls) == 2
+    assert error is None and status == 200
+
+
+@pytest.mark.asyncio
+async def test_simple_aiohttp_checker_does_not_retry_nxdomain():
+    from maigret.checking import SimpleAiohttpChecker
+
+    calls, fake_get = _fake_get_always_raising(
+        lambda: _dns_error("Cannot connect to host x:443 ssl:default [Domain name not found]")
+    )
+    session = Mock()
+    session.get = fake_get
+
+    checker = SimpleAiohttpChecker(logger=Mock())
+    text, status, error = await checker._make_request(
+        session, 'http://example.com', {}, True, 5, 'get', Mock()
+    )
+
+    assert len(calls) == 1
+    assert error.type == 'Connecting failure (DNS)'
