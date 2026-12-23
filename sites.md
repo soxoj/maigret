@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29104 sites.
 
 ## Contents
 
@@ -18,7 +18,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28077/29105 = 96.47%
+- **Enabled sites:** 28077/29104 = 96.47%
 - **Check types:** message 19643 (69.96%), status_code 8362 (29.78%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 18184 sites (62.48%) have no country tag
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
 
 ### Top 15 countries
 
-- (3399)	`ru`
+- (3398)	`ru`
 - (1364)	`de`
 - (737)	`fr`
 - (522)	`pl`
@@ -64,7 +64,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1260)	`{urlMain}/u/{username} (Flarum)`
-- (862)	`/user/{username}`
+- (861)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`/{username}`
@@ -132,7 +132,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29105 sites.
 - (900)	`auto`
 - (753)	`education`
 - (687)	`video`
-- (596)	`sport`
+- (595)	`sport`
 - (587)	`music`
 - (415)	`blog`
 - (367)	`movies`
@@ -1137,7 +1137,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://newdayrp.com) [newdayrp.com (https://newdayrp.com)](https://newdayrp.com)*: top 100K, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://laravel.io/forum) [laravel.io/forum (https://laravel.io/forum)](https://laravel.io/forum)*: top 100K*
 1. ![](https://www.google.com/s2/favicons?domain=https://halopedia.org) [halopedia.org (https://halopedia.org)](https://halopedia.org)*: top 100K, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.euro-football.ru) [EuroFootball (https://www.euro-football.ru)](https://www.euro-football.ru)*: top 100K, ru, sport*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.baby.ru/) [Baby.ru (https://www.baby.ru/)](https://www.baby.ru/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://vozer.net) [vozer.net (https://vozer.net)](https://vozer.net)*: top 100K, discussion, forum, tech, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.truelancer.com) [Truelancer (https://www.truelancer.com)](https://www.truelancer.com)*: top 100K, in*
