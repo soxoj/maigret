@@ -8798,7 +8798,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "9GAG": {
-            "disabled": true,
             "tags": [
                 "sharing",
                 "social"
@@ -28679,7 +28678,6 @@
             "absenceStrs": [
                 "Подходящих тем или сообщений не найдено."
             ],
-            "disabled": true,
             "urlMain": "https://www.belmos.ru",
             "url": "https://www.belmos.ru/forum/search.php?keywords=&terms=all&author={username}",
             "usernameClaimed": "starik13",
@@ -44283,7 +44281,6 @@
             "usernameClaimed": "xfts",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "disabled": true,
             "alexaRank": 662198
         },
         "bbs.io-tech.fi": {
@@ -68658,7 +68655,6 @@
         },
         "oetelpedia.nl": {
             "urlSubpath": "/wiki/index.php",
-            "disabled": true,
             "protection": [
                 "js_challenge"
             ],
@@ -111989,8 +111985,7 @@
             "usernameClaimed": "Achille",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forum.infotdgeova.it/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "forum.infohac.com": {
             "tags": [
@@ -114877,8 +114872,7 @@
             "usernameClaimed": "Infarinato",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.achyra.org/cruscate/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "achyra.org/francais": {
             "tags": [
@@ -138667,7 +138661,6 @@
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "cf_js_challenge"
             ]
@@ -140335,8 +140328,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ],
-            "disabled": true
+            ]
         },
         "forum.pdf-xchange.com": {
             "engine": "phpBB/Search",
@@ -144069,7 +144061,6 @@
             ]
         },
         "bbs.yueliai.top": {
-            "disabled": true,
             "engine": "Flarum",
             "urlMain": "https://bbs.yueliai.top",
             "usernameClaimed": "tq_49",
@@ -152158,7 +152149,6 @@
             "alexaRank": 431731
         },
         "WallpaperCave": {
-            "disabled": true,
             "url": "https://wallpapercave.com/u/{username}",
             "urlMain": "https://wallpapercave.com",
             "checkType": "status_code",
@@ -152951,7 +152941,6 @@
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "ip_reputation"
             ],
@@ -157486,7 +157475,6 @@
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "ip_reputation"
             ]
@@ -157832,7 +157820,6 @@
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "cf_js_challenge"
             ],
@@ -159733,7 +159720,6 @@
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "ip_reputation"
             ]
@@ -160134,7 +160120,6 @@
             "tags": [
                 "social"
             ],
-            "disabled": true,
             "protection": [
                 "ip_reputation"
             ],
@@ -163514,7 +163499,6 @@
                 "books",
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "ip_reputation"
             ],
@@ -164654,7 +164638,6 @@
             "tags": [
                 "forum"
             ],
-            "disabled": true,
             "protection": [
                 "ip_reputation"
             ]
@@ -172274,7 +172257,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "jubitu.com": {
-            "disabled": true,
             "engine": "PeerTube",
             "urlMain": "https://jubitu.com",
             "usernameClaimed": "indigoratnik",

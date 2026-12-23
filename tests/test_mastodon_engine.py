@@ -121,9 +121,6 @@ def test_confirmed_instances_use_engine(default_db):
         assert site.url_probe == "{urlMain}/api/v1/accounts/lookup?acct={username}"
         assert not site.url_main.endswith("/")
 
-    # disabled instance still moved so a later re-enable gets the probe
-    assert default_db.sites_dict["fuzzies.wtf"].disabled is True
-
     # urlMain used to point at chaos.social; the engine templates need the
     # host from the profile URL.
     assert default_db.sites_dict["mastodon.social"].url_main == (
