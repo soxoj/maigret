@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29078 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29106 sites.
 
 ## Contents
 
@@ -18,41 +18,41 @@ The file was updated on 2026-12-23. Maigret currently supports 29078 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28050/29078 = 96.46%
-- **Check types:** message 19615 (69.93%), status_code 8363 (29.81%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18185 sites (62.54%) have no country tag
+- **Enabled sites:** 28078/29106 = 96.47%
+- **Check types:** message 19643 (69.96%), status_code 8363 (29.78%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18185 sites (62.48%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11698/28050 = 41.7% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8363/28050 = 29.81% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3335/28050 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28050 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11726/28078 = 41.76% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8363/28078 = 29.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3363/28078 = 11.98% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28078 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
 - **Sites with probing:** 5639
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 249 (tls_fingerprint 109, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 277 (tls_fingerprint 137, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
 
 - (3399)	`ru`
-- (1363)	`de`
-- (736)	`fr`
-- (521)	`pl`
+- (1364)	`de`
+- (737)	`fr`
+- (522)	`pl`
 - (463)	`cn`
-- (414)	`nl`
-- (356)	`it`
-- (324)	`gb`
+- (415)	`nl`
+- (357)	`it`
+- (325)	`gb`
 - (252)	`ua`
-- (231)	`cz`
-- (206)	`es`
+- (232)	`cz`
+- (207)	`es`
 - (181)	`tr`
 - (172)	`br`
-- (149)	`ro`
-- (141)	`se`
+- (150)	`ro`
+- (142)	`se`
 
 
 ### Top 20 profile URLs
@@ -136,7 +136,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29078 sites.
 - (587)	`music`
 - (415)	`blog`
 - (367)	`movies`
-- (327)	`shopping`
+- (355)	`shopping`
 - (324)	`business`
 - (314)	`porn`
 - (293)	`news`
@@ -29225,3 +29225,31 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://teratail.com) [teratail.com (https://teratail.com)](https://teratail.com)*: top 100M, coding, jp, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://united.fitness) [united.fitness (https://united.fitness)](https://united.fitness)*: top 100M, de, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://wisgoon.com) [wisgoon.com (https://wisgoon.com)](https://wisgoon.com)*: top 100M, ir, photo, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.be/) [Vinted BE (https://www.vinted.be/)](https://www.vinted.be/)*: top 100M, be, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.bg/) [Vinted BG (https://www.vinted.bg/)](https://www.vinted.bg/)*: top 100M, bg, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.es/) [Vinted ES (https://www.vinted.es/)](https://www.vinted.es/)*: top 100M, es, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.fr/) [Vinted FR (https://www.vinted.fr/)](https://www.vinted.fr/)*: top 100M, fashion, fr, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.it/) [Vinted IT (https://www.vinted.it/)](https://www.vinted.it/)*: top 100M, fashion, it, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.lu/) [Vinted LU (https://www.vinted.lu/)](https://www.vinted.lu/)*: top 100M, fashion, lu, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.nl/) [Vinted NL (https://www.vinted.nl/)](https://www.vinted.nl/)*: top 100M, fashion, nl, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.pt/) [Vinted PT (https://www.vinted.pt/)](https://www.vinted.pt/)*: top 100M, fashion, pt, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.at/) [Vinted AT (https://www.vinted.at/)](https://www.vinted.at/)*: top 100M, at, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.de/) [Vinted DE (https://www.vinted.de/)](https://www.vinted.de/)*: top 100M, de, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.ie/) [Vinted IE (https://www.vinted.ie/)](https://www.vinted.ie/)*: top 100M, fashion, ie, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.cz/) [Vinted CZ (https://www.vinted.cz/)](https://www.vinted.cz/)*: top 100M, cz, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.dk/) [Vinted DK (https://www.vinted.dk/)](https://www.vinted.dk/)*: top 100M, dk, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.ee/) [Vinted EE (https://www.vinted.ee/)](https://www.vinted.ee/)*: top 100M, ee, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.fi/) [Vinted FI (https://www.vinted.fi/)](https://www.vinted.fi/)*: top 100M, fashion, fi, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.hr/) [Vinted HR (https://www.vinted.hr/)](https://www.vinted.hr/)*: top 100M, fashion, hr, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.hu/) [Vinted HU (https://www.vinted.hu/)](https://www.vinted.hu/)*: top 100M, fashion, hu, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.lt/) [Vinted LT (https://www.vinted.lt/)](https://www.vinted.lt/)*: top 100M, fashion, lt, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.lv/) [Vinted LV (https://www.vinted.lv/)](https://www.vinted.lv/)*: top 100M, fashion, lv, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.pl/) [Vinted PL (https://www.vinted.pl/)](https://www.vinted.pl/)*: top 100M, fashion, pl, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.ro/) [Vinted RO (https://www.vinted.ro/)](https://www.vinted.ro/)*: top 100M, fashion, ro, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.se/) [Vinted SE (https://www.vinted.se/)](https://www.vinted.se/)*: top 100M, fashion, se, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.si/) [Vinted SI (https://www.vinted.si/)](https://www.vinted.si/)*: top 100M, fashion, shopping, si*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.sk/) [Vinted SK (https://www.vinted.sk/)](https://www.vinted.sk/)*: top 100M, fashion, shopping, sk*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.co.uk/) [Vinted GB (https://www.vinted.co.uk/)](https://www.vinted.co.uk/)*: top 100M, fashion, gb, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.com.au/) [Vinted AU (https://www.vinted.com.au/)](https://www.vinted.com.au/)*: top 100M, au, fashion, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.gr/) [Vinted GR (https://www.vinted.gr/)](https://www.vinted.gr/)*: top 100M, fashion, gr, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.vinted.com/) [Vinted US (https://www.vinted.com/)](https://www.vinted.com/)*: top 100M, fashion, shopping, us*
