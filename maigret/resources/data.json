@@ -174386,12 +174386,6 @@
                 "video"
             ]
         },
-        "open.net.az": {
-            "engine": "DLE",
-            "urlMain": "https://open.net.az",
-            "usernameClaimed": "Murad",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "open.obak-key.com": {
             "engine": "Misskey",
             "urlMain": "https://open.obak-key.com",
