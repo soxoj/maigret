@@ -30,9 +30,7 @@ def test_redact_proxy_url_hides_userinfo(proxy, expected):
     "proxy",
     [
         "http://127.0.0.1:8080",
-        "https://proxy.example:443",
         "socks4://127.0.0.1:1080",
-        "socks4a://127.0.0.1:1080",
         "socks5://127.0.0.1:1080",
         "socks5h://127.0.0.1:1080",
         "socks5://user:s3cret@127.0.0.1:1080",
@@ -62,7 +60,14 @@ def test_validate_proxy_url_rejects_malformed_values(proxy):
 
 @pytest.mark.parametrize(
     "proxy",
-    ["notaurl", "http://", "ftp://127.0.0.1:8080"],
+    [
+        "notaurl",
+        "http://",
+        "ftp://127.0.0.1:8080",
+        "https://127.0.0.1:18099",
+        "socks4a://127.0.0.1:18099",
+        "http://127.0.0.1",
+    ],
 )
 @pytest.mark.asyncio
 async def test_cli_rejects_invalid_proxy_before_any_check(
@@ -152,3 +157,33 @@ async def test_cli_redacts_credentials_in_using_the_proxy_line(
     assert "Using the proxy: http://***:***@127.0.0.1:8080" in captured.out
     assert secret not in combined
     assert "user:" not in combined
+
+
+def test_validate_proxy_url_rejects_https_scheme():
+    error = validate_proxy_url("https://127.0.0.1:18099")
+    assert error is not None
+    assert error.startswith("invalid --proxy URL 'https://127.0.0.1:18099'")
+    assert "scheme 'https' is not supported" in error
+    assert "https," not in error.split("supported", 1)[1]
+
+
+def test_validate_proxy_url_rejects_socks4a_scheme():
+    error = validate_proxy_url("socks4a://127.0.0.1:18099")
+    assert error is not None
+    assert error.startswith("invalid --proxy URL 'socks4a://127.0.0.1:18099'")
+    assert "scheme 'socks4a' is not supported" in error
+    assert "socks4a" not in error.split("supported", 1)[1]
+
+
+def test_validate_proxy_url_rejects_url_without_port():
+    error = validate_proxy_url("http://127.0.0.1")
+    assert error is not None
+    assert error.startswith("invalid --proxy URL 'http://127.0.0.1'")
+    assert "must include a valid port" in error
+
+
+def test_validate_proxy_url_rejects_non_numeric_port():
+    error = validate_proxy_url("http://127.0.0.1:abc")
+    assert error is not None
+    assert error.startswith("invalid --proxy URL 'http://127.0.0.1:abc'")
+    assert "must include a valid port" in error

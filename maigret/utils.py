@@ -355,9 +355,7 @@ def close_name_matches(
 
 SUPPORTED_PROXY_SCHEMES = (
     "http",
-    "https",
     "socks4",
-    "socks4a",
     "socks5",
     "socks5h",
 )
@@ -384,9 +382,10 @@ def redact_proxy_url(proxy: str) -> str:
 def validate_proxy_url(proxy: str) -> Optional[str]:
     """Return a one-line error if ``proxy`` is unusable, else None.
 
-    A valid value needs a supported scheme and a host. The returned message
-    uses ``redact_proxy_url`` so a typo in a credentialed URL cannot leak
-    the password.
+    A valid value needs a supported scheme (http, socks4, socks5 or
+    socks5h), a host and a port. The returned message uses
+    ``redact_proxy_url`` so a typo in a credentialed URL cannot leak the
+    password.
     """
     from urllib.parse import urlparse
 
@@ -406,4 +405,13 @@ def validate_proxy_url(proxy: str) -> Optional[str]:
         )
     if not parsed.hostname:
         return f"invalid --proxy URL {shown!r}: URL must include a host"
+    try:
+        port = parsed.port
+    except ValueError:
+        port = None
+    if port is None:
+        return (
+            f"invalid --proxy URL {shown!r}: URL must include a valid port, "
+            f"e.g. {scheme}://host:8080"
+        )
     return None
