@@ -45820,7 +45820,8 @@
             "usernameClaimed": "lukas",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forum.cloudron.io/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "forum.netgate.com": {
             "tags": [
@@ -55561,7 +55562,8 @@
             "urlMain": "https://forum.dfinity.org",
             "usernameClaimed": "rbole",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "forum.dhtmlx.com": {
             "tags": [
@@ -86770,7 +86772,8 @@
             "urlMain": "https://forum.p2pcollab.net",
             "usernameClaimed": "travisfw",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Discourse"
+            "engine": "Discourse",
+            "disabled": true
         },
         "forum.projectvanlife.com": {
             "tags": [
@@ -93423,7 +93426,8 @@
             "usernameClaimed": "wseobg",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://pari-ot-internet.com/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "picaxeforum.co.uk": {
             "tags": [
@@ -162753,7 +162757,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "westvirolos.fr": {
             "engine": "SMF",
@@ -179713,7 +179718,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "forgejo-alt.now8.ru": {
             "engine": "Gitea",
@@ -181262,7 +181268,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "coding"
-            ]
+            ],
+            "disabled": true
         },
         "gitea.sonatina.app": {
             "engine": "Gitea",
@@ -203582,7 +203589,8 @@
                 "erotic",
                 "forum",
                 "porn"
-            ]
+            ],
+            "disabled": true
         },
         "minebbs.com": {
             "urlMain": "https://www.minebbs.com",
@@ -254576,7 +254584,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "4bangerjp.com/forums": {
             "urlSubpath": "/forums",
@@ -268915,7 +268924,8 @@
             "tags": [
                 "forum",
                 "tech"
-            ]
+            ],
+            "disabled": true
         },
         "383.su": {
             "engine": "Discourse",
@@ -276743,7 +276753,8 @@
             "tags": [
                 "cooking",
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "forum.powerlynx.app": {
             "engine": "Discourse",
@@ -304233,7 +304244,8 @@
                 "bg",
                 "forum",
                 "gaming"
-            ]
+            ],
+            "disabled": true
         },
         "bezumarb.com": {
             "engine": "XenForo",
@@ -311766,7 +311778,8 @@
             "usernameClaimed": "Guenther19",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://werbespass.ch/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "yellowsforum.co.uk": {
             "tags": [
@@ -314171,10 +314184,13 @@
                     "Profilini görüntülemek istediğiniz üye bulunamadı.",
                     "您查询的帐号资料不存在。",
                     "العضو الذي تحاول أن مشاهد معلوماته الشخصية غير موجود.",
-                    "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।"
+                    "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।",
+                    "dessen Profil Sie anschauen möchten, existiert nicht"
                 ],
                 "errors": {
-                    "Many apologies, but you can't view profiles.": "Profiles are hidden from guests"
+                    "Many apologies, but you can't view profiles.": "Profiles are hidden from guests",
+                    "you are banned from using this forum!<br>": "This IP is banned by the forum",
+                    "vous êtes banni de ce forum&nbsp;!<br>": "This IP is banned by the forum"
                 },
                 "url": "{urlMain}{urlSubpath}/index.php?action=profile;user={username}"
             },
