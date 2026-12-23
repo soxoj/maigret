@@ -1672,3 +1672,68 @@ def test_velog_configuration(default_db):
     assert site.check_type == "message"
     assert site.presense_strs == ['"user":{"id":']
     assert site.absence_strs == ['"user":null']
+
+
+def _hipforums_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["Hipforums"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+        "url_probe": site.url_probe.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_hipforums_existing_user_is_claimed(default_db):
+    """Member profiles are behind a login wall for guests, but the member
+    autocomplete answers them with JSON (#3794)."""
+    body = (
+        '{"results":{"drumminmama":{"avatar":"data\\/avatars\\/s\\/0\\/664.jpg",'
+        '"username":"drumminmama"}}}'
+    )
+    assert (
+        _hipforums_status(default_db, body, 200, "drumminmama")
+        == MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_hipforums_prefix_match_is_not_claimed(default_db):
+    """The autocomplete matches by prefix, so other members whose names start
+    with the searched one must not count as a found account."""
+    body = (
+        '{"results":{"adam666":{"avatar":"styles\\/default\\/xenforo\\/avatars\\/'
+        'avatar_male_s.png","username":"adam666"}}}'
+    )
+    assert (
+        _hipforums_status(default_db, body, 200, "adam") != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_hipforums_unknown_name_is_available(default_db):
+    body = '{"results":[]}'
+    assert (
+        _hipforums_status(default_db, body, 200, "d8f0a9c3b1e2")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_hipforums_configuration(default_db):
+    site = default_db.sites_dict["Hipforums"]
+    assert not site.disabled
+    assert site.engine is None
+    assert site.url_probe == (
+        "https://www.hipforums.com/forum/members/find?q={username}&_xfResponseType=json"
+    )
+    assert site.presense_strs == ['"username":"{username}"']
+    assert site.absence_strs == ['{"results":[]}']
