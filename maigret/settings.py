@@ -41,6 +41,34 @@ def _value_type(value: Any) -> Optional[str]:
     return None
 
 
+def _reads_as(value: Any, expected: str) -> bool:
+    """Whether a value can be read as `expected`, not only whether it already is.
+
+    A settings file that works today keeps working: a number may be written in
+    quotes ("60") and a boolean as 0 or 1, the two spellings the loader has
+    always accepted in practice. Only a value that cannot be read at all — a
+    number option set to "abc" — is reported.
+    """
+    value_type = _value_type(value)
+    if value_type == expected:
+        return True
+    if value is None and expected == 'string':
+        # A string option may be set to null to unset it.
+        return True
+    if expected == 'number' and isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return False
+        try:
+            float(text)
+        except ValueError:
+            return False
+        return True
+    if expected == 'boolean' and isinstance(value, int) and not isinstance(value, bool):
+        return value in (0, 1)
+    return False
+
+
 def _read_bundled_types() -> Dict[str, str]:
     """Option name -> JSON type, taken from the settings file Maigret ships.
 
@@ -126,9 +154,7 @@ class Settings:
                 # to compare against, so it is taken as given.
                 continue
 
-            value_type = _value_type(value)
-            if value_type == expected or (value_type is None and expected == 'string'):
-                # A string option may be set to null to unset it.
+            if _reads_as(value, expected):
                 continue
 
             return (

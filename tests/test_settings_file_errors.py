@@ -47,7 +47,7 @@ def test_wrong_typed_value_names_the_file_and_the_key(tmp_path):
 
 @pytest.mark.parametrize(
     'value',
-    ['yes', 'true', 1, None],
+    ['yes', 'true', None],
 )
 def test_boolean_option_must_be_a_boolean(tmp_path, value):
     settings, loaded, message = load(tmp_path, {'recursive_search': value})
@@ -56,6 +56,42 @@ def test_boolean_option_must_be_a_boolean(tmp_path, value):
     assert "'recursive_search'" in str(message)
     assert 'true or false' in str(message)
     assert settings.json.get('recursive_search') is True
+
+
+@pytest.mark.parametrize('value', [0, 1])
+def test_boolean_written_as_zero_or_one_still_loads(tmp_path, value):
+    # 0/1 is how these files have always been written in practice, so it keeps
+    # working: only a value that cannot be read as a boolean is reported.
+    _, loaded, message = load(tmp_path, {'recursive_search': value})
+
+    assert loaded is True, message
+
+
+def test_a_number_in_quotes_still_loads(tmp_path):
+    # A file that runs on main must keep running: "60" reads as a number.
+    settings, loaded, message = load(tmp_path, {'timeout': '60'})
+
+    assert loaded is True, message
+    assert settings.json.get('timeout') == '60'
+
+
+def test_a_file_with_a_quoted_number_and_a_zero_one_boolean_loads(tmp_path):
+    # The exact file from the review thread: both spellings in one settings file.
+    settings, loaded, message = load(tmp_path, {'timeout': '60', 'recursive_search': 1})
+
+    assert loaded is True, message
+    assert settings.json.get('timeout') == '60'
+    assert settings.json.get('recursive_search') == 1
+
+
+def test_a_number_that_cannot_be_read_is_still_reported(tmp_path):
+    settings, loaded, message = load(tmp_path, {'timeout': 'abc'})
+
+    assert loaded is False
+    assert 'settings.json' in str(message)
+    assert "'timeout'" in str(message)
+    assert 'must be a number' in str(message)
+    assert settings.json.get('timeout') == 30
 
 
 def test_number_option_rejects_a_boolean(tmp_path):
