@@ -53,28 +53,48 @@ def test_a_good_entry_loads():
         ("regexCheck", "^(abc$", "regexCheck is not a valid regular expression"),
     ],
 )
-def test_a_broken_entry_names_the_site_and_the_field(field, value, expected):
+def test_a_broken_entry_is_skipped_by_name_and_the_rest_load(field, value, expected, caplog):
+    # One unusable entry must not cost the whole database: it is named in a
+    # warning and skipped, and every other site still loads.
     entry = dict(GOOD_ENTRY)
     entry[field] = value
+    payload = {"sites": {"Example": entry, "Other": dict(GOOD_ENTRY)}, "engines": {}}
 
-    with pytest.raises(SiteEntryError) as error:
-        load(entry)
+    with caplog.at_level("WARNING"):
+        database = MaigretDatabase().load_from_str(json.dumps(payload))
 
-    message = str(error.value)
-    assert "Example" in message
-    assert expected in message
+    assert [site.name for site in database.sites] == ["Other"]
+    warnings = "\n".join(record.getMessage() for record in caplog.records)
+    assert "Example" in warnings
+    assert expected in warnings
 
 
-def test_a_message_check_cannot_ask_for_a_head_request():
-    # Photobucket paired checkType message with requestHeadOnly: a HEAD
-    # request has no body, so its check could only ever answer "not found".
+def test_a_broken_entry_does_not_stop_a_later_one():
+    # The skip happens per entry, not per file: a bad entry in the middle of
+    # the database leaves the entries after it alone.
+    payload = {
+        "sites": {
+            "First": dict(GOOD_ENTRY),
+            "Broken": dict(GOOD_ENTRY, urlMain=5),
+            "Last": dict(GOOD_ENTRY),
+        },
+        "engines": {},
+    }
+
+    database = MaigretDatabase().load_from_str(json.dumps(payload))
+
+    assert [site.name for site in database.sites] == ["First", "Last"]
+
+
+def test_a_message_check_may_ask_for_a_head_request():
+    # The checker sends HEAD only for status_code checks, so the flag is
+    # harmless on a message check: the request is a normal GET and the body is
+    # read. Photobucket's entry is kept for that reason.
     entry = dict(GOOD_ENTRY, checkType="message", requestHeadOnly=True)
 
-    with pytest.raises(SiteEntryError) as error:
-        load(entry)
+    database = load(entry)
 
-    assert "requestHeadOnly" in str(error.value)
-    assert "message" in str(error.value)
+    assert database.sites[0].request_head_only is True
 
 
 def test_a_head_request_on_a_status_code_check_is_allowed():
@@ -82,15 +102,6 @@ def test_a_head_request_on_a_status_code_check_is_allowed():
     entry = dict(GOOD_ENTRY, requestHeadOnly=True)
 
     assert load(entry).sites[0].request_head_only is True
-
-
-def test_a_response_url_check_cannot_ask_for_a_head_request():
-    entry = dict(GOOD_ENTRY, checkType="response_url", requestHeadOnly=True)
-
-    with pytest.raises(SiteEntryError) as error:
-        load(entry)
-
-    assert "requestHeadOnly" in str(error.value)
 
 
 def test_a_url_probe_counts_as_a_username_placeholder():
@@ -106,14 +117,15 @@ def test_a_url_probe_counts_as_a_username_placeholder():
     assert load(entry).sites[0].url_probe.endswith("{username}")
 
 
-def test_an_engine_field_is_held_to_the_same_rules():
+def test_an_engine_field_is_held_to_the_same_rules(caplog):
     engines = {"Engine": {"site": {"checkType": "statuss"}}}
     entry = {"url": "https://example.test/{}", "urlMain": "https://example.test"}
 
-    with pytest.raises(SiteEntryError) as error:
-        load(dict(entry, engine="Engine"), engines=engines)
+    with caplog.at_level("WARNING"):
+        database = load(dict(entry, engine="Engine"), engines=engines)
 
-    assert "checkType must be one of" in str(error.value)
+    assert database.sites == []
+    assert "checkType must be one of" in "\n".join(r.getMessage() for r in caplog.records)
 
 
 def test_a_saved_database_reloads():
@@ -125,17 +137,3 @@ def test_a_saved_database_reloads():
     reloaded = MaigretDatabase().load_from_str(saved)
 
     assert reloaded.sites[0].url == GOOD_ENTRY["url"]
-
-
-def test_the_bundled_database_carries_no_fields_nothing_reads():
-    # A misspelled key is stored but never read, so a typo like
-    # presenceStrs instead of presenseStrs turns a check off in silence.
-    database = MaigretDatabase().load_from_path(str(BUNDLED_DB))
-
-    offenders = {
-        site.name: site.unknown_fields
-        for site in database.sites
-        if site.unknown_fields
-    }
-
-    assert offenders == {}

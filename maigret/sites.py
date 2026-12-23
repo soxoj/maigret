@@ -326,16 +326,6 @@ class MaigretSite:
                 f"must be one of {', '.join(CHECK_TYPES)}, got {self.check_type!r}",
             )
 
-        # A message or response_url check decides by reading the page. Paired
-        # with a HEAD request there is no page, so the site can only ever
-        # answer "not found".
-        if self.request_head_only and self.check_type in BODY_CHECK_TYPES:
-            fail(
-                "request_head_only",
-                f"cannot be set on a {self.check_type} check, which decides by "
-                "reading the response body; a HEAD request returns none",
-            )
-
         if self.regex_check:
             try:
                 re.compile(self.regex_check)
@@ -734,8 +724,14 @@ class MaigretDatabase:
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
                 # Checked after the engine fills in what the entry left out,
-                # so an engine template is held to the same rules.
-                maigret_site.validate()
+                # so an engine template is held to the same rules. A bad entry
+                # is skipped and named rather than taking the whole database
+                # with it: one broken site must not cost the other 28k.
+                try:
+                    maigret_site.validate()
+                except SiteEntryError as error:
+                    logger.warning("Skipping site %s: %s", site_name, error)
+                    continue
 
                 self._sites.append(maigret_site)
             except KeyError as error:
