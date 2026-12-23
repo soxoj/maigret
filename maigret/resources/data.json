@@ -312601,17 +312601,6 @@
                 "class=\"user_photo\""
             ]
         },
-        "forum.theknightonline.com": {
-            "tags": [
-                "discussion",
-                "forum",
-                "gaming"
-            ],
-            "urlMain": "https://forum.theknightonline.com",
-            "usernameClaimed": "Duellona",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
-        },
         "gotoquiz.com": {
             "tags": [
                 "hobby"

@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29078 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28051/29079 = 96.46%
-- **Check types:** message 19616 (69.93%), status_code 8363 (29.81%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18186 sites (62.54%) have no country tag
+- **Enabled sites:** 28050/29078 = 96.46%
+- **Check types:** message 19615 (69.93%), status_code 8363 (29.81%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18185 sites (62.54%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11698/28051 = 41.7% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8363/28051 = 29.81% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3335/28051 = 11.89% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28051 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11698/28050 = 41.7% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8363/28050 = 29.81% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3335/28050 = 11.89% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28050 = 1.04% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -59,7 +59,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 - (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
-- (1894)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
+- (1893)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
@@ -83,7 +83,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 - `phpBB/Search`: 5257/5284 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
-- `XenForo`: 1777/1894 (93.8%)
+- `XenForo`: 1776/1893 (93.8%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
 - `DiscourseJson`: 1271/1296 (98.1%)
@@ -120,10 +120,10 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 ### Top 20 tags
 
-- (19501)	`forum`
-- (6121)	`discussion`
+- (19500)	`forum`
+- (6120)	`discussion`
 - (3483)	`tech`
-- (2010)	`gaming`
+- (2009)	`gaming`
 - (1836)	`social`
 - (1603)	`coding`
 - (1353)	`wiki`
@@ -29165,7 +29165,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://erdos.sdslabs.co) [erdos.sdslabs.co (https://erdos.sdslabs.co)](https://erdos.sdslabs.co)*: top 100M, education, science*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.bwzone.eu) [forums.bwzone.eu (https://forums.bwzone.eu)](https://forums.bwzone.eu)*: top 100M, bg, forum, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://freedating.co.uk) [freedating.co.uk (https://freedating.co.uk)](https://freedating.co.uk)*: top 100M, dating, gb*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.theknightonline.com) [forum.theknightonline.com (https://forum.theknightonline.com)](https://forum.theknightonline.com)*: top 100M, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://gotoquiz.com) [gotoquiz.com (https://gotoquiz.com)](https://gotoquiz.com)*: top 100M, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://growkudos.com) [growkudos.com (https://growkudos.com)](https://growkudos.com)*: top 100M, research, science*
 1. ![](https://www.google.com/s2/favicons?domain=https://in-christ.net) [in-christ.net (https://in-christ.net)](https://in-christ.net)*: top 100M, id, religion*
