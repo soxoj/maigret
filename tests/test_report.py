@@ -1274,9 +1274,10 @@ def test_filter_supposed_data_scalar_values():
     }
 
 
-def test_filter_supposed_data_empty_list_yields_empty_string():
-    # Edge case: list value present but empty should not crash with IndexError.
-    assert filter_supposed_data({'fullname': []}) == {'Fullname': ''}
+def test_filter_supposed_data_empty_list_is_dropped():
+    # Edge case: list value present but empty should not crash with IndexError,
+    # and carries no information, so it is left out of the report.
+    assert filter_supposed_data({'fullname': []}) == {}
 
 
 def test_filter_supposed_data_mixed_values():
@@ -1610,3 +1611,24 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     assert 'alexaimephotographycars' in str(
         list(graph.nodes(data=True))
     ), 'a username with claimed accounts disappeared from the graph'
+
+
+def test_build_maigret_graph_keeps_going_on_an_unhashable_value():
+    """ast.literal_eval raises TypeError for a repr holding an unhashable value
+    inside a set; the field is kept as the text it is instead of ending the
+    graph."""
+    from maigret.report import _build_maigret_graph
+    from maigret.result import MaigretCheckResult, MaigretCheckStatus
+    from maigret.sites import MaigretDatabase
+
+    status = MaigretCheckResult(
+        'alice',
+        'Site',
+        'https://s/alice',
+        MaigretCheckStatus.CLAIMED,
+        ids_data={'profile': '[{[1]}]', 'name': 'Alice'},
+    )
+    results = [('alice', 'username', {'Site': {'status': status, 'url_user': 'https://s/alice'}})]
+    graph = _build_maigret_graph(results, MaigretDatabase())
+    assert 'profile: [{[1]}]' in graph.nodes
+    assert 'name: alice' in graph.nodes, 'the fields after the bad one are still read'

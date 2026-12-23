@@ -57,6 +57,36 @@ def test_pow_challenge_pages_are_bot_protection():
     assert pow_js.type == "Bot protection"
 
 
+def test_suspended_and_parked_sites_are_errors_not_accounts():
+    # Both answer 200 on every path, so every username would read as claimed.
+    suspended = detect_error_page(
+        "<html><head><title>Account Suspended - HostDash</title>", 200, {}, ignore_403=False
+    )
+    parked = detect_error_page(
+        '<script type="module" src="https://cdn.sedo.com/c7r/domain-details/assets/index.js">',
+        200,
+        {},
+        ignore_403=False,
+    )
+
+    assert suspended.type == "Site-specific"
+    assert "suspended" in suspended.desc
+    assert parked.type == "Site-specific"
+    assert "parked" in parked.desc
+
+
+def test_parklogic_parked_domain_is_an_error_not_an_account():
+    err = detect_error_page(
+        '("https://router.parklogic.com/api/v3/user?username=someone",t).then()',
+        200,
+        {},
+        ignore_403=False,
+    )
+
+    assert err.type == "Site-specific"
+    assert "parked" in err.desc
+
+
 def test_linkedin_999_is_an_error_not_an_absence():
     # LinkedIn serves 999 to blocked clients for existing and non-existing
     # profiles alike. Passing it through to the status_code branch reported
@@ -130,3 +160,16 @@ def test_ordinary_page_mentioning_browser_check_is_not_an_error():
         )
         is None
     )
+
+
+def test_proxy_auth_required_is_a_proxy_error_not_an_absence():
+    err = detect_error_page("", 407, {}, ignore_403=False)
+    assert err is not None and err.type == "Proxy"
+
+
+def test_451_is_an_error_not_an_absence():
+    err = detect_error_page("", 451, {}, ignore_403=False)
+    assert err is not None and err.type == "Access denied"
+    # ignore403 is about 403 only
+    assert detect_error_page("", 451, {}, ignore_403=True) is not None
+    assert detect_error_page("", 404, {}, ignore_403=False) is None
