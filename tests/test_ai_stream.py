@@ -103,8 +103,13 @@ def test_event_framing(lines, expected):
     assert asyncio.run(read()) == expected
 
 
-def test_ai_request_honors_proxy():
-    """With a proxy configured the request must not bypass it and go direct."""
+@pytest.mark.parametrize("proxy_url", ["socks5://127.0.0.1:1", "socks5h://127.0.0.1:1"])
+def test_ai_request_honors_proxy(proxy_url):
+    """With a proxy configured the request must not bypass it and go direct.
+
+    Both SOCKS5 spellings are accepted, as the site checks accept them: the URL
+    is normalised before it reaches python-socks, which only knows `socks5://`.
+    """
     from aiohttp import web
 
     reached = []
@@ -126,7 +131,7 @@ def test_ai_request_honors_proxy():
                 "synthetic-test-key",
                 "Synthetic report",
                 api_base_url=f"http://127.0.0.1:{port}/v1",
-                proxy="socks5://127.0.0.1:1",
+                proxy=proxy_url,
             )
         finally:
             await runner.cleanup()

@@ -10,6 +10,8 @@ import threading
 
 import aiohttp
 
+from .checking import PYTHON_SOCKS_TRANSPORT, normalize_proxy_scheme
+
 
 def load_ai_prompt() -> str:
     """Load the AI system prompt from the resources directory."""
@@ -209,7 +211,13 @@ async def get_ai_analysis(
         if proxy:
             from aiohttp_socks import ProxyConnector
 
-            connector = ProxyConnector.from_url(proxy)
+            # The site checks pass their proxy through this same normalisation
+            # before handing it to python-socks, which only knows the
+            # `socks5://` spelling: `socks5h://` would otherwise fail with
+            # "Invalid scheme component: socks5h" (#3631).
+            connector = ProxyConnector.from_url(
+                normalize_proxy_scheme(proxy, PYTHON_SOCKS_TRANSPORT)
+            )
         async with aiohttp.ClientSession(connector=connector) as session:
             async with session.post(url, json=payload, headers=headers) as resp:
                 await _check_response(resp)
