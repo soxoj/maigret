@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import json
 import re
 import os
@@ -99,6 +100,13 @@ class Submitter:
             dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
         )
         return changes
+
+    def reload_site(self, site: MaigretSite) -> MaigretSite:
+        """Return the entry as it will be read back from the saved database."""
+        saved = MaigretSite(site.name, copy.deepcopy(site.strip_engine_data().json))
+        if saved.engine:
+            saved.update_from_engine(self.db.engines_dict[saved.engine])
+        return saved
 
     def generate_additional_fields_dialog(self, engine: MaigretEngine, dialog):
         fields = {}
@@ -708,10 +716,6 @@ class Submitter:
                     )
                 old_site.__dict__[field] = new_value
 
-            # The new check has just passed, so the site can be enabled again
-            if old_site.disabled:
-                print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
-                old_site.disabled = False
             if new_name != old_site.name:
                 for site in self.db.sites:
                     if site.source == old_site.name:
@@ -720,6 +724,18 @@ class Submitter:
 
         # update the site
         final_site = old_site if old_site else stripped_site
+        if old_site and old_site.disabled:
+            # Only the new values were checked so far. The entry also keeps old
+            # ones (regexCheck, errors, engine...), so check it as a whole.
+            final_site = self.reload_site(old_site)
+            result = await self.site_self_check(final_site, sem, silent=True)
+            if result["issues"]:
+                print(
+                    f"{Fore.RED}[!] Site stays disabled, the updated entry did not pass the check: {'; '.join(result['issues'])}{Style.RESET_ALL}"
+                )
+            else:
+                print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
+                final_site.disabled = False
         self.db.update_site(final_site)
 
         return True
