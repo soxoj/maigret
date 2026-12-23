@@ -117,6 +117,11 @@ COMMON_ERRORS = {
     '<meta name="xenshield-challenge"': CheckError('Bot protection', 'XenShield challenge'),
     '/__superjs/js-challenge.js': CheckError('Bot protection', 'SuperJS challenge'),
     '/_cloudron/bot/static/': CheckError('Bot protection', 'Cloudron Sphinx challenge'),
+    # Parklogic parking script, served with HTTP 200 on every path once the
+    # domain lapses (realbitcoin.cash).
+    'router.parklogic.com/': CheckError(
+        'Site-specific', 'Domain is parked (Parklogic)'
+    ),
 }
 
 PROXY_RECOMMENDATION = (
