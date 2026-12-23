@@ -19286,19 +19286,6 @@
                 "professional"
             ]
         },
-        "EuroFootball": {
-            "tags": [
-                "ru",
-                "sport"
-            ],
-            "checkType": "response_url",
-            "alexaRank": 90436,
-            "urlMain": "https://www.euro-football.ru",
-            "url": "https://www.euro-football.ru/user/{username}",
-            "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
         "Govloop": {
             "tags": [
                 "business",
@@ -20217,25 +20204,6 @@
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Tproger": {
-            "tags": [
-                "coding",
-                "ru"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "<meta property=\"og:url\" content=\"https://tproger.ru/author/"
-            ],
-            "absenceStrs": [
-                "<title>404"
-            ],
-            "alexaRank": 112016,
-            "urlMain": "https://tproger.ru",
-            "url": "https://tproger.ru/author/{username}/",
-            "usernameClaimed": "NickPrice",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
         "Gamblejoe": {
             "disabled": true,
             "tags": [
@@ -20279,22 +20247,6 @@
             "urlMain": "https://www.allthelyrics.com",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "Mama": {
-            "tags": [
-                "parenting",
-                "ru"
-            ],
-            "checkType": "status_code",
-            "presenseStrs": [
-                "b-user-fullname"
-            ],
-            "alexaRank": 131626,
-            "urlMain": "https://mama.ru",
-            "url": "https://mama.ru/members/{username}",
-            "usernameClaimed": "irina",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
         },
         "W7forums": {
             "engine": "XenForo",
@@ -23006,11 +22958,18 @@
                 "forum",
                 "ru"
             ],
-            "disabled": true,
-            "engine": "XenForo",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":\"{username}\""
+            ],
+            "absenceStrs": [
+                "{\"results\":[]}"
+            ],
             "alexaRank": 304503,
             "urlMain": "https://www.hipforums.com/",
-            "usernameClaimed": "adam",
+            "url": "https://www.hipforums.com/forum/members/?username={username}",
+            "urlProbe": "https://www.hipforums.com/forum/members/find?q={username}&_xfResponseType=json",
+            "usernameClaimed": "drumminmama",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "4gameforum": {
@@ -25298,22 +25257,6 @@
                 "jp"
             ]
         },
-        "Astrogalaxy": {
-            "tags": [
-                "ru",
-                "science"
-            ],
-            "checkType": "message",
-            "absenceStrs": [
-                "Подходящих тем или сообщений не найдено."
-            ],
-            "alexaRank": 522920,
-            "urlMain": "https://astrogalaxy.ru",
-            "url": "https://astrogalaxy.ru/forum/phpBB2/search.php?keywords=&terms=all&author={username}",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
         "Sexopedia": {
             "tags": [
                 "erotic",
@@ -25376,25 +25319,6 @@
             "url": "https://newreporter.org/author/{username}/",
             "usernameClaimed": "lilya",
             "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "www.marykay.ru": {
-            "tags": [
-                "fashion",
-                "ru"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "email"
-            ],
-            "absenceStrs": [
-                "errorPage"
-            ],
-            "urlMain": "https://www.marykay.ru",
-            "url": "https://www.marykay.ru/{username}",
-            "usernameClaimed": "anna",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 511736,
-            "disabled": true
         },
         "Cyber Defenders": {
             "url": "https://cyberdefenders.org/p/{username}",
@@ -174367,12 +174291,6 @@
             "tags": [
                 "video"
             ]
-        },
-        "open.net.az": {
-            "engine": "DLE",
-            "urlMain": "https://open.net.az",
-            "usernameClaimed": "Murad",
-            "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "open.obak-key.com": {
             "engine": "Misskey",

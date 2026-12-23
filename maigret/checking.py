@@ -1494,7 +1494,9 @@ async def maigret(
         )
 
     def dns_checker():
-        if not check_domains:
+        # DNS lookups go to the system resolver and cannot be carried by the
+        # proxy, so making them would disclose the username outside of it.
+        if not check_domains or proxy:
             return CheckerMock()
         return AiodnsDomainResolver(logger=logger)  # type: ignore
 
