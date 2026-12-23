@@ -309903,7 +309903,11 @@
             "usernameClaimed": "Reshma",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://answers.skin-beauty.com/Profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "tags": [
+                "fashion",
+                "q&a"
+            ]
         },
         "alpha5forum.com": {
             "tags": [
@@ -309931,7 +309935,12 @@
             "usernameClaimed": "BenHansen451",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.aeaweb.org/forum/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "tags": [
+                "career",
+                "research",
+                "us"
+            ]
         },
         "answers.guidedtrack.com": {
             "tags": [
@@ -310046,6 +310055,10 @@
             "presenseStrs": [
                 "class=\"icon-users\"",
                 "class=\"activate-post-stats page-visits-user\""
+            ],
+            "tags": [
+                "q&a",
+                "religion"
             ]
         },
         "beardeddragonforum.com": {
@@ -310229,7 +310242,10 @@
             "usernameClaimed": "bill_tk6b3qetbw",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://caveduck.io/en/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "tags": [
+                "llm"
+            ]
         },
         "classicgoldwings.com": {
             "tags": [
@@ -310886,6 +310902,10 @@
             "presenseStrs": [
                 "/user/register\"",
                 "/user/login\""
+            ],
+            "tags": [
+                "hobby",
+                "q&a"
             ]
         },
         "hardlinecrawlers.com": {
@@ -311633,7 +311653,12 @@
             "usernameClaimed": "ClemensG",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://telegaertnerelektronik.answerbase.com/Profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "tags": [
+                "de",
+                "q&a",
+                "tech"
+            ]
         },
         "teamarman.com": {
             "tags": [
@@ -311937,7 +311962,11 @@
             "usernameClaimed": "ap0_xi",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://reactstudios.com/users/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "tags": [
+                "gaming",
+                "social"
+            ]
         },
         "transformers.kyiv.ua": {
             "tags": [
@@ -312290,7 +312319,12 @@
             "usernameClaimed": "heyvimo",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://verificationacademy.com/forums/u/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "tags": [
+                "education",
+                "forum",
+                "tech"
+            ]
         },
         "octobercms.com": {
             "tags": [

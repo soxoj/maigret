@@ -20,7 +20,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 - **Enabled sites:** 28051/29079 = 96.46%
 - **Check types:** message 19616 (69.93%), status_code 8363 (29.81%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18188 sites (62.55%) have no country tag
+- **Countries:** 95 tagged, 18186 sites (62.54%) have no country tag
 
 ### Check strength
 
@@ -39,7 +39,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 ### Top 15 countries
 
 - (3399)	`ru`
-- (1362)	`de`
+- (1363)	`de`
 - (736)	`fr`
 - (521)	`pl`
 - (463)	`cn`
@@ -120,17 +120,17 @@ The file was updated on 2026-12-23. Maigret currently supports 29079 sites.
 
 ### Top 20 tags
 
-- (19500)	`forum`
+- (19501)	`forum`
 - (6121)	`discussion`
-- (3481)	`tech`
-- (2009)	`gaming`
-- (1835)	`social`
+- (3483)	`tech`
+- (2010)	`gaming`
+- (1836)	`social`
 - (1603)	`coding`
 - (1353)	`wiki`
-- (1018)	`NO_TAGS` (non-standard)
-- (975)	`hobby`
+- (1010)	`NO_TAGS` (non-standard)
+- (976)	`hobby`
 - (900)	`auto`
-- (752)	`education`
+- (753)	`education`
 - (687)	`video`
 - (596)	`sport`
 - (587)	`music`
@@ -28920,10 +28920,10 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://airguns-srbija.com) [airguns-srbija.com (https://airguns-srbija.com)](https://airguns-srbija.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://a-kasser.dk) [a-kasser.dk (https://a-kasser.dk)](https://a-kasser.dk)*: top 100M, dk*
 1. ![](https://www.google.com/s2/favicons?domain=https://almeraownersclub.com) [almeraownersclub.com (https://almeraownersclub.com)](https://almeraownersclub.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://answers.skin-beauty.com) [answers.skin-beauty.com (https://answers.skin-beauty.com)](https://answers.skin-beauty.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://answers.skin-beauty.com) [answers.skin-beauty.com (https://answers.skin-beauty.com)](https://answers.skin-beauty.com)*: top 100M, fashion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://alpha5forum.com) [alpha5forum.com (https://alpha5forum.com)](https://alpha5forum.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://aksjetips.no) [aksjetips.no (https://aksjetips.no)](https://aksjetips.no)*: top 100M, discussion, forum, no*
-1. ![](https://www.google.com/s2/favicons?domain=https://aeaweb.org) [aeaweb.org (https://aeaweb.org)](https://aeaweb.org)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://aeaweb.org) [aeaweb.org (https://aeaweb.org)](https://aeaweb.org)*: top 100M, career, research, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://answers.guidedtrack.com) [answers.guidedtrack.com (https://answers.guidedtrack.com)](https://answers.guidedtrack.com)*: top 100M, discussion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://anarchy101.org) [anarchy101.org (https://anarchy101.org)](https://anarchy101.org)*: top 100M, discussion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://aolsorulari.com) [aolsorulari.com (https://aolsorulari.com)](https://aolsorulari.com)*: top 100M, discussion, q&a*
@@ -28933,7 +28933,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://ask-chemistry.com) [ask-chemistry.com (https://ask-chemistry.com)](https://ask-chemistry.com)*: top 100M, discussion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://ask.datomic.com) [ask.datomic.com (https://ask.datomic.com)](https://ask.datomic.com)*: top 100M, discussion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://antonovsad.ru) [antonovsad.ru (https://antonovsad.ru)](https://antonovsad.ru)*: top 100M, hobby, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://asksaint.com) [asksaint.com (https://asksaint.com)](https://asksaint.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://asksaint.com) [asksaint.com (https://asksaint.com)](https://asksaint.com)*: top 100M, q&a, religion*
 1. ![](https://www.google.com/s2/favicons?domain=https://beardeddragonforum.com) [beardeddragonforum.com (https://beardeddragonforum.com)](https://beardeddragonforum.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://banzore.com) [banzore.com (https://banzore.com)](https://banzore.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://berrymc.com) [berrymc.com (https://berrymc.com)](https://berrymc.com)*: top 100M, discussion, forum, gaming*
@@ -28951,7 +28951,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://chemielounge.de) [chemielounge.de (https://chemielounge.de)](https://chemielounge.de)*: top 100M, de*
 1. ![](https://www.google.com/s2/favicons?domain=https://chins-n-hedgies.com) [chins-n-hedgies.com (https://chins-n-hedgies.com)](https://chins-n-hedgies.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://chefsuccess.com) [chefsuccess.com (https://chefsuccess.com)](https://chefsuccess.com)*: top 100M, cooking, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://caveduck.io) [caveduck.io (https://caveduck.io)](https://caveduck.io)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://caveduck.io) [caveduck.io (https://caveduck.io)](https://caveduck.io)*: top 100M, llm*
 1. ![](https://www.google.com/s2/favicons?domain=https://classicgoldwings.com) [classicgoldwings.com (https://classicgoldwings.com)](https://classicgoldwings.com)*: top 100M, auto, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://birdphotographers.net) [birdphotographers.net (https://birdphotographers.net)](https://birdphotographers.net)*: top 100M, discussion, forum, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://canoetripping.net) [canoetripping.net (https://canoetripping.net)](https://canoetripping.net)*: top 100M, discussion, forum*
@@ -29012,7 +29012,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://geckoforums.net) [geckoforums.net (https://geckoforums.net)](https://geckoforums.net)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://gtamotorcycle.com) [gtamotorcycle.com (https://gtamotorcycle.com)](https://gtamotorcycle.com)*: top 100M, auto, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://gsm-boss.com) [gsm-boss.com (https://gsm-boss.com)](https://gsm-boss.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://gotknowhow.com) [gotknowhow.com (https://gotknowhow.com)](https://gotknowhow.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://gotknowhow.com) [gotknowhow.com (https://gotknowhow.com)](https://gotknowhow.com)*: top 100M, hobby, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://hardlinecrawlers.com) [hardlinecrawlers.com (https://hardlinecrawlers.com)](https://hardlinecrawlers.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://help.kaldin.in) [help.kaldin.in (https://help.kaldin.in)](https://help.kaldin.in)*: top 100M, discussion, in, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://hyperpad.com) [hyperpad.com (https://hyperpad.com)](https://hyperpad.com)*: top 100M, gaming*
@@ -29079,7 +29079,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://talk.reefbuilders.com) [talk.reefbuilders.com (https://talk.reefbuilders.com)](https://talk.reefbuilders.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://teknolojiforum.com) [teknolojiforum.com (https://teknolojiforum.com)](https://teknolojiforum.com)*: top 100M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://teenhut.net) [teenhut.net (https://teenhut.net)](https://teenhut.net)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://telegaertnerelektronik.answerbase.com) [telegaertnerelektronik.answerbase.com (https://telegaertnerelektronik.answerbase.com)](https://telegaertnerelektronik.answerbase.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://telegaertnerelektronik.answerbase.com) [telegaertnerelektronik.answerbase.com (https://telegaertnerelektronik.answerbase.com)](https://telegaertnerelektronik.answerbase.com)*: top 100M, de, q&a, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://teamarman.com) [teamarman.com (https://teamarman.com)](https://teamarman.com)*: top 100M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://tabletopforum.com) [tabletopforum.com (https://tabletopforum.com)](https://tabletopforum.com)*: top 100M, discussion, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://sti-club.su) [sti-club.su (https://sti-club.su)](https://sti-club.su)*: top 100M, discussion, forum*
@@ -29108,7 +29108,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.oldskooler.org) [forum.oldskooler.org (https://forum.oldskooler.org)](https://forum.oldskooler.org)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.soundloop.com) [forum.soundloop.com (https://forum.soundloop.com)](https://forum.soundloop.com)*: top 100M, discussion, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.looscommunity.com) [forums.looscommunity.com (https://forums.looscommunity.com)](https://forums.looscommunity.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://reactstudios.com) [reactstudios.com (https://reactstudios.com)](https://reactstudios.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://reactstudios.com) [reactstudios.com (https://reactstudios.com)](https://reactstudios.com)*: top 100M, gaming, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://transformers.kyiv.ua) [transformers.kyiv.ua (https://transformers.kyiv.ua)](https://transformers.kyiv.ua)*: top 100M, discussion, forum, ua*
 1. ![](https://www.google.com/s2/favicons?domain=https://alghaform.com) [alghaform.com (https://alghaform.com)](https://alghaform.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://smgclan.net) [smgclan.net (https://smgclan.net)](https://smgclan.net)*: top 100M, discussion, forum, gaming*
@@ -29141,7 +29141,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://xcp-ng.org) [xcp-ng.org (https://xcp-ng.org)](https://xcp-ng.org)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://app.transifex.com) [app.transifex.com (https://app.transifex.com)](https://app.transifex.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://question2answer.org) [question2answer.org (https://question2answer.org)](https://question2answer.org)*: top 100M, discussion, q&a*
-1. ![](https://www.google.com/s2/favicons?domain=https://verificationacademy.com) [verificationacademy.com (https://verificationacademy.com)](https://verificationacademy.com)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://verificationacademy.com) [verificationacademy.com (https://verificationacademy.com)](https://verificationacademy.com)*: top 100M, education, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://octobercms.com) [octobercms.com (https://octobercms.com)](https://octobercms.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://extensions.gnome.org) [extensions.gnome.org (https://extensions.gnome.org)](https://extensions.gnome.org)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://mapstr.com) [mapstr.com (https://mapstr.com)](https://mapstr.com)*: top 100M, maps, social*
