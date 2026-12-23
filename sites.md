@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29197 sites.
 
 ## Contents
 
@@ -18,22 +18,22 @@ The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28173/29198 = 96.49%
-- **Check types:** message 19664 (69.8%), status_code 8437 (29.95%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18267 sites (62.56%) have no country tag
+- **Enabled sites:** 28172/29197 = 96.49%
+- **Check types:** message 19663 (69.8%), status_code 8437 (29.95%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18266 sites (62.56%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11809/28173 = 41.92% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8437/28173 = 29.95% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3372/28173 = 11.97% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28173 = 1.03% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11809/28172 = 41.92% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8437/28172 = 29.95% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3372/28172 = 11.97% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28172 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
 - **Sites with probing:** 5643
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 289 (tls_fingerprint 149, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 288 (tls_fingerprint 148, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -66,7 +66,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (747)	`/{username}`
+- (746)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (633)	`/profile/{username}`
@@ -136,7 +136,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 - (594)	`music`
 - (419)	`blog`
 - (368)	`movies`
-- (366)	`shopping`
+- (365)	`shopping`
 - (335)	`business`
 - (314)	`porn`
 - (295)	`news`
@@ -654,7 +654,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.filmweb.pl) [FilmWeb (https://www.filmweb.pl)](https://www.filmweb.pl)*: top 100K, movies, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://listal.com/) [Listal (https://listal.com/)](https://listal.com/)*: top 100K, books, movies, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://bukkit.org/) [Bukkit (https://bukkit.org/)](https://bukkit.org/)*: top 100K, forum, gaming*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://www.saatchiart.com/) [Saatchi Art (https://www.saatchiart.com/)](https://www.saatchiart.com/)*: top 100K, art, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.sparkpeople.com) [SparkPeople (https://www.sparkpeople.com)](https://www.sparkpeople.com)*: top 100K, hobby, us*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.spatial.io) [Spatial (https://www.spatial.io)](https://www.spatial.io)*: top 100K, crypto, education, gaming, social, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nn.ru/) [NN.RU (https://www.nn.ru/)](https://www.nn.ru/)*: top 100K, news, ru*

@@ -314984,27 +314984,6 @@
                 "tls_fingerprint"
             ]
         },
-        "Saatchi Art": {
-            "tags": [
-                "art",
-                "shopping"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                " | Saatchi Art</title>"
-            ],
-            "absenceStrs": [
-                "Error - Saatchi Art"
-            ],
-            "alexaRank": 14141,
-            "urlMain": "https://www.saatchiart.com/",
-            "url": "https://www.saatchiart.com/{username}",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "protection": [
-                "tls_fingerprint"
-            ]
-        },
         "Civitai": {
             "tags": [
                 "art",
