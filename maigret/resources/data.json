@@ -315030,6 +315030,67 @@
             "url": "https://thunderstore.io/package/{username}/",
             "usernameClaimed": "BepInEx",
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "F2F": {
+            "tags": [
+                "erotic",
+                "nl"
+            ],
+            "checkType": "status_code",
+            "alexaRank": 68885,
+            "urlMain": "https://f2f.com/",
+            "url": "https://f2f.com/{username}/",
+            "usernameClaimed": "f2f",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "OnlyLinks": {
+            "tags": [
+                "erotic",
+                "links"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                " on OnlyLinks</title>"
+            ],
+            "absenceStrs": [
+                "<title>Page Not Found</title>"
+            ],
+            "alexaRank": 134142,
+            "urlMain": "https://onlylinks.com/",
+            "url": "https://onlylinks.com/{username}",
+            "usernameClaimed": "onlylinks",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "SoFurry": {
+            "tags": [
+                "art",
+                "erotic"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "\"@type\":\"ProfilePage\""
+            ],
+            "absenceStrs": [
+                "<title>Profile - SoFurry</title>"
+            ],
+            "alexaRank": 119391,
+            "urlMain": "https://sofurry.com/",
+            "url": "https://sofurry.com/u/{username}",
+            "usernameClaimed": "toumal",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Itaku": {
+            "tags": [
+                "art",
+                "erotic"
+            ],
+            "checkType": "status_code",
+            "alexaRank": 241352,
+            "urlMain": "https://itaku.ee/",
+            "url": "https://itaku.ee/profile/{username}",
+            "urlProbe": "https://itaku.ee/api/user_profiles/{username}/",
+            "usernameClaimed": "luna",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {

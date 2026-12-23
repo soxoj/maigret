@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
+The file was updated on 2026-12-23. Maigret currently supports 29202 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28173/29198 = 96.49%
-- **Check types:** message 19664 (69.8%), status_code 8437 (29.95%), response_url 72 (0.26%)
-- **Countries:** 95 tagged, 18267 sites (62.56%) have no country tag
+- **Enabled sites:** 28177/29202 = 96.49%
+- **Check types:** message 19666 (69.79%), status_code 8439 (29.95%), response_url 72 (0.26%)
+- **Countries:** 95 tagged, 18270 sites (62.56%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11809/28173 = 41.92% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8437/28173 = 29.95% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3372/28173 = 11.97% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28173 = 1.03% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11811/28177 = 41.92% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8439/28177 = 29.95% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3372/28177 = 11.97% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28177 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5643
+- **Sites with probing:** 5644
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 288 (tls_fingerprint 148, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -43,7 +43,7 @@ The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 - (737)	`fr`
 - (522)	`pl`
 - (463)	`cn`
-- (419)	`nl`
+- (420)	`nl`
 - (357)	`it`
 - (325)	`gb`
 - (253)	`ua`
@@ -66,16 +66,16 @@ The file was updated on 2026-12-23. Maigret currently supports 29198 sites.
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (747)	`/{username}`
+- (749)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (633)	`/profile/{username}`
+- (634)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (507)	`/@{username}`
 - (503)	`{urlMain}/{username} (GitLab)`
-- (427)	`/u/{username}`
+- (428)	`/u/{username}`
 - (403)	`{urlMain}/a/{username} (PeerTube)`
 
 
@@ -1110,6 +1110,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://sqlzoo.net) [sqlzoo.net/wiki (https://sqlzoo.net)](https://sqlzoo.net)*: top 100K, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://weburg.net) [Weburg (https://weburg.net)](https://weburg.net)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://typeracer.com) [Typeracer (https://typeracer.com)](https://typeracer.com)*: top 100K, apps, education, gaming, hobby*
+1. ![](https://www.google.com/s2/favicons?domain=https://f2f.com/) [F2F (https://f2f.com/)](https://f2f.com/)*: top 100K, erotic, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://consumerrights.wiki) [consumerrights.wiki (https://consumerrights.wiki)](https://consumerrights.wiki)*: top 100K, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.playstationtrophies.org) [PlaystationTrophies (https://www.playstationtrophies.org)](https://www.playstationtrophies.org)*: top 100K, forum, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://foundsf.org) [foundsf.org (https://foundsf.org)](https://foundsf.org)*: top 100K, archive, geosocial, wiki*
@@ -1314,6 +1315,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.weasyl.com) [Weasyl (https://www.weasyl.com)](https://www.weasyl.com)*: top 10M, art, hobby, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://lobbypedia.de) [lobbypedia.de/wiki (https://lobbypedia.de)](https://lobbypedia.de)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.werkspot.nl/) [Werkspot (https://www.werkspot.nl/)](https://www.werkspot.nl/)*: top 10M, business, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://sofurry.com/) [SoFurry (https://sofurry.com/)](https://sofurry.com/)*: top 10M, art, erotic*
 1. ![](https://www.google.com/s2/favicons?domain=https://d3.ru/) [d3 (https://d3.ru/)](https://d3.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.quibblo.com/) [Quibblo (https://www.quibblo.com/)](https://www.quibblo.com/)*: top 10M, discussion, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://survivalistboards.com) [survivalistboards.com (https://survivalistboards.com)](https://survivalistboards.com)*: top 10M, forum, us*, search is disabled
@@ -1358,6 +1360,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://tilde.zone) [tilde.zone (https://tilde.zone)](https://tilde.zone)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.old-games.ru) [Old-games (https://www.old-games.ru)](https://www.old-games.ru)*: top 10M, gaming, pt, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.allthelyrics.com) [AllTheLyrics (https://www.allthelyrics.com)](https://www.allthelyrics.com)*: top 10M, forum, music, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://onlylinks.com/) [OnlyLinks (https://onlylinks.com/)](https://onlylinks.com/)*: top 10M, erotic, links*
 1. ![](https://www.google.com/s2/favicons?domain=https://discuss.systems) [discuss.systems (https://discuss.systems)](https://discuss.systems)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://sigidwiki.com) [sigidwiki.com (https://sigidwiki.com)](https://sigidwiki.com)*: top 10M, hobby, tech, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://lospec.com/) [Lospec (https://lospec.com/)](https://lospec.com/)*: top 10M, art, design*
@@ -1632,6 +1635,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://glass.photo/) [Glass (https://glass.photo/)](https://glass.photo/)*: top 10M, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.edugeek.net) [EduGeek (https://www.edugeek.net)](https://www.edugeek.net)*: top 10M, education, forum, gb, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://writtent.com/forum) [writtent.com/forum (https://writtent.com/forum)](https://writtent.com/forum)*: top 10M, discussion, forum, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://itaku.ee/) [Itaku (https://itaku.ee/)](https://itaku.ee/)*: top 10M, art, erotic*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.indeleiderstrui.nl) [InDeLeiderstrui (https://www.indeleiderstrui.nl)](https://www.indeleiderstrui.nl)*: top 10M, news, nl, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://ww2aircraft.net/forum/) [ww2aircraft.net (https://ww2aircraft.net/forum/)](https://ww2aircraft.net/forum/)*: top 10M, forum, military*
 1. ![](https://www.google.com/s2/favicons?domain=https://hackenproof.com) [Hackenproof (https://hackenproof.com)](https://hackenproof.com)*: top 10M, ua*
