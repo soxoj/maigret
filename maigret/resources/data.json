@@ -1821,7 +1821,10 @@
             "url": "https://www.bible.com/users/{username}",
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 3989
+            "alexaRank": 3989,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "YandexReviews": {
             "tags": [
@@ -2449,7 +2452,10 @@
             "urlMain": "https://slack.com",
             "url": "https://{username}.slack.com",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Weld": {
             "tags": [
@@ -2567,6 +2573,9 @@
                 "apps",
                 "messaging",
                 "social"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "Trello": {
@@ -4248,7 +4257,10 @@
             "urlMain": "https://www.buymeacoffee.com/",
             "url": "https://buymeacoff.ee/{username}",
             "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Techrepublic": {
             "tags": [
@@ -4770,7 +4782,8 @@
         "Dreamstime": {
             "protection": [
                 "ip_reputation",
-                "custom_bot_protection"
+                "custom_bot_protection",
+                "tls_fingerprint"
             ],
             "tags": [
                 "art",
@@ -7308,7 +7321,10 @@
             "urlMain": "https://tvtropes.org",
             "url": "https://tvtropes.org/pmwiki/pmwiki.php/Tropers/{username}",
             "usernameClaimed": "Chabal2",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.wordreference.com": {
             "urlMain": "https://forum.wordreference.com",
@@ -8191,7 +8207,10 @@
             "usernameUnclaimed": "aublurbrxm",
             "headers": {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36"
-            }
+            },
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "OpenCollective": {
             "tags": [
@@ -8204,7 +8223,10 @@
             "urlMain": "https://opencollective.com/",
             "url": "https://opencollective.com/{username}",
             "usernameClaimed": "sindresorhus",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.vn.ua": {
             "disabled": true,
@@ -8935,7 +8957,8 @@
                 "music"
             ],
             "protection": [
-                "cf_js_challenge"
+                "cf_js_challenge",
+                "tls_fingerprint"
             ],
             "checkType": "message",
             "presenseStrs": [
@@ -10051,6 +10074,9 @@
             "tags": [
                 "nl",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "Destructoid": {
@@ -13214,7 +13240,10 @@
             "urlMain": "https://www.guru.com",
             "url": "https://www.guru.com/freelancers/{username}",
             "usernameClaimed": "longhui-zhao",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "YouPorn": {
             "tags": [
@@ -15653,7 +15682,10 @@
                 "Pragma": "no-cache",
                 "Cache-Control": "no-cache",
                 "TE": "trailers"
-            }
+            },
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "uID.me (by username)": {
             "tags": [
@@ -15971,6 +16003,9 @@
             "alexaRank": 29272,
             "tags": [
                 "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "MoscowFlamp": {
@@ -16232,7 +16267,10 @@
             "urlMain": "https://www.tabnews.com.br/",
             "url": "https://www.tabnews.com.br/{username}",
             "usernameClaimed": "filipedeschamps",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Filmow": {
             "tags": [
@@ -18770,6 +18808,9 @@
                 "photo",
                 "porn",
                 "video"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "tks": {
@@ -21233,7 +21274,8 @@
         "Aminus3": {
             "protection": [
                 "ip_reputation",
-                "cf_js_challenge"
+                "cf_js_challenge",
+                "tls_fingerprint"
             ],
             "absenceStrs": [
                 "Expires",
@@ -22551,7 +22593,10 @@
             "urlMain": "https://proshkolu.ru",
             "url": "https://proshkolu.ru/user/{username}/",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "strat-talk.com": {
             "disabled": true,
@@ -22915,7 +22960,10 @@
             "engine": "XenForo",
             "urlMain": "https://forums.animeuknews.net/",
             "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "mcfc-fan.ru": {
             "disabled": true,
@@ -24380,7 +24428,10 @@
             "urlMain": "https://www.kuharka.ru/",
             "url": "https://www.kuharka.ru/members/{username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Nixp": {
             "tags": [
@@ -25460,7 +25511,10 @@
             "urlMain": "http://dating.ru",
             "url": "http://dating.ru/{username}",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "sanatorii": {
             "tags": [
@@ -28344,6 +28398,9 @@
             "tags": [
                 "archive",
                 "social"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "Archive.orgTwitterProfiles": {
@@ -28376,6 +28433,9 @@
             "tags": [
                 "archive",
                 "social"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "Archlinux": {
@@ -30277,7 +30337,10 @@
             "urlMain": "https://forumyuristov.ru/",
             "url": "https://forumyuristov.ru/members/?username={username}",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Forumreligions": {
             "disabled": true,
@@ -32811,6 +32874,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "social"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "Rngf": {
@@ -35476,6 +35542,9 @@
                 "au",
                 "business",
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "soslujivzi.ru": {
@@ -38332,6 +38401,9 @@
             "tags": [
                 "forum",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.danetka.ru": {
@@ -39626,6 +39698,9 @@
             "tags": [
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "community.infiniteflight.com": {
@@ -40549,6 +40624,9 @@
             "tags": [
                 "gaming",
                 "wiki"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "love2d.org": {
@@ -40579,6 +40657,9 @@
             "tags": [
                 "gaming",
                 "wiki"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "micro.blog": {
@@ -40763,6 +40844,9 @@
                 "education",
                 "sharing",
                 "social"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "padrim.com.br": {
@@ -40977,6 +41061,9 @@
             "tags": [
                 "gaming",
                 "wiki"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "spreadshirt.com": {
@@ -41042,6 +41129,9 @@
                 "education",
                 "gaming",
                 "wiki"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "talk.macpowerusers.com": {
@@ -41112,6 +41202,9 @@
                 "discussion",
                 "forum",
                 "hobby"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "trepup.com": {
@@ -42463,7 +42556,10 @@
                 "hacking",
                 "tech"
             ],
-            "regexCheck": "^[^.]+$"
+            "regexCheck": "^[^.]+$",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Pepperdeals": {
             "url": "https://www.pepperdeals.se/profile/{username}",
@@ -43677,7 +43773,10 @@
             "url": "https://letras.mus.br/@{username}",
             "checkType": "status_code",
             "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "Olhar Digital": {
             "urlMain": "https://olhardigital.com.br",
@@ -43741,7 +43840,10 @@
             "checkType": "status_code",
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 140637
+            "alexaRank": 140637,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "redtube.com.br": {
             "urlMain": "https://redtube.com.br",
@@ -45735,7 +45837,10 @@
             "usernameClaimed": "Angelica",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wiki-es.guildwars2.com/wiki/User:{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "wikireality.ru": {
             "tags": [
@@ -45895,7 +46000,10 @@
             "usernameClaimed": "pablohc86",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://ninjaclub.ninjabet.it/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "pixelexit.com": {
             "disabled": true,
@@ -46348,7 +46456,10 @@
             "usernameClaimed": "futuroprossimo",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "alexaRank": 53172
+            "alexaRank": 53172,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "mastodonapp.uk": {
             "tags": [
@@ -46582,7 +46693,10 @@
             "urlMain": "https://mastodon.gamedev.place",
             "usernameClaimed": "octopuddle",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Mastodon"
+            "engine": "Mastodon",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "toot.community": {
             "disabled": true,
@@ -49139,7 +49253,10 @@
             "urlMain": "https://wiki.guildwars2.com",
             "usernameClaimed": "Tery3065",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson"
+            "engine": "MediaWikiJson",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "drinkiwiki.com": {
             "tags": [
@@ -49200,7 +49317,10 @@
             "urlMain": "https://wiki.guildwars.com",
             "usernameClaimed": "Litework",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson"
+            "engine": "MediaWikiJson",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "pzwiki.net": {
             "urlSubpath": "/wiki/Special:MyLanguage",
@@ -49779,7 +49899,10 @@
             "urlMain": "https://aiowiki.com",
             "usernameClaimed": "Whittaker",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "speedsolving.com": {
             "tags": [
@@ -50249,7 +50372,10 @@
             "usernameClaimed": "Valentin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "MediaWiki",
-            "alexaRank": 769395
+            "alexaRank": 769395,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "mhwiki.hitgrab.com": {
             "urlSubpath": "/wiki/index.php",
@@ -50291,7 +50417,10 @@
             "urlMain": "https://wiki-fr.guildwars2.com",
             "usernameClaimed": "Hved",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWiki"
+            "engine": "MediaWiki",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "openwaterpedia.com": {
             "urlSubpath": "/wiki",
@@ -50602,6 +50731,9 @@
             "checkType": "message",
             "presenseStrs": [
                 "href=\"https://gamblingforum.org/user/"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "llllllll.co": {
@@ -50732,7 +50864,10 @@
             "usernameClaimed": "threedaymonk",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "alexaRank": 456038
+            "alexaRank": 456038,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "vidlii.com": {
             "urlMain": "https://vidlii.com",
@@ -50912,7 +51047,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://hollowknight.wiki/w/User:{username}",
             "checkType": "status_code",
-            "alexaRank": 563917
+            "alexaRank": 563917,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "gem.wiki": {
             "tags": [
@@ -51390,7 +51528,10 @@
             "usernameClaimed": "halla",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Mastodon",
-            "alexaRank": 417695
+            "alexaRank": 417695,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "brogue.wiki": {
             "tags": [
@@ -51449,7 +51590,10 @@
             "usernameClaimed": "Garok",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://gothic.wiki/w/User:{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "brighteon.social": {
             "tags": [
@@ -52035,7 +52179,10 @@
             "urlMain": "https://discuss.bbchallenge.org",
             "usernameClaimed": "cosmo",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "discuss.fringe.games": {
             "tags": [
@@ -56792,7 +56939,10 @@
             "usernameClaimed": "claralistensprechen3rd",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://friendica.myportal.social/profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "git.pleroma.social": {
             "tags": [
@@ -56860,7 +57010,10 @@
             "urlMain": "https://wiki.apterous.org",
             "usernameClaimed": "RLSJ1997",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson"
+            "engine": "MediaWikiJson",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "wiki.c3d2.de": {
             "urlSubpath": "/wiki",
@@ -56924,7 +57077,10 @@
             "usernameClaimed": "frlan",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wiki.geany.org/users/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "wiki.kint.ru": {
             "tags": [
@@ -62208,7 +62364,10 @@
             "urlMain": "https://answers.netlify.com",
             "usernameClaimed": "hrishikesh",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "bbs.csur.fun": {
             "tags": [
@@ -67603,7 +67762,10 @@
             "urlMain": "https://help.mkvtoolnix.download",
             "usernameClaimed": "mbunkus",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Discourse"
+            "engine": "Discourse",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "msx.org": {
             "tags": [
@@ -69029,7 +69191,10 @@
             "usernameClaimed": "Margotbean",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "MediaWikiJson/mediawiki",
-            "alexaRank": 53890
+            "alexaRank": 53890,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "strompf.com": {
             "urlSubpath": "/index.php",
@@ -69816,7 +69981,10 @@
             "urlMain": "https://armswiki.org",
             "usernameClaimed": "Foxfficial",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWiki"
+            "engine": "MediaWiki",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "avtoturistu.ru": {
             "tags": [
@@ -70531,7 +70699,10 @@
             "usernameClaimed": "village604",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "Lemmy",
-            "alexaRank": 535261
+            "alexaRank": 535261,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "aggregatet.org": {
             "tags": [
@@ -73971,7 +74142,10 @@
             "urlMain": "https://gitlab.college-de-france.fr",
             "usernameClaimed": "lcolliot",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "GitLab"
+            "engine": "GitLab",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "gitlab.computer.surgery": {
             "tags": [
@@ -75326,7 +75500,10 @@
             "urlMain": "https://git.enoent.fr",
             "usernameClaimed": "kernald",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "git.envs.net": {
             "tags": [
@@ -75646,7 +75823,10 @@
             "urlMain": "https://gitbio.ens-lyon.fr",
             "usernameClaimed": "crey02",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "GitLab"
+            "engine": "GitLab",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "gitea.coracle.social": {
             "tags": [
@@ -75878,7 +76058,10 @@
             "urlMain": "https://zivgitlab.uni-muenster.de",
             "usernameClaimed": "mludwig2",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "GitLab"
+            "engine": "GitLab",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "meta.telepedia.net": {
             "urlSubpath": "/wiki",
@@ -76927,7 +77110,10 @@
             "urlMain": "https://animebathscenewiki.com",
             "usernameClaimed": "Watermaiden15",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson"
+            "engine": "MediaWikiJson",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "bloonswiki.com": {
             "tags": [
@@ -87308,7 +87494,10 @@
             "urlMain": "https://forum.westeroscraft.com",
             "usernameClaimed": "07ryando",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.whatisedible.com": {
             "tags": [
@@ -91213,7 +91402,10 @@
             "usernameClaimed": "ninouee",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://ddstv.fr:443/forum/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "debian-fr.org": {
             "tags": [
@@ -92927,7 +93119,10 @@
             "urlMain": "https://hamdardi.net",
             "usernameClaimed": "Bluesoft20",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "vBulletin"
+            "engine": "vBulletin",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "hayatimdegisti.com/forum": {
             "tags": [
@@ -93951,7 +94146,10 @@
             "urlMain": "https://tiltheads.com",
             "usernameClaimed": "coldfury7",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Flarum"
+            "engine": "Flarum",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "timxenhanh.autodaily.vn": {
             "tags": [
@@ -97110,6 +97308,9 @@
             "presenseStrs": [
                 "class=\"memberHeader-blurb\"",
                 "class=\"block-container uix_memberHeaderContainer\""
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "fffsquad.com": {
@@ -97426,6 +97627,9 @@
             "presenseStrs": [
                 "class=\"memberHeader-blurb\"",
                 "class=\"memberHeader-avatar\""
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "haochimusic.com": {
@@ -103833,7 +104037,10 @@
             "usernameClaimed": "Amnon",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wiki.naturalphilosophy.org/index.php?title=User:{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "wiki.neotropicos.org": {
             "tags": [
@@ -109288,7 +109495,10 @@
             "urlMain": "https://talk.polonia.net",
             "usernameClaimed": "godzilla",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
+            "engine": "phpBB/Search",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.grnet.it": {
             "tags": [
@@ -112604,7 +112814,10 @@
             "urlMain": "https://newmitbbs.com",
             "usernameClaimed": "TNTCN",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
+            "engine": "phpBB/Search",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "caldeiraodebolsa.jornaldenegocios.pt": {
             "tags": [
@@ -112615,7 +112828,10 @@
             "urlMain": "https://caldeiraodebolsa.jornaldenegocios.pt",
             "usernameClaimed": "DavidF15",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
+            "engine": "phpBB/Search",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.ytuhavk.org": {
             "tags": [
@@ -113339,7 +113555,10 @@
             "urlMain": "https://homebuiltrovs.com/rovforum",
             "usernameClaimed": "fryslan76",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
+            "engine": "phpBB/Search",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "hurlingforums.com/forum": {
             "tags": [
@@ -116942,7 +117161,10 @@
             "urlMain": "https://vlaki.info/forum",
             "usernameClaimed": "Matija25102005",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "phpBB/Search"
+            "engine": "phpBB/Search",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "wiki.blackrockdesert.org": {
             "urlSubpath": "/wiki",
@@ -130243,7 +130465,10 @@
             "engine": "phpBB/Search",
             "urlMain": "https://forum.collectieoverijssel.nl",
             "usernameClaimed": "Akte25",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.metalfan.nl": {
             "tags": [
@@ -131953,7 +132178,10 @@
             "urlMain": "https://casualplayers.org/forums",
             "usernameClaimed": "Mooseman",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "cbusforums.com": {
             "tags": [
@@ -133400,7 +133628,10 @@
             "urlMain": "https://forum.madcharge.com",
             "usernameClaimed": "froest",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Flarum"
+            "engine": "Flarum",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "forum.histoiredeserignan.fr/public": {
             "tags": [
@@ -134785,7 +135016,10 @@
             "urlMain": "https://loadstarce.com",
             "usernameClaimed": "Alan",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "XenForo"
+            "engine": "XenForo",
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "mecaforum.fr": {
             "tags": [
@@ -137958,7 +138192,10 @@
                 "gambling",
                 "hobby"
             ],
-            "alexaRank": 701562
+            "alexaRank": 701562,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "tg-forum.com": {
             "engine": "phpBB/Search",
@@ -140741,6 +140978,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.vegtalk.org": {
@@ -142207,6 +142447,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "asdforum.ru": {
@@ -150118,6 +150361,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "kofwing.cc": {
@@ -152754,6 +153000,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "wiki"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "a4-klub.pl": {
@@ -153558,6 +153807,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "fisiculturismo.com.br": {
@@ -154055,7 +154307,10 @@
             "tags": [
                 "forum"
             ],
-            "alexaRank": 156022
+            "alexaRank": 156022,
+            "protection": [
+                "tls_fingerprint"
+            ]
         },
         "iexpertadvisor.com/forums": {
             "urlSubpath": "/forums",
@@ -156862,6 +157117,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "wiki"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "denizrehberim.com": {
@@ -159560,6 +159818,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "akitajet.com/wiki": {
@@ -161147,6 +161408,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "textus-receptus.com/wiki": {
@@ -162884,6 +163148,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "guanches.org": {
@@ -162912,6 +163179,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "eupolicy.social": {
@@ -164999,6 +165269,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "bbs.playschat.com": {
@@ -169961,6 +170234,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "porn"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "3d-model.org": {
@@ -205704,6 +205980,9 @@
                 "anime",
                 "porn",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "misskey.gamelore.fun": {
@@ -205735,6 +206014,9 @@
                 "anime",
                 "porn",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "w5.multi-manga.com": {
@@ -205768,6 +206050,9 @@
                 "anime",
                 "porn",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "uzmoov.org": {
@@ -214999,6 +215284,9 @@
             "tags": [
                 "forum",
                 "news"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "bbs.spacc.eu.org/old": {
@@ -215658,6 +215946,9 @@
             "tags": [
                 "forum",
                 "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "blessing-in-disguise.minasmask.net": {
@@ -217353,6 +217644,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "cirithungol.org/forum": {
@@ -219183,6 +219477,9 @@
                 "auto",
                 "forum",
                 "it"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "desomorphine.ru/lexx/forum": {
@@ -220820,6 +221117,9 @@
                 "forum",
                 "hobby",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "endlager.net/phpBB3": {
@@ -223465,6 +223765,9 @@
                 "forum",
                 "ru",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.alanya-tr.com": {
@@ -223894,6 +224197,9 @@
                 "auto",
                 "de",
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.arw.ro": {
@@ -227002,6 +227308,9 @@
             "tags": [
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.hpv.com.ua": {
@@ -235064,6 +235373,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "he.travel.plus": {
@@ -238003,6 +238315,9 @@
             "tags": [
                 "forum",
                 "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "kukukukuku.fmleasing.pl/forum": {
@@ -238991,6 +239306,9 @@
             "tags": [
                 "forum",
                 "it"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "lnx.edscuola.eu/board": {
@@ -239996,6 +240314,9 @@
                 "de",
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "meduzaland.com/forum": {
@@ -241968,6 +242289,9 @@
                 "dk",
                 "forum",
                 "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "netcongweather.com/phpBB3": {
@@ -245703,6 +246027,9 @@
             "tags": [
                 "forum",
                 "hobby"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "redrocksguidebook.com/forum": {
@@ -246106,6 +246433,9 @@
             "tags": [
                 "forum",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "rm-asso.org/forum": {
@@ -246415,6 +246745,9 @@
             "tags": [
                 "forum",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "rukodelie-ds.ru/forum": {
@@ -246700,6 +247033,9 @@
             "tags": [
                 "forum",
                 "sport"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "samara-masters.ru": {
@@ -246990,6 +247326,9 @@
             "tags": [
                 "forum",
                 "pl"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "scalemodelteam.de/forum": {
@@ -251437,6 +251776,9 @@
             "tags": [
                 "forum",
                 "sport"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "turkology.at/FORUM2": {
@@ -251959,6 +252301,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "upstaterenegadeproductions.com/messageboard": {
@@ -252036,6 +252381,9 @@
             "tags": [
                 "forum",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "uwes-adventureforum.de/For1/Forum/phpBB3": {
@@ -260305,6 +260653,9 @@
                 "forum",
                 "gaming",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.toposrednik.ru": {
@@ -264602,6 +264953,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "pbh.sk": {
@@ -266842,6 +267196,9 @@
             "tags": [
                 "education",
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "step7mm.com/webboard": {
@@ -268837,6 +269194,9 @@
                 "forum",
                 "ru",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "znaksagite.com/7k": {
@@ -282362,6 +282722,9 @@
             "tags": [
                 "anime",
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "anti-malware.ru/forum": {
@@ -285125,6 +285488,9 @@
                 "ca",
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "foro.assassinswow.com": {
@@ -287139,6 +287505,9 @@
                 "forum",
                 "military",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.pokecraft.pl": {
@@ -290234,6 +290603,9 @@
             "tags": [
                 "forum",
                 "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "masterslaverp.com": {
@@ -290308,6 +290680,9 @@
             "tags": [
                 "auto",
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "mcff.net/forum": {
@@ -291538,6 +291913,9 @@
             "tags": [
                 "forum",
                 "religion"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "phobia.lt": {
@@ -295921,6 +296299,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "community.musicinmind.org": {
@@ -297413,6 +297794,9 @@
             "tags": [
                 "forum",
                 "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.karillon.org": {
@@ -298182,6 +298566,9 @@
             "tags": [
                 "forum",
                 "travel"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forums.gratkit.com": {
@@ -299035,6 +299422,9 @@
                 "forum",
                 "gambling",
                 "kg"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "landun-sport.com": {
@@ -300055,6 +300445,9 @@
                 "cn",
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "st5678.com": {
@@ -300269,6 +300662,9 @@
             "tags": [
                 "forum",
                 "hobby"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "the-writer.com": {
@@ -300723,6 +301119,9 @@
                 "cn",
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "yixuantan.com": {
@@ -301886,6 +302285,9 @@
             "tags": [
                 "forum",
                 "trading"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "forum.iota-es.de": {
@@ -302435,6 +302837,9 @@
             "tags": [
                 "forum",
                 "tech"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "hazeron.com/mybb": {
@@ -302534,6 +302939,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "infernalrs.com/forums": {
@@ -305448,6 +305856,9 @@
                 "forum",
                 "medicine",
                 "ru"
+            ],
+            "protection": [
+                "tls_fingerprint"
             ]
         },
         "mulakhasriwaya.com": {
