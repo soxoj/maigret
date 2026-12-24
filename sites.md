@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-24. Maigret currently supports 29647 sites.
+The file was updated on 2026-12-24. Maigret currently supports 29648 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-24. Maigret currently supports 29647 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28625/29647 = 96.55%
-- **Check types:** message 19719 (68.89%), status_code 8834 (30.86%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18499 sites (62.4%) have no country tag
+- **Enabled sites:** 28626/29648 = 96.55%
+- **Check types:** message 19719 (68.88%), status_code 8835 (30.86%), response_url 72 (0.25%)
+- **Countries:** 95 tagged, 18500 sites (62.4%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12272/28625 = 42.87% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8834/28625 = 30.86% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3438/28625 = 12.01% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28625 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12273/28626 = 42.87% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8835/28626 = 30.86% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3438/28626 = 12.01% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28626 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -67,8 +67,8 @@ The file was updated on 2026-12-24. Maigret currently supports 29647 sites.
 - (861)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (741)	`{urlMain}/{username} (Gitea)`
+- (709)	`/{username}`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (708)	`/{username}`
 - (627)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -134,12 +134,12 @@ The file was updated on 2026-12-24. Maigret currently supports 29647 sites.
 - (688)	`video`
 - (644)	`sport`
 - (629)	`music`
-- (417)	`blog`
+- (418)	`blog`
 - (375)	`movies`
 - (372)	`shopping`
 - (343)	`business`
 - (315)	`porn`
-- (296)	`news`
+- (297)	`news`
 
 
 
@@ -3080,6 +3080,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://mama.tomsk.ru/forums) [mama.tomsk.ru (https://mama.tomsk.ru/forums)](https://mama.tomsk.ru/forums)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.ixbt.com) [iXBT (https://forum.ixbt.com)](https://forum.ixbt.com)*: top 100M, forum, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://discourse.haskell.org) [discourse.haskell.org (https://discourse.haskell.org)](https://discourse.haskell.org)*: top 100M, coding, forum, za*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.kompasiana.com/) [Kompasiana (https://www.kompasiana.com/)](https://www.kompasiana.com/)*: top 100M, blog, news, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.sandisk.com) [forums.sandisk.com (https://forums.sandisk.com)](https://forums.sandisk.com)*: top 100M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://discourse.jupyter.org) [discourse.jupyter.org (https://discourse.jupyter.org)](https://discourse.jupyter.org)*: top 100M, forum, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.corsair.com) [CORSAIR (https://forum.corsair.com)](https://forum.corsair.com)*: top 100M, forum, gaming, tech*, search is disabled
