@@ -31,6 +31,28 @@ from .utils import is_country_tag, CaseConverter, enrich_link_str
 
 
 ADDITIONAL_TZINFO = {"CDT": gettz("America/Chicago")}
+
+
+def _parse_report_datetime(value):
+    """Parse a report timestamp into an aware datetime.
+
+    Values without a timezone are read as UTC so that they compare with
+    offset-aware values instead of raising TypeError. A value with no date
+    in it, such as a bare time ("10:30"), is rejected: dateutil would fill
+    in today's date and make it look like the newest timestamp. A value
+    without a year, such as "5 May", parses in year 1 and would look like
+    the oldest timestamp, so it is rejected too.
+    """
+    dt = parse_datetime_str(
+        str(value), default=datetime(1, 1, 1), tzinfos=ADDITIONAL_TZINFO
+    )
+    if dt.year == 1:
+        raise ValueError(f"No date in timestamp: {value!r}")
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
 SUPPORTED_JSON_REPORT_FORMATS = [
     "simple",
     "ndjson",
@@ -575,6 +597,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     # Collect ALL values for key fields across all accounts
     all_fields: Dict[str, list] = {}
     last_seen = None
+    last_seen_dt = None
     for _, _, data in results:
         for _, v in data.items():
             if not v.get("found") or v.get("is_similar"):
@@ -600,8 +623,17 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
-                if ts and (last_seen is None or str(ts) > str(last_seen)):
-                    last_seen = ts
+                if not ts:
+                    continue
+                try:
+                    ts_dt = _parse_report_datetime(ts)
+                    if last_seen_dt is None or ts_dt > last_seen_dt:
+                        last_seen, last_seen_dt = ts, ts_dt
+                except Exception:
+                    if last_seen_dt is None and (
+                        last_seen is None or str(ts) > str(last_seen)
+                    ):
+                        last_seen = ts
 
     lines = []
     lines.append(f"# Report by searching on username \"{username}\"\n")
@@ -804,13 +836,7 @@ def generate_report_context(username_results: list):
                     # and poison every later comparison, so the report
                     # displayed it instead of the earliest real date.
                     try:
-                        new_time = parse_datetime_str(
-                            created_at, tzinfos=ADDITIONAL_TZINFO
-                        )
-                        # A date without a timezone cannot be ordered against
-                        # one with a timezone, so read it as UTC.
-                        if new_time.tzinfo is None:
-                            new_time = new_time.replace(tzinfo=timezone.utc)
+                        new_time = _parse_report_datetime(created_at)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at
