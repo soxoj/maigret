@@ -1684,6 +1684,7 @@ def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch)
         save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})
 
 
+
 def test_markdown_serialized_list_value_becomes_links():
     context = _markdown_context_with_rich_ids()
     ids = context['results'][0][2]['Github']['ids_data']
@@ -1728,3 +1729,41 @@ def test_md_format_value_unhashable_repr_does_not_raise():
     """A repr holding an unhashable value inside a set raises TypeError from the
     literal parse; the value is shown as the text it is instead."""
     assert _md_format_value("['a', {['x']}]") == r"\['a', {​\['x'\]}\]".replace("\u200b", "")
+def _context_with_ids(ids_data):
+    results = _username_results_with_created_at(None)
+    for v in results[0][2].values():
+        v['status'].ids_data = ids_data
+        v['ids_data'] = ids_data
+    return generate_report_context(results)
+
+
+def test_reports_skip_socid_internal_fields():
+    """socid_extractor names the scheme it used in _extractor."""
+    context = _context_with_ids({'fullname': 'Jo Example', '_extractor': 'phpBB'})
+
+    pages = [generate_markdown_report(context)]
+    for is_pdf in (False, True):
+        template, css = generate_report_template(is_pdf=is_pdf)
+        pages.append(template.render(css=css, **context))
+
+    for page in pages:
+        assert 'Jo Example' in page
+        assert 'xtractor' not in page
+        assert 'phpBB' not in page
+
+
+@pytest.mark.parametrize('is_pdf', [False, True])
+def test_html_and_pdf_reports_show_socid_list_strings_as_lists(is_pdf):
+    """socid_extractor returns a list as its repr."""
+    context = _context_with_ids({
+        'forums': "['Forum 1-3', 'News']",
+        'bio': '[not a list',
+        'about': "['a', {['x']}]",  # literal_eval raises TypeError
+    })
+    template, css = generate_report_template(is_pdf=is_pdf)
+    page = template.render(css=css, **context)
+
+    assert 'Forum 1-3, News' in page
+    assert "['Forum" not in page and '[&#39;Forum' not in page
+    assert '[not a list' in page
+    assert str(escape("['a', {['x']}]")) in page
