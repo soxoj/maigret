@@ -320491,37 +320491,6 @@
             "usernameClaimed": "victor",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Wellfound": {
-            "tags": [
-                "business",
-                "career",
-                "networking"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 21923,
-            "urlMain": "https://wellfound.com/",
-            "url": "https://wellfound.com/u/{username}",
-            "usernameClaimed": "naval",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "The StoryGraph": {
-            "tags": [
-                "books",
-                "reading"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "profile on The StoryGraph"
-            ],
-            "absenceStrs": [
-                "<title>Not Found"
-            ],
-            "alexaRank": 19301,
-            "urlMain": "https://app.thestorygraph.com/",
-            "url": "https://app.thestorygraph.com/profile/{username}",
-            "usernameClaimed": "nadia",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Hardcover": {
             "tags": [
                 "books",
@@ -320593,18 +320562,6 @@
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Cara": {
-            "tags": [
-                "art",
-                "photo"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 46198,
-            "urlMain": "https://cara.app/",
-            "url": "https://cara.app/{username}",
-            "usernameClaimed": "loish",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Audiomack": {
             "tags": [
                 "music"
@@ -320639,17 +320596,6 @@
             "alexaRank": 33335,
             "urlMain": "https://stan.store/",
             "url": "https://stan.store/{username}",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "lit.link": {
-            "tags": [
-                "links"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 12028,
-            "urlMain": "https://lit.link/",
-            "url": "https://lit.link/en/{username}",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -320995,22 +320941,6 @@
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "LastDodo": {
-            "tags": [
-                "hobby",
-                "nl",
-                "shopping"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "row-information-awards"
-            ],
-            "alexaRank": 63088,
-            "urlMain": "https://www.lastdodo.nl/",
-            "url": "https://www.lastdodo.nl/nl/users/{username}",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Contra": {
             "tags": [
                 "freelance"
@@ -321106,19 +321036,6 @@
             "urlMain": "https://www.twine.net/",
             "url": "https://www.twine.net/{username}",
             "usernameClaimed": "stuart",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "Stocktwits": {
-            "tags": [
-                "finance",
-                "stock",
-                "trading"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 11934,
-            "urlMain": "https://stocktwits.com/",
-            "url": "https://stocktwits.com/{username}",
-            "usernameClaimed": "howardlindzon",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Savee": {
@@ -321217,19 +321134,6 @@
             "alexaRank": 5934,
             "urlMain": "https://www.whatnot.com/",
             "url": "https://www.whatnot.com/user/{username}",
-            "usernameClaimed": "john",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "Kit": {
-            "tags": [
-                "blog",
-                "business"
-            ],
-            "checkType": "status_code",
-            "regexCheck": "^[A-Za-z0-9][A-Za-z0-9-]*$",
-            "alexaRank": 4132,
-            "urlMain": "https://kit.com/",
-            "url": "https://{username}.kit.com/",
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -321479,29 +321383,6 @@
             "usernameClaimed": "rutube",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Campsite": {
-            "tags": [
-                "links"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 39785,
-            "urlMain": "https://campsite.bio/",
-            "url": "https://campsite.bio/{username}",
-            "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "TasteDive": {
-            "tags": [
-                "movies",
-                "music"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 137294,
-            "urlMain": "https://tastedive.com/",
-            "url": "https://tastedive.com/{username}",
-            "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Hypothesis": {
             "tags": [
                 "bookmarks",
@@ -321513,27 +321394,6 @@
             "url": "https://hypothes.is/users/{username}",
             "usernameClaimed": "jeremydean",
             "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "Zillow": {
-            "tags": [
-                "business",
-                "us"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                " | Zillow"
-            ],
-            "absenceStrs": [
-                "Real Estate Agent Reviews"
-            ],
-            "alexaRank": 792,
-            "urlMain": "https://www.zillow.com/",
-            "url": "https://www.zillow.com/profile/{username}/",
-            "usernameClaimed": "Maggie-Alegria",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "protection": [
-                "tls_fingerprint"
-            ]
         },
         "Nexus Mods": {
             "tags": [
@@ -321549,35 +321409,6 @@
                 "tls_fingerprint"
             ]
         },
-        "MakerWorld": {
-            "tags": [
-                "3d",
-                "design"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 4998,
-            "urlMain": "https://makerworld.com/",
-            "url": "https://makerworld.com/en/@{username}",
-            "usernameClaimed": "BambuLab",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "protection": [
-                "tls_fingerprint"
-            ]
-        },
-        "Payhip": {
-            "tags": [
-                "shopping"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 6793,
-            "urlMain": "https://payhip.com/",
-            "url": "https://payhip.com/{username}",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "protection": [
-                "tls_fingerprint"
-            ]
-        },
         "HeyLink.me": {
             "tags": [
                 "links"
@@ -321587,21 +321418,6 @@
             "urlMain": "https://heylink.me/",
             "url": "https://heylink.me/{username}/",
             "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "protection": [
-                "tls_fingerprint"
-            ]
-        },
-        "MyFigureCollection": {
-            "tags": [
-                "anime",
-                "hobby"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 5723,
-            "urlMain": "https://myfigurecollection.net/",
-            "url": "https://myfigurecollection.net/profile/{username}",
-            "usernameClaimed": "climbatize",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "protection": [
                 "tls_fingerprint"
@@ -321632,21 +321448,6 @@
             "urlMain": "https://pixieset.com/",
             "url": "https://{username}.pixieset.com/",
             "usernameClaimed": "john",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "protection": [
-                "tls_fingerprint"
-            ]
-        },
-        "Creativepool": {
-            "tags": [
-                "career",
-                "design"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 73898,
-            "urlMain": "https://creativepool.com/",
-            "url": "https://creativepool.com/{username}",
-            "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "protection": [
                 "tls_fingerprint"
@@ -321721,24 +321522,6 @@
             "urlMain": "https://onlylinks.com/",
             "url": "https://onlylinks.com/{username}",
             "usernameClaimed": "onlylinks",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "SoFurry": {
-            "tags": [
-                "art",
-                "erotic"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "\"@type\":\"ProfilePage\""
-            ],
-            "absenceStrs": [
-                "<title>Profile - SoFurry</title>"
-            ],
-            "alexaRank": 119391,
-            "urlMain": "https://sofurry.com/",
-            "url": "https://sofurry.com/u/{username}",
-            "usernameClaimed": "toumal",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Itaku": {
