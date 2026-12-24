@@ -1546,7 +1546,9 @@ async def maigret(
 
     def dns_checker():
         nonlocal shared_dns_resolver
-        if not check_domains:
+        # DNS lookups go to the system resolver and cannot be carried by the
+        # proxy, so making them would disclose the username outside of it.
+        if not check_domains or proxy:
             return CheckerMock()
         if shared_dns_resolver is None:
             shared_dns_resolver = aiodns.DNSResolver(loop=asyncio.get_event_loop())
