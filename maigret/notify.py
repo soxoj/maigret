@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import unicodedata
+from urllib.request import url2pathname
 
 from colorama import Fore, Style, init
 
@@ -409,7 +410,7 @@ def _version_label() -> str:
         if not commit and (info.get("dir_info") or {}).get("editable"):
             url = info.get("url", "")
             if url.startswith("file://"):
-                commit = _git_head(url[len("file://") :])
+                commit = _git_head(url2pathname(url[len("file://") :]))
         if commit:
             return f"{__version__}+{commit[:7]}"
     except Exception:
