@@ -935,6 +935,7 @@ def test_site_zero_and_non_default_values_are_preserved(tmp_path):
             'engines': {},
             'sites': {
                 'Example': {
+                    'url': 'https://example.com/{username}',
                     'urlMain': 'https://example.com',
                     'rank': 0,
                     'weight': 0.0,
@@ -1035,3 +1036,4 @@ def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
         "%41%42",
         "vk_id",
     )
+

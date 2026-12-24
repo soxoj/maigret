@@ -12,6 +12,21 @@ from .utils import CaseConverter, URLMatcher, decode_percent_username, is_countr
 
 logger = logging.getLogger(__name__)
 
+VALID_CHECK_TYPES = ("status_code", "message", "response_url")
+
+
+def _has_username_placeholder(value: Any) -> bool:
+    if isinstance(value, str):
+        return "{username}" in value or "{}" in value
+    if isinstance(value, dict):
+        return any(
+            _has_username_placeholder(k) or _has_username_placeholder(v)
+            for k, v in value.items()
+        )
+    if isinstance(value, list):
+        return any(_has_username_placeholder(item) for item in value)
+    return False
+
 
 def _requests_proxies(proxy: Optional[str]) -> Optional[Dict[str, str]]:
     """Build the requests proxy mapping for --proxy, or None when it is unset.
@@ -215,8 +230,72 @@ class MaigretSite:
             return self.__is_equal_by_url_or_name(other)
         return False
 
+    def validate(self) -> None:
+        if not isinstance(self.url, str) or not self.url.strip():
+            raise ValueError(
+                f"Invalid site '{self.name}': field 'url' must be a non-empty string, "
+                f"got {self.url!r}"
+            )
+
+        if not isinstance(self.tags, list) or not all(
+            isinstance(tag, str) for tag in self.tags
+        ):
+            raise ValueError(
+                f"Invalid site '{self.name}': field 'tags' must be a list of strings, "
+                f"got {self.tags!r}"
+            )
+
+        if (
+            not isinstance(self.alexa_rank, int)
+            or isinstance(self.alexa_rank, bool)
+            or self.alexa_rank < 0
+        ):
+            raise ValueError(
+                f"Invalid site '{self.name}': field 'alexaRank' must be a non-negative integer, "
+                f"got {self.alexa_rank!r}"
+            )
+
+        for field_name, attr_name in (
+            ("presenseStrs", "presense_strs"),
+            ("absenceStrs", "absence_strs"),
+        ):
+            val = getattr(self, attr_name)
+            if not isinstance(val, list) or not all(isinstance(s, str) for s in val):
+                raise ValueError(
+                    f"Invalid site '{self.name}': field '{field_name}' must be a list of strings, "
+                    f"got {val!r}"
+                )
+
+        if (
+            self.check_type != "" or "check_type" in self.stated_fields or not self.engine
+        ) and (
+            not isinstance(self.check_type, str)
+            or self.check_type not in VALID_CHECK_TYPES
+        ):
+            raise ValueError(
+                f"Invalid site '{self.name}': field 'checkType' must be one of "
+                f"{', '.join(VALID_CHECK_TYPES)}, got {self.check_type!r}"
+            )
+
+        if self.request_head_only and self.check_type in ("message", "response_url"):
+            raise ValueError(
+                f"Invalid site '{self.name}': field 'requestHeadOnly' cannot be used "
+                f"with checkType '{self.check_type}'"
+            )
+
+        if not (
+            _has_username_placeholder(self.url)
+            or _has_username_placeholder(self.url_probe)
+            or _has_username_placeholder(self.request_payload)
+            or _has_username_placeholder(self.get_params)
+        ):
+            raise ValueError(
+                f"Invalid site '{self.name}': field 'url' (or 'urlProbe', 'requestPayload', "
+                f"'getParams') must contain a username placeholder ('{{username}}' or '{{}}')"
+            )
+
     def update_detectors(self):
-        if "url" in self.__dict__:
+        if "url" in self.__dict__ and isinstance(self.url, str):
             url = self.url
             for group in ["urlMain", "urlSubpath"]:
                 if group in url:
@@ -624,12 +703,20 @@ class MaigretDatabase:
 
         for site_name in site_data:
             try:
-                maigret_site = MaigretSite(site_name, site_data[site_name])
+                site_info = site_data[site_name]
+                if not isinstance(site_info, dict):
+                    raise ValueError(
+                        f"Invalid site '{site_name}': entry must be an object, "
+                        f"got {type(site_info).__name__}"
+                    )
 
-                engine = site_data[site_name].get("engine")
+                maigret_site = MaigretSite(site_name, site_info)
+
+                engine = site_info.get("engine")
                 if engine:
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
+                maigret_site.validate()
                 self._sites.append(maigret_site)
             except KeyError as error:
                 raise ValueError(
@@ -961,3 +1048,5 @@ class MaigretDatabase:
                 else f"{count}\t{item}{mark}\n"
             )
         return output
+
+
