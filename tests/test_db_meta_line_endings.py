@@ -80,7 +80,8 @@ def test_saved_database_has_no_crlf(tmp_path):
     """
     saved = tmp_path / "data.json"
     MaigretDatabase().load_from_str(
-        '{"engines": {}, "sites": {"Example": {"urlMain": "https://example.com"}}}'
+        '{"engines": {}, "sites": {"Example": {"url": "https://example.com/{username}", "urlMain": "https://example.com"}}}'
     ).save_to_file(str(saved))
 
     assert b"\r\n" not in saved.read_bytes()
+

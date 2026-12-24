@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-24. Maigret currently supports 29648 sites.
+The file was updated on 2026-12-24. Maigret currently supports 29647 sites.
 
 ## Contents
 
@@ -18,9 +18,9 @@ The file was updated on 2026-12-24. Maigret currently supports 29648 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28626/29648 = 96.55%
+- **Enabled sites:** 28626/29647 = 96.56%
 - **Check types:** message 19719 (68.88%), status_code 8835 (30.86%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18500 sites (62.4%) have no country tag
+- **Countries:** 95 tagged, 18499 sites (62.4%) have no country tag
 
 ### Check strength
 
@@ -75,7 +75,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29648 sites.
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (503)	`{urlMain}/{username} (GitLab)`
 - (502)	`/@{username}`
-- (422)	`/u/{username}`
+- (421)	`/u/{username}`
 - (403)	`{urlMain}/a/{username} (PeerTube)`
 
 
@@ -124,7 +124,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29648 sites.
 - (6154)	`discussion`
 - (3620)	`tech`
 - (2067)	`gaming`
-- (1867)	`social`
+- (1866)	`social`
 - (1625)	`coding`
 - (1354)	`wiki`
 - (1031)	`hobby`
@@ -265,7 +265,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.snapchat.com) [Snapchat (https://www.snapchat.com)](https://www.snapchat.com)*: top 1K, apps, messaging, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://trello.com/) [Trello (https://trello.com/)](https://trello.com/)*: top 1K, apps, business, tasks*
 1. ![](https://www.google.com/s2/favicons?domain=https://ok.ru/) [OK (https://ok.ru/)](https://ok.ru/)*: top 1K, ru, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://photobucket.com/) [Photobucket (https://photobucket.com/)](https://photobucket.com/)*: top 1K, photo, sharing, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.udemy.com) [Udemy (https://www.udemy.com)](https://www.udemy.com)*: top 1K, education*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.shutterstock.com) [Shutterstock (https://www.shutterstock.com)](https://www.shutterstock.com)*: top 1K, art, music, photo, stock*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mixcloud.com/) [MixCloud (https://www.mixcloud.com/)](https://www.mixcloud.com/)*: top 1K, music, social, streaming*
