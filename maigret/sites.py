@@ -536,8 +536,10 @@ class MaigretDatabase:
         # a save writes them back instead of dropping them.
         self._unvalidated_sites: Dict[str, Any] = {}
         # Every entry name in the order the file listed them, skipped ones
-        # included, so a save keeps the database in its original order.
-        self._site_order: List[str] = []
+        # included, so a save keeps the database in its original order. A dict
+        # keeps that order and makes the membership test constant-time: a list
+        # here made loading the 29k-site base about twice as slow.
+        self._site_order: Dict[str, None] = {}
 
     @property
     def sites(self):
@@ -746,8 +748,7 @@ class MaigretDatabase:
             self._engines.append(MaigretEngine(engine_name, engines_data[engine_name]))
 
         for site_name in site_data:
-            if site_name not in self._site_order:
-                self._site_order.append(site_name)
+            self._site_order[site_name] = None
 
             try:
                 maigret_site = MaigretSite(site_name, site_data[site_name])
