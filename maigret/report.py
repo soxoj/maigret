@@ -16,7 +16,10 @@ from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
-import xmind  # type: ignore[import-untyped]
+try:
+    import xmind  # type: ignore[import-untyped]
+except ImportError:  # optional: only the XMind report needs it
+    xmind = None
 from dateutil.tz import gettz
 from dateutil.parser import parse as parse_datetime_str
 from jinja2 import Template
@@ -28,6 +31,28 @@ from .utils import is_country_tag, CaseConverter, enrich_link_str
 
 
 ADDITIONAL_TZINFO = {"CDT": gettz("America/Chicago")}
+
+
+def _parse_report_datetime(value):
+    """Parse a report timestamp into an aware datetime.
+
+    Values without a timezone are read as UTC so that they compare with
+    offset-aware values instead of raising TypeError. A value with no date
+    in it, such as a bare time ("10:30"), is rejected: dateutil would fill
+    in today's date and make it look like the newest timestamp. A value
+    without a year, such as "5 May", parses in year 1 and would look like
+    the oldest timestamp, so it is rejected too.
+    """
+    dt = parse_datetime_str(
+        str(value), default=datetime(1, 1, 1), tzinfos=ADDITIONAL_TZINFO
+    )
+    if dt.year == 1:
+        raise ValueError(f"No date in timestamp: {value!r}")
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
 SUPPORTED_JSON_REPORT_FORMATS = [
     "simple",
     "ndjson",
@@ -361,9 +386,18 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
                         if isinstance(v, str) and v.startswith('['):
                             try:
                                 v_data = ast.literal_eval(v)
-                            except Exception as e:
-                                logging.error(e)
-                                continue
+                            except (
+                                ValueError,
+                                SyntaxError,
+                                MemoryError,
+                                RecursionError,
+                                TypeError,
+                            ):
+                                # Text that merely starts with "[" (a bio like
+                                # "[dev] ...") is an ordinary value, not a list.
+                                # A repr holding an unhashable value inside a set
+                                # raises TypeError from the literal parse.
+                                v_data = v
 
                         if isinstance(v_data, list):
                             list_node_name = graph.add_node(k, v_data)
@@ -563,6 +597,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     # Collect ALL values for key fields across all accounts
     all_fields: Dict[str, list] = {}
     last_seen = None
+    last_seen_dt = None
     for _, _, data in results:
         for _, v in data.items():
             if not v.get("found") or v.get("is_similar"):
@@ -588,8 +623,17 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
-                if ts and (last_seen is None or str(ts) > str(last_seen)):
-                    last_seen = ts
+                if not ts:
+                    continue
+                try:
+                    ts_dt = _parse_report_datetime(ts)
+                    if last_seen_dt is None or ts_dt > last_seen_dt:
+                        last_seen, last_seen_dt = ts, ts_dt
+                except Exception:
+                    if last_seen_dt is None and (
+                        last_seen is None or str(ts) > str(last_seen)
+                    ):
+                        last_seen = ts
 
     lines = []
     lines.append(f"# Report by searching on username \"{username}\"\n")
@@ -740,7 +784,13 @@ def _country_tag(pycountry, value) -> Optional[str]:
         if is_country_tag(value):
             country = pycountry.countries.get(alpha_2=value)
         else:
-            country = pycountry.countries.search_fuzzy(value)[0]
+            # An exact name comes first: the fuzzy search also scores
+            # subdivision names, and puts Nigeria (it has a Niger State)
+            # above Niger.
+            try:
+                country = pycountry.countries.lookup(value)
+            except LookupError:
+                country = pycountry.countries.search_fuzzy(value)[0]
         return country.alpha_2.lower() if country else None
     except Exception as e:
         logging.debug("Pycountry exception: %s", str(e), exc_info=True)
@@ -786,13 +836,7 @@ def generate_report_context(username_results: list):
                     # and poison every later comparison, so the report
                     # displayed it instead of the earliest real date.
                     try:
-                        new_time = parse_datetime_str(
-                            created_at, tzinfos=ADDITIONAL_TZINFO
-                        )
-                        # A date without a timezone cannot be ordered against
-                        # one with a timezone, so read it as UTC.
-                        if new_time.tzinfo is None:
-                            new_time = new_time.replace(tzinfo=timezone.utc)
+                        new_time = _parse_report_datetime(created_at)
                         if first_seen_dt is None or new_time < first_seen_dt:
                             first_seen_dt = new_time
                             first_seen = created_at
@@ -1106,6 +1150,12 @@ def _normalize_xmind_archive(filename):
 
 
 def save_xmind_report(filename, username, results):
+    if xmind is None:
+        raise RuntimeError(
+            "The XMind report needs the optional 'XMind' package "
+            "(pip install XMind); it is not installed"
+        )
+
     # Start with a fresh workbook, but keep the previous report until the new
     # archive has been saved, normalized and validated successfully.
     report_path = os.path.abspath(os.fspath(filename))
@@ -1121,22 +1171,35 @@ def save_xmind_report(filename, username, results):
         os.replace(staging_path, report_path)
 
 
+_XML_ILLEGAL_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xmind_text(value) -> str:
+    """Text for an XMind title or label.
+
+    XMind stores them in XML, which cannot carry most control characters. A
+    scraped bio with one in it left content.xml not well-formed and the whole
+    .xmind file unreadable, so they are dropped.
+    """
+    return _XML_ILLEGAL_CHARS.sub("", str(value))
+
+
 def add_xmind_subtopic(userlink, k, v, supposed_data):
     currentsublabel = userlink.addSubTopic()
     field = "fullname" if k == "name" else k
     if field not in supposed_data:
         supposed_data[field] = []
     supposed_data[field].append(v)
-    currentsublabel.setTitle("%s: %s" % (k, v))
+    currentsublabel.setTitle(_xmind_text("%s: %s" % (k, v)))
 
 
 def design_xmind_sheet(sheet, username, results):
     alltags: Dict[str, Any] = {}
     supposed_data: Dict[str, Any] = {}
 
-    sheet.setTitle("%s Analysis" % (username))
+    sheet.setTitle(_xmind_text("%s Analysis" % (username)))
     root_topic1 = sheet.getRootTopic()
-    root_topic1.setTitle("%s" % (username))
+    root_topic1.setTitle(_xmind_text(username))
 
     undefinedsection = root_topic1.addSubTopic()
     undefinedsection.setTitle("Undefined")
@@ -1156,9 +1219,9 @@ def design_xmind_sheet(sheet, username, results):
                 error_section.setTitle("Errors")
 
             userlink = error_section.addSubTopic()
-            userlink.setTitle(f"{website_name}: {error_reason}")
+            userlink.setTitle(_xmind_text(f"{website_name}: {error_reason}"))
             if dictionary.get("url_user"):
-                userlink.addLabel(dictionary["url_user"])
+                userlink.addLabel(_xmind_text(dictionary["url_user"]))
             continue
 
         stripped_tags = list(map(lambda x: x.strip(), result_status.tags))
@@ -1170,7 +1233,7 @@ def design_xmind_sheet(sheet, username, results):
         for tag in normalized_tags:
             if tag not in alltags:
                 tagsection = root_topic1.addSubTopic()
-                tagsection.setTitle(tag)
+                tagsection.setTitle(_xmind_text(tag))
                 alltags[tag] = tagsection
             # A section created for an earlier site is still this site's section.
             # Setting the category only when a section was created filed every
@@ -1179,7 +1242,7 @@ def design_xmind_sheet(sheet, username, results):
 
         section = alltags[category] if category else undefinedsection
         userlink = section.addSubTopic()
-        userlink.addLabel(result_status.site_url_user)
+        userlink.addLabel(_xmind_text(result_status.site_url_user))
 
         ids_data = result_status.ids_data or {}
         for k, v in ids_data.items():
@@ -1197,4 +1260,4 @@ def design_xmind_sheet(sheet, username, results):
         undefinedsection.setTitle("SUPPOSED DATA")
         for k, v in filtered_supposed_data.items():
             currentsublabel = undefinedsection.addSubTopic()
-            currentsublabel.setTitle("%s: %s" % (k, v))
+            currentsublabel.setTitle(_xmind_text("%s: %s" % (k, v)))

@@ -4,6 +4,7 @@ import io
 import itertools
 import re
 
+import pytest
 from markupsafe import Markup
 
 from maigret.utils import (
@@ -228,6 +229,28 @@ def test_get_dict_ascii_tree_handles_non_string_values():
     assert get_dict_ascii_tree([('uid', 42)], new_line=False) == '└─uid: 42'
 
 
+def test_get_dict_ascii_tree_expands_list_with_an_apostrophe():
+    # repr() switches to double quotes for an item that holds an apostrophe
+    aliases = ["Sinead O'Connor", 'shuhada']
+    assert (
+        get_dict_ascii_tree([('aliases', str(aliases))], new_line=False)
+        == "└─aliases: \n   ├─ Sinead O'Connor\n   └─ shuhada"
+    )
+
+
+@pytest.mark.parametrize(
+    'bio',
+    [
+        "['90s kid",
+        "['a'] or ['b']",
+        "['a'], ['b']",
+        "['a', {['b']}]",
+    ],
+)
+def test_get_dict_ascii_tree_keeps_text_that_is_not_a_list(bio):
+    assert get_dict_ascii_tree([('bio', bio)], new_line=False) == f'└─bio: {bio}'
+
+
 def test_get_match_ratio():
     fun = get_match_ratio(["test", "maigret", "username"])
 
@@ -368,6 +391,16 @@ def test_url_regexp_prefix_style_username_regexp():
     match = regexp.match('http://www.example.ru/forum/user/lisa?tab=1')
     assert match and match.group(URLMatcher.USERNAME_GROUP) == 'lisa'
     assert not regexp.match('http://www.example.ru/forum/user/lisa/posts')
+
+
+def test_url_regexp_unanchored_username_regexp():
+    regexp = URLMatcher.make_profile_url_regexp(
+        'https://example.com/{username}', r'\w{4,32}'
+    )
+    match = regexp.match('https://example.com/john.doe')
+    assert match and match.group(URLMatcher.USERNAME_GROUP) == 'john.doe'
+    assert not regexp.match('https://example.com/j.d')
+    assert not regexp.match('https://example.com/john/posts')
 
 
 def test_url_regexp_fully_anchored_username_regexp_is_unchanged():

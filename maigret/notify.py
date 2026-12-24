@@ -6,13 +6,78 @@ This module defines objects for notifying the caller about the results of querie
 import importlib.metadata
 import json
 import os
+import re
 import sys
+import unicodedata
+from urllib.request import url2pathname
 
 from colorama import Fore, Style, init
 
 from .__version__ import __version__
 from .result import MaigretCheckStatus, KeywordMatchStatus
 from .utils import get_dict_ascii_tree
+
+
+# --- what may go on the terminal -------------------------------------------
+
+# Whitespace inside a value is collapsed to a space: the notifier prints one
+# account per line and the extracted-data tree under it assumes single-line
+# values.
+_LINE_BREAKING_CONTROLS = "\t\n\r\v\f"
+
+# A whole escape sequence, not just its ESC: dropping the ESC alone printed a
+# site name of "Ev\x1b[31mil" as "Ev[31mil". CSI (colour, cursor, erase), OSC
+# (window title, hyperlinks) and the two-character escapes are the forms a page
+# can use here.
+_ANSI_SEQUENCE = re.compile(
+    r"\x1b\[[0-?]*[ -/]*[@-~]"  # CSI ... final byte
+    r"|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)?"  # OSC ... BEL or string terminator
+    r"|\x1b[@-_]"  # other two-character escapes
+)
+
+# Kept even though they are format characters: U+200C (ZWNJ) is what joins the
+# letters of a Persian or Urdu word, and U+200D (ZWJ) is what makes a family
+# emoji one glyph. Neither reorders a line, which is what the rest of Cf is
+# dropped for.
+_KEPT_FORMAT_CHARS = "\u200c\u200d"
+
+
+def _printable_text(text) -> str:
+    """Return text as it is safe to put on a terminal line.
+
+    Everything printed here that came from somewhere else (the extracted
+    fields of a profile page, the error text, the site name, the username) is
+    data the terminal will obey. A page whose "full name" is
+    "\\x1b[2J\\x1b]0;pwned\\x07" cleared the screen it was reported on, and a
+    name carrying U+202E reversed the rest of the line. C0/C1 controls and the
+    format characters that reorder or hide text are dropped; printable text,
+    including non-Latin scripts, is left exactly as it is.
+    """
+    text = str(text)
+    if text.isprintable():
+        return text
+    text = _ANSI_SEQUENCE.sub("", text)
+    kept = []
+    for char in text:
+        if char in _LINE_BREAKING_CONTROLS:
+            kept.append(" ")
+        elif char in _KEPT_FORMAT_CHARS:
+            kept.append(char)
+        elif unicodedata.category(char) in ("Cc", "Cf"):
+            continue
+        else:
+            kept.append(char)
+    return "".join(kept)
+
+
+def _printable_value(value):
+    """_printable_text() for one extracted-data field, whose value is a
+    string, or a list of them when the page listed links or accounts."""
+    if isinstance(value, str):
+        return _printable_text(value)
+    if isinstance(value, (list, tuple)):
+        return [_printable_value(item) for item in value]
+    return value
 
 
 class QueryNotifyPrint:
@@ -100,6 +165,8 @@ class QueryNotifyPrint:
             return
 
         title = f"Checking {id_type}"
+        if message is not None:
+            message = _printable_text(message)
         if self.color:
             _print_encodable(
                 Style.BRIGHT
@@ -129,14 +196,16 @@ class QueryNotifyPrint:
             _print_encodable(msg)
 
     def success(self, message, symbol="+"):
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.GREEN, msg)
 
     def warning(self, message, symbol="-", advice=None):
         """Print a warning. When ``advice`` is supplied it is appended after
         the headline in *normal* weight (same colour), so the actionable
         text reads as guidance rather than as part of the alarm itself."""
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
+        if advice:
+            advice = _printable_text(advice)
         if advice and self.color:
             # Bold + yellow for the count line; turn off bold for the advice
             # but keep the yellow until the line is reset at the end.
@@ -153,7 +222,7 @@ class QueryNotifyPrint:
             self._colored_print(Fore.YELLOW, msg)
 
     def info(self, message, symbol="*"):
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.BLUE, msg)
 
     def enrich(self, message, symbol="*", verbose_only=False):
@@ -162,7 +231,7 @@ class QueryNotifyPrint:
         if verbose_only and not self.verbose:
             return
         sys.stdout.write("\x1b[1K\r")
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.MAGENTA, msg)
 
     def update(self, result, is_similar=False):
@@ -190,11 +259,16 @@ class QueryNotifyPrint:
             if not self.verbose:
                 # _extractor is metadata from socid_extractor 0.1+; hide in default view
                 items = [(k, v) for k, v in items if k != "_extractor"]
+            # Both halves of a field are page-controlled, and the tree is
+            # printed as one account's block of lines: a value carrying a
+            # newline or a terminal escape would break out of it.
+            items = [(_printable_text(k), _printable_value(v)) for k, v in items]
             ids_data_text = get_dict_ascii_tree(items, " ")
 
         # Output to the terminal is desired.
         if result.status == MaigretCheckStatus.CLAIMED:
-            site_text = result.site_name
+            site_text = _printable_text(result.site_name)
+            site_url_user = _printable_text(result.site_url_user)
             if self.show_confidence and result.confidence:
                 # padded to the longest tag, "[conf medium]", so site names line up
                 site_text = f"{f'[conf {result.confidence}]':<13} {site_text}"
@@ -209,7 +283,7 @@ class QueryNotifyPrint:
                     site_text,
                     color,
                     color,
-                    result.site_url_user + ids_data_text,
+                    site_url_user + ids_data_text,
                 )
             else:
                 # Normal claimed site
@@ -220,13 +294,13 @@ class QueryNotifyPrint:
                     site_text,
                     color,
                     color,
-                    result.site_url_user + ids_data_text,
+                    site_url_user + ids_data_text,
                 )
         elif result.status == MaigretCheckStatus.AVAILABLE:
             if not self.print_found_only:
                 notify = self.make_terminal_notify(
                     "-",
-                    result.site_name,
+                    _printable_text(result.site_name),
                     Fore.RED,
                     Fore.YELLOW,
                     "Not found!" + ids_data_text,
@@ -235,17 +309,17 @@ class QueryNotifyPrint:
             if not self.skip_check_errors:
                 notify = self.make_terminal_notify(
                     "?",
-                    result.site_name,
+                    _printable_text(result.site_name),
                     Fore.RED,
                     Fore.RED,
-                    str(self.result.error) + ids_data_text,
+                    _printable_text(self.result.error) + ids_data_text,
                 )
         elif result.status == MaigretCheckStatus.ILLEGAL:
             if not self.print_found_only:
                 text = "Illegal Username Format For This Site!"
                 notify = self.make_terminal_notify(
                     "-",
-                    result.site_name,
+                    _printable_text(result.site_name),
                     Fore.RED,
                     Fore.YELLOW,
                     text + ids_data_text,
@@ -336,7 +410,7 @@ def _version_label() -> str:
         if not commit and (info.get("dir_info") or {}).get("editable"):
             url = info.get("url", "")
             if url.startswith("file://"):
-                commit = _git_head(url[len("file://") :])
+                commit = _git_head(url2pathname(url[len("file://") :]))
         if commit:
             return f"{__version__}+{commit[:7]}"
     except Exception:
@@ -372,7 +446,6 @@ def _print_encodable(text: str) -> None:
     except UnicodeEncodeError:
         encoding = getattr(sys.stdout, "encoding", None) or "ascii"
         print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
-
 
 def _format_intro(use_color: bool) -> str:
     if not use_color:
@@ -412,3 +485,4 @@ def print_donate_banner(no_color: bool = False, silent: bool = False) -> None:
         print(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
         return
     _print_encodable(_format_donate_banner(use_color=not no_color))
+

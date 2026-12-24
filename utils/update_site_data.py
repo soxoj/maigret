@@ -92,7 +92,7 @@ def fetch_majestic_million():
     ranks = {}
     url = "https://downloads.majestic.com/majestic_million.csv"
     try:
-        response = requests.get(url, stream=True)
+        response = requests.get(url, stream=True, timeout=60)
         response.raise_for_status()
         
         csv_file = io.StringIO(response.text)
@@ -172,7 +172,21 @@ def get_step_rank(rank):
     if rank == 0 or rank == sys.maxsize:
         return get_readable_rank(valid_step_ranks[-1])
     else:
-        return get_readable_rank(list(filter(lambda x: x >= rank, valid_step_ranks))[0])
+        # A rank beyond the largest step must not crash with IndexError.
+        step = next((x for x in valid_step_ranks if x >= rank), valid_step_ranks[-1])
+        return get_readable_rank(step)
+
+
+def rotate_zero_ranks(sites_full_list):
+    """Move sites with rank 0 to the end of the list, keeping the order.
+
+    The loop this replaces popped from the front while the first entry had
+    rank 0 and appended it at the back: it never terminated when EVERY site
+    had rank 0, and it raised IndexError on an empty list.
+    """
+    nonzero = [t for t in sites_full_list if t[1] != 0]
+    zero = [t for t in sites_full_list if t[1] == 0]
+    return nonzero + zero
 
 
 def main():
@@ -243,9 +257,7 @@ Rank data fetched from Majestic Million by domains.
 
     sites_full_list.sort(reverse=False, key=lambda x: x[1])
 
-    while sites_full_list[0][1] == 0:
-        site = sites_full_list.pop(0)
-        sites_full_list.append(site)
+    sites_full_list = rotate_zero_ranks(sites_full_list)
 
     for num, site_tuple in enumerate(sites_full_list):
         site, rank = site_tuple
