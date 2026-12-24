@@ -532,6 +532,12 @@ class MaigretDatabase:
         self._tags: list = []
         self._sites: list = []
         self._engines: list = []
+        # Entries that failed validation, kept exactly as the file had them so
+        # a save writes them back instead of dropping them.
+        self._unvalidated_sites: Dict[str, Any] = {}
+        # Every entry name in the order the file listed them, skipped ones
+        # included, so a save keeps the database in its original order.
+        self._site_order: List[str] = []
 
     @property
     def sites(self):
@@ -688,8 +694,22 @@ class MaigretDatabase:
         if '://' in filename:
             return self
 
+        valid = {site.name: site.strip_engine_data().json for site in self._sites}
+
+        # An entry that failed validation is written back unchanged: a typo in
+        # a custom database must not delete the site on the next save.
+        sites: Dict[str, Any] = {}
+        for name in self._site_order:
+            if name in valid:
+                sites[name] = valid[name]
+            elif name in self._unvalidated_sites:
+                sites[name] = self._unvalidated_sites[name]
+        for name, entry in valid.items():
+            if name not in sites:
+                sites[name] = entry
+
         db_data = {
-            "sites": {site.name: site.strip_engine_data().json for site in self._sites},
+            "sites": sites,
             "engines": {engine.name: engine.json for engine in self._engines},
             "tags": self._tags,
         }
@@ -726,6 +746,9 @@ class MaigretDatabase:
             self._engines.append(MaigretEngine(engine_name, engines_data[engine_name]))
 
         for site_name in site_data:
+            if site_name not in self._site_order:
+                self._site_order.append(site_name)
+
             try:
                 maigret_site = MaigretSite(site_name, site_data[site_name])
 
@@ -740,7 +763,11 @@ class MaigretDatabase:
                 try:
                     maigret_site.validate()
                 except SiteEntryError as error:
-                    logger.warning("Skipping site %s: %s", site_name, error)
+                    self._unvalidated_sites[site_name] = site_data[site_name]
+                    # Printed rather than logged: the database is loaded before
+                    # the log level is set, and a site that will not be checked
+                    # has to be visible without --verbose.
+                    print(f"Warning: skipping site {site_name}: {error}", file=sys.stderr)
                     continue
 
                 self._sites.append(maigret_site)

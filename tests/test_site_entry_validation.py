@@ -53,18 +53,18 @@ def test_a_good_entry_loads():
         ("regexCheck", "^(abc$", "regexCheck is not a valid regular expression"),
     ],
 )
-def test_a_broken_entry_is_skipped_by_name_and_the_rest_load(field, value, expected, caplog):
+def test_a_broken_entry_is_skipped_by_name_and_the_rest_load(field, value, expected, capsys):
     # One unusable entry must not cost the whole database: it is named in a
     # warning and skipped, and every other site still loads.
     entry = dict(GOOD_ENTRY)
     entry[field] = value
     payload = {"sites": {"Example": entry, "Other": dict(GOOD_ENTRY)}, "engines": {}}
 
-    with caplog.at_level("WARNING"):
-        database = MaigretDatabase().load_from_str(json.dumps(payload))
+    database = MaigretDatabase().load_from_str(json.dumps(payload))
 
     assert [site.name for site in database.sites] == ["Other"]
-    warnings = "\n".join(record.getMessage() for record in caplog.records)
+    # Printed, not logged: the default log level would hide a warning.
+    warnings = capsys.readouterr().err
     assert "Example" in warnings
     assert expected in warnings
 
@@ -117,15 +117,62 @@ def test_a_url_probe_counts_as_a_username_placeholder():
     assert load(entry).sites[0].url_probe.endswith("{username}")
 
 
-def test_an_engine_field_is_held_to_the_same_rules(caplog):
+def test_an_engine_field_is_held_to_the_same_rules(capsys):
     engines = {"Engine": {"site": {"checkType": "statuss"}}}
     entry = {"url": "https://example.test/{}", "urlMain": "https://example.test"}
 
-    with caplog.at_level("WARNING"):
-        database = load(dict(entry, engine="Engine"), engines=engines)
+    database = load(dict(entry, engine="Engine"), engines=engines)
 
     assert database.sites == []
-    assert "checkType must be one of" in "\n".join(r.getMessage() for r in caplog.records)
+    assert "checkType must be one of" in capsys.readouterr().err
+
+
+def test_a_skipped_entry_is_written_back_unchanged(tmp_path):
+    # A typo in a custom database used to delete the site on the next save:
+    # the entry is kept as it was and written out with the rest.
+    broken = dict(GOOD_ENTRY, urlMain=5)
+    payload = {"sites": {"Good": dict(GOOD_ENTRY), "Typo": broken}, "engines": {}}
+    database = MaigretDatabase().load_from_str(json.dumps(payload))
+
+    assert [site.name for site in database.sites] == ["Good"]
+
+    out = tmp_path / "db.json"
+    database.save_to_file(str(out))
+    saved = json.loads(out.read_text(encoding="utf-8"))
+
+    assert saved["sites"]["Typo"] == broken
+    assert saved["sites"]["Good"]["url"] == GOOD_ENTRY["url"]
+
+
+def test_a_saved_database_keeps_the_original_entry_order(tmp_path):
+    payload = {
+        "sites": {
+            "First": dict(GOOD_ENTRY),
+            "Broken": dict(GOOD_ENTRY, urlMain=5),
+            "Last": dict(GOOD_ENTRY),
+        },
+        "engines": {},
+    }
+    database = MaigretDatabase().load_from_str(json.dumps(payload))
+
+    out = tmp_path / "db.json"
+    database.save_to_file(str(out))
+
+    assert list(json.loads(out.read_text(encoding="utf-8"))["sites"]) == [
+        "First",
+        "Broken",
+        "Last",
+    ]
+
+
+def test_a_database_with_no_bad_entries_saves_as_before(tmp_path):
+    payload = {"sites": {"One": dict(GOOD_ENTRY)}, "engines": {}}
+    database = MaigretDatabase().load_from_str(json.dumps(payload))
+
+    out = tmp_path / "db.json"
+    database.save_to_file(str(out))
+
+    assert list(json.loads(out.read_text(encoding="utf-8"))["sites"]) == ["One"]
 
 
 def test_a_saved_database_reloads():
