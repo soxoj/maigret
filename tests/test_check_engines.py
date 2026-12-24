@@ -22,7 +22,7 @@ def _logger():
 
 
 def test_update_site_data_applies_disabled(monkeypatch):
-    async def fake_self_check(site, logger, semaphore, db, silent=False):
+    async def fake_self_check(site, logger, semaphore, db, silent=False, auto_disable=False):
         assert silent is True
         return {"disabled": True, "issues": []}
 
@@ -33,7 +33,7 @@ def test_update_site_data_applies_disabled(monkeypatch):
 
 
 def test_update_site_data_keeps_healthy_site_enabled(monkeypatch):
-    async def fake_self_check(site, logger, semaphore, db, silent=False):
+    async def fake_self_check(site, logger, semaphore, db, silent=False, auto_disable=False):
         return {"disabled": False, "issues": ["some note"]}
 
     monkeypatch.setattr(check_engines, "site_self_check", fake_self_check)
@@ -197,3 +197,67 @@ def test_fields_the_engine_does_not_define_are_kept():
 
     assert site.tags == ["blog"]
     assert site.url_main == "https://example.com"
+
+
+def test_a_failed_site_stays_in_the_base_as_it_was(tmp_path, monkeypatch):
+    # The engine is only being tried on a site: a failed check must not leave
+    # the engine, or disabled: true, in the base file next to a good site.
+    import json
+    from types import SimpleNamespace
+
+    bad_entry = {
+        "url": "https://bad.test/{username}",
+        "urlMain": "https://bad.test",
+        "checkType": "status_code",
+    }
+    good_entry = {
+        "url": "https://good.test/{username}",
+        "urlMain": "https://good.test",
+        "checkType": "status_code",
+    }
+    base = tmp_path / "data.json"
+    base.write_text(
+        json.dumps(
+            {
+                "sites": {"Good": good_entry, "Bad": bad_entry},
+                "engines": {
+                    "Wordpress/Author": {
+                        "presenseStrs": ["/author/"],
+                        "site": {
+                            "checkType": "message",
+                            "url": "https://{urlMain}/author/{username}",
+                            "presenseStrs": ["/author/"],
+                        }
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    async def fake_check_engine_of_site(site_name, found, session, url, markers, semaphore, logger):
+        found.append(site_name)
+        return True
+
+    async def fake_self_check(site, logger, semaphore, db, silent=False, auto_disable=False):
+        assert auto_disable is True, "auto_disable is what makes a failed check report itself"
+        return {"disabled": site.name == "Bad", "issues": []}
+
+    monkeypatch.setattr(check_engines, "check_engine_of_site", fake_check_engine_of_site)
+    monkeypatch.setattr(check_engines, "site_self_check", fake_self_check)
+
+    args = SimpleNamespace(base_file=str(base), engine=None)
+    asyncio.run(check_engines.sweep(args, _logger()))
+
+    saved = json.loads(base.read_text(encoding="utf-8"))["sites"]
+
+    # the site that passed is saved on the engine
+    assert saved["Good"]["engine"] == "Wordpress/Author"
+    assert "checkType" not in saved["Good"]
+    assert "url" not in saved["Good"]
+
+    # the site that failed is untouched
+    assert "engine" not in saved["Bad"]
+    assert "disabled" not in saved["Bad"]
+    assert saved["Bad"]["url"] == bad_entry["url"]
+    assert saved["Bad"]["urlMain"] == bad_entry["urlMain"]

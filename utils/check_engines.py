@@ -12,7 +12,7 @@ import aiohttp
 import alive_progress
 
 from maigret.checking import site_self_check
-from maigret.sites import MaigretDatabase, MaigretEngine
+from maigret.sites import MaigretDatabase, MaigretEngine, MaigretSite
 from maigret.utils import CaseConverter
 
 async def check_engine_of_site(site_name, sites_with_engines, session, url, markers, semaphore, logger):
@@ -61,8 +61,10 @@ async def update_site_data(site_name, site_data, db, logger):
     so it could never run. Apply the reported "disabled" outcome to the
     site and log any issues.
     """
+    # auto_disable: without it the check reports the issue but never the
+    # disabled verdict, so a site that fails still got the engine saved.
     changes = await site_self_check(
-        site_data, logger, asyncio.Semaphore(1), db, silent=True
+        site_data, logger, asyncio.Semaphore(1), db, silent=True, auto_disable=True
     )
     for issue in changes.get("issues", []):
         logger.info(f'{site_name}: {issue}')
@@ -157,6 +159,13 @@ async def sweep(args, logger):
         for new_site_name, new_site_data in new_sites.items():
             coro = update_site_data(new_site_name, new_site_data, db, logger)
             await coro
+
+        # A site that fails the check is left in the base exactly as it was:
+        # the engine was only being tried on it. Done before any save, because
+        # saving a good site writes the whole database, failed sites included.
+        for new_site_name, new_site_data in new_sites.items():
+            if new_site_data.disabled:
+                db.update_site(MaigretSite(new_site_name, sites_info['sites'][new_site_name]))
 
         updated_sites_count = 0
 
