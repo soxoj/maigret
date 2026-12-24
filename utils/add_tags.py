@@ -1,8 +1,23 @@
 #!/usr/bin/env python3
 import random
+import sys
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 
 from maigret.maigret import MaigretDatabase
+
+
+def pick_site(db, name=None):
+    """Pick a random site, optionally restricted to a name match.
+
+    Returns None when the name matches nothing, so the caller can say so
+    instead of dying on random.choice of an empty list.
+    """
+    if name:
+        sites = list(db.ranked_sites_dict(names=[name]).values())
+        if not sites:
+            return None
+        return random.choice(sites)
+    return random.choice(db.sites)
 
 
 def update_tags(site):
@@ -15,12 +30,16 @@ def update_tags(site):
 
     print(f'URL: {site.url_main}')
 
-    new_tags = set(input('Enter new tags: ').split(', '))
+    # Split on commas alone: ", " is only the common case, and a bare ","
+    # would otherwise glue tags together or leave stray spaces behind.
+    # Sort for a stable order, so re-tagging does not scramble data.json.
+    new_tags = {t.strip() for t in input('Enter new tags: ').split(',')}
+    new_tags.discard('')
     if "disabled" in new_tags:
         new_tags.remove("disabled")
         site.disabled = True
 
-    site.tags = [x for x in list(new_tags) if x]
+    site.tags = sorted(new_tags)
 
 
 if __name__ == '__main__':
@@ -37,11 +56,10 @@ if __name__ == '__main__':
     db.load_from_file(args.base_file).sites
 
     while True:
-        if args.name:
-            sites = list(db.ranked_sites_dict(names=[args.name]).values())
-            site = random.choice(sites)
-        else:
-            site = random.choice(db.sites)
+        site = pick_site(db, args.name)
+        if site is None:
+            print(f"No site matches --name {args.name!r}")
+            sys.exit(1)
 
         if site.engine == 'uCoz':
             continue

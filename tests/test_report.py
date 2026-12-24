@@ -1464,7 +1464,7 @@ def test_markdown_summary_escapes_untrusted_profile_values():
     ids_data['fullname'] = 'Alice [x](https://evil.example)'
     ids_data['location'] = 'Berlin\n## Injected heading'
     ids_data['bio'] = 'line one\n\n# Fake section\n`code`'
-    context['last_seen'] = '2024-01-02\n- injected'
+    ids_data['last_online'] = '2024-01-02\n- injected'
 
     out = generate_markdown_report(context)
     summary = out[out.index('## Summary'):out.index('## Accounts found')]
@@ -1475,6 +1475,32 @@ def test_markdown_summary_escapes_untrusted_profile_values():
     assert '**Last seen:** 2024-01-02 - injected' in summary
     for line in summary.splitlines():
         assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
+
+
+def test_markdown_last_seen_compares_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = 'Mon, 01 Jan 2024 10:00:00'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'updated_at': '2024-05-01 10:00:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-05-01 10:00:00' in out
+
+
+def test_markdown_last_seen_reads_naive_dates_as_utc():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = '2024-01-01T10:00:00Z'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'last_online': '2025-06-01 10:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2025-06-01 10:00' in out
 
 
 def test_save_markdown_report_minimal_context():
@@ -1613,57 +1639,67 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     ), 'a username with claimed accounts disappeared from the graph'
 
 
-def _username_results_with_ids(*ids_datas):
-    results = _username_results_with_created_at(*(None for _ in ids_datas))
-    for (site, v), ids_data in zip(results[0][2].items(), ids_datas):
+def test_build_maigret_graph_keeps_going_on_an_unhashable_value():
+    """ast.literal_eval raises TypeError for a repr holding an unhashable value
+    inside a set; the field is kept as the text it is instead of ending the
+    graph."""
+    from maigret.report import _build_maigret_graph
+    from maigret.result import MaigretCheckResult, MaigretCheckStatus
+    from maigret.sites import MaigretDatabase
+
+    status = MaigretCheckResult(
+        'alice',
+        'Site',
+        'https://s/alice',
+        MaigretCheckStatus.CLAIMED,
+        ids_data={'profile': '[{[1]}]', 'name': 'Alice'},
+    )
+    results = [('alice', 'username', {'Site': {'status': status, 'url_user': 'https://s/alice'}})]
+    graph = _build_maigret_graph(results, MaigretDatabase())
+    assert 'profile: [{[1]}]' in graph.nodes
+    assert 'name: alice' in graph.nodes, 'the fields after the bad one are still read'
+def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch):
+    """XMind is optional: a missing package gives a clear error, not an import crash."""
+    monkeypatch.setattr('maigret.report.xmind', None)
+    with pytest.raises(RuntimeError, match="XMind"):
+        save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})
+
+
+def _context_with_ids(ids_data):
+    results = _username_results_with_created_at(None)
+    for v in results[0][2].values():
         v['status'].ids_data = ids_data
         v['ids_data'] = ids_data
-    return results
+    return generate_report_context(results)
 
 
-def test_report_context_last_seen_compares_dates_not_strings():
-    """A localised value used to win the string comparison ("V" > "2")."""
-    context = generate_report_context(_username_results_with_ids(
-        {'latest_activity_at': '2025-03-19T13:49:00Z'},
-        {'last_online': 'Vandaag 17:20'},
-        {'updated_at': '2024-01-02'},
-    ))
-    assert context['last_seen'] == '2025-03-19T13:49:00Z'
+def test_reports_skip_socid_internal_fields():
+    """socid_extractor names the scheme it used in _extractor."""
+    context = _context_with_ids({'fullname': 'Jo Example', '_extractor': 'phpBB'})
 
-    out = generate_markdown_report(context)
-    assert '**Last seen:** 2025-03-19T13:49:00Z' in out
+    pages = [generate_markdown_report(context)]
+    for is_pdf in (False, True):
+        template, css = generate_report_template(is_pdf=is_pdf)
+        pages.append(template.render(css=css, **context))
 
-
-def test_report_context_last_seen_absent_when_nothing_parses():
-    context = generate_report_context(_username_results_with_ids({'last_online': 'Vandaag 17:20'}))
-    assert context['last_seen'] is None
-    assert '**Last seen:**' not in generate_markdown_report(context)
+    for page in pages:
+        assert 'Jo Example' in page
+        assert 'xtractor' not in page
+        assert 'phpBB' not in page
 
 
-def test_reports_render_socid_list_strings_and_skip_internal_fields(tmp_path):
-    """socid_extractor returns lists as their repr and names its scheme in _extractor."""
-    ids = {
-        'forums': "['Anstoss 1-3', 'News']",
-        'links': "['https://a.example/x', 'https://b.example/y']",
+@pytest.mark.parametrize('is_pdf', [False, True])
+def test_html_and_pdf_reports_show_socid_list_strings_as_lists(is_pdf):
+    """socid_extractor returns a list as its repr."""
+    context = _context_with_ids({
+        'forums': "['Forum 1-3', 'News']",
         'bio': '[not a list',
-        '_extractor': 'phpBB',
-    }
-    context = generate_report_context(_username_results_with_ids(ids))
+        'about': "['a', {['x']}]",  # literal_eval raises TypeError
+    })
+    template, css = generate_report_template(is_pdf=is_pdf)
+    page = template.render(css=css, **context)
 
-    md = generate_markdown_report(context)
-    assert '- Forums: Anstoss 1-3, News' in md
-    assert '[https://a.example/x](https://a.example/x), [https://b.example/y](https://b.example/y)' in md
-    assert '- Bio: \\[not a list' in md
-    assert 'xtractor' not in md
-
-    html_file = tmp_path / 'report.html'
-    save_html_report(str(html_file), context)
-    page = html_file.read_text()
-    assert 'Anstoss 1-3, News' in page
-    assert '&#39;Anstoss' not in page and "['Anstoss" not in page
-    assert 'xtractor' not in page
-
-
-def test_md_format_value_keeps_list_literal_that_does_not_evaluate():
-    """ast.literal_eval raises TypeError for an unhashable set element."""
-    assert _md_format_value("['a', {['x']}]") == "\\['a', {\\['x'\\]}\\]"
+    assert 'Forum 1-3, News' in page
+    assert "['Forum" not in page and '[&#39;Forum' not in page
+    assert '[not a list' in page
+    assert str(escape("['a', {['x']}]")) in page

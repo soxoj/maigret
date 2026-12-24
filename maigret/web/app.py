@@ -423,21 +423,16 @@ def build_reports(general_results, usernames, session_key):
         individual_reports.append(
             {
                 'username': username,
-                'csv_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.csv"
-                ),
-                'json_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.json"
-                ),
+                # Used in download links, so always '/' and not os.path.join
+                'csv_file': f"search_{session_key}/report_{filename_stem}.csv",
+                'json_file': f"search_{session_key}/report_{filename_stem}.json",
                 'pdf_file': (
-                    os.path.join(f"search_{session_key}", f"report_{filename_stem}.pdf")
+                    f"search_{session_key}/report_{filename_stem}.pdf"
                     if pdf_error is None
                     else None
                 ),
                 'pdf_error': pdf_error,
-                'html_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.html"
-                ),
+                'html_file': f"search_{session_key}/report_{filename_stem}.html",
                 'claimed_profiles': claimed_profiles,
             }
         )
@@ -445,7 +440,7 @@ def build_reports(general_results, usernames, session_key):
     return {
         'status': 'completed',
         'session_folder': f"search_{session_key}",
-        'graph_file': os.path.join(f"search_{session_key}", "combined_graph.html"),
+        'graph_file': f"search_{session_key}/combined_graph.html",
         'usernames': usernames,
         'individual_reports': individual_reports,
         'found_count': found_count,
@@ -575,6 +570,10 @@ def run_stream_job(job_id, usernames, options):
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:
             logging.error(f"Error building reports for live scan {job_id}: {str(e)}")
+            # The browser is told the scan is done either way, so without this
+            # a failed report build read as "Completed — nothing to analyze"
+            # and the results were gone with only a server-side log line.
+            done_event['error'] = str(e)
     job['done_event'] = done_event
     job['queue'].put(done_event)
     if job.get('stream_disconnected'):
@@ -654,8 +653,15 @@ def scan_stop(job_id):
     job['cancelled'] = True
     loop = job.get('loop')
     task = job.get('task')
-    if loop and task:
-        loop.call_soon_threadsafe(task.cancel)
+    # The worker closes its loop as soon as the last check returns and only
+    # then builds the reports, so a Stop click during report building reached
+    # a closed loop and answered 500 instead of acknowledging. Cancel only
+    # what is still running, and treat a loop that closes in between as done.
+    if loop and task and not task.done():
+        try:
+            loop.call_soon_threadsafe(task.cancel)
+        except RuntimeError:
+            pass
     return {'ok': True}
 
 

@@ -100,6 +100,19 @@ COMMON_ERRORS = {
     # ("Checking your browser"), turning blocked probes into false CLAIMED
     # hits on absence-only message checks (3dcadforums.com -> eng-tips.com).
     '/.stile/challenge': CheckError('Bot protection', 'Stile challenge'),
+    # A lapsed or suspended site: the host answers HTTP 200 on every path with
+    # the same page, so a status_code check reads every username as claimed
+    # (wavedream.wiki: "Account Suspended" page, unshittified.club: Sedo
+    # for-sale page after the domain expired).
+    '<title>Account Suspended': CheckError('Site-specific', 'Hosting account suspended'),
+    'cdn.sedo.com/c7r/domain-details/': CheckError(
+        'Site-specific', 'Domain is parked for sale (Sedo)'
+    ),
+    # Parklogic parking script, served with HTTP 200 on every path once the
+    # domain lapses (realbitcoin.cash).
+    'router.parklogic.com/': CheckError(
+        'Site-specific', 'Domain is parked (Parklogic)'
+    ),
 }
 
 PROXY_RECOMMENDATION = (
@@ -140,6 +153,11 @@ TEMPORARY_ERRORS_TYPES = [
     'DNS query failed',
     'Webgate unavailable',
     'HTTP',
+    # A 5xx is the server's own "try again later" and TROUBLESHOOTING.md tells
+    # the user to rerun with --retries exactly for it, but without this entry
+    # get_failed_sites dropped such a site as permanent and the documented
+    # rerun never included it.
+    'Server',
     'Proxy',
     'Interrupted',
     'Connection lost',
