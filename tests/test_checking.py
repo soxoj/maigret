@@ -1148,6 +1148,30 @@ async def test_curl_cffi_no_proxy_omits_proxies_kwarg(fake_curl_cffi):
     assert 'proxies' not in init
 
 
+@pytest.mark.asyncio
+async def test_curl_cffi_disables_certificate_verification(fake_curl_cffi):
+    """curl_cffi verifies certificates by default, so sites with expired /
+    self-signed / incomplete-chain certs fail with curl error 60 even though
+    the plain aiohttp path turns verification off. The request must carry
+    verify=False while keeping the impersonated TLS handshake (issue #3547).
+    """
+    from maigret.checking import CurlCffiChecker
+
+    checker = CurlCffiChecker(logger=Mock(), browser_emulate='chrome')
+    checker.prepare(
+        url='https://expired.badssl.com/',
+        headers=None,
+        allow_redirects=True,
+        timeout=10,
+        method='get',
+    )
+    await checker.check()
+
+    sent = fake_curl_cffi.last_kwargs
+    assert sent['verify'] is False
+    assert sent['impersonate'] == 'chrome'
+
+
 class _RaisingThenOkCurlSession:
     """First .get() call raises CurlError, simulating a rotating proxy's
     CONNECT tunnel 502ing or dropping the TLS handshake mid-way; the retry
@@ -1318,6 +1342,98 @@ async def test_dns_resolver_async_omits_resolver_kwarg(monkeypatch):
         "Default dns_resolver='async' must not pass a resolver kwarg — let "
         "aiohttp pick DefaultResolver"
     )
+
+
+@pytest.mark.asyncio
+async def test_simple_aiohttp_checker_forwards_ssl_to_proxy_connector(monkeypatch):
+    """With --proxy, the SSL context (verification off) must reach
+    ProxyConnector.from_url too. Otherwise default verification turns expired /
+    self-signed / incomplete-chain cert sites into "Unknown" only when a proxy
+    is used (issue #3547). ProxyConnector is imported inside check(), so we
+    monkeypatch aiohttp_socks.ProxyConnector at module level.
+    """
+    import ssl
+
+    import aiohttp_socks
+
+    from maigret.checking import SimpleAiohttpChecker
+    from maigret import checking
+
+    captured = []
+
+    class _FakeProxyConnector:
+        def __init__(self, *args, **kwargs):
+            captured.append(kwargs)
+            self._loop = None
+            self.closed = False
+
+        @classmethod
+        def from_url(cls, url, **kwargs):
+            return cls(url, **kwargs)
+
+        async def close(self):
+            pass
+
+        @property
+        def force_close(self):
+            return False
+
+    monkeypatch.setattr(aiohttp_socks, 'ProxyConnector', _FakeProxyConnector)
+
+    class _DummyRespCM:
+        status = 200
+        headers = {}
+
+        class _Content:
+            async def read(self):
+                return b''
+
+        content = _Content()
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    class _DummySession:
+        def __init__(self, *args, **kwargs):
+            self.kwargs = kwargs
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+        async def close(self):
+            pass
+
+        def get(self, **kwargs):
+            return _DummyRespCM()
+
+        def post(self, **kwargs):
+            return _DummyRespCM()
+
+        def head(self, **kwargs):
+            return _DummyRespCM()
+
+    monkeypatch.setattr(checking, 'ClientSession', _DummySession)
+
+    checker = SimpleAiohttpChecker(
+        logger=Mock(), proxy='socks5h://user:pass@proxy.example:1080'
+    )
+    checker.prepare(url='https://expired.badssl.com/')
+    try:
+        await checker.check()
+    except Exception:
+        pass
+
+    assert captured, "ProxyConnector.from_url was never constructed"
+    assert 'ssl' in captured[0], "ssl context was not forwarded to ProxyConnector.from_url"
+    ssl_ctx = captured[0]['ssl']
+    assert ssl_ctx.check_hostname is False
+    assert ssl_ctx.verify_mode == ssl.CERT_NONE
 
 
 # -----------------------------------------------------------------------------
