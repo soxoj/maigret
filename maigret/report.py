@@ -8,6 +8,7 @@ import logging
 import os
 import re
 import socket
+import sys
 import tempfile
 import zipfile
 from datetime import datetime, timezone
@@ -37,19 +38,33 @@ UTILS
 """
 
 
+def _is_blank(value) -> bool:
+    return value is None or (
+        isinstance(value, (str, list, tuple, dict, set)) and not value
+    )
+
+
 def filter_supposed_data(data):
     allowed_fields = ["fullname", "gender", "location", "age"]
 
     def _first(v):
         if isinstance(v, (list, tuple)):
-            return v[0] if v else ""
+            for item in v:
+                if not _is_blank(item):
+                    return item
+            return None
         return v
 
-    return {
-        CaseConverter.snake_to_title(k): _first(v)
-        for k, v in data.items()
-        if k in allowed_fields
-    }
+    result = {}
+    for k, v in data.items():
+        if k not in allowed_fields:
+            continue
+        value = _first(v)
+        # Fields the site returned empty carry no information; "Gender: None"
+        # and a bare "Location:" only add noise to the report.
+        if not _is_blank(value):
+            result[CaseConverter.snake_to_title(k)] = value
+    return result
 
 
 def sort_report_by_data_points(results):
@@ -346,9 +361,18 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
                         if isinstance(v, str) and v.startswith('['):
                             try:
                                 v_data = ast.literal_eval(v)
-                            except Exception as e:
-                                logging.error(e)
-                                continue
+                            except (
+                                ValueError,
+                                SyntaxError,
+                                MemoryError,
+                                RecursionError,
+                                TypeError,
+                            ):
+                                # Text that merely starts with "[" (a bio like
+                                # "[dev] ...") is an ordinary value, not a list.
+                                # A repr holding an unhashable value inside a set
+                                # raises TypeError from the literal parse.
+                                v_data = v
 
                         if isinstance(v_data, list):
                             list_node_name = graph.add_node(k, v_data)
@@ -565,9 +589,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
                     val = ids_data.get(src)
                     if val:
                         all_fields.setdefault(out_field, [])
-                        val_str = str(val)
-                        if val_str not in all_fields[out_field]:
-                            all_fields[out_field].append(val_str)
+                        # A list value is several values, not one "['a', 'b']"
+                        for item in val if isinstance(val, list) else [val]:
+                            val_str = str(item)
+                            if not _is_blank(item) and val_str not in all_fields[out_field]:
+                                all_fields[out_field].append(val_str)
             # Track last_seen
             for ts_field in ("last_online", "latest_activity_at", "updated_at"):
                 ts = ids_data.get(ts_field)
@@ -634,7 +660,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             ids_data = v.get("ids_data", {})
             if ids_data:
                 for field, value in ids_data.items():
-                    if field == "image":
+                    if field == "image" or _is_blank(value):
                         continue
                     title = CaseConverter.snake_to_title(field)
                     lines.append(f"- {title}: {_md_format_value(value)}")
@@ -918,6 +944,41 @@ def generate_txt_report(username: str, results: dict, file):
     file.write(f"Total Websites Username Detected On : {exists_counter}")
 
 
+# Keys of a per-site result that exist only while the scan runs. They are not
+# part of a report, and one of them cannot be serialized at all: `cookies`
+# holds the aiohttp CookieJar of the run, so with --cookies-jar-file and a
+# cookie matching the site, json.dumps raised
+# "TypeError: Object of type CookieJar is not JSON serializable" and the whole
+# report was lost after the scan had finished.
+_INTERNAL_RESULT_FIELDS = ("cookies", "future", "checker")
+
+
+def _result_for_json(site_result: dict) -> dict:
+    """The reportable part of one per-site result, ready for json.dumps."""
+    data = {
+        key: value
+        for key, value in site_result.items()
+        if key not in _INTERNAL_RESULT_FIELDS
+    }
+
+    data["status"] = data["status"].json()
+
+    # A result built by the web interface's streaming notifier carries the site
+    # object only when the site is known to it; a missing entry is not a reason
+    # to lose the whole report.
+    site = data.get("site")
+    if site is not None:
+        data["site"] = site.json
+
+    # An unranked site is given sys.maxsize so it sorts last (see
+    # MaigretSite.__init__). That is a sort key, not a popularity rank, and
+    # reporting it made every such account claim a rank of 9223372036854775807.
+    if data.get("rank") == sys.maxsize:
+        data["rank"] = None
+
+    return data
+
+
 def generate_json_report(username: str, results: dict, file, report_type):
     is_report_per_line = report_type.startswith("ndjson")
     all_json = {}
@@ -930,12 +991,7 @@ def generate_json_report(username: str, results: dict, file, report_type):
         if site_result["status"].status != MaigretCheckStatus.CLAIMED:
             continue
 
-        data = dict(site_result)
-        data["status"] = data["status"].json()
-        data["site"] = data["site"].json
-        for field in ["future", "checker"]:
-            if field in data:
-                del data[field]
+        data = _result_for_json(site_result)
 
         if is_report_per_line:
             data["sitename"] = sitename
@@ -1074,22 +1130,35 @@ def save_xmind_report(filename, username, results):
         os.replace(staging_path, report_path)
 
 
+_XML_ILLEGAL_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xmind_text(value) -> str:
+    """Text for an XMind title or label.
+
+    XMind stores them in XML, which cannot carry most control characters. A
+    scraped bio with one in it left content.xml not well-formed and the whole
+    .xmind file unreadable, so they are dropped.
+    """
+    return _XML_ILLEGAL_CHARS.sub("", str(value))
+
+
 def add_xmind_subtopic(userlink, k, v, supposed_data):
     currentsublabel = userlink.addSubTopic()
     field = "fullname" if k == "name" else k
     if field not in supposed_data:
         supposed_data[field] = []
     supposed_data[field].append(v)
-    currentsublabel.setTitle("%s: %s" % (k, v))
+    currentsublabel.setTitle(_xmind_text("%s: %s" % (k, v)))
 
 
 def design_xmind_sheet(sheet, username, results):
     alltags: Dict[str, Any] = {}
     supposed_data: Dict[str, Any] = {}
 
-    sheet.setTitle("%s Analysis" % (username))
+    sheet.setTitle(_xmind_text("%s Analysis" % (username)))
     root_topic1 = sheet.getRootTopic()
-    root_topic1.setTitle("%s" % (username))
+    root_topic1.setTitle(_xmind_text(username))
 
     undefinedsection = root_topic1.addSubTopic()
     undefinedsection.setTitle("Undefined")
@@ -1109,9 +1178,9 @@ def design_xmind_sheet(sheet, username, results):
                 error_section.setTitle("Errors")
 
             userlink = error_section.addSubTopic()
-            userlink.setTitle(f"{website_name}: {error_reason}")
+            userlink.setTitle(_xmind_text(f"{website_name}: {error_reason}"))
             if dictionary.get("url_user"):
-                userlink.addLabel(dictionary["url_user"])
+                userlink.addLabel(_xmind_text(dictionary["url_user"]))
             continue
 
         stripped_tags = list(map(lambda x: x.strip(), result_status.tags))
@@ -1123,7 +1192,7 @@ def design_xmind_sheet(sheet, username, results):
         for tag in normalized_tags:
             if tag not in alltags:
                 tagsection = root_topic1.addSubTopic()
-                tagsection.setTitle(tag)
+                tagsection.setTitle(_xmind_text(tag))
                 alltags[tag] = tagsection
             # A section created for an earlier site is still this site's section.
             # Setting the category only when a section was created filed every
@@ -1132,7 +1201,7 @@ def design_xmind_sheet(sheet, username, results):
 
         section = alltags[category] if category else undefinedsection
         userlink = section.addSubTopic()
-        userlink.addLabel(result_status.site_url_user)
+        userlink.addLabel(_xmind_text(result_status.site_url_user))
 
         ids_data = result_status.ids_data or {}
         for k, v in ids_data.items():
@@ -1150,4 +1219,4 @@ def design_xmind_sheet(sheet, username, results):
         undefinedsection.setTitle("SUPPOSED DATA")
         for k, v in filtered_supposed_data.items():
             currentsublabel = undefinedsection.addSubTopic()
-            currentsublabel.setTitle("%s: %s" % (k, v))
+            currentsublabel.setTitle(_xmind_text("%s: %s" % (k, v)))
