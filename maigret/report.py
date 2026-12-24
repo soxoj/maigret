@@ -27,7 +27,7 @@ from jinja2 import Template
 from .checking import SUPPORTED_IDS
 from .result import MaigretCheckStatus
 from .sites import MaigretDatabase
-from .utils import is_country_tag, CaseConverter, enrich_link_str
+from .utils import is_country_tag, CaseConverter, enrich_link_str, ascii_data_display
 
 
 ADDITIONAL_TZINFO = {"CDT": gettz("America/Chicago")}
@@ -67,6 +67,25 @@ def _is_blank(value) -> bool:
     return value is None or (
         isinstance(value, (str, list, tuple, dict, set)) and not value
     )
+
+
+def _as_list(value):
+    """A list socid_extractor returned as its repr ("['a', 'b']") becomes a list.
+
+    socid_extractor stringifies every field, so a list arrives as Python list
+    syntax; reports would print the brackets and quotes. Anything else, a
+    bracketed string that is not a list literal included, is returned as is.
+    """
+    if isinstance(value, str) and value.strip().startswith("["):
+        parsed = ascii_data_display(value.strip())
+        if isinstance(parsed, list):
+            return parsed
+    return value
+
+
+def _is_internal_field(name) -> bool:
+    """socid_extractor's own bookkeeping, e.g. "_extractor" (the scheme name)."""
+    return isinstance(name, str) and name.startswith("_")
 
 
 def filter_supposed_data(data):
@@ -695,7 +714,11 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
             ids_data = v.get("ids_data", {})
             if ids_data:
                 for field, value in ids_data.items():
-                    if field == "image" or _is_blank(value):
+                    if (
+                        field == "image"
+                        or _is_internal_field(field)
+                        or _is_blank(value)
+                    ):
                         continue
                     title = CaseConverter.snake_to_title(field)
                     lines.append(f"- {title}: {_md_format_value(value)}")
@@ -759,6 +782,8 @@ def generate_report_template(is_pdf: bool):
     template = Template(template_content, autoescape=True)
     template.globals["title"] = CaseConverter.snake_to_title  # type: ignore
     template.globals["detect_link"] = enrich_link_str  # type: ignore
+    template.globals["as_list"] = _as_list  # type: ignore
+    template.globals["is_internal_field"] = _is_internal_field  # type: ignore
     return template, css_content
 
 
