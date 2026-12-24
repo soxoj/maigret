@@ -184,3 +184,55 @@ def test_a_saved_database_reloads():
     reloaded = MaigretDatabase().load_from_str(saved)
 
     assert reloaded.sites[0].url == GOOD_ENTRY["url"]
+
+
+@pytest.mark.parametrize(
+    "data, message",
+    [
+        ([], "root must be an object"),
+        ({"sites": [], "engines": {}, "tags": []}, "'sites' must be an object"),
+        ({"sites": {}, "engines": [], "tags": []}, "'engines' must be an object"),
+        ({"sites": {}, "engines": {}, "tags": {}}, "'tags' must be a list"),
+        (
+            {"sites": {"A": "x"}, "engines": {}, "tags": []},
+            "site A: the entry must be an object",
+        ),
+        (
+            {"sites": {}, "engines": {"E": 5}, "tags": []},
+            "engine E: the entry must be an object",
+        ),
+    ],
+)
+def test_a_database_of_the_wrong_shape_is_reported_before_anything_loads(data, message):
+    db = MaigretDatabase()
+
+    with pytest.raises(ValueError, match=message):
+        db.load_from_json(data)
+
+    assert db.sites == [] and db.engines == [] and db._tags == []
+
+
+def test_a_valid_database_still_loads_after_the_shape_check():
+    db = MaigretDatabase().load_from_json(
+        {
+            "sites": {"A": dict(GOOD_ENTRY)},
+            "engines": {},
+            "tags": ["x"],
+        }
+    )
+
+    assert [s.name for s in db.sites] == ["A"]
+
+
+def test_a_regexp_that_does_not_compile_is_skipped_not_raised(capsys):
+    # The regexp is compiled in update_detectors() before validate() runs, so
+    # an unhandled re.error ended the whole load with no site name.
+    entry = dict(GOOD_ENTRY, regexCheck="(")
+    payload = {"sites": {"Broken": entry, "Other": dict(GOOD_ENTRY)}, "engines": {}}
+
+    database = MaigretDatabase().load_from_str(json.dumps(payload))
+
+    assert [site.name for site in database.sites] == ["Other"]
+    err = capsys.readouterr().err
+    assert "Broken" in err
+    assert "regexCheck" in err
