@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
+The file was updated on 2026-12-24. Maigret currently supports 29734 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28708/29730 = 96.56%
-- **Check types:** message 19737 (68.75%), status_code 8899 (31.0%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18573 sites (62.47%) have no country tag
+- **Enabled sites:** 28712/29734 = 96.56%
+- **Check types:** message 19738 (68.74%), status_code 8902 (31.0%), response_url 72 (0.25%)
+- **Countries:** 95 tagged, 18573 sites (62.46%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12344/28708 = 43.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8899/28708 = 31.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3445/28708 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 290/28708 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12347/28712 = 43.0% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8902/28712 = 31.0% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3445/28712 = 12.0% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/28712 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5645
+- **Sites with probing:** 5646
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 421 (tls_fingerprint 281, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -64,16 +64,16 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1260)	`{urlMain}/u/{username} (Flarum)`
-- (866)	`/user/{username}`
+- (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (743)	`/{username}`
+- (744)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (632)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
-- (507)	`/@{username}`
+- (508)	`/@{username}`
 - (503)	`{urlMain}/{username} (GitLab)`
 - (426)	`/u/{username}`
 - (403)	`{urlMain}/a/{username} (PeerTube)`
@@ -125,16 +125,16 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 - (3623)	`tech`
 - (2073)	`gaming`
 - (1868)	`social`
-- (1631)	`coding`
+- (1632)	`coding`
 - (1355)	`wiki`
 - (1031)	`hobby`
 - (1009)	`NO_TAGS` (non-standard)
 - (927)	`auto`
-- (793)	`education`
-- (690)	`video`
+- (794)	`education`
+- (691)	`video`
 - (648)	`sport`
 - (635)	`music`
-- (421)	`blog`
+- (422)	`blog`
 - (380)	`shopping`
 - (375)	`movies`
 - (351)	`business`
@@ -2805,6 +2805,10 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.parkrocker.net) [Parkrocker (https://www.parkrocker.net)](https://www.parkrocker.net)*: top 10M, de, forum*
 1. ![](https://www.google.com/s2/favicons?domain=http://dogster.ru/) [Dogster (http://dogster.ru/)](http://dogster.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dalnoboi.ru) [Dalnoboi (https://www.dalnoboi.ru)](https://www.dalnoboi.ru)*: top 10M, auto, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://brunch.co.kr/) [Brunch (https://brunch.co.kr/)](https://brunch.co.kr/)*: top 100M, blog, kr, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.acmicpc.net/) [Baekjoon (https://www.acmicpc.net/)](https://www.acmicpc.net/)*: top 100M, coding, kr*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.inflearn.com/) [Inflearn (https://www.inflearn.com/)](https://www.inflearn.com/)*: top 100M, education, kr*
+1. ![](https://www.google.com/s2/favicons?domain=https://chzzk.naver.com/) [Chzzk (https://chzzk.naver.com/)](https://chzzk.naver.com/)*: top 100M, kr, streaming, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://music.163.com/) [NetEase Music (https://music.163.com/)](https://music.163.com/)*: top 100M, cn, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://social.technet.microsoft.com) [MicrosoftTechNet (https://social.technet.microsoft.com)](https://social.technet.microsoft.com)*: top 100M, education, forum, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://social.msdn.microsoft.com) [social.msdn.microsoft.com (https://social.msdn.microsoft.com)](https://social.msdn.microsoft.com)*: top 100M, education, forum, tech*, search is disabled

@@ -1,5 +1,59 @@
 {
     "sites": {
+        "Brunch": {
+            "url": "https://brunch.co.kr/@{username}",
+            "urlMain": "https://brunch.co.kr/",
+            "usernameClaimed": "brunch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "blog",
+                "kr",
+                "writing"
+            ]
+        },
+        "Baekjoon": {
+            "url": "https://acmicpc.net/user/{username}",
+            "urlMain": "https://www.acmicpc.net/",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "coding",
+                "kr"
+            ]
+        },
+        "Inflearn": {
+            "url": "https://inflearn.com/users/@{username}",
+            "urlMain": "https://www.inflearn.com/",
+            "usernameClaimed": "inflearn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "education",
+                "kr"
+            ]
+        },
+        "Chzzk": {
+            "url": "https://chzzk.naver.com/{username}",
+            "urlMain": "https://chzzk.naver.com/",
+            "urlProbe": "https://api.chzzk.naver.com/service/v1/channels/{username}",
+            "usernameClaimed": "e12f8c8ed9925b297a496431929bcdb1",
+            "usernameUnclaimed": "00000000000000000000000000000000",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"channelId\":\""
+            ],
+            "absenceStrs": [
+                "\"channelName\":\"(알 수 없음)\""
+            ],
+            "regexCheck": "^[0-9a-f]{32}$",
+            "tags": [
+                "kr",
+                "streaming",
+                "video"
+            ]
+        },
         "Codédex": {
             "url": "https://www.codedex.io/@{username}",
             "urlMain": "https://www.codedex.io",
