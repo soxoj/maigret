@@ -9110,6 +9110,18 @@
             "usernameClaimed": "philipgaudreau",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
+        "Kompasiana": {
+            "tags": [
+                "blog",
+                "news",
+                "writing"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.kompasiana.com/",
+            "url": "https://www.kompasiana.com/{username}",
+            "usernameClaimed": "kompasiananews",
+            "usernameUnclaimed": "noonewouldeverusethis77"
+        },
         "Kongregate": {
             "tags": [
                 "gaming"
