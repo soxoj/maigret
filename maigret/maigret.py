@@ -16,6 +16,7 @@ from maigret.utils import extract_usernames, read_input_file
 
 try:
     from socid_extractor import extract, parse
+    from socid_extractor.main import HEADERS
 except ImportError as e:
     raise ImportError(
         "Missing dependency: socid_extractor\n\n"
@@ -30,6 +31,8 @@ except ImportError as e:
 
 from .__version__ import __version__
 from .checking import (
+    REQUESTS_TRANSPORT,
+    normalize_proxy_scheme,
     timeout_check,
     SUPPORTED_IDS,
     self_check,
@@ -74,7 +77,25 @@ from .settings import Settings
 from .permutator import Permute
 
 
-def extract_ids_from_page(url, logger, timeout=5) -> dict:
+def _fetch_page(url, headers, timeout, proxy) -> str:
+    if not proxy:
+        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        return page
+
+    # socid_extractor.parse() takes no proxy, so make the same request here
+    request_headers = dict(HEADERS)
+    request_headers.update(headers)
+    proxy = normalize_proxy_scheme(proxy, REQUESTS_TRANSPORT)
+    response = requests.get(
+        url,
+        headers=request_headers,
+        proxies={'http': proxy, 'https': proxy},
+        timeout=timeout,
+    )
+    return response.text
+
+
+def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
     results = {}
     # url, headers
     reqs: List[Tuple[str, set]] = [(url, set())]
@@ -90,7 +111,7 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
         url, headers = req
         print(f'Scanning webpage by URL {url}...')
         try:
-            page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+            page = _fetch_page(url, headers, timeout, proxy)
         except requests.exceptions.RequestException as e:
             if i == 0:
                 # The page the user asked for: let the caller report it.
@@ -890,7 +911,7 @@ async def main():
     if args.parse_url:
         try:
             extracted_ids = extract_ids_from_page(
-                args.parse_url, logger, timeout=args.timeout
+                args.parse_url, logger, timeout=args.timeout, proxy=args.proxy
             )
         except requests.exceptions.RequestException as error:
             arg_parser.error(f"can't parse page {args.parse_url}: {error}")
