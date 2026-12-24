@@ -3,6 +3,7 @@ Maigret main module
 """
 
 import asyncio
+import importlib.util
 import logging
 import os
 import sys
@@ -761,6 +762,19 @@ def format_run_flags(args) -> List[str]:
     return flags
 
 
+def check_optional_report_backends(args, arg_parser):
+    """Optional report backends: fail before a long search, not after it."""
+    for flag, module, package in (
+        ("xmind", "xmind", "XMind"),
+        ("graph", "pyvis", "pyvis"),
+    ):
+        if getattr(args, flag) and importlib.util.find_spec(module) is None:
+            arg_parser.error(
+                f"--{flag} needs the optional '{package}' package "
+                f"(pip install {package})"
+            )
+
+
 async def main():
     # Logging
     log_level = logging.ERROR
@@ -788,6 +802,7 @@ async def main():
         arg_parser.error("--max-connections must be greater than zero")
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
+    check_optional_report_backends(args, arg_parser)
     if args.permute and args.id_type == 'username':
         permute_names = {u for u in args.username if u and u != '-'}
         if len(permute_names) > Permute.MAX_ELEMENTS:
@@ -865,6 +880,11 @@ async def main():
     # Make prompts
     if args.proxy is not None:
         print("Using the proxy: " + args.proxy)
+    if args.with_domains and args.proxy:
+        print(
+            "Warning: domain checks (--with-domains) are skipped: DNS lookups "
+            "cannot go through the proxy."
+        )
 
 
     if args.parse_url:

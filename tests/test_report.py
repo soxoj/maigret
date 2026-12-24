@@ -1658,3 +1658,8 @@ def test_build_maigret_graph_keeps_going_on_an_unhashable_value():
     graph = _build_maigret_graph(results, MaigretDatabase())
     assert 'profile: [{[1]}]' in graph.nodes
     assert 'name: alice' in graph.nodes, 'the fields after the bad one are still read'
+def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch):
+    """XMind is optional: a missing package gives a clear error, not an import crash."""
+    monkeypatch.setattr('maigret.report.xmind', None)
+    with pytest.raises(RuntimeError, match="XMind"):
+        save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})
