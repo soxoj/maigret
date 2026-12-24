@@ -108,6 +108,11 @@ COMMON_ERRORS = {
     'cdn.sedo.com/c7r/domain-details/': CheckError(
         'Site-specific', 'Domain is parked for sale (Sedo)'
     ),
+    # Parklogic parking script, served with HTTP 200 on every path once the
+    # domain lapses (realbitcoin.cash).
+    'router.parklogic.com/': CheckError(
+        'Site-specific', 'Domain is parked (Parklogic)'
+    ),
 }
 
 PROXY_RECOMMENDATION = (

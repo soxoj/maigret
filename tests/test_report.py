@@ -1477,6 +1477,32 @@ def test_markdown_summary_escapes_untrusted_profile_values():
         assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
+def test_markdown_last_seen_compares_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = 'Mon, 01 Jan 2024 10:00:00'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'updated_at': '2024-05-01 10:00:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-05-01 10:00:00' in out
+
+
+def test_markdown_last_seen_reads_naive_dates_as_utc():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = '2024-01-01T10:00:00Z'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'last_online': '2025-06-01 10:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2025-06-01 10:00' in out
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'
@@ -1632,3 +1658,8 @@ def test_build_maigret_graph_keeps_going_on_an_unhashable_value():
     graph = _build_maigret_graph(results, MaigretDatabase())
     assert 'profile: [{[1]}]' in graph.nodes
     assert 'name: alice' in graph.nodes, 'the fields after the bad one are still read'
+def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch):
+    """XMind is optional: a missing package gives a clear error, not an import crash."""
+    monkeypatch.setattr('maigret.report.xmind', None)
+    with pytest.raises(RuntimeError, match="XMind"):
+        save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})

@@ -17,6 +17,8 @@ import subprocess
 
 import pytest
 
+from maigret.sites import MaigretDatabase
+
 REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 DATA = os.path.join(REPO, "maigret", "resources", "data.json")
 
@@ -67,3 +69,18 @@ def test_checked_out_data_json_has_no_crlf():
         "longer matches db_meta.json; check core.autocrlf and .gitattributes, "
         "and do not regenerate the meta to make the error go away"
     )
+
+
+def test_saved_database_has_no_crlf(tmp_path):
+    """Saving must not rewrite newlines either.
+
+    The pre-commit hook and `--self-check --auto-disable` re-save data.json
+    through `save_to_file`. In text mode on Windows that writes CRLF, which the
+    `-text` attribute then commits as is, with a hash no client can match.
+    """
+    saved = tmp_path / "data.json"
+    MaigretDatabase().load_from_str(
+        '{"engines": {}, "sites": {"Example": {"urlMain": "https://example.com"}}}'
+    ).save_to_file(str(saved))
+
+    assert b"\r\n" not in saved.read_bytes()
