@@ -236,3 +236,13 @@ async def test_slash_writer_labels_keep_legacy_sanitization_without_changing_tar
         ('group/alice', 'username'),
         ('group/alice', 'vk_id'),
     ]
+
+
+async def test_long_and_unsafe_usernames_still_get_reports(cli, tmp_path):
+    run, _, _ = cli
+    long_name = 'a' * 300
+    await run(['-T', long_name, 'x:y'])
+    names = sorted(p.name for p in tmp_path.glob('report_*.txt'))
+    assert 'report_x_y.txt' in names
+    assert len(names) == 2
+    assert all(len(n.encode()) < 255 for n in names)

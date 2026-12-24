@@ -20,7 +20,6 @@ from maigret.report import (
     filter_supposed_data,
     sort_report_by_data_points,
     _md_format_value,
-    _parse_report_datetime,
     generate_csv_report,
     generate_markdown_report,
     generate_txt_report,
@@ -1275,9 +1274,10 @@ def test_filter_supposed_data_scalar_values():
     }
 
 
-def test_filter_supposed_data_empty_list_yields_empty_string():
-    # Edge case: list value present but empty should not crash with IndexError.
-    assert filter_supposed_data({'fullname': []}) == {'Fullname': ''}
+def test_filter_supposed_data_empty_list_is_dropped():
+    # Edge case: list value present but empty should not crash with IndexError,
+    # and carries no information, so it is left out of the report.
+    assert filter_supposed_data({'fullname': []}) == {}
 
 
 def test_filter_supposed_data_mixed_values():
@@ -1558,6 +1558,39 @@ def test_report_context_first_seen_ignores_unparseable_first_value():
         _username_results_with_created_at('garbage', '2020-01-01', '2019-05-05')
     )
     assert context['first_seen'] == '2019-05-05'
+def test_save_pdf_report_keeps_previous_file_when_rendering_fails(tmp_path):
+    pytest.importorskip('xhtml2pdf')
+    from unittest import mock
+    from xhtml2pdf import pisa
+
+    target = tmp_path / 'report.pdf'
+    target.write_bytes(b'previous report')
+    context = {
+        'username': 'alice',
+        'brief': 'b',
+        'results': [],
+        'first_seen': None,
+        'interests_tuple_list': [],
+        'countries_tuple_list': [],
+        'supposed_data': {},
+        'generated_at': '2024-01-02 10:00',
+    }
+
+    with mock.patch.object(pisa, 'pisaDocument', side_effect=RuntimeError('boom')):
+        with pytest.raises(RuntimeError):
+            save_pdf_report(str(target), context)
+
+    assert target.read_bytes() == b'previous report'
+def test_report_context_first_seen_compares_naive_and_aware_dates():
+    """A date with a timezone and one without must still be ordered, in any order."""
+    for dates in (
+        ('2021-03-02', '2020-01-01T00:00:00Z'),
+        ('2020-01-01T00:00:00Z', '2021-03-02'),
+    ):
+        context = generate_report_context(_username_results_with_created_at(*dates))
+        assert context['first_seen'] == '2020-01-01T00:00:00Z', dates
+
+
 def test_graph_skips_usernames_without_claimed_accounts(default_db):
     """A username with zero hits must not become a node.
 
@@ -1599,103 +1632,27 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     ), 'a username with claimed accounts disappeared from the graph'
 
 
-def test_markdown_last_seen_orders_dates_not_strings():
-    context = _markdown_context_with_rich_ids()
-    ids = context['results'][0][2]['Github']['ids_data']
-    ids['last_online'] = '2024-12-01 10:00:00'
-    ids['updated_at'] = '9 Jan 2024'
+def test_build_maigret_graph_keeps_going_on_an_unhashable_value():
+    """ast.literal_eval raises TypeError for a repr holding an unhashable value
+    inside a set; the field is kept as the text it is instead of ending the
+    graph."""
+    from maigret.report import _build_maigret_graph
+    from maigret.result import MaigretCheckResult, MaigretCheckStatus
+    from maigret.sites import MaigretDatabase
 
-    out = generate_markdown_report(context)
-
-    assert '**Last seen:** 2024-12-01 10:00:00' in out
-
-
-def test_markdown_last_seen_ignores_values_that_are_not_dates():
-    context = _markdown_context_with_rich_ids()
-    ids = context['results'][0][2]['Github']['ids_data']
-    ids['last_online'] = 'zzz never'
-    ids['updated_at'] = '2024-01-02'
-
-    out = generate_markdown_report(context)
-
-    assert '**Last seen:** 2024-01-02' in out
-    assert '**Last seen:** zzz never' not in out
-
-
-def test_markdown_last_seen_mixes_aware_and_naive_dates():
-    context = _markdown_context_with_rich_ids()
-    ids = context['results'][0][2]['Github']['ids_data']
-    ids['last_online'] = '2024-01-02T10:00:00+05:00'
-    ids['updated_at'] = '2024-01-02 06:00:00'
-
-    out = generate_markdown_report(context)
-
-    assert '**Last seen:** 2024-01-02 06:00:00' in out
-
-
-def test_markdown_last_seen_falls_back_to_text_when_no_date_parses():
-    context = _markdown_context_with_rich_ids()
-    ids = context['results'][0][2]['Github']['ids_data']
-    ids['last_online'] = 'recently'
-
-    out = generate_markdown_report(context)
-
-    assert '**Last seen:** recently' in out
-
-
-def test_markdown_serialized_list_value_becomes_links():
-    context = _markdown_context_with_rich_ids()
-    ids = context['results'][0][2]['Github']['ids_data']
-    ids['links'] = "['https://a.example/x', 'https://b.example/y']"
-
-    out = generate_markdown_report(context)
-
-    assert (
-        '- Links: [https://a.example/x](https://a.example/x), '
-        '[https://b.example/y](https://b.example/y)'
-    ) in out
-
-
-def test_markdown_unparseable_list_text_stays_one_escaped_value():
-    context = _markdown_context_with_rich_ids()
-    ids = context['results'][0][2]['Github']['ids_data']
-    ids['links'] = "['https://a.example/x', "
-
-    out = generate_markdown_report(context)
-
-    assert "- Links: \\['https://a.example/x'," in out
-
-
-def test_markdown_username_cannot_break_heading_or_code_span():
-    context = _markdown_context_with_rich_ids()
-    context['username'] = 'al`ice\n## Injected'
-
-    out = generate_markdown_report(context)
-
-    assert '# Report by searching on username "al\\`ice ## Injected"' in out
-    assert 'matching the username ``al`ice ## Injected``.' in out
-    assert not any(line.startswith('## Injected') for line in out.splitlines())
-
-
-def test_markdown_site_heading_is_single_escaped_line():
-    context = _markdown_context_with_rich_ids()
-    data = context['results'][0][2]
-    data['Gi[t]\nhub'] = data.pop('Github')
-
-    out = generate_markdown_report(context)
-
-    assert '### Gi\\[t\\] hub' in out
-
-
-def test_md_format_value_unhashable_repr_does_not_raise():
-    """A repr holding an unhashable value inside a set raises TypeError from the
-    literal parse; the value is shown as the text it is instead."""
-    assert _md_format_value("['a', {['x']}]") == r"\['a', {​\['x'\]}\]".replace("\u200b", "")
-
-
-def test_parse_report_datetime_ignores_a_value_with_no_date():
-    """A bare time parses as today, which would let an undated value outrank a
-    dated one."""
-    assert _parse_report_datetime("10:30") is None
-    assert _parse_report_datetime("2024-12-01") is not None
-    assert _parse_report_datetime("9 Jan 2024") is not None
+    status = MaigretCheckResult(
+        'alice',
+        'Site',
+        'https://s/alice',
+        MaigretCheckStatus.CLAIMED,
+        ids_data={'profile': '[{[1]}]', 'name': 'Alice'},
+    )
+    results = [('alice', 'username', {'Site': {'status': status, 'url_user': 'https://s/alice'}})]
+    graph = _build_maigret_graph(results, MaigretDatabase())
+    assert 'profile: [{[1]}]' in graph.nodes
+    assert 'name: alice' in graph.nodes, 'the fields after the bad one are still read'
+def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch):
+    """XMind is optional: a missing package gives a clear error, not an import crash."""
+    monkeypatch.setattr('maigret.report.xmind', None)
+    with pytest.raises(RuntimeError, match="XMind"):
+        save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})

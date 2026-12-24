@@ -3,11 +3,14 @@
 import inspect
 import json
 import os
+import socket
 
 import yarl
 
 import aiohttp
 import pytest
+from aiohttp import web
+from aiohttp.abc import AbstractResolver
 from unittest.mock import Mock
 
 from maigret import activation as activation_cache
@@ -136,6 +139,156 @@ async def test_import_aiohttp_cookies_does_not_invent_a_none_value(tmp_path):
 
     sent = cookie_jar.filter_cookies(yarl.URL("http://www.example.com/"))
     assert sent["consent"].value == ""
+
+
+# The two columns a browser export carries per cookie are the Secure flag and
+# the include-subdomains flag (a leading dot on the domain column). Both were
+# dropped on import, so the jar offered a Secure cookie to plain HTTP and a
+# host-only cookie to every subdomain of its host.
+SCOPED_COOKIES_TXT = """# Netscape HTTP Cookie File
+profile.example.test	FALSE	/	TRUE	2147483647	secure_only	SYNTHETIC
+profile.example.test	FALSE	/	FALSE	2147483647	host_only	SYNTHETIC
+.example.test	TRUE	/	FALSE	2147483647	domain_wide	SYNTHETIC
+"""
+
+PATH_SCOPED_COOKIES_TXT = """# Netscape HTTP Cookie File
+profile.example.test	FALSE	/	FALSE	2147483647	site_wide	SYNTHETIC
+profile.example.test	FALSE	/account	TRUE	2147483647	account_secure	SYNTHETIC
+"""
+
+
+def _sent_cookies(cookie_jar, url):
+    return {
+        key: morsel.value
+        for key, morsel in cookie_jar.filter_cookies(yarl.URL(url)).items()
+    }
+
+
+@pytest.mark.asyncio
+async def test_import_aiohttp_cookies_keeps_secure_cookies_off_plain_http(tmp_path):
+    """A Secure cookie belongs on HTTPS only, as the file recorded it."""
+    cookie_jar = import_aiohttp_cookies(_write(tmp_path, SCOPED_COOKIES_TXT))
+
+    over_http = _sent_cookies(cookie_jar, "http://profile.example.test/")
+    assert "secure_only" not in over_http
+
+    # Control: the same cookie is still sent where it was saved from.
+    over_https = _sent_cookies(cookie_jar, "https://profile.example.test/")
+    assert over_https["secure_only"] == "SYNTHETIC"
+
+
+@pytest.mark.asyncio
+async def test_import_aiohttp_cookies_keeps_host_only_cookies_off_subdomains(tmp_path):
+    """A host-only cookie must not be offered to a subdomain of its host."""
+    cookie_jar = import_aiohttp_cookies(_write(tmp_path, SCOPED_COOKIES_TXT))
+
+    on_subdomain = _sent_cookies(cookie_jar, "https://sub.profile.example.test/")
+    assert "host_only" not in on_subdomain
+
+    # Control: the entry saved with a leading dot is meant for subdomains.
+    assert on_subdomain["domain_wide"] == "SYNTHETIC"
+
+
+@pytest.mark.asyncio
+async def test_import_aiohttp_cookies_still_sends_every_cookie_to_its_own_host(tmp_path):
+    """Scoping must not cost a cookie its own host."""
+    cookie_jar = import_aiohttp_cookies(_write(tmp_path, SCOPED_COOKIES_TXT))
+
+    assert _sent_cookies(cookie_jar, "https://profile.example.test/") == {
+        "secure_only": "SYNTHETIC",
+        "host_only": "SYNTHETIC",
+        "domain_wide": "SYNTHETIC",
+    }
+
+
+@pytest.mark.asyncio
+async def test_import_aiohttp_cookies_keeps_path_and_secure_together(tmp_path):
+    """Path scoping and the Secure flag still hold when both are set."""
+    cookie_jar = import_aiohttp_cookies(_write(tmp_path, PATH_SCOPED_COOKIES_TXT))
+
+    assert _sent_cookies(cookie_jar, "https://profile.example.test/") == {
+        "site_wide": "SYNTHETIC"
+    }
+    assert _sent_cookies(cookie_jar, "https://profile.example.test/account/settings") == {
+        "site_wide": "SYNTHETIC",
+        "account_secure": "SYNTHETIC",
+    }
+    assert _sent_cookies(cookie_jar, "http://profile.example.test/account/settings") == {
+        "site_wide": "SYNTHETIC"
+    }
+
+
+class _LoopbackResolver(AbstractResolver):
+    """Resolve every test host name to the local server, so nothing leaves the box."""
+
+    def __init__(self, port):
+        self._port = port
+
+    async def resolve(self, host, port=0, family=socket.AF_INET):
+        return [
+            {
+                "hostname": host,
+                "host": "127.0.0.1",
+                "port": self._port,
+                "family": socket.AF_INET,
+                "proto": socket.IPPROTO_TCP,
+                "flags": socket.AI_NUMERICHOST,
+            }
+        ]
+
+    async def close(self):
+        return None
+
+
+@pytest.fixture
+async def cookie_scope_server():
+    """Serve /target and /start, which redirects to /target on a subdomain."""
+    state = {"port": None}
+
+    async def start(request):
+        raise web.HTTPFound(f"http://sub.profile.example.test:{state['port']}/target")
+
+    async def target(request):
+        return web.json_response({"cookies": dict(request.cookies)})
+
+    app = web.Application()
+    app.router.add_get("/start", start)
+    app.router.add_get("/target", target)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    await web.TCPSite(runner, host="127.0.0.1", port=0).start()
+    state["port"] = runner.addresses[0][1]
+    try:
+        yield state["port"]
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_imported_cookies_reach_the_wire_scoped(tmp_path, cookie_scope_server):
+    """The imported jar sends a cookie only where the file allowed it.
+
+    Both requests go through a real aiohttp session to a local server: the
+    Secure entry stays home on plain HTTP, and the host-only entry does not
+    follow the redirect onto a subdomain.
+    """
+    port = cookie_scope_server
+    cookie_jar = import_aiohttp_cookies(_write(tmp_path, SCOPED_COOKIES_TXT))
+    connector = aiohttp.TCPConnector(resolver=_LoopbackResolver(port))
+
+    async with aiohttp.ClientSession(
+        cookie_jar=cookie_jar, connector=connector
+    ) as session:
+        async with session.get(f"http://profile.example.test:{port}/target") as response:
+            assert response.status == 200
+            on_host = (await response.json())["cookies"]
+
+        async with session.get(f"http://profile.example.test:{port}/start") as response:
+            assert response.status == 200
+            after_redirect = (await response.json())["cookies"]
+
+    assert on_host == {"host_only": "SYNTHETIC", "domain_wide": "SYNTHETIC"}
+    assert after_redirect == {"domain_wide": "SYNTHETIC"}
 
 
 # ---- OnlyFans signing tests (pure-compute, no network) ----
@@ -581,6 +734,21 @@ def test_activation_cache_is_not_world_readable(activation_db):
     """The cache holds session credentials, so the umask must not decide."""
     logger = Mock()
     baseline = load_activation_cache(activation_db, logger)
+    activation_db.sites_dict['Twitter'].headers['x-guest-token'] = 'minted'
+
+    save_activation_cache(activation_db, baseline, logger)
+
+    mode = os.stat(activation_cache.ACTIVATION_CACHE_PATH).st_mode & 0o777
+    assert mode == 0o600, f"expected 0600, got {mode:o}"
+
+
+@pytest.mark.skipif(not hasattr(os, 'fchmod'), reason='POSIX permissions only')
+def test_activation_cache_tightens_an_existing_world_readable_file(activation_db):
+    logger = Mock()
+    baseline = load_activation_cache(activation_db, logger)
+    with open(activation_cache.ACTIVATION_CACHE_PATH, 'w') as f:
+        f.write('{}')
+    os.chmod(activation_cache.ACTIVATION_CACHE_PATH, 0o644)
     activation_db.sites_dict['Twitter'].headers['x-guest-token'] = 'minted'
 
     save_activation_cache(activation_db, baseline, logger)

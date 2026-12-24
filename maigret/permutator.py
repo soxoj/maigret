@@ -3,11 +3,20 @@ from itertools import permutations
 
 
 class Permute:
+    # n names give about 4 * sum(n!/k!) variants: 11,700 for 6 names, 657,552 for 8
+    # and 5.9 million (900 MB) for 9, each of which is then checked on every site.
+    MAX_ELEMENTS = 6
+
     def __init__(self, elements: dict):
         self.separators = ["", "_", "-", "."]
         self.elements = elements
 
     def gather(self, method: str = "strict" or "all") -> dict:
+        if len(self.elements) > self.MAX_ELEMENTS:
+            raise ValueError(
+                f"Can't permute {len(self.elements)} usernames, "
+                f"the limit is {self.MAX_ELEMENTS}"
+            )
         permutations_dict = {}
         for i in range(1, len(self.elements) + 1):
             for subset in permutations(self.elements, i):
