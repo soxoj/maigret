@@ -239,6 +239,10 @@ class Submitter:
                         except UnicodeDecodeError:
                             html_response = await response.text(errors='ignore')
                     return html_response, response.status
+            except (asyncio.TimeoutError, TimeoutError):
+                # The session ran out of --timeout (#3738). Retrying through
+                # SimpleAiohttpChecker would wait its own 30s, so let it surface.
+                raise
             except Exception as e:
                 log = logger or logging.getLogger("maigret")
                 log.debug(f"Request via session failed for {url}: {e}, trying SimpleAiohttpChecker")
