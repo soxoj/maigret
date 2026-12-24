@@ -990,3 +990,51 @@ def test_save_to_file_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypa
 
     assert target.read_text() == "old contents"
     assert [p.name for p in tmp_path.iterdir()] == ["data.json"]
+
+
+def test_extract_id_from_url_decodes_percent_encoded_username():
+    """A profile link found on a page carries a non-ASCII name percent-encoded.
+    Searched as is, it would be encoded a second time ("%25D0...", #459)."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    url = "https://example.com/users/%D0%90%D0%BB%D0%B5%D0%BA%D1%81/"
+
+    assert site.extract_id_from_url(url) == ("Алекс", "username")
+    assert MaigretDatabase().update_site(site).extract_ids_from_url(url) == {
+        "Алекс": "username"
+    }
+
+
+def test_extract_id_from_url_keeps_percent_encoded_slash():
+    """quote_username() leaves "/" as is, so "a/b" would be requested as another path."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    assert site.extract_id_from_url("https://example.com/users/a%2Fb") == (
+        "a%2Fb",
+        "username",
+    )
+
+
+def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
+    id_site = MaigretSite(
+        "Example ID",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/id/{username}",
+            "type": "vk_id",
+        },
+    )
+    assert id_site.extract_id_from_url("https://example.com/id/%41%42") == (
+        "%41%42",
+        "vk_id",
+    )
