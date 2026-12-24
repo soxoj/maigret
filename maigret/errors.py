@@ -108,6 +108,11 @@ COMMON_ERRORS = {
     'cdn.sedo.com/c7r/domain-details/': CheckError(
         'Site-specific', 'Domain is parked for sale (Sedo)'
     ),
+    # Parklogic parking script, served with HTTP 200 on every path once the
+    # domain lapses (realbitcoin.cash).
+    'router.parklogic.com/': CheckError(
+        'Site-specific', 'Domain is parked (Parklogic)'
+    ),
 }
 
 PROXY_RECOMMENDATION = (
@@ -148,6 +153,11 @@ TEMPORARY_ERRORS_TYPES = [
     'DNS query failed',
     'Webgate unavailable',
     'HTTP',
+    # A 5xx is the server's own "try again later" and TROUBLESHOOTING.md tells
+    # the user to rerun with --retries exactly for it, but without this entry
+    # get_failed_sites dropped such a site as permanent and the documented
+    # rerun never included it.
+    'Server',
     'Proxy',
     'Interrupted',
     'Connection lost',
