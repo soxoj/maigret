@@ -37,6 +37,12 @@ def _context(**ids_data):
         ("country", "US", [("us", 1)]),
         ("country", "Germany", [("de", 1)]),
         ("country", ["Germany", "France"], [("de", 1)]),
+        # Nigeria has a Niger State, and Curaçao is also a subdivision of NL
+        ("country", "Niger", [("ne", 1)]),
+        ("country", "Nigeria", [("ng", 1)]),
+        ("country", "Curaçao", [("cw", 1)]),
+        # not an exact ISO name, still found by the fuzzy search
+        ("country", "Russia", [("ru", 1)]),
         # extractors such as chess.com or the Bunq.me one fill country_code
         ("country_code", "US", [("us", 1)]),
         ("country_code", "gb", [("gb", 1)]),

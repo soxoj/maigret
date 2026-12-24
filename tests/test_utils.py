@@ -4,6 +4,7 @@ import io
 import itertools
 import re
 
+import pytest
 from markupsafe import Markup
 
 from maigret.utils import (
@@ -226,6 +227,28 @@ def test_get_dict_ascii_tree():
 
 def test_get_dict_ascii_tree_handles_non_string_values():
     assert get_dict_ascii_tree([('uid', 42)], new_line=False) == '└─uid: 42'
+
+
+def test_get_dict_ascii_tree_expands_list_with_an_apostrophe():
+    # repr() switches to double quotes for an item that holds an apostrophe
+    aliases = ["Sinead O'Connor", 'shuhada']
+    assert (
+        get_dict_ascii_tree([('aliases', str(aliases))], new_line=False)
+        == "└─aliases: \n   ├─ Sinead O'Connor\n   └─ shuhada"
+    )
+
+
+@pytest.mark.parametrize(
+    'bio',
+    [
+        "['90s kid",
+        "['a'] or ['b']",
+        "['a'], ['b']",
+        "['a', {['b']}]",
+    ],
+)
+def test_get_dict_ascii_tree_keeps_text_that_is_not_a_list(bio):
+    assert get_dict_ascii_tree([('bio', bio)], new_line=False) == f'└─bio: {bio}'
 
 
 def test_get_match_ratio():
