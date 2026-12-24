@@ -197,6 +197,8 @@ path (``.ddns.net``, ``.com``, ``.pro``, ``.me``, ``.biz``, ``.email``,
 ``.guru``). DNS-only hits can include parking domains and catch-all
 wildcards, so treat results as a lead rather than confirmation.
 See the :doc:`FAQ entry on DNS domain checks <faq>`.
+These checks are skipped when ``--proxy`` is set, because the DNS lookups
+cannot go through the proxy.
 
 ``--cloudflare-bypass`` *(experimental)* - Route checks for sites tagged
 ``protection: ["cf_js_challenge"]`` / ``["cf_firewall"]`` / ``["webgate"]``
