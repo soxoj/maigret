@@ -423,21 +423,16 @@ def build_reports(general_results, usernames, session_key):
         individual_reports.append(
             {
                 'username': username,
-                'csv_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.csv"
-                ),
-                'json_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.json"
-                ),
+                # Used in download links, so always '/' and not os.path.join
+                'csv_file': f"search_{session_key}/report_{filename_stem}.csv",
+                'json_file': f"search_{session_key}/report_{filename_stem}.json",
                 'pdf_file': (
-                    os.path.join(f"search_{session_key}", f"report_{filename_stem}.pdf")
+                    f"search_{session_key}/report_{filename_stem}.pdf"
                     if pdf_error is None
                     else None
                 ),
                 'pdf_error': pdf_error,
-                'html_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.html"
-                ),
+                'html_file': f"search_{session_key}/report_{filename_stem}.html",
                 'claimed_profiles': claimed_profiles,
             }
         )
@@ -445,7 +440,7 @@ def build_reports(general_results, usernames, session_key):
     return {
         'status': 'completed',
         'session_folder': f"search_{session_key}",
-        'graph_file': os.path.join(f"search_{session_key}", "combined_graph.html"),
+        'graph_file': f"search_{session_key}/combined_graph.html",
         'usernames': usernames,
         'individual_reports': individual_reports,
         'found_count': found_count,

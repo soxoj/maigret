@@ -749,7 +749,13 @@ def _country_tag(pycountry, value) -> Optional[str]:
         if is_country_tag(value):
             country = pycountry.countries.get(alpha_2=value)
         else:
-            country = pycountry.countries.search_fuzzy(value)[0]
+            # An exact name comes first: the fuzzy search also scores
+            # subdivision names, and puts Nigeria (it has a Niger State)
+            # above Niger.
+            try:
+                country = pycountry.countries.lookup(value)
+            except LookupError:
+                country = pycountry.countries.search_fuzzy(value)[0]
         return country.alpha_2.lower() if country else None
     except Exception as e:
         logging.debug("Pycountry exception: %s", str(e), exc_info=True)
