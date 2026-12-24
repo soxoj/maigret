@@ -609,10 +609,6 @@ def _md_format_value(value) -> str:
     return text
 
 
-# A date in a profile timestamp: a four-digit year, a month name, or a
-# numeric day-month pair. A bare time has none of these.
-
-
 def generate_markdown_report(context: dict, run_info: dict = None) -> str:
     username = context.get("username", "unknown")
     generated_at = context.get("generated_at", "")

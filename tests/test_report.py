@@ -1496,6 +1496,32 @@ def test_markdown_account_tags_are_escaped():
     assert '- **Tags:** photo, x\\`y' in out
 
 
+def test_markdown_last_seen_compares_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = 'Mon, 01 Jan 2024 10:00:00'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'updated_at': '2024-05-01 10:00:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-05-01 10:00:00' in out
+
+
+def test_markdown_last_seen_reads_naive_dates_as_utc():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = '2024-01-01T10:00:00Z'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'last_online': '2025-06-01 10:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2025-06-01 10:00' in out
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'
@@ -1656,3 +1682,49 @@ def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch)
     monkeypatch.setattr('maigret.report.xmind', None)
     with pytest.raises(RuntimeError, match="XMind"):
         save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})
+
+
+def test_markdown_serialized_list_value_becomes_links():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['links'] = "['https://a.example/x', 'https://b.example/y']"
+
+    out = generate_markdown_report(context)
+
+    assert (
+        '- Links: [https://a.example/x](https://a.example/x), '
+        '[https://b.example/y](https://b.example/y)'
+    ) in out
+
+def test_markdown_unparseable_list_text_stays_one_escaped_value():
+    context = _markdown_context_with_rich_ids()
+    ids = context['results'][0][2]['Github']['ids_data']
+    ids['links'] = "['https://a.example/x', "
+
+    out = generate_markdown_report(context)
+
+    assert "- Links: \\['https://a.example/x'," in out
+
+def test_markdown_username_cannot_break_heading_or_code_span():
+    context = _markdown_context_with_rich_ids()
+    context['username'] = 'al`ice\n## Injected'
+
+    out = generate_markdown_report(context)
+
+    assert '# Report by searching on username "al\\`ice ## Injected"' in out
+    assert 'matching the username ``al`ice ## Injected``.' in out
+    assert not any(line.startswith('## Injected') for line in out.splitlines())
+
+def test_markdown_site_heading_is_single_escaped_line():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Gi[t]\nhub'] = data.pop('Github')
+
+    out = generate_markdown_report(context)
+
+    assert '### Gi\\[t\\] hub' in out
+
+def test_md_format_value_unhashable_repr_does_not_raise():
+    """A repr holding an unhashable value inside a set raises TypeError from the
+    literal parse; the value is shown as the text it is instead."""
+    assert _md_format_value("['a', {['x']}]") == r"\['a', {​\['x'\]}\]".replace("\u200b", "")
