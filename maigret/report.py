@@ -16,7 +16,10 @@ from typing import Dict, Any, Optional
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
-import xmind  # type: ignore[import-untyped]
+try:
+    import xmind  # type: ignore[import-untyped]
+except ImportError:  # optional: only the XMind report needs it
+    xmind = None
 from dateutil.tz import gettz
 from dateutil.parser import parse as parse_datetime_str
 from jinja2 import Template
@@ -749,7 +752,13 @@ def _country_tag(pycountry, value) -> Optional[str]:
         if is_country_tag(value):
             country = pycountry.countries.get(alpha_2=value)
         else:
-            country = pycountry.countries.search_fuzzy(value)[0]
+            # An exact name comes first: the fuzzy search also scores
+            # subdivision names, and puts Nigeria (it has a Niger State)
+            # above Niger.
+            try:
+                country = pycountry.countries.lookup(value)
+            except LookupError:
+                country = pycountry.countries.search_fuzzy(value)[0]
         return country.alpha_2.lower() if country else None
     except Exception as e:
         logging.debug("Pycountry exception: %s", str(e), exc_info=True)
@@ -1115,6 +1124,12 @@ def _normalize_xmind_archive(filename):
 
 
 def save_xmind_report(filename, username, results):
+    if xmind is None:
+        raise RuntimeError(
+            "The XMind report needs the optional 'XMind' package "
+            "(pip install XMind); it is not installed"
+        )
+
     # Start with a fresh workbook, but keep the previous report until the new
     # archive has been saved, normalized and validated successfully.
     report_path = os.path.abspath(os.fspath(filename))

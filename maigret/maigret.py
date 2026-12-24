@@ -3,6 +3,7 @@ Maigret main module
 """
 
 import asyncio
+import importlib.util
 import logging
 import os
 import sys
@@ -761,6 +762,19 @@ def format_run_flags(args) -> List[str]:
     return flags
 
 
+def check_optional_report_backends(args, arg_parser):
+    """Optional report backends: fail before a long search, not after it."""
+    for flag, module, package in (
+        ("xmind", "xmind", "XMind"),
+        ("graph", "pyvis", "pyvis"),
+    ):
+        if getattr(args, flag) and importlib.util.find_spec(module) is None:
+            arg_parser.error(
+                f"--{flag} needs the optional '{package}' package "
+                f"(pip install {package})"
+            )
+
+
 async def main():
     # Logging
     log_level = logging.ERROR
@@ -788,6 +802,7 @@ async def main():
         arg_parser.error("--max-connections must be greater than zero")
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
+    check_optional_report_backends(args, arg_parser)
     if args.permute and args.id_type == 'username':
         permute_names = {u for u in args.username if u and u != '-'}
         if len(permute_names) > Permute.MAX_ELEMENTS:
@@ -829,9 +844,13 @@ async def main():
         log_level = logging.WARNING
     logger.setLevel(log_level)
 
-    # Usernames initial list
+    # Usernames initial list. Shell quoting leaves whitespace on a value
+    # easily (maigret "alice " or an empty variable expanded into an argument),
+    # and a value that is only whitespace is not a username: it used to be
+    # searched for like any other.
     usernames = {}
-    for u in args.username:
+    for raw in args.username:
+        u = raw.strip()
         if not u or u == '-':
             continue
         # A name pasted URL-encoded is searched as the real name (#459)
@@ -861,6 +880,11 @@ async def main():
     # Make prompts
     if args.proxy is not None:
         print("Using the proxy: " + args.proxy)
+    if args.with_domains and args.proxy:
+        print(
+            "Warning: domain checks (--with-domains) are skipped: DNS lookups "
+            "cannot go through the proxy."
+        )
 
 
     if args.parse_url:
@@ -1096,9 +1120,21 @@ async def main():
         return
 
     if not targets:
-        # magic params to exit after init
-        query_notify.warning('No usernames to check, exiting.')
-        sys.exit(0)
+        # Nothing to search for. Actions that only need the database (--stats,
+        # --self-check) and the '-' magic value exit quietly, as before. But
+        # when a search was asked for and nothing usable survived, exiting 0
+        # told a script that piped an empty list that the scan had succeeded.
+        asked_for_a_search = (
+            bool([u for u in args.username if u.strip() != '-'])
+            or bool(args.input_file)
+        )
+        if not asked_for_a_search:
+            query_notify.warning('No usernames to check, exiting.')
+            sys.exit(0)
+        arg_parser.error(
+            'no usernames to check: pass at least one username, or - to load '
+            'the database and exit'
+        )
 
     if len(usernames) > 1 and args.permute and args.id_type == 'username':
         query_notify.warning(
