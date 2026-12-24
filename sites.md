@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-24. Maigret currently supports 29650 sites.
+The file was updated on 2026-12-24. Maigret currently supports 29647 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-24. Maigret currently supports 29650 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28628/29650 = 96.55%
-- **Check types:** message 19719 (68.88%), status_code 8837 (30.87%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18500 sites (62.39%) have no country tag
+- **Enabled sites:** 28625/29647 = 96.55%
+- **Check types:** message 19719 (68.89%), status_code 8834 (30.86%), response_url 72 (0.25%)
+- **Countries:** 95 tagged, 18499 sites (62.4%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12275/28628 = 42.88% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8837/28628 = 30.87% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3438/28628 = 12.01% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28628 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12272/28625 = 42.87% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8834/28625 = 30.86% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3438/28625 = 12.01% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28625 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -45,7 +45,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29650 sites.
 - (464)	`cn`
 - (425)	`nl`
 - (370)	`it`
-- (334)	`gb`
+- (333)	`gb`
 - (257)	`ua`
 - (234)	`cz`
 - (224)	`es`
@@ -97,7 +97,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29650 sites.
 - `GitLab`: 501/503 (99.6%)
 - `PeerTube`: 401/403 (99.5%)
 - `Misskey`: 394/394 (100.0%)
-- `bbPress`: 376/384 (97.9%)
+- `bbPress`: 375/383 (97.9%)
 - `Mastodon`: 374/377 (99.2%)
 - `phpBB`: 239/247 (96.8%)
 - `vBulletin`: 117/212 (55.2%)
@@ -122,14 +122,14 @@ The file was updated on 2026-12-24. Maigret currently supports 29650 sites.
 
 - (19575)	`forum`
 - (6154)	`discussion`
-- (3621)	`tech`
+- (3620)	`tech`
 - (2067)	`gaming`
 - (1867)	`social`
 - (1625)	`coding`
 - (1354)	`wiki`
 - (1031)	`hobby`
 - (1009)	`NO_TAGS` (non-standard)
-- (927)	`auto`
+- (926)	`auto`
 - (790)	`education`
 - (688)	`video`
 - (644)	`sport`
@@ -137,7 +137,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29650 sites.
 - (417)	`blog`
 - (375)	`movies`
 - (372)	`shopping`
-- (344)	`business`
+- (343)	`business`
 - (315)	`porn`
 - (296)	`news`
 
@@ -29428,7 +29428,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://starchat.nl) [starchat.nl (https://starchat.nl)](https://starchat.nl)*: top 100M, gaming, nl, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://streetofrace.com) [streetofrace.com (https://streetofrace.com)](https://streetofrace.com)*: top 100M, auto, gaming, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://superboeren.nl) [superboeren.nl (https://superboeren.nl)](https://superboeren.nl)*: top 100M, nl, sport*
-1. ![](https://www.google.com/s2/favicons?domain=https://sribu.com) [sribu.com (https://sribu.com)](https://sribu.com)*: top 100M, business, freelance, id*
 1. ![](https://www.google.com/s2/favicons?domain=https://stockevents.app) [stockevents.app (https://stockevents.app)](https://stockevents.app)*: top 100M, finance, stock*
 1. ![](https://www.google.com/s2/favicons?domain=https://supportimusicali.it) [supportimusicali.it (https://supportimusicali.it)](https://supportimusicali.it)*: top 100M, it, music, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://tamada.lviv.ua) [tamada.lviv.ua (https://tamada.lviv.ua)](https://tamada.lviv.ua)*: top 100M, freelance, professional, ua*
@@ -29721,7 +29720,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://reqif.academy) [reqif.academy (https://reqif.academy)](https://reqif.academy)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://rockclass101.com) [rockclass101.com (https://rockclass101.com)](https://rockclass101.com)*: top 100M, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://rottmair.de) [rottmair.de (https://rottmair.de)](https://rottmair.de)*: top 100M, de, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://role-editor.com) [role-editor.com (https://role-editor.com)](https://role-editor.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://roleplus.app) [roleplus.app (https://roleplus.app)](https://roleplus.app)*: top 100M, es, gaming, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://rocnpotes.fr) [rocnpotes.fr (https://rocnpotes.fr)](https://rocnpotes.fr)*: top 100M, fr, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://satoristudio.net) [satoristudio.net (https://satoristudio.net)](https://satoristudio.net)*: top 100M, tech*
@@ -29746,7 +29744,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://soilsystems.net) [soilsystems.net (https://soilsystems.net)](https://soilsystems.net)*: top 100M, science*
 1. ![](https://www.google.com/s2/favicons?domain=https://soundseeder.com) [soundseeder.com (https://soundseeder.com)](https://soundseeder.com)*: top 100M, music, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://soundlabowners.com) [soundlabowners.com (https://soundlabowners.com)](https://soundlabowners.com)*: top 100M, hobby, music*
-1. ![](https://www.google.com/s2/favicons?domain=https://sssoc.co.uk) [sssoc.co.uk (https://sssoc.co.uk)](https://sssoc.co.uk)*: top 100M, auto, gb*
 1. ![](https://www.google.com/s2/favicons?domain=https://stephensherrardplugins.com) [stephensherrardplugins.com (https://stephensherrardplugins.com)](https://stephensherrardplugins.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://support.cubewp.com) [support.cubewp.com (https://support.cubewp.com)](https://support.cubewp.com)*: top 100M, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://support.aivahthemes.com) [support.aivahthemes.com (https://support.aivahthemes.com)](https://support.aivahthemes.com)*: top 100M, tech*

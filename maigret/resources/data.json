@@ -315814,18 +315814,6 @@
             "url": "https://superboeren.nl/superboerenpoule/gebruiker/{username}",
             "checkType": "status_code"
         },
-        "sribu.com": {
-            "tags": [
-                "business",
-                "freelance",
-                "id"
-            ],
-            "urlMain": "https://sribu.com",
-            "usernameClaimed": "almatino",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.sribu.com/id/users/{username}",
-            "checkType": "status_code"
-        },
         "stockevents.app": {
             "tags": [
                 "finance",
@@ -319221,16 +319209,6 @@
             "url": "https://www.rottmair.de/forum/users/{username}",
             "checkType": "status_code"
         },
-        "role-editor.com": {
-            "urlSubpath": "/forums",
-            "tags": [
-                "tech"
-            ],
-            "urlMain": "https://role-editor.com",
-            "usernameClaimed": "centroil",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "bbPress"
-        },
         "roleplus.app": {
             "tags": [
                 "es",
@@ -319513,17 +319491,6 @@
             "usernameClaimed": "dodgealum",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.soundlabowners.com/forums/users/{username}",
-            "checkType": "status_code"
-        },
-        "sssoc.co.uk": {
-            "tags": [
-                "auto",
-                "gb"
-            ],
-            "urlMain": "https://sssoc.co.uk",
-            "usernameClaimed": "luke_sss",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.sssoc.co.uk/forum/profile/{username}",
             "checkType": "status_code"
         },
         "stephensherrardplugins.com": {
