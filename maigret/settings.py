@@ -1,6 +1,7 @@
 import os
 import os.path as path
 import json
+import sys
 from typing import Any, Dict, List, Optional
 
 SETTINGS_FILES_PATHS = [
@@ -66,6 +67,48 @@ def _reads_as(value: Any, expected: str) -> bool:
         return True
     if expected == 'boolean' and isinstance(value, int) and not isinstance(value, bool):
         return value in (0, 1)
+    return False
+
+
+def _breaks_the_run(value: Any, expected: str) -> bool:
+    """Whether a value makes Maigret fail where it did not fail before.
+
+    A settings file that runs today has to keep running, so a value is only
+    rejected when the option cannot be used at all: a number that is not a
+    number, a path that is not a string, a mapping that is not an object.
+    Everything else -- a boolean written as "true", a list option set to null --
+    is passed through to the same code that handled it before this check
+    existed, with a warning.
+    """
+    if value is None:
+        # Every option may hold null: the code that reads it already does.
+        return False
+
+    if expected == 'number':
+        # bool is an int, and true/false have always worked as 1/0 here.
+        if isinstance(value, (int, float)):
+            return False
+        if isinstance(value, str):
+            try:
+                float(value.strip())
+            except ValueError:
+                return True
+            return False
+        return True
+
+    if expected == 'string':
+        return not isinstance(value, str)
+
+    if expected == 'boolean':
+        # Anything is truthy or falsy, so a boolean option never breaks a run.
+        return False
+
+    if expected == 'list':
+        return isinstance(value, (int, float, bool))
+
+    if expected == 'object':
+        return not isinstance(value, dict)
+
     return False
 
 
@@ -143,8 +186,15 @@ class Settings:
     def __init__(self):
         pass
 
+    def _describe(self, filename: str, key: str, value: Any, expected: str) -> str:
+        return (
+            f"Settings file '{filename}' sets '{key}' to "
+            f"{json.dumps(value)}; {key} must be "
+            f"{_TYPE_REQUIREMENTS[expected]}."
+        )
+
     def _type_problem(self, filename: str, data: Dict[str, Any]) -> Optional[str]:
-        """Describe the first wrong-typed value, or None when every one fits."""
+        """Describe the first value that breaks the run, or None when none does."""
         expected_types = BUNDLED_OPTION_TYPES
 
         for key, value in data.items():
@@ -154,16 +204,29 @@ class Settings:
                 # to compare against, so it is taken as given.
                 continue
 
-            if _reads_as(value, expected):
-                continue
-
-            return (
-                f"Settings file '{filename}' sets '{key}' to "
-                f"{json.dumps(value)}; {key} must be "
-                f"{_TYPE_REQUIREMENTS[expected]}."
-            )
+            if _breaks_the_run(value, expected):
+                return self._describe(filename, key, value, expected)
 
         return None
+
+    def _type_warnings(self, filename: str, data: Dict[str, Any]) -> List[str]:
+        """Values that are unusual but usable, reported without stopping the run.
+
+        They are applied as they always were; only the message is new.
+        """
+        expected_types = BUNDLED_OPTION_TYPES
+        warnings: List[str] = []
+
+        for key, value in data.items():
+            expected = expected_types.get(key)
+            if expected is None or _reads_as(value, expected):
+                continue
+            if _breaks_the_run(value, expected):
+                # Already reported as the error that ends the run.
+                continue
+            warnings.append(self._describe(filename, key, value, expected))
+
+        return warnings
 
     def load(self, paths=None):
         was_inited = False
@@ -207,6 +270,12 @@ class Settings:
             problem = self._type_problem(filename, data)
             if problem:
                 return False, ValueError(problem)
+
+            for warning in self._type_warnings(filename, data):
+                # Printed rather than logged: the settings are read before the
+                # log level is set, and a value that changes a run has to be
+                # visible without --verbose.
+                print(f"Warning: {warning}", file=sys.stderr)
 
             self.__dict__.update(data)
             if data:

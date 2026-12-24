@@ -46,16 +46,42 @@ def test_wrong_typed_value_names_the_file_and_the_key(tmp_path):
 
 
 @pytest.mark.parametrize(
-    'value',
-    ['yes', 'true', None],
+    'data',
+    [
+        {'recursive_search': 'true'},
+        {'print_not_found': None},
+        {'scan_disabled_sites': None},
+        {'scan_sites_list': None},
+    ],
 )
-def test_boolean_option_must_be_a_boolean(tmp_path, value):
-    settings, loaded, message = load(tmp_path, {'recursive_search': value})
+def test_a_value_that_runs_on_main_is_a_warning_not_a_stop(tmp_path, data, capsys):
+    # These files run on main: the flags that read them take any truthy or
+    # falsy value, so refusing to start would break a working setup.
+    settings, loaded, message = load(tmp_path, data)
 
-    assert loaded is False
-    assert "'recursive_search'" in str(message)
-    assert 'true or false' in str(message)
-    assert settings.json.get('recursive_search') is True
+    assert loaded is True, message
+    key = next(iter(data))
+    assert settings.json.get(key) == data[key]
+    err = capsys.readouterr().err
+    assert 'Warning' in err
+    assert f"'{key}'" in err
+    assert 'settings.json' in err
+
+
+def test_the_warning_names_the_file_the_key_and_the_expected_type(tmp_path, capsys):
+    load(tmp_path, {'recursive_search': 'true'})
+
+    err = capsys.readouterr().err
+    assert "'recursive_search'" in err
+    assert 'true or false' in err
+    assert '"true"' in err
+
+
+def test_a_working_file_prints_no_warning(tmp_path, capsys):
+    _, loaded, _ = load(tmp_path, {'timeout': 42, 'recursive_search': True})
+
+    assert loaded is True
+    assert capsys.readouterr().err == ''
 
 
 @pytest.mark.parametrize('value', [0, 1])
@@ -94,13 +120,14 @@ def test_a_number_that_cannot_be_read_is_still_reported(tmp_path):
     assert settings.json.get('timeout') == 30
 
 
-def test_number_option_rejects_a_boolean(tmp_path):
-    # JSON true is a Python bool, which is also an int: the check has to be
-    # explicit or ``{"timeout": true}`` slips through as 1.
-    _, loaded, message = load(tmp_path, {'timeout': True})
+def test_number_option_reports_a_boolean_without_stopping(tmp_path, capsys):
+    # JSON true is a Python bool, which is also an int, and it has always been
+    # read as 1 here, so it warns instead of ending the run.
+    settings, loaded, message = load(tmp_path, {'timeout': True})
 
-    assert loaded is False
-    assert "'timeout'" in str(message)
+    assert loaded is True, message
+    assert settings.json.get('timeout') is True
+    assert "'timeout'" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
@@ -108,16 +135,28 @@ def test_number_option_rejects_a_boolean(tmp_path):
     [
         {'reports_path': 5},
         {'openai_model': ['gpt-4o']},
-        {'ignore_ids_list': 'alice'},
         {'cloudflare_bypass': 'on'},
+        {'timeout': ['abc']},
     ],
 )
-def test_other_option_types_are_checked(tmp_path, data):
+def test_values_that_cannot_be_used_at_all_still_stop_the_run(tmp_path, data):
+    # A path that is a number, a string option that is a list, a mapping that
+    # is a string, a number option that is a list: each one breaks the run
+    # today as well, so the stop stays.
     _, loaded, message = load(tmp_path, data)
 
     assert loaded is False
     key = next(iter(data))
     assert f"'{key}'" in str(message)
+
+
+def test_a_list_option_given_a_string_warns_instead(tmp_path, capsys):
+    # Iterating a string does not crash, so main runs; the message is new only.
+    settings, loaded, message = load(tmp_path, {'ignore_ids_list': 'alice'})
+
+    assert loaded is True, message
+    assert settings.json.get('ignore_ids_list') == 'alice'
+    assert "'ignore_ids_list'" in capsys.readouterr().err
 
 
 def test_unknown_keys_are_still_accepted(tmp_path):
