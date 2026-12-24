@@ -68,6 +68,35 @@ def test_a_value_that_runs_on_main_is_a_warning_not_a_stop(tmp_path, data, capsy
     assert 'settings.json' in err
 
 
+@pytest.mark.parametrize(
+    'data',
+    [
+        {'cloudflare_bypass': False},
+        {'tor_proxy_url': False},
+        {'openai_api_key': False},
+        {'db_update_meta_url': False},
+    ],
+)
+def test_false_turns_a_string_or_object_option_off(tmp_path, data, capsys):
+    # false is how people switch an option off, and every reader of these
+    # options tests them for truth first, so the run is unaffected.
+    settings, loaded, message = load(tmp_path, data)
+
+    assert loaded is True, message
+    key = next(iter(data))
+    assert settings.json.get(key) is False
+    assert f"'{key}'" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize('key', ['scan_sites_list', 'ignore_ids_list'])
+def test_false_for_a_list_option_still_stops_the_run(tmp_path, key):
+    # Iterating false raises on main too, so the stop stays.
+    _, loaded, message = load(tmp_path, {key: False})
+
+    assert loaded is False
+    assert f"'{key}'" in str(message)
+
+
 def test_the_warning_names_the_file_the_key_and_the_expected_type(tmp_path, capsys):
     load(tmp_path, {'recursive_search': 'true'})
 

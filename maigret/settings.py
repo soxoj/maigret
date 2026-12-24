@@ -84,6 +84,13 @@ def _breaks_the_run(value: Any, expected: str) -> bool:
         # Every option may hold null: the code that reads it already does.
         return False
 
+    if value is False and expected in ('string', 'object'):
+        # `false` is how a file switches an option off, and every reader of a
+        # string or object option tests it for truth before using it, so the
+        # run is unaffected. A list option is different: iterating false
+        # raises, which is why that one still stops.
+        return False
+
     if expected == 'number':
         # bool is an int, and true/false have always worked as 1/0 here.
         if isinstance(value, (int, float)):
