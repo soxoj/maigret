@@ -807,7 +807,6 @@ async def test_dialog_merges_existing_site_with_url_probe(settings, test_db):
     assert old_site.url_probe == "https://api.play.google.com/user/{username}"
 
 
-
 @pytest.mark.parametrize("platform", ["linux", "win32", "darwin"])
 @pytest.mark.parametrize("flag", ["async", "threaded"])
 def test_submitter_session_resolver_follows_the_flag_on_every_platform(test_db, monkeypatch, platform, flag):

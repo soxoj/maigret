@@ -247,6 +247,29 @@ class Submitter:
                 log = logger or logging.getLogger("maigret")
                 log.debug(f"Request via session failed for {url}: {e}, trying SimpleAiohttpChecker")
 
+        return await cls._get_html_with_simple_checker(
+            url,
+            redirects=redirects,
+            headers=headers,
+            logger=logger,
+            proxy=proxy,
+            cookie_file=cookie_file,
+            dns_resolver=dns_resolver,
+            timeout=timeout,
+        )
+
+    @classmethod
+    async def _get_html_with_simple_checker(
+        cls,
+        url: str,
+        redirects=False,
+        headers: Optional[Dict] = None,
+        logger=None,
+        proxy=None,
+        cookie_file=None,
+        dns_resolver=DEFAULT_DNS_RESOLVER,
+        timeout=30,
+    ) -> Tuple[Optional[str], Optional[int]]:
         cookie_jar = None
         if cookie_file and os.path.exists(cookie_file):
             cookie_jar = import_aiohttp_cookies(cookie_file)
