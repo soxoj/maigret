@@ -18,16 +18,16 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28711/29730 = 96.57%
-- **Check types:** message 19738 (68.75%), status_code 8901 (31.0%), response_url 72 (0.25%)
+- **Enabled sites:** 28709/29730 = 96.57%
+- **Check types:** message 19738 (68.75%), status_code 8899 (31.0%), response_url 72 (0.25%)
 - **Countries:** 95 tagged, 18573 sites (62.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12347/28711 = 43.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8901/28711 = 31.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3446/28711 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 291/28711 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12345/28709 = 43.0% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8899/28709 = 31.0% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3446/28709 = 12.0% (presence or absence strings, not both)
+- **Message checks without presence markers:** 291/28709 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -430,7 +430,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://juejin.cn/) [Juejin (https://juejin.cn/)](https://juejin.cn/)*: top 5K, cn, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://contently.com/) [Contently (https://contently.com/)](https://contently.com/)*: top 5K, business, freelance*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.myminifactory.com/) [MyMiniFactory (https://www.myminifactory.com/)](https://www.myminifactory.com/)*: top 5K, 3d, art, design, shopping*
-1. ![](https://www.google.com/s2/favicons?domain=https://9gag.com/) [9GAG (https://9gag.com/)](https://9gag.com/)*: top 5K, sharing, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.9gag.com/) [9GAG (https://www.9gag.com/)](https://www.9gag.com/)*: top 5K, sharing, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://cracked.com) [cracked.com (https://cracked.com)](https://cracked.com)*: top 5K, movies, news*
 1. ![](https://www.google.com/s2/favicons?domain=https://mailenable.com/forum) [mailenable.com/forum (https://mailenable.com/forum)](https://mailenable.com/forum)*: top 5K, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://creativemarket.com/) [CreativeMarket (https://creativemarket.com/)](https://creativemarket.com/)*: top 5K, art, business, design, stock*
@@ -637,7 +637,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.lomography.com) [Lomography (https://www.lomography.com)](https://www.lomography.com)*: top 100K, art, photo, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://pixelfed.social/) [pixelfed.social (https://pixelfed.social/)](https://pixelfed.social/)*: top 100K, art, networking, photo, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://indieweb.org) [indieweb.org (https://indieweb.org)](https://indieweb.org)*: top 100K, coding, tech, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.hackerearth.com/) [Hackerearth (https://www.hackerearth.com/)](https://www.hackerearth.com/)*: top 100K, coding, education, freelance, professional*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.hackerearth.com) [Hackerearth (https://www.hackerearth.com)](https://www.hackerearth.com)*: top 100K, coding, education, freelance, professional*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://weedmaps.com) [Weedmaps (https://weedmaps.com)](https://weedmaps.com)*: top 100K, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.redtube.com/) [Redtube (https://www.redtube.com/)](https://www.redtube.com/)*: top 100K, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://bbarlock.com) [bbarlock.com/index.php (https://bbarlock.com)](https://bbarlock.com)*: top 100K, wiki*

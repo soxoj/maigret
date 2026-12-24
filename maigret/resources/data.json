@@ -8820,14 +8820,15 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "9GAG": {
+            "disabled": true,
             "tags": [
                 "sharing",
                 "social"
             ],
             "checkType": "status_code",
             "alexaRank": 4194,
-            "urlMain": "https://9gag.com/",
-            "url": "https://9gag.com/u/{username}",
+            "urlMain": "https://www.9gag.com/",
+            "url": "https://www.9gag.com/u/{username}",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
@@ -14003,17 +14004,27 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Hackerearth": {
+            "disabled": true,
+            "protection": [
+                "custom_bot_protection"
+            ],
             "tags": [
                 "coding",
                 "education",
                 "freelance",
                 "professional"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 13274,
-            "urlMain": "https://www.hackerearth.com/",
+            "absenceStrs": [
+                "404. URL not found."
+            ],
+            "presenseStrs": [
+                "Points"
+            ],
+            "urlMain": "https://www.hackerearth.com",
             "url": "https://www.hackerearth.com/@{username}",
-            "usernameClaimed": "alex",
+            "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Bukkit": {
