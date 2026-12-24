@@ -67,6 +67,7 @@ def test_validate_proxy_url_rejects_malformed_values(proxy):
         "https://127.0.0.1:18099",
         "socks4a://127.0.0.1:18099",
         "http://127.0.0.1",
+        "http://[::1",
     ],
 )
 @pytest.mark.asyncio
@@ -187,3 +188,14 @@ def test_validate_proxy_url_rejects_non_numeric_port():
     assert error is not None
     assert error.startswith("invalid --proxy URL 'http://127.0.0.1:abc'")
     assert "must include a valid port" in error
+
+
+def test_validate_proxy_url_rejects_malformed_ipv6():
+    error = validate_proxy_url("http://[::1")
+    assert error is not None
+    assert error.startswith("invalid --proxy URL 'http://[::1'")
+
+
+def test_validate_proxy_url_accepts_bracketed_ipv6_with_port():
+    assert validate_proxy_url("http://[::1]:8080") is None
+    assert validate_proxy_url("socks5://[::1]:1080") is None

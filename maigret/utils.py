@@ -396,14 +396,18 @@ def validate_proxy_url(proxy: str) -> Optional[str]:
             f"invalid --proxy URL {shown!r}: must include a supported scheme "
             f"({schemes}) and a host"
         )
-    parsed = urlparse(proxy)
+    try:
+        parsed = urlparse(proxy)
+        hostname = parsed.hostname
+    except ValueError:
+        return f"invalid --proxy URL {shown!r}: URL is malformed"
     scheme = (parsed.scheme or "").lower()
     if scheme not in SUPPORTED_PROXY_SCHEMES:
         return (
             f"invalid --proxy URL {shown!r}: scheme {parsed.scheme!r} is not "
             f"supported (use {schemes})"
         )
-    if not parsed.hostname:
+    if not hostname:
         return f"invalid --proxy URL {shown!r}: URL must include a host"
     try:
         port = parsed.port
