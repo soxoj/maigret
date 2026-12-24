@@ -9,6 +9,7 @@ plain dict) are caught automatically.
 
 import asyncio
 import json
+import logging
 import os
 import types
 
@@ -335,6 +336,56 @@ def test_search_omits_cloudflare_bypass_when_disabled(client, web_app, monkeypat
     client.post('/search', data={'usernames': 'testuser'})
 
     assert captured.get('cloudflare_bypass') is None
+
+
+@pytest.mark.parametrize(
+    'saved_proxy, expected_proxy',
+    [('', 'socks5://cli.test:1080'), ('socks5://web.test:1080',) * 2],
+)
+def test_web_search_uses_command_line_proxy_and_bypass(
+    client, web_app, monkeypatch, saved_proxy, expected_proxy
+):
+    """`maigret --web --proxy ... --cloudflare-bypass` must reach the searches
+    started from the browser; a proxy saved in the web settings still wins."""
+    from maigret import maigret as cli
+
+    captured = {}
+
+    async def fake_search(*args, **kwargs):
+        captured.update(kwargs)
+        return {}
+
+    monkeypatch.setitem(web_app.app.config, 'PROXY_URL', None)
+    monkeypatch.setitem(web_app.app.config, 'CLOUDFLARE_BYPASS', False)
+    monkeypatch.setattr(web_app.app, 'run', lambda **kwargs: None)
+    monkeypatch.setattr(
+        logging.getLogger('maigret'), 'level', logging.getLogger('maigret').level
+    )
+    monkeypatch.setattr(
+        'sys.argv',
+        [
+            'maigret',
+            '--web',
+            '5000',
+            '--db',
+            TEST_DB,
+            '--no-autoupdate',
+            '--proxy',
+            'socks5://cli.test:1080',
+            '--cloudflare-bypass',
+        ],
+    )
+    asyncio.run(cli.main())
+
+    web_app.save_settings({**web_app.DEFAULT_SETTINGS, 'proxy': saved_proxy})
+    monkeypatch.setattr(maigret, 'search', fake_search)
+    monkeypatch.setattr(web_app, 'build_reports', lambda *args: {})
+    monkeypatch.setattr(web_app, 'Thread', _SyncThread)
+
+    client.post('/search', data={'usernames': 'testuser'})
+
+    assert captured['proxy'] == expected_proxy
+    assert captured['cloudflare_bypass'] is not None
 
 
 def test_live_scan_streams_found_and_done(client, web_app, monkeypatch):

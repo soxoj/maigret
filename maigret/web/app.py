@@ -133,6 +133,9 @@ app.config["COOKIES_FILE"] = "cookies.txt"
 app.config["UPLOAD_FOLDER"] = 'uploads'
 app.config["REPORTS_FOLDER"] = os.path.abspath('/tmp/maigret_reports')
 app.config["SETTINGS_FILE"] = "web_settings.json"
+# Set by the CLI from --proxy (or proxy_url) and --cloudflare-bypass
+app.config["PROXY_URL"] = None
+app.config["CLOUDFLARE_BYPASS"] = False
 
 # Search-wide defaults, editable from the Settings modal (base.html). Persisted
 # to app.config["SETTINGS_FILE"] so they survive a process restart.
@@ -246,7 +249,9 @@ async def maigret_search(username, options, query_notify=None):
     try:
         settings = maigret.settings.Settings()
         settings.load()
-        cf_bypass_config = build_cloudflare_bypass_config(settings)
+        cf_bypass_config = build_cloudflare_bypass_config(
+            settings, force_enable=app.config["CLOUDFLARE_BYPASS"]
+        )
         if cf_bypass_config:
             modules_summary = ", ".join(
                 f"{m.get('name', m.get('method'))}({m.get('url')})"
@@ -499,7 +504,8 @@ def parse_search_options(form):
         'disable_recursive_search': settings['disable_recursive_search'],
         'disable_extracting': settings['disable_extracting'],
         'with_domains': settings['with_domains'],
-        'proxy': settings['proxy'] or None,
+        # A proxy saved in the web settings wins over the command line one
+        'proxy': settings['proxy'] or app.config["PROXY_URL"] or None,
         'tor_proxy': settings['tor_proxy'] or None,
         'i2p_proxy': settings['i2p_proxy'] or None,
         'permute': settings['permute'],
