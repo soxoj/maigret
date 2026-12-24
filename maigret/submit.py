@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import json
 import re
 import os
@@ -6,7 +7,7 @@ import logging
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from aiohttp import ClientSession, TCPConnector
+from aiohttp import ClientSession, ClientTimeout, TCPConnector
 from colorama import Fore, Style
 
 from .activation import import_aiohttp_cookies
@@ -40,6 +41,8 @@ class Submitter:
     SEPARATORS = "\"'\n"
 
     TOP_FEATURES = 5
+    # Fallback when neither --timeout nor settings supply a usable number.
+    DEFAULT_REQUEST_TIMEOUT = 30
     URL_RE = re.compile(r"https?://(www\.)?")
 
     def __init__(self, db: MaigretDatabase, settings: Settings, logger, args):
@@ -81,8 +84,28 @@ class Submitter:
                 else TCPConnector(ssl=ssl_context)
             )
         self.session = ClientSession(
-            connector=connector, trust_env=True, cookie_jar=cookie_jar
+            connector=connector,
+            trust_env=True,
+            cookie_jar=cookie_jar,
+            timeout=ClientTimeout(total=self.request_timeout()),
         )
+
+    def request_timeout(self) -> float:
+        """The per-request timeout for the requests --submit makes itself.
+
+        Submit mode builds its own session instead of going through
+        checking.py, so --timeout has to be applied here as well. Without it a
+        single unresponsive site blocks the dialog indefinitely.
+        """
+        for candidate in (
+            getattr(self.args, "timeout", None),
+            getattr(self.settings, "timeout", None),
+        ):
+            # args is a MagicMock in tests and a Namespace in real use; only a
+            # real positive number means anything here.
+            if isinstance(candidate, (int, float)) and not isinstance(candidate, bool) and candidate > 0:
+                return float(candidate)
+        return float(self.DEFAULT_REQUEST_TIMEOUT)
 
     async def close(self):
         await self.session.close()
@@ -103,6 +126,13 @@ class Submitter:
             dns_resolver=dns_resolver_from_args(self.args),
         )
         return changes
+
+    def reload_site(self, site: MaigretSite) -> MaigretSite:
+        """Return the entry as it will be read back from the saved database."""
+        saved = MaigretSite(site.name, copy.deepcopy(site.strip_engine_data().json))
+        if saved.engine:
+            saved.update_from_engine(self.db.engines_dict[saved.engine])
+        return saved
 
     def generate_additional_fields_dialog(self, engine: MaigretEngine, dialog):
         fields = {}
@@ -753,8 +783,14 @@ class Submitter:
             or default_site_name
         )
         if new_name != default_site_name:
-            self.logger.info(f"New site name is {new_name}")
-            chosen_site.name = new_name
+            if old_site and any(s.name == new_name for s in self.db.sites):
+                print(
+                    f'{Fore.RED}[!] Site "{new_name}" already exists, keeping the name "{default_site_name}".{Style.RESET_ALL}'
+                )
+                new_name = default_site_name
+            else:
+                self.logger.info(f"New site name is {new_name}")
+                chosen_site.name = new_name
 
         default_tags_str = ""
         if old_site:
@@ -796,6 +832,8 @@ class Submitter:
                 new_value = getattr(stripped_site, field, None)
                 if field == 'tags' and not new_tags:
                     continue
+                if field == 'source' and not new_value:
+                    continue
                 if str(old_value) != str(new_value):
                     print(
                         f"{Fore.YELLOW}[*] '{display_name}' updated: {Fore.RED}{old_value} {Fore.YELLOW}to {Fore.GREEN}{new_value}{Style.RESET_ALL}"
@@ -804,9 +842,26 @@ class Submitter:
 
             if hasattr(stripped_site, 'status_code') and stripped_site.status_code:
                 old_site.status_code = stripped_site.status_code
+            if new_name != old_site.name:
+                for site in self.db.sites:
+                    if site.source == old_site.name:
+                        site.source = new_name
+                old_site.name = new_name
 
         # update the site
         final_site = old_site if old_site else stripped_site
+        if old_site and old_site.disabled:
+            # Only the new values were checked so far. The entry also keeps old
+            # ones (regexCheck, errors, engine...), so check it as a whole.
+            final_site = self.reload_site(old_site)
+            result = await self.site_self_check(final_site, sem, silent=True)
+            if result["issues"]:
+                print(
+                    f"{Fore.RED}[!] Site stays disabled, the updated entry did not pass the check: {'; '.join(result['issues'])}{Style.RESET_ALL}"
+                )
+            else:
+                print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
+                final_site.disabled = False
         self.db.update_site(final_site)
 
         return True

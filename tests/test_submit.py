@@ -6,6 +6,7 @@ from maigret.submit import Submitter
 from aiohttp import ClientSession
 from maigret.sites import MaigretDatabase, MaigretSite
 import logging
+from argparse import Namespace
 from werkzeug.wrappers import Response
 
 
@@ -408,6 +409,126 @@ async def test_dialog_replace_site(settings, test_db):
     else:
         assert site.presense_strs != []
         assert site.absence_strs != []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    'entered_name,saved_name',
+    [('Renamed', 'Renamed'), ('Mirror', 'Example')],
+)
+async def test_dialog_updates_disabled_site(settings, entered_name, saved_name):
+    db = MaigretDatabase()
+    db.load_from_json(
+        {
+            "sites": {
+                "Example": {
+                    "url": "https://example.com/{username}",
+                    "urlMain": "https://example.com",
+                    "usernameClaimed": "old",
+                    "usernameUnclaimed": "unclaimed",
+                    "checkType": "message",
+                    "absenceStrs": ["Not found"],
+                    "source": "Parent",
+                    "disabled": True,
+                },
+                "Mirror": {
+                    "url": "https://mirror.test/{username}",
+                    "urlMain": "https://mirror.test",
+                    "usernameClaimed": "old",
+                    "usernameUnclaimed": "unclaimed",
+                    "checkType": "status_code",
+                    "source": "Example",
+                },
+            },
+            "engines": {},
+            "tags": [],
+        }
+    )
+    args = MagicMock(
+        cookie_file="",
+        proxy=None,
+        verbose=False,
+        db_file="test_db.json",
+    )
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    submitter.detect_known_engine = AsyncMock(return_value=([], ""))
+    submitter.extract_username_dialog = MagicMock(return_value="claimed")
+    submitter.check_features_manually = AsyncMock(
+        return_value=(None, None, "Found", "unclaimed", 200, 404)
+    )
+    submitter.site_self_check = AsyncMock(return_value={"disabled": False, "issues": []})
+
+    with patch('builtins.input', side_effect=['y', '', 'y', entered_name, '']):
+        result = await submitter.dialog("https://example.com/claimed", None)
+
+    assert result is True
+    assert sorted(db.sites_dict) == sorted([saved_name, "Mirror"])
+    site = db.sites_dict[saved_name]
+    assert site.username_claimed == "claimed"
+    assert site.disabled is False
+    assert site.source == "Parent"
+    assert db.sites_dict["Mirror"].source == saved_name
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    'old_fields,stays_disabled',
+    [
+        ({"checkType": "message", "absenceStrs": ["Not found"]}, False),
+        ({"checkType": "message", "regexCheck": "^[0-9]+$"}, True),
+        ({"engine": "Forum"}, False),
+    ],
+)
+async def test_dialog_enables_site_only_if_whole_entry_works(
+    settings, httpserver, old_fields, stays_disabled
+):
+    httpserver.expect_request("/claimed").respond_with_data("profile")
+    httpserver.expect_request("/unclaimed").respond_with_data("", status=404)
+    db = MaigretDatabase()
+    db.load_from_json(
+        {
+            "sites": {
+                "Example": {
+                    "url": httpserver.url_for("/old/{username}"),
+                    "urlMain": httpserver.url_for(""),
+                    "usernameClaimed": "old",
+                    "usernameUnclaimed": "unclaimed",
+                    "disabled": True,
+                    **old_fields,
+                },
+            },
+            "engines": {"Forum": {"site": {"checkType": "status_code"}}},
+            "tags": [],
+        }
+    )
+    args = Namespace(cookie_file=None, proxy=None, verbose=False)
+    submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
+    detected = []
+    if "engine" in old_fields:
+        site_data = {
+            "engine": "Forum",
+            "url": httpserver.url_for("/{username}"),
+            "urlMain": httpserver.url_for(""),
+            "usernameClaimed": "claimed",
+            "usernameUnclaimed": "unclaimed",
+        }
+        site = MaigretSite("Example", site_data)
+        detected.append(site.update_from_engine(db.engines_dict["Forum"]))
+    submitter.detect_known_engine = AsyncMock(return_value=(detected, ""))
+    submitter.extract_username_dialog = MagicMock(return_value="claimed")
+    submitter.check_features_manually = AsyncMock(
+        return_value=(None, None, "Found", "unclaimed", 200, 404)
+    )
+
+    with patch('builtins.input', side_effect=['y', '', 'y', '', '']):
+        result = await submitter.dialog(httpserver.url_for("/claimed"), None)
+    await submitter.close()
+
+    assert result is True
+    assert len(db.sites) == 1
+    site = db.sites_dict["Example"]
+    assert site.username_claimed == "claimed"
+    assert site.disabled is stays_disabled
 
 
 @pytest.mark.slow
