@@ -13,6 +13,7 @@ import alive_progress
 
 from maigret.checking import site_self_check
 from maigret.sites import MaigretDatabase, MaigretEngine
+from maigret.utils import CaseConverter
 
 async def check_engine_of_site(site_name, sites_with_engines, session, url, markers, semaphore, logger):
     """Fetch a site's main page and report whether it shows an engine marker.
@@ -33,6 +34,23 @@ async def check_engine_of_site(site_name, sites_with_engines, session, url, mark
             sites_with_engines.append(site_name)
             return True
     return False
+
+
+def drop_engine_fields(site, engine):
+    """Remove the fields the engine defines before the engine fills them in.
+
+    update_from_engine only supplies what an entry leaves out, so a site that
+    carries its own checkType, url or markers keeps them and the entry is
+    still checked the old way: the engine's rules are never tested, and the
+    saved entry overrides the engine it was just assigned to.
+    """
+    for key in engine.site:
+        field = CaseConverter.camel_to_snake(key)
+        site.__dict__.pop(field, None)
+        # Dropped values are not the entry's own statement any more, so the
+        # engine's value is not reported as an override either.
+        site.stated_fields.discard(field)
+    return site
 
 
 async def update_site_data(site_name, site_data, db, logger):
@@ -125,6 +143,7 @@ async def sweep(args, logger):
         for site_name, site in new_sites.items():
             site.request_future = None
             site.engine = engine_name
+            drop_engine_fields(site, engine_obj)
             site.update_from_engine(engine_obj)
 
 

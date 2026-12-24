@@ -116,3 +116,84 @@ def test_check_engine_of_site_survives_request_errors():
     )
     assert ok is False
     assert found == []
+
+
+def _wordpress_engine():
+    from maigret.sites import MaigretEngine
+
+    return MaigretEngine(
+        "Wordpress/Author",
+        {
+            "site": {
+                "checkType": "message",
+                "url": "https://{urlMain}/author/{username}",
+                "presenseStrs": ["/author/"],
+            }
+        },
+    )
+
+
+def test_a_detected_site_takes_the_engine_fields():
+    # samesound.ru had no engine, only its own checkType and url. Adding the
+    # engine used to keep both, so the entry still checked by status code and
+    # the engine's rules were never tested.
+    engine = _wordpress_engine()
+    site = MaigretSite(
+        "samesound.ru",
+        {
+            "url": "https://samesound.ru/{username}",
+            "urlMain": "https://samesound.ru",
+            "checkType": "status_code",
+        },
+    )
+
+    site.engine = engine.name
+    check_engines.drop_engine_fields(site, engine)
+    site.update_from_engine(engine)
+
+    assert site.check_type == "message"
+    assert site.url == "https://{urlMain}/author/{username}"
+    assert site.presense_strs == ["/author/"]
+
+
+def test_the_saved_entry_relies_on_the_engine():
+    engine = _wordpress_engine()
+    site = MaigretSite(
+        "samesound.ru",
+        {
+            "url": "https://samesound.ru/{username}",
+            "urlMain": "https://samesound.ru",
+            "checkType": "status_code",
+        },
+    )
+
+    site.engine = engine.name
+    check_engines.drop_engine_fields(site, engine)
+    site.update_from_engine(engine)
+    saved = site.strip_engine_data().json
+
+    assert saved["engine"] == "Wordpress/Author"
+    # The engine supplies these now, so the entry must not carry them.
+    for field in ("checkType", "url", "presenseStrs"):
+        assert field not in saved, saved
+    assert saved["urlMain"] == "https://samesound.ru"
+
+
+def test_fields_the_engine_does_not_define_are_kept():
+    engine = _wordpress_engine()
+    site = MaigretSite(
+        "Example",
+        {
+            "url": "https://example.com/{username}",
+            "urlMain": "https://example.com",
+            "checkType": "status_code",
+            "tags": ["blog"],
+        },
+    )
+
+    site.engine = engine.name
+    check_engines.drop_engine_fields(site, engine)
+    site.update_from_engine(engine)
+
+    assert site.tags == ["blog"]
+    assert site.url_main == "https://example.com"
