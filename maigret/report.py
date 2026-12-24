@@ -36,12 +36,14 @@ def _parse_report_datetime(value):
     Values without a timezone are read as UTC so that they compare with
     offset-aware values instead of raising TypeError. A value with no date
     in it, such as a bare time ("10:30"), is rejected: dateutil would fill
-    in today's date and make it look like the newest timestamp.
+    in today's date and make it look like the newest timestamp. A value
+    without a year, such as "5 May", parses in year 1 and would look like
+    the oldest timestamp, so it is rejected too.
     """
     dt = parse_datetime_str(
         str(value), default=datetime(1, 1, 1), tzinfos=ADDITIONAL_TZINFO
     )
-    if dt.year == 1 and dt.month == 1 and dt.day == 1:
+    if dt.year == 1:
         raise ValueError(f"No date in timestamp: {value!r}")
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
