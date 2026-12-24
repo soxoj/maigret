@@ -322,3 +322,30 @@ def test_agents_block_fits_a_terminal():
 
     assert AGENTS_DOCS_URL in AGENTS_HELP
     assert max(len(l) for l in AGENTS_HELP.splitlines()) <= 80
+
+
+@pytest.mark.parametrize('tags_value', [',', ' ', ' , ,'])
+@pytest.mark.asyncio
+async def test_a_tags_filter_that_names_nothing_stops_the_run(
+    tags_value, tmp_path, monkeypatch, capsys
+):
+    """--tags with nothing usable left must not widen the search to every site.
+
+    An empty list means "no filter", so a typo like `--tags ","` used to start
+    a full scan of the top sites instead of stopping as main does.
+    """
+    import logging
+
+    from maigret import maigret as cli
+
+    monkeypatch.setattr(logging.getLogger('maigret'), 'level', logging.NOTSET)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        'sys.argv', ['maigret', 'alice', '--tags', tags_value, '--no-color']
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        await cli.main()
+
+    assert exc.value.code == 2
+    assert 'names no tag' in capsys.readouterr().err

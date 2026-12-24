@@ -766,8 +766,10 @@ async def main():
             MozillaCookieJar(args.cookie_file).load(
                 ignore_discard=True, ignore_expires=True
             )
-        except OSError as e:
-            # includes LoadError for a file that is not in Netscape format
+        except (OSError, ValueError) as e:
+            # OSError covers LoadError for a file that is not in Netscape
+            # format; a binary file makes the parser raise UnicodeDecodeError,
+            # which is a ValueError, and used to end in a traceback.
             arg_parser.error(f"can't read cookie file: {args.cookie_file}: {e}")
 
     # Resolve Cloudflare webgate config (CLI flag OR settings.cloudflare_bypass.enabled)
@@ -837,7 +839,15 @@ async def main():
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
+        tags_given = args.tags
         args.tags = split_tag_list(args.tags)
+        if not args.tags:
+            # --tags was given and nothing usable is left of it. An empty list
+            # means "no filter", so carrying on would widen the search to every
+            # site; a typo in the filter must not do that.
+            arg_parser.error(
+                f"--tags {tags_given!r} names no tag, so there are no sites to check"
+            )
 
     if args.exclude_tags:
         args.exclude_tags = split_tag_list(args.exclude_tags)

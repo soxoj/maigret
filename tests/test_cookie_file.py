@@ -53,3 +53,25 @@ async def test_cli_rejects_cookie_file_in_wrong_format(tmp_path, monkeypatch, ca
     err = capsys.readouterr().err
     assert f"can't read cookie file: {cookie_path}" in err
     assert 'Netscape' in err
+
+
+@pytest.mark.asyncio
+async def test_cli_rejects_a_binary_cookie_file(tmp_path, monkeypatch, capsys):
+    """A binary file makes the cookie parser raise UnicodeDecodeError, which is
+    a ValueError: `except OSError` missed it and the run ended in a traceback."""
+    from maigret import maigret as cli
+
+    cookie_path = tmp_path / 'cookies.bin'
+    cookie_path.write_bytes(b'\xff\xfe\x00\x01binary\x00')
+    monkeypatch.setattr(logging.getLogger('maigret'), 'level', logging.NOTSET)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        'sys.argv',
+        ['maigret', 'alice', '--cookies-jar-file', str(cookie_path), '--no-color'],
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        await cli.main()
+
+    assert exc.value.code == 2
+    assert f"can't read cookie file: {cookie_path}" in capsys.readouterr().err
