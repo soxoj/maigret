@@ -42,6 +42,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'pdf': False,
     'permute': False,
     'print_check_errors': False,
+    'confidence': False,
     'print_not_found': False,
     'proxy': None,
     'reports_sorting': 'default',
@@ -257,6 +258,12 @@ async def test_report_folder_with_braces(folder, tmp_path, restore_maigret_log_l
     assert (out / 'report_alice.csv').exists()
 
 
+def test_usage_names_the_program_maigret(argparser):
+    """Same usage line from `python -m maigret` and the installed command, so
+    man page generators (help2man) and docs get the right name."""
+    assert argparser.format_usage().startswith("usage: maigret ")
+
+
 # The block for scripts and AI agents: shown in --help and on a bad argument
 
 
@@ -316,3 +323,57 @@ def test_agents_block_fits_a_terminal():
 
     assert AGENTS_DOCS_URL in AGENTS_HELP
     assert max(len(l) for l in AGENTS_HELP.splitlines()) <= 80
+
+
+@pytest.mark.parametrize('tags_value', [',', ' ', ' , ,'])
+@pytest.mark.asyncio
+async def test_a_tags_filter_that_names_nothing_stops_the_run(
+    tags_value, tmp_path, monkeypatch, capsys
+):
+    """--tags with nothing usable left must not widen the search to every site.
+
+    An empty list means "no filter", so a typo like `--tags ","` used to start
+    a full scan of the top sites instead of stopping as main does.
+    """
+    import logging
+
+    from maigret import maigret as cli
+
+    monkeypatch.setattr(logging.getLogger('maigret'), 'level', logging.NOTSET)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        'sys.argv', ['maigret', 'alice', '--tags', tags_value, '--no-color']
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        await cli.main()
+
+    assert exc.value.code == 2
+    assert 'names no tag' in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("flag,module", [("xmind", "xmind"), ("graph", "pyvis")])
+def test_optional_report_backend_missing_fails_before_the_search(
+    argparser, monkeypatch, capsys, flag, module
+):
+    """XMind and pyvis are optional: a missing one must stop the run up front."""
+    import importlib.util
+
+    real_find_spec = importlib.util.find_spec
+    monkeypatch.setattr(
+        importlib.util,
+        "find_spec",
+        lambda name, *a, **k: None if name == module else real_find_spec(name, *a, **k),
+    )
+    args = argparser.parse_args(["someuser", f"--{flag}"])
+
+    with pytest.raises(SystemExit) as exc:
+        maigret_module.check_optional_report_backends(args, argparser)
+
+    assert exc.value.code == 2
+    assert "optional" in capsys.readouterr().err
+
+
+def test_optional_report_backends_present_pass_silently(argparser):
+    args = argparser.parse_args(["someuser", "--xmind", "--graph"])
+    maigret_module.check_optional_report_backends(args, argparser)

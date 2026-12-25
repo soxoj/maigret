@@ -72,6 +72,9 @@ Note that ``--permute`` applies to positional usernames only. Names coming from
 a file are searched as they are written, because a file can hold thousands of
 lines and permuting those is rarely what you want.
 
+``--permute`` accepts at most 6 usernames: 6 names already give 11,700 variants,
+8 give more than 650,000, and every variant is checked on every site.
+
 Parsing of account pages and online documents
 ---------------------------------------------
 
@@ -201,6 +204,8 @@ path (``.ddns.net``, ``.com``, ``.pro``, ``.me``, ``.biz``, ``.email``,
 ``.guru``). DNS-only hits can include parking domains and catch-all
 wildcards, so treat results as a lead rather than confirmation.
 See the :doc:`FAQ entry on DNS domain checks <faq>`.
+These checks are skipped when ``--proxy`` is set, because the DNS lookups
+cannot go through the proxy.
 
 ``--cloudflare-bypass`` *(experimental)* - Route checks for sites tagged
 ``protection: ["cf_js_challenge"]`` / ``["cf_firewall"]`` / ``["webgate"]``
@@ -311,6 +316,11 @@ Output options
 
 ``-vvv``, ``--debug``, ``-d`` - Display debugging information and site
 responses. *(loglevel=DEBUG)*
+
+``--confidence`` - Show a confidence level before every found account:
+``[conf high]``, ``[conf medium]`` or ``[conf low]``. The level says how much
+evidence the check had, see :ref:`confidence-levels`. JSON reports carry
+it as ``status.confidence`` with or without this flag.
 
 ``--print-not-found`` - Print sites where the username was not found.
 

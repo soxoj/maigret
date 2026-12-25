@@ -28,6 +28,7 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
+from maigret.utils import decode_percent_username, has_dot_segment
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -157,7 +158,11 @@ def load_settings():
     if os.path.exists(path):
         try:
             with open(path, encoding='utf-8') as f:
-                settings.update(json.load(f))
+                saved = json.load(f)
+            if isinstance(saved, dict):
+                settings.update(saved)
+            else:
+                logging.error(f"Ignoring settings in {path}: expected a JSON object")
         except (json.JSONDecodeError, OSError) as e:
             logging.error(f"Failed to load settings from {path}: {e}")
     return settings
@@ -169,14 +174,19 @@ def save_settings(settings):
 
 
 def parse_settings_form(form):
+    # The form asks for at least 1; a hand-made POST can send anything.
     try:
         timeout = int(form.get('timeout'))
     except (TypeError, ValueError):
+        timeout = DEFAULT_SETTINGS['timeout']
+    if timeout < 1:
         timeout = DEFAULT_SETTINGS['timeout']
 
     try:
         top_sites = int(form.get('top_sites'))
     except (TypeError, ValueError):
+        top_sites = DEFAULT_SETTINGS['top_sites']
+    if top_sites < 1:
         top_sites = DEFAULT_SETTINGS['top_sites']
 
     return {
@@ -209,7 +219,13 @@ def check_csrf_token():
         return None
     expected = session.get('csrf_token')
     sent = request.form.get('csrf_token') or request.headers.get('X-CSRF-Token')
-    if not expected or not sent or not secrets.compare_digest(expected, sent):
+    # compare_digest raises TypeError on a str with non-ASCII characters, which
+    # turned a bad token into a 500 instead of the 400 below. Compare bytes.
+    if (
+        not expected
+        or not sent
+        or not secrets.compare_digest(expected.encode(), sent.encode())
+    ):
         return {'error': 'Missing or invalid CSRF token'}, 400
     return None
 
@@ -330,7 +346,7 @@ def sanitize_username_for_path(username: str) -> str:
     return sanitized or '_'
 
 
-def build_reports(general_results, usernames, session_key):
+def build_reports(general_results, usernames, session_key, proxy=None):
     """Write per-username CSV/JSON/PDF/HTML reports + combined graph to disk.
 
     Shared by the background /search job and the live SSE /api/scan job, so
@@ -378,7 +394,7 @@ def build_reports(general_results, usernames, session_key):
         )
         pdf_error = None
         try:
-            maigret.report.save_pdf_report(pdf_path, context)
+            maigret.report.save_pdf_report(pdf_path, context, proxy=proxy)
         except maigret.report.PdfSupportUnavailable as exc:
             # PDF is optional; keep the other completed reports usable.
             logging.warning("PDF report unavailable for %s: %s", username, exc)
@@ -407,21 +423,16 @@ def build_reports(general_results, usernames, session_key):
         individual_reports.append(
             {
                 'username': username,
-                'csv_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.csv"
-                ),
-                'json_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.json"
-                ),
+                # Used in download links, so always '/' and not os.path.join
+                'csv_file': f"search_{session_key}/report_{filename_stem}.csv",
+                'json_file': f"search_{session_key}/report_{filename_stem}.json",
                 'pdf_file': (
-                    os.path.join(f"search_{session_key}", f"report_{filename_stem}.pdf")
+                    f"search_{session_key}/report_{filename_stem}.pdf"
                     if pdf_error is None
                     else None
                 ),
                 'pdf_error': pdf_error,
-                'html_file': os.path.join(
-                    f"search_{session_key}", f"report_{filename_stem}.html"
-                ),
+                'html_file': f"search_{session_key}/report_{filename_stem}.html",
                 'claimed_profiles': claimed_profiles,
             }
         )
@@ -429,7 +440,7 @@ def build_reports(general_results, usernames, session_key):
     return {
         'status': 'completed',
         'session_folder': f"search_{session_key}",
-        'graph_file': os.path.join(f"search_{session_key}", "combined_graph.html"),
+        'graph_file': f"search_{session_key}/combined_graph.html",
         'usernames': usernames,
         'individual_reports': individual_reports,
         'found_count': found_count,
@@ -444,7 +455,9 @@ def process_search_task(usernames, options, timestamp):
         general_results = loop.run_until_complete(
             search_multiple_usernames(usernames, options)
         )
-        job_results[timestamp] = build_reports(general_results, usernames, timestamp)
+        job_results[timestamp] = build_reports(
+            general_results, usernames, timestamp, proxy=options.get('proxy')
+        )
 
     except Exception as e:
         logging.error(f"Error in search task for timestamp {timestamp}: {str(e)}")
@@ -465,8 +478,15 @@ def process_search_task(usernames, options, timestamp):
 def parse_usernames(form):
     usernames_input = form.get('usernames', '').strip()
     usernames = [
-        u.strip() for u in usernames_input.replace(',', ' ').split() if u.strip()
+        decode_percent_username(u.strip())
+        for u in usernames_input.replace(',', ' ').split()
+        if u.strip()
     ]
+    # A name with a "." or ".." segment is resolved as a path step by the HTTP
+    # client, so the request would leave the site's profile path; no account is
+    # named that, so it is dropped before the scan. The %-decode above runs
+    # first, so a pasted "%2E%2E" is caught here too.
+    usernames = [u for u in usernames if not has_dot_segment(u)]
     # the same name twice would be searched twice and listed twice in the results
     return list(dict.fromkeys(usernames))
 
@@ -494,6 +514,11 @@ def parse_search_options(form):
 async def _stream_search(job, usernames, options):
     q = job['queue']
     general_results = []
+    # The Permute setting applies to the live scan too (the default flow from
+    # the main page), not only to the classic /search job.
+    if options.get('permute') and len(usernames) > 1:
+        variants = Permute({u: 'username' for u in usernames}).gather(method='strict')
+        usernames = list(usernames) + [u for u in variants if u not in usernames]
     for username in usernames:
         if job['cancelled']:
             break
@@ -542,11 +567,17 @@ def run_stream_job(job_id, usernames, options):
     done_event = {'type': 'done'}
     if general_results:
         try:
-            job_results[job_id] = build_reports(general_results, usernames, job_id)
+            job_results[job_id] = build_reports(
+                general_results, usernames, job_id, proxy=options.get('proxy')
+            )
             job_results[job_id]['started_at'] = started_at
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:
             logging.error(f"Error building reports for live scan {job_id}: {str(e)}")
+            # The browser is told the scan is done either way, so without this
+            # a failed report build read as "Completed — nothing to analyze"
+            # and the results were gone with only a server-side log line.
+            done_event['error'] = str(e)
     job['done_event'] = done_event
     job['queue'].put(done_event)
     if job.get('stream_disconnected'):
@@ -626,8 +657,15 @@ def scan_stop(job_id):
     job['cancelled'] = True
     loop = job.get('loop')
     task = job.get('task')
-    if loop and task:
-        loop.call_soon_threadsafe(task.cancel)
+    # The worker closes its loop as soon as the last check returns and only
+    # then builds the reports, so a Stop click during report building reached
+    # a closed loop and answered 500 instead of acknowledging. Cancel only
+    # what is still running, and treat a loop that closes in between as done.
+    if loop and task and not task.done():
+        try:
+            loop.call_soon_threadsafe(task.cancel)
+        except RuntimeError:
+            pass
     return {'ok': True}
 
 
@@ -641,12 +679,14 @@ def api_sites():
     """Site names/URLs for the Filters site-picker datalist, fetched lazily
     from the Settings modal instead of loading the DB on every page render."""
     db = MaigretDatabase().load_from_path(app.config["MAIGRET_DB_FILE"])
-    site_options = []
+    # A set: with 18k sites a list membership test made this endpoint
+    # quadratic and took several seconds.
+    site_options = set()
     for site in db.sites:
-        site_options.append(site.name)
-        if site.url_main and site.url_main not in site_options:
-            site_options.append(site.url_main)
-    return {'sites': sorted(set(site_options))}
+        site_options.add(site.name)
+        if site.url_main:
+            site_options.add(site.url_main)
+    return {'sites': sorted(site_options)}
 
 
 @app.route('/settings', methods=['POST'])

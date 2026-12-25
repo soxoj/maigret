@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import json
 import re
 import os
@@ -6,7 +7,7 @@ import logging
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from aiohttp import ClientSession, TCPConnector
+from aiohttp import ClientSession, ClientTimeout, TCPConnector
 from colorama import Fore, Style
 
 from .activation import import_aiohttp_cookies
@@ -29,6 +30,8 @@ class Submitter:
     SEPARATORS = "\"'\n"
 
     TOP_FEATURES = 5
+    # Fallback when neither --timeout nor settings supply a usable number.
+    DEFAULT_REQUEST_TIMEOUT = 30
     URL_RE = re.compile(r"https?://(www\.)?")
 
     def __init__(self, db: MaigretDatabase, settings: Settings, logger, args):
@@ -55,8 +58,28 @@ class Submitter:
         ssl_context.verify_mode = __import__('ssl').CERT_NONE
         connector = ProxyConnector.from_url(proxy) if proxy else TCPConnector(ssl=ssl_context)
         self.session = ClientSession(
-            connector=connector, trust_env=True, cookie_jar=cookie_jar
+            connector=connector,
+            trust_env=True,
+            cookie_jar=cookie_jar,
+            timeout=ClientTimeout(total=self.request_timeout()),
         )
+
+    def request_timeout(self) -> float:
+        """The per-request timeout for the requests --submit makes itself.
+
+        Submit mode builds its own session instead of going through
+        checking.py, so --timeout has to be applied here as well. Without it a
+        single unresponsive site blocks the dialog indefinitely.
+        """
+        for candidate in (
+            getattr(self.args, "timeout", None),
+            getattr(self.settings, "timeout", None),
+        ):
+            # args is a MagicMock in tests and a Namespace in real use; only a
+            # real positive number means anything here.
+            if isinstance(candidate, (int, float)) and not isinstance(candidate, bool) and candidate > 0:
+                return float(candidate)
+        return float(self.DEFAULT_REQUEST_TIMEOUT)
 
     async def close(self):
         await self.session.close()
@@ -77,6 +100,13 @@ class Submitter:
             dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
         )
         return changes
+
+    def reload_site(self, site: MaigretSite) -> MaigretSite:
+        """Return the entry as it will be read back from the saved database."""
+        saved = MaigretSite(site.name, copy.deepcopy(site.strip_engine_data().json))
+        if saved.engine:
+            saved.update_from_engine(self.db.engines_dict[saved.engine])
+        return saved
 
     def generate_additional_fields_dialog(self, engine: MaigretEngine, dialog):
         fields = {}
@@ -147,7 +177,9 @@ class Submitter:
     @staticmethod
     def extract_username_dialog(url):
         url_parts = url.rstrip("/").split("/")
-        supposed_username = url_parts[-1].strip('@')
+        # The last path segment is the supposed username; drop any query
+        # string or fragment that came along with the pasted URL.
+        supposed_username = url_parts[-1].split("?", 1)[0].split("#", 1)[0].strip('@')
         entered_username = input(
             f"{Fore.GREEN}[?] Is \"{supposed_username}\" a valid username? If not, write it manually: {Style.RESET_ALL}"
         )
@@ -185,12 +217,25 @@ class Submitter:
     ]:
 
         random_username = generate_random_username()
-        url_of_non_existing_account = url_exists.lower().replace(
-            username.lower(), random_username
+        username_in_url = re.compile(re.escape(username), re.IGNORECASE)
+        if not username or not username_in_url.search(url_exists):
+            # Without the name in the URL both requests would fetch the same
+            # page and the comparison would be of a page against itself.
+            return (
+                None,
+                None,
+                f'The username "{username}" is not in the URL {url_exists}',
+                random_username,
+                None,
+                None,
+            )
+        # Replace only the username: the rest of the URL can be case-sensitive.
+        url_of_non_existing_account = username_in_url.sub(
+            lambda _: random_username, url_exists
         )
 
+        session = session or self.session
         try:
-            session = session or self.session
             first_html_response, first_status = await self.get_html_response_to_compare(
                 url_exists, session, follow_redirects, headers
             )
@@ -199,13 +244,14 @@ class Submitter:
                     url_of_non_existing_account, session, follow_redirects, headers
                 )
             )
-            await session.close()
         except Exception as e:
             self.logger.error(
                 f"Error while getting HTTP response for username {username}: {e}",
                 exc_info=True,
             )
             return None, None, str(e), random_username, None, None
+        finally:
+            await session.close()
 
         self.logger.info(f"URL with existing account: {url_exists}")
         self.logger.info(
@@ -367,8 +413,10 @@ class Submitter:
                     f"Enter new value for {field} (current: {current_value}): "
                 ).strip()
 
-                if field in ['tags', 'presense_strs', 'absence_strs']:
-                    new_value = list(map(str.strip, new_value.split(',')))  # type: ignore[assignment]
+                if new_value and field in ['tags', 'presense_strs', 'absence_strs']:
+                    new_value = [  # type: ignore[assignment]
+                        item.strip() for item in new_value.split(',') if item.strip()
+                    ]
 
                 if new_value:
                     setattr(site, field, new_value)
@@ -404,7 +452,9 @@ class Submitter:
         )
         matched_sites = list(
             filter(
-                lambda x: domain_re.search(x.url_main + x.url), self.db.sites
+                # match them apart, the url of an engine entry starts with "{urlMain}"
+                lambda x: domain_re.search(x.url_main) or domain_re.search(x.url),
+                self.db.sites,
             )
         )
 
@@ -425,12 +475,16 @@ class Submitter:
                 )
             )
 
-            if (
+            answer = (
                 input(
                     f"{Fore.GREEN}[?] Do you want to continue? [yN] {Style.RESET_ALL}"
-                ).lower()
-                in "n"
-            ):
+                )
+                .lower()
+                .strip()
+            )
+            # Default is no; proceed only on an explicit affirmative,
+            # since continuing may overwrite an existing site entry.
+            if answer not in ('y', 'yes'):
                 return False
 
             site_names = [site.name for site in matched_sites]
@@ -610,8 +664,14 @@ class Submitter:
             or default_site_name
         )
         if new_name != default_site_name:
-            self.logger.info(f"New site name is {new_name}")
-            chosen_site.name = new_name
+            if old_site and any(s.name == new_name for s in self.db.sites):
+                print(
+                    f'{Fore.RED}[!] Site "{new_name}" already exists, keeping the name "{default_site_name}".{Style.RESET_ALL}'
+                )
+                new_name = default_site_name
+            else:
+                self.logger.info(f"New site name is {new_name}")
+                chosen_site.name = new_name
 
         default_tags_str = ""
         if old_site:
@@ -645,10 +705,22 @@ class Submitter:
                 'headers': 'Headers',
             }
 
+            # stripped_site has no url or checkType if they belong to the engine.
+            # Take the full values below, saving the database strips them again.
+            if old_site.engine != chosen_site.engine:
+                # drop what the previous engine added to the entry
+                old_site.__dict__ = old_site.strip_engine_data().__dict__
+            if old_site.engine or chosen_site.engine:
+                old_site.engine = chosen_site.engine
+                old_site.engine_obj = chosen_site.engine_obj
+                old_site.url_subpath = chosen_site.url_subpath
+
             for field, display_name in fields_to_check.items():
                 old_value = getattr(old_site, field)
-                new_value = getattr(stripped_site, field)
+                new_value = getattr(chosen_site, field)
                 if field == 'tags' and not new_tags:
+                    continue
+                if field == 'source' and not new_value:
                     continue
                 if str(old_value) != str(new_value):
                     print(
@@ -656,8 +728,26 @@ class Submitter:
                     )
                 old_site.__dict__[field] = new_value
 
+            if new_name != old_site.name:
+                for site in self.db.sites:
+                    if site.source == old_site.name:
+                        site.source = new_name
+                old_site.name = new_name
+
         # update the site
         final_site = old_site if old_site else stripped_site
+        if old_site and old_site.disabled:
+            # Only the new values were checked so far. The entry also keeps old
+            # ones (regexCheck, errors, engine...), so check it as a whole.
+            final_site = self.reload_site(old_site)
+            result = await self.site_self_check(final_site, sem, silent=True)
+            if result["issues"]:
+                print(
+                    f"{Fore.RED}[!] Site stays disabled, the updated entry did not pass the check: {'; '.join(result['issues'])}{Style.RESET_ALL}"
+                )
+            else:
+                print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
+                final_site.disabled = False
         self.db.update_site(final_site)
 
         return True
