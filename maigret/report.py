@@ -1029,6 +1029,8 @@ def generate_txt_report(username: str, results: dict, file):
     exists_counter = 0
     for website_name in results:
         dictionary = results[website_name]
+        if dictionary.get("is_similar"):
+            continue
         if (
             dictionary.get("status")
             and dictionary["status"].status == MaigretCheckStatus.CLAIMED
@@ -1281,6 +1283,9 @@ def design_xmind_sheet(sheet, username, results):
             userlink.setTitle(_xmind_text(f"{website_name}: {error_reason}"))
             if dictionary.get("url_user"):
                 userlink.addLabel(_xmind_text(dictionary["url_user"]))
+            continue
+
+        if dictionary.get("is_similar"):
             continue
 
         stripped_tags = list(map(lambda x: x.strip(), result_status.tags))
