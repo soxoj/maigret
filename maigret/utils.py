@@ -1,11 +1,13 @@
 # coding: utf8
 import ast
 import difflib
+import hashlib
 import re
 import random
 import string
 import sys
 from typing import Any, List, Optional, Tuple
+from urllib.parse import quote, unquote
 
 from markupsafe import Markup, escape
 
@@ -58,6 +60,27 @@ def read_input_file(
     return entries
 
 
+_FILENAME_UNSAFE = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
+_FILENAME_PART_MAX_BYTES = 100
+
+
+def report_filename_part(username: str) -> str:
+    """Make a username safe to put inside a report file name.
+
+    Path separators and the characters Windows forbids in file names become
+    ``_``. A name that would still be too long for a file system (a username
+    pulled from a profile page can be anything) is cut and given a short hash so
+    that two long names that start alike keep different files.
+    """
+    safe = _FILENAME_UNSAFE.sub("_", username)
+    encoded = safe.encode("utf-8")
+    if len(encoded) <= _FILENAME_PART_MAX_BYTES:
+        return safe
+    digest = hashlib.sha1(encoded).hexdigest()[:8]
+    head = encoded[: _FILENAME_PART_MAX_BYTES - 9].decode("utf-8", errors="ignore")
+    return f"{head}_{digest}"
+
+
 DEFAULT_USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
 ]
@@ -86,7 +109,14 @@ def is_country_tag(tag: str) -> bool:
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
 
 
-def enrich_link_str(link: str) -> str:
+def enrich_link_str(link) -> str:
+    # Extracted profile values are not always strings (counters, flags,
+    # nested objects, None). Rendering one used to raise AttributeError on
+    # .strip() and abort the whole HTML/PDF report.
+    if link is None:
+        return ""
+    if not isinstance(link, str):
+        link = str(link)
     link = link.strip()
     if link.startswith("www.") or (link.startswith("http") and "//" in link):
         # escape the link to avoid XSS; Markup keeps the <a> tag itself intact
@@ -113,10 +143,12 @@ class URLMatcher:
     def make_profile_url_regexp(self, url: str, username_regexp: str = ""):
         url_main_part = self.extract_main_part(url)
         prepared_username_regexp = (username_regexp or ".+?").lstrip('^').rstrip('$')
-        if username_regexp.startswith('^') and not username_regexp.endswith('$'):
-            # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
-            # not start with a digit", and the rest of the username is free.
+        # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
+        # not start with a digit", and the rest of the username is free.
+        if username_regexp and not username_regexp.endswith('$'):
             prepared_username_regexp += r"[^/?#]*"
+        if username_regexp and not username_regexp.startswith('^'):
+            prepared_username_regexp = r"[^/?#]*" + prepared_username_regexp
 
         url_regexp = f"({prepared_username_regexp})".join(
             re.escape(part) for part in url_main_part.split("{username}")
@@ -139,7 +171,7 @@ class URLMatcher:
 def ascii_data_display(data: str) -> Any:
     try:
         return ast.literal_eval(data)
-    except (ValueError, SyntaxError):
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
         return data
 
 
@@ -157,11 +189,14 @@ def get_dict_ascii_tree(items, prepend="", new_line=True):
 
         if isinstance(item, tuple):
             field_name, field_value = item
-            if isinstance(field_value, str) and field_value.startswith("['"):
-                is_last_item = num == len(items) - 1
-                prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+            if isinstance(field_value, str) and field_value.startswith(("['", '["')):
                 data = ascii_data_display(field_value)
-                field_value = get_dict_ascii_tree(data, prepend_symbols)
+                # Text that merely starts like a list (a bio such as
+                # "['90s kid") stays as it is.
+                if isinstance(data, list):
+                    is_last_item = num == len(items) - 1
+                    prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+                    field_value = get_dict_ascii_tree(data, prepend_symbols)
             text += f"\n{prepend}{box_symbol}{field_name}: {field_value}"
         else:
             text += f"\n{prepend}{box_symbol} {item}"
@@ -195,6 +230,56 @@ def generate_random_username():
     return ''.join(random.choices(string.ascii_lowercase, k=10))
 
 
+_PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def quote_username(username: str) -> str:
+    """Percent-encode a username for a site URL, keeping its "/" separators.
+
+    A few entries put a path in the name on purpose (XShaker's claimed
+    account is "tube/lily89", requested as /tube/lily89.html), so "/" stays.
+
+    Dot segments are deliberately not encoded here. Encoding them does not
+    survive the wire: yarl and libcurl treat "%2E" as an unreserved
+    character, decode it and then resolve the segment, so "%2E%2E" still
+    climbs out of the profile path. A name carrying a "." or ".." segment is
+    refused before any request instead, see has_dot_segment().
+    """
+    return quote(username)
+
+
+def has_dot_segment(username: str) -> bool:
+    """True when a "/"-separated part of the name is "." or "..".
+
+    Every HTTP client resolves such a part as a path step before it sends, so
+    the request goes to a page the name does not describe: ".." arrives at
+    the site root and "a/../b" at the parent's "/b". No account name is "."
+    or "..", so a name with one of those segments is skipped before any
+    request is made.
+    """
+    return any(part in (".", "..") for part in username.split("/"))
+
+
+def decode_percent_username(username: str) -> str:
+    """Turn a username pasted in its URL-encoded form back into the real name.
+
+    "%D0%90%D0%BB%D0%B5%D0%BA%D1%81" would otherwise be encoded a second time
+    ("%25D0%2590...") and every site would be asked about a different, bogus
+    account (#459). Only a value whose every "%" starts a valid escape that
+    decodes to UTF-8 is touched, so a name that merely contains a lone "%"
+    is left as typed.
+    """
+    if "%" not in username:
+        return username
+    if len(_PERCENT_ENCODED_RE.findall(username)) != username.count("%"):
+        return username
+    try:
+        decoded = unquote(username, errors="strict")
+    except UnicodeDecodeError:
+        return username
+    return decoded if decoded.strip() else username
+
+
 def is_plausible_username(value: Any) -> bool:
     """Reject obviously non-username strings extracted from sites' identity data.
 
@@ -212,7 +297,10 @@ def is_plausible_username(value: Any) -> bool:
         return False
     if "://" in s or s.startswith(("http://", "https://", "www.", "//")):
         return False
-    if "/" in s:
+    if "/" in s or "\\" in s:
+        return False
+    if not s.strip("."):
+        # "." and ".." are path segments, not names
         return False
     if any(c.isspace() for c in s):
         return False
@@ -255,3 +343,16 @@ def extract_usernames(info, logger):
                 logger.warning(e)
 
     return results
+
+
+def close_name_matches(
+    name: str, known: List[str], n: int = 3, cutoff: float = 0.6
+) -> List[str]:
+    """Return up to ``n`` close matches, keeping the original spelling of each."""
+    lower_to_canonical: dict[str, str] = {}
+    for item in known:
+        lower_to_canonical.setdefault(item.lower(), item)
+    matches = difflib.get_close_matches(
+        name.lower(), list(lower_to_canonical.keys()), n=n, cutoff=cutoff
+    )
+    return [lower_to_canonical[match] for match in matches]

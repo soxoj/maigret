@@ -1274,9 +1274,10 @@ def test_filter_supposed_data_scalar_values():
     }
 
 
-def test_filter_supposed_data_empty_list_yields_empty_string():
-    # Edge case: list value present but empty should not crash with IndexError.
-    assert filter_supposed_data({'fullname': []}) == {'Fullname': ''}
+def test_filter_supposed_data_empty_list_is_dropped():
+    # Edge case: list value present but empty should not crash with IndexError,
+    # and carries no information, so it is left out of the report.
+    assert filter_supposed_data({'fullname': []}) == {}
 
 
 def test_filter_supposed_data_mixed_values():
@@ -1476,6 +1477,32 @@ def test_markdown_summary_escapes_untrusted_profile_values():
         assert not line.startswith(('#', '## Injected', '- injected')) or line == '## Summary'
 
 
+def test_markdown_last_seen_compares_dates_not_strings():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = 'Mon, 01 Jan 2024 10:00:00'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'updated_at': '2024-05-01 10:00:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2024-05-01 10:00:00' in out
+
+
+def test_markdown_last_seen_reads_naive_dates_as_utc():
+    context = _markdown_context_with_rich_ids()
+    data = context['results'][0][2]
+    data['Github']['ids_data']['last_online'] = '2024-01-01T10:00:00Z'
+    data['Gitlab'] = dict(
+        data['Github'], ids_data={'last_online': '2025-06-01 10:00'}
+    )
+
+    out = generate_markdown_report(context)
+
+    assert '**Last seen:** 2025-06-01 10:00' in out
+
+
 def test_save_markdown_report_minimal_context():
     """No run_info, no first_seen — exercise the fallback branches."""
     filename = 'report_test_min.md'
@@ -1538,6 +1565,39 @@ def test_report_context_first_seen_ignores_unparseable_first_value():
         _username_results_with_created_at('garbage', '2020-01-01', '2019-05-05')
     )
     assert context['first_seen'] == '2019-05-05'
+def test_save_pdf_report_keeps_previous_file_when_rendering_fails(tmp_path):
+    pytest.importorskip('xhtml2pdf')
+    from unittest import mock
+    from xhtml2pdf import pisa
+
+    target = tmp_path / 'report.pdf'
+    target.write_bytes(b'previous report')
+    context = {
+        'username': 'alice',
+        'brief': 'b',
+        'results': [],
+        'first_seen': None,
+        'interests_tuple_list': [],
+        'countries_tuple_list': [],
+        'supposed_data': {},
+        'generated_at': '2024-01-02 10:00',
+    }
+
+    with mock.patch.object(pisa, 'pisaDocument', side_effect=RuntimeError('boom')):
+        with pytest.raises(RuntimeError):
+            save_pdf_report(str(target), context)
+
+    assert target.read_bytes() == b'previous report'
+def test_report_context_first_seen_compares_naive_and_aware_dates():
+    """A date with a timezone and one without must still be ordered, in any order."""
+    for dates in (
+        ('2021-03-02', '2020-01-01T00:00:00Z'),
+        ('2020-01-01T00:00:00Z', '2021-03-02'),
+    ):
+        context = generate_report_context(_username_results_with_created_at(*dates))
+        assert context['first_seen'] == '2020-01-01T00:00:00Z', dates
+
+
 def test_graph_skips_usernames_without_claimed_accounts(default_db):
     """A username with zero hits must not become a node.
 
@@ -1577,3 +1637,69 @@ def test_graph_keeps_usernames_with_claimed_accounts(default_db):
     assert 'alexaimephotographycars' in str(
         list(graph.nodes(data=True))
     ), 'a username with claimed accounts disappeared from the graph'
+
+
+def test_build_maigret_graph_keeps_going_on_an_unhashable_value():
+    """ast.literal_eval raises TypeError for a repr holding an unhashable value
+    inside a set; the field is kept as the text it is instead of ending the
+    graph."""
+    from maigret.report import _build_maigret_graph
+    from maigret.result import MaigretCheckResult, MaigretCheckStatus
+    from maigret.sites import MaigretDatabase
+
+    status = MaigretCheckResult(
+        'alice',
+        'Site',
+        'https://s/alice',
+        MaigretCheckStatus.CLAIMED,
+        ids_data={'profile': '[{[1]}]', 'name': 'Alice'},
+    )
+    results = [('alice', 'username', {'Site': {'status': status, 'url_user': 'https://s/alice'}})]
+    graph = _build_maigret_graph(results, MaigretDatabase())
+    assert 'profile: [{[1]}]' in graph.nodes
+    assert 'name: alice' in graph.nodes, 'the fields after the bad one are still read'
+def test_save_xmind_report_explains_missing_xmind_package(tmp_path, monkeypatch):
+    """XMind is optional: a missing package gives a clear error, not an import crash."""
+    monkeypatch.setattr('maigret.report.xmind', None)
+    with pytest.raises(RuntimeError, match="XMind"):
+        save_xmind_report(str(tmp_path / 'r.xmind'), 'u', {})
+
+
+def _context_with_ids(ids_data):
+    results = _username_results_with_created_at(None)
+    for v in results[0][2].values():
+        v['status'].ids_data = ids_data
+        v['ids_data'] = ids_data
+    return generate_report_context(results)
+
+
+def test_reports_skip_socid_internal_fields():
+    """socid_extractor names the scheme it used in _extractor."""
+    context = _context_with_ids({'fullname': 'Jo Example', '_extractor': 'phpBB'})
+
+    pages = [generate_markdown_report(context)]
+    for is_pdf in (False, True):
+        template, css = generate_report_template(is_pdf=is_pdf)
+        pages.append(template.render(css=css, **context))
+
+    for page in pages:
+        assert 'Jo Example' in page
+        assert 'xtractor' not in page
+        assert 'phpBB' not in page
+
+
+@pytest.mark.parametrize('is_pdf', [False, True])
+def test_html_and_pdf_reports_show_socid_list_strings_as_lists(is_pdf):
+    """socid_extractor returns a list as its repr."""
+    context = _context_with_ids({
+        'forums': "['Forum 1-3', 'News']",
+        'bio': '[not a list',
+        'about': "['a', {['x']}]",  # literal_eval raises TypeError
+    })
+    template, css = generate_report_template(is_pdf=is_pdf)
+    page = template.render(css=css, **context)
+
+    assert 'Forum 1-3, News' in page
+    assert "['Forum" not in page and '[&#39;Forum' not in page
+    assert '[not a list' in page
+    assert str(escape("['a', {['x']}]")) in page
