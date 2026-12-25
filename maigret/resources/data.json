@@ -19834,17 +19834,6 @@
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "SeoClerks": {
-            "tags": [
-                "jp"
-            ],
-            "checkType": "response_url",
-            "alexaRank": 106199,
-            "urlMain": "https://www.seoclerks.com",
-            "url": "https://www.seoclerks.com/user/{username}",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "E621": {
             "tags": [
                 "anime",
