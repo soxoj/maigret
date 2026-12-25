@@ -216,7 +216,12 @@ def _pdf_report_link_callback(uri, rel):
     return _BLANK_IMAGE_PATH
 
 
-def save_pdf_report(filename: str, context: dict):
+def _pdf_blank_image_callback(uri, rel):
+    """Never download a picture: a direct request would bypass the proxy."""
+    return _BLANK_IMAGE_PATH
+
+
+def save_pdf_report(filename: str, context: dict, proxy: Optional[str] = None):
     # Imported lazily so that users without the optional 'pdf' extra
     # can still import maigret.report and use other report formats.
     try:
@@ -234,7 +239,9 @@ def save_pdf_report(filename: str, context: dict):
         io.StringIO(filled_template),
         dest=buffer,
         default_css=css,
-        link_callback=_pdf_report_link_callback,
+        link_callback=(
+            _pdf_blank_image_callback if proxy else _pdf_report_link_callback
+        ),
     )
 
     with open(filename, "wb") as f:

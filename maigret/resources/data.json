@@ -25857,7 +25857,7 @@
         },
         "xgm.guru": {
             "presenseStrs": [
-                "Активность:"
+                "<title>Пользователь "
             ],
             "absenceStrs": [
                 "Авторизация"
@@ -25867,6 +25867,7 @@
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "checkType": "message",
+            "ignore403": true,
             "alexaRank": 616228,
             "tags": [
                 "forum",
