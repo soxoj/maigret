@@ -104,6 +104,20 @@ class CaseConverter:
         return " ".join(words)
 
 
+def split_tag_list(text: Any) -> List[str]:
+    """Split a comma-separated --tags value, keeping the first-seen order.
+
+    Spaces around a tag ("photo, music") and empty entries ("a,,b" or a
+    trailing comma) are dropped, since neither can name a tag.
+    """
+    tags: List[str] = []
+    for tag in str(text).split(","):
+        tag = tag.strip()
+        if tag and tag not in tags:
+            tags.append(tag)
+    return tags
+
+
 def is_country_tag(tag: str) -> bool:
     """detect if tag represent a country"""
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
@@ -171,7 +185,7 @@ class URLMatcher:
 def ascii_data_display(data: str) -> Any:
     try:
         return ast.literal_eval(data)
-    except (ValueError, SyntaxError):
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
         return data
 
 
@@ -189,11 +203,14 @@ def get_dict_ascii_tree(items, prepend="", new_line=True):
 
         if isinstance(item, tuple):
             field_name, field_value = item
-            if isinstance(field_value, str) and field_value.startswith("['"):
-                is_last_item = num == len(items) - 1
-                prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+            if isinstance(field_value, str) and field_value.startswith(("['", '["')):
                 data = ascii_data_display(field_value)
-                field_value = get_dict_ascii_tree(data, prepend_symbols)
+                # Text that merely starts like a list (a bio such as
+                # "['90s kid") stays as it is.
+                if isinstance(data, list):
+                    is_last_item = num == len(items) - 1
+                    prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+                    field_value = get_dict_ascii_tree(data, prepend_symbols)
             text += f"\n{prepend}{box_symbol}{field_name}: {field_value}"
         else:
             text += f"\n{prepend}{box_symbol} {item}"
