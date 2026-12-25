@@ -58,7 +58,7 @@ def test_missing_pdf_notice_has_no_broken_download_link(isolated_web, monkeypatc
 
 
 def test_available_pdf_keeps_download_link(isolated_web, monkeypatch, tmp_path):
-    def save_pdf(filename, context):
+    def save_pdf(filename, context, proxy=None):
         Path(filename).write_bytes(b'%PDF-test')
 
     monkeypatch.setattr(report, 'save_pdf_report', save_pdf)
@@ -74,7 +74,7 @@ def test_available_pdf_keeps_download_link(isolated_web, monkeypatch, tmp_path):
     'error', [RuntimeError('renderer failed'), OSError('disk full')]
 )
 def test_actual_pdf_generation_errors_are_not_hidden(isolated_web, monkeypatch, error):
-    def fail(*args):
+    def fail(*args, **kwargs):
         raise error
 
     monkeypatch.setattr(report, 'save_pdf_report', fail)

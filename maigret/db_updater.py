@@ -8,8 +8,8 @@ downloads it if compatible, and caches it locally in ~/.maigret/.
 import hashlib
 import json
 import os
-import re
 import os.path as path
+import re
 import tempfile
 from datetime import datetime, timezone
 from typing import Optional
@@ -49,23 +49,28 @@ STATE_PATH = path.join(MAIGRET_HOME, "autoupdate_state.json")
 BUNDLED_DB_PATH = path.join(path.dirname(path.realpath(__file__)), "resources", "data.json")
 
 
-_VERSION_RE = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?")
-
-
 def _parse_version(version_str: str) -> tuple:
-    """Parse a version string into a comparable (major, minor, patch) tuple.
+    """Parse a version string like '0.5.0' into a comparable tuple (0, 5, 0).
 
-    Only the leading numeric release segment counts, so the spellings a real
-    install produces all compare as the release they belong to: a leading "v",
-    a PEP 440 suffix (0.6.7rc1, 0.6.7.dev3, 0.6.7.post1) and a distribution
-    revision (0.6.7-1). Splitting on dots and running int() over every part
-    made all of those unparseable, and the (0, 0, 0) fallback then made the
-    updater reject a database the running version can use.
+    A leading "v" and a pre-release or dev suffix ("0.7.0rc1", "0.7.0.dev1")
+    are ignored, and the result has at least three parts so "1.0" equals
+    "1.0.0". An unreadable string gives (0, 0, 0).
     """
-    match = _VERSION_RE.match((version_str or "").strip())
-    if not match:
+    try:
+        text = version_str.strip().lower().lstrip("v")
+        parts = []
+        for piece in text.split("."):
+            match = re.match(r"\d+", piece)
+            if not match:
+                break
+            parts.append(int(match.group()))
+            if match.end() != len(piece):
+                break
+    except AttributeError:
         return (0, 0, 0)
-    return tuple(int(part or 0) for part in match.groups())
+    if not parts:
+        return (0, 0, 0)
+    return tuple(parts) + (0,) * (3 - len(parts))
 
 
 def _ensure_maigret_home() -> None:
@@ -134,7 +139,10 @@ def _fetch_meta(meta_url: str, timeout: int = 10, proxy: Optional[str] = None) -
     try:
         response = requests.get(meta_url, timeout=timeout, proxies=_proxies(proxy))
         if response.status_code == 200:
-            return response.json()
+            meta = response.json()
+            # a list or string from a broken mirror has no .get()
+            if isinstance(meta, dict):
+                return meta
     except Exception:
         pass
     return None
@@ -148,8 +156,12 @@ def _is_version_compatible(meta: dict) -> bool:
 def _is_update_available(meta: dict, state: dict) -> bool:
     if not path.isfile(CACHED_DB_PATH):
         return True
-    remote_date = meta.get("updated_at", "")
-    cached_date = state.get("last_meta", {}).get("updated_at", "")
+    last_meta = state.get("last_meta")
+    remote_date = meta.get("updated_at")
+    cached_date = last_meta.get("updated_at") if isinstance(last_meta, dict) else None
+    # a missing or non-text date counts as "" so the comparison cannot raise
+    remote_date = remote_date if isinstance(remote_date, str) else ""
+    cached_date = cached_date if isinstance(cached_date, str) else ""
     return remote_date > cached_date
 
 
@@ -168,7 +180,7 @@ def _download_and_verify(
 
         content = response.content
         actual_sha256 = hashlib.sha256(content).hexdigest()
-        if actual_sha256 != expected_sha256:
+        if actual_sha256 != str(expected_sha256 or "").strip().lower():
             _print_warning("DB auto-update: SHA-256 mismatch, download rejected")
             return None
 
@@ -205,9 +217,9 @@ def _best_local() -> str:
         try:
             with open(CACHED_DB_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            if "sites" in data:
+            if isinstance(data, dict) and "sites" in data:
                 return CACHED_DB_PATH
-        except (json.JSONDecodeError, OSError):
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
             pass
     return BUNDLED_DB_PATH
 
