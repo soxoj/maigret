@@ -117,6 +117,20 @@ class CaseConverter:
         return " ".join(words)
 
 
+def split_tag_list(text: Any) -> List[str]:
+    """Split a comma-separated --tags value, keeping the first-seen order.
+
+    Spaces around a tag ("photo, music") and empty entries ("a,,b" or a
+    trailing comma) are dropped, since neither can name a tag.
+    """
+    tags: List[str] = []
+    for tag in str(text).split(","):
+        tag = tag.strip()
+        if tag and tag not in tags:
+            tags.append(tag)
+    return tags
+
+
 def is_country_tag(tag: str) -> bool:
     """detect if tag represent a country"""
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
@@ -184,7 +198,7 @@ class URLMatcher:
 def ascii_data_display(data: str) -> Any:
     try:
         return ast.literal_eval(data)
-    except (ValueError, SyntaxError):
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
         return data
 
 
@@ -202,11 +216,14 @@ def get_dict_ascii_tree(items, prepend="", new_line=True):
 
         if isinstance(item, tuple):
             field_name, field_value = item
-            if isinstance(field_value, str) and field_value.startswith("['"):
-                is_last_item = num == len(items) - 1
-                prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+            if isinstance(field_value, str) and field_value.startswith(("['", '["')):
                 data = ascii_data_display(field_value)
-                field_value = get_dict_ascii_tree(data, prepend_symbols)
+                # Text that merely starts like a list (a bio such as
+                # "['90s kid") stays as it is.
+                if isinstance(data, list):
+                    is_last_item = num == len(items) - 1
+                    prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+                    field_value = get_dict_ascii_tree(data, prepend_symbols)
             text += f"\n{prepend}{box_symbol}{field_name}: {field_value}"
         else:
             text += f"\n{prepend}{box_symbol} {item}"
@@ -366,3 +383,71 @@ def close_name_matches(
         name.lower(), list(lower_to_canonical.keys()), n=n, cutoff=cutoff
     )
     return [lower_to_canonical[match] for match in matches]
+
+
+SUPPORTED_PROXY_SCHEMES = (
+    "http",
+    "socks4",
+    "socks5",
+    "socks5h",
+)
+
+
+def redact_proxy_url(proxy: str) -> str:
+    """Hide userinfo in a proxy URL so logs and errors never show credentials."""
+    if not proxy:
+        return proxy
+    if "://" in proxy:
+        scheme, _, rest = proxy.partition("://")
+        if "@" not in rest:
+            return proxy
+        userinfo, _, hostport = rest.rpartition("@")
+        redacted = "***:***@" if ":" in userinfo else "***@"
+        return f"{scheme}://{redacted}{hostport}"
+    if "@" not in proxy:
+        return proxy
+    userinfo, _, hostport = proxy.rpartition("@")
+    redacted = "***:***@" if ":" in userinfo else "***@"
+    return f"{redacted}{hostport}"
+
+
+def validate_proxy_url(proxy: str) -> Optional[str]:
+    """Return a one-line error if ``proxy`` is unusable, else None.
+
+    A valid value needs a supported scheme (http, socks4, socks5 or
+    socks5h), a host and a port. The returned message uses
+    ``redact_proxy_url`` so a typo in a credentialed URL cannot leak the
+    password.
+    """
+    from urllib.parse import urlparse
+
+    shown = redact_proxy_url(proxy)
+    schemes = ", ".join(SUPPORTED_PROXY_SCHEMES)
+    if "://" not in proxy:
+        return (
+            f"invalid --proxy URL {shown!r}: must include a supported scheme "
+            f"({schemes}) and a host"
+        )
+    try:
+        parsed = urlparse(proxy)
+        hostname = parsed.hostname
+    except ValueError:
+        return f"invalid --proxy URL {shown!r}: URL is malformed"
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in SUPPORTED_PROXY_SCHEMES:
+        return (
+            f"invalid --proxy URL {shown!r}: scheme {parsed.scheme!r} is not "
+            f"supported (use {schemes})"
+        )
+    if not hostname:
+        return f"invalid --proxy URL {shown!r}: URL must include a host"
+    try:
+        port = parsed.port
+    except ValueError:
+        port = None
+    if port is None:
+        return (
+            f"invalid --proxy URL {shown!r}: URL must include a valid port, "
+            f"e.g. {scheme}://host:8080"
+        )
+    return None

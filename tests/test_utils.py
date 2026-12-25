@@ -4,6 +4,7 @@ import io
 import itertools
 import re
 
+import pytest
 from markupsafe import Markup
 
 from maigret.utils import (
@@ -228,6 +229,28 @@ def test_get_dict_ascii_tree_handles_non_string_values():
     assert get_dict_ascii_tree([('uid', 42)], new_line=False) == '└─uid: 42'
 
 
+def test_get_dict_ascii_tree_expands_list_with_an_apostrophe():
+    # repr() switches to double quotes for an item that holds an apostrophe
+    aliases = ["Sinead O'Connor", 'shuhada']
+    assert (
+        get_dict_ascii_tree([('aliases', str(aliases))], new_line=False)
+        == "└─aliases: \n   ├─ Sinead O'Connor\n   └─ shuhada"
+    )
+
+
+@pytest.mark.parametrize(
+    'bio',
+    [
+        "['90s kid",
+        "['a'] or ['b']",
+        "['a'], ['b']",
+        "['a', {['b']}]",
+    ],
+)
+def test_get_dict_ascii_tree_keeps_text_that_is_not_a_list(bio):
+    assert get_dict_ascii_tree([('bio', bio)], new_line=False) == f'└─bio: {bio}'
+
+
 def test_get_match_ratio():
     fun = get_match_ratio(["test", "maigret", "username"])
 
@@ -394,6 +417,24 @@ def test_expand_username_wildcard():
     assert expand_username_wildcard('john{?}doe') == ['john_doe', 'john-doe', 'john.doe']
     assert expand_username_wildcard('{?}a{?}') == ['_a_', '-a-', '.a.']
     assert expand_username_wildcard('johndoe') == ['johndoe']
+
+
+def test_split_tag_list_strips_spaces_and_empty_entries():
+    from maigret.utils import split_tag_list
+
+    assert split_tag_list('photo, music ,,') == ['photo', 'music']
+
+
+def test_split_tag_list_keeps_order_and_drops_repeats():
+    from maigret.utils import split_tag_list
+
+    assert split_tag_list('c,a,b,a,c') == ['c', 'a', 'b']
+
+
+def test_split_tag_list_only_separators_is_empty():
+    from maigret.utils import split_tag_list
+
+    assert split_tag_list(' , ,') == []
 def test_report_filename_part_replaces_unsafe_characters():
     from maigret.utils import report_filename_part
 

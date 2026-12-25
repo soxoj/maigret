@@ -164,13 +164,20 @@ def build_cloudflare_bypass_config(
     raw = {}
     if settings_obj is not None:
         raw = getattr(settings_obj, "cloudflare_bypass", {}) or {}
+    if not isinstance(raw, dict):
+        # settings.json is user-edited; a list or string here is a typo
+        return None
     enabled = bool(force_enable) or bool(raw.get("enabled", False))
     if not enabled:
         return None
 
     modules_raw = raw.get("modules") or []
+    if not isinstance(modules_raw, list):
+        return None
     valid_modules: List[Dict[str, Any]] = []
     for module in modules_raw:
+        if not isinstance(module, dict):
+            continue
         method = module.get("method")
         url = module.get("url")
         if method == "json_api" and url:
@@ -180,11 +187,16 @@ def build_cloudflare_bypass_config(
     if not valid_modules:
         return None
 
-    trigger = raw.get("trigger_protection") or [
-        "cf_js_challenge",
-        "cf_firewall",
-        "webgate",
-    ]
+    trigger = raw.get("trigger_protection")
+    if isinstance(trigger, str):
+        # one value written without the list brackets
+        trigger = [trigger]
+    if not isinstance(trigger, (list, tuple)) or not trigger:
+        trigger = [
+            "cf_js_challenge",
+            "cf_firewall",
+            "webgate",
+        ]
     return {
         "trigger_protection": list(trigger),
         "modules": valid_modules,
@@ -437,7 +449,7 @@ class AiodnsDomainResolver(CheckerBase):
         return text, status, error
 
 
-from curl_cffi import CurlError
+from curl_cffi import CurlError, CurlOpt
 from curl_cffi.requests.exceptions import Timeout as CurlTimeout
 from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
 
@@ -472,6 +484,13 @@ class CurlCffiChecker(CheckerBase):
             session_kwargs['cookies'] = self.cookie_jar
         if self.proxy:
             session_kwargs['proxies'] = {'http': self.proxy, 'https': self.proxy}
+            # An explicit proxy is the route the scan was started with, so it
+            # has to win over the environment per host as well: libcurl applies
+            # NO_PROXY itself and sends a matching host direct, even when the
+            # session ignores the rest of the environment. Clearing it keeps
+            # every tls_fingerprint site on the proxy the rest of the scan uses.
+            session_kwargs['trust_env'] = False
+            session_kwargs['curl_options'] = {CurlOpt.NOPROXY: ''}
 
         # Mirrors SimpleAiohttpChecker's payload-error retry: a rotating
         # proxy's CONNECT tunnel occasionally 502s or drops the TLS
