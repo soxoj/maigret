@@ -595,6 +595,7 @@ class Submitter:
         )
 
         url_probe = None
+        url_probe_edited = False
 
         if matched_sites:
             print(
@@ -652,6 +653,7 @@ class Submitter:
                     ).strip()
                     if edit_probe:
                         url_probe = edit_probe
+                        url_probe_edited = True
 
                 if old_site.activation:
                     print(
@@ -839,6 +841,20 @@ class Submitter:
         self.logger.info(chosen_site.json)
         stripped_site = chosen_site.strip_engine_data()
         self.logger.info(stripped_site.json)
+
+        if (
+            old_site
+            and not url_probe_edited
+            and old_site.engine
+            and old_site.engine != chosen_site.engine
+            and url_probe
+            and chosen_site.url_probe == url_probe
+        ):
+            # The kept urlProbe came from the previous engine, which this
+            # update drops, so do not carry it over to the new check.
+            old_engine_probe = (old_site.engine_obj.site or {}).get('urlProbe') if old_site.engine_obj else None
+            if old_engine_probe == url_probe:
+                chosen_site.url_probe = None
 
         if old_site:
             # Update old site with new values and log changes

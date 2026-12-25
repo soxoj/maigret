@@ -634,8 +634,8 @@ async def test_dialog_drops_engine_on_manual_update(settings, httpserver, tmp_pa
     args = Namespace(cookie_file=None, proxy=None, verbose=False)
     submitter = Submitter(db, settings, logging.getLogger("test_logger"), args)
 
-    # continue, which site, urlProbe question, username, save, name, tags
-    answers = ['y', '', 'y', '', 'y', '', '']
+    # continue, which site, urlProbe question (Enter keeps it), username, save, name, tags
+    answers = ['y', '', '', '', 'y', '', '']
     with patch('builtins.input', side_effect=answers):
         result = await submitter.dialog(url_main + "/profile/claimed", None)
     db.save_to_file(str(tmp_path / "data.json"))
