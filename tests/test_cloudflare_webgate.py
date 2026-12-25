@@ -494,3 +494,43 @@ async def test_webgate_checker_is_built_with_the_run_cookies():
     assert [{"name": c["name"], "value": c["value"]} for c in checker.request_cookies()] == [
         {"name": "sessionid", "value": "abc123"}
     ]
+
+
+GOOD_MODULE = {"method": "json_api", "url": "http://x:8191/v1"}
+
+
+def test_config_skips_module_entries_that_are_not_objects():
+    s = _settings({"enabled": True, "modules": ["http://x:8191/v1", None, 5, GOOD_MODULE]})
+
+    cfg = build_cloudflare_bypass_config(s)
+
+    assert cfg["modules"] == [GOOD_MODULE]
+
+
+@pytest.mark.parametrize("modules", [GOOD_MODULE, "http://x:8191/v1", 5])
+def test_config_with_modules_that_is_not_a_list_is_inactive(modules):
+    s = _settings({"enabled": True, "modules": modules})
+
+    assert build_cloudflare_bypass_config(s) is None
+
+
+@pytest.mark.parametrize("payload", [["enabled"], "true", 1])
+def test_config_that_is_not_an_object_is_inactive(payload):
+    assert build_cloudflare_bypass_config(_settings(payload), force_enable=True) is None
+
+
+def test_config_trigger_protection_string_is_one_value():
+    s = _settings({"enabled": True, "modules": [GOOD_MODULE], "trigger_protection": "webgate"})
+
+    assert build_cloudflare_bypass_config(s)["trigger_protection"] == ["webgate"]
+
+
+@pytest.mark.parametrize("trigger", [None, [], 5, {"a": 1}])
+def test_config_trigger_protection_falls_back_to_defaults(trigger):
+    s = _settings({"enabled": True, "modules": [GOOD_MODULE], "trigger_protection": trigger})
+
+    assert build_cloudflare_bypass_config(s)["trigger_protection"] == [
+        "cf_js_challenge",
+        "cf_firewall",
+        "webgate",
+    ]

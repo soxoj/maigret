@@ -8,7 +8,7 @@ import logging
 import sys
 from typing import Optional, List, Dict, Any, Tuple
 
-from .utils import CaseConverter, URLMatcher, is_country_tag
+from .utils import CaseConverter, URLMatcher, decode_percent_username, is_country_tag
 
 logger = logging.getLogger(__name__)
 
@@ -166,7 +166,10 @@ class MaigretSite:
         return f"{self.name} ({self.url_main})"
 
     def __is_equal_by_url_or_name(self, url_or_name_str: str):
-        lower_url_or_name_str = url_or_name_str.lower()
+        lower_url_or_name_str = url_or_name_str.strip().lower()
+        if not lower_url_or_name_str:
+            # "" is a substring of every url, so it used to equal every site
+            return False
         lower_url = self.url.lower()
         lower_name = self.name.lower()
         lower_url_main = self.url_main.lower()
@@ -263,6 +266,14 @@ class MaigretSite:
         if _id is None:
             return None
         _type = self.type
+        if _type == "username":
+            # A link on a profile page spells a non-ASCII name percent-encoded;
+            # searched as is, it would be encoded again (#459). An escaped "/"
+            # stays escaped: quote_username() keeps "/" as a path separator, so
+            # the decoded name would lead to a different page.
+            decoded = decode_percent_username(_id)
+            if "/" not in decoded:
+                _id = decoded
 
         return _id, _type
 
@@ -473,9 +484,9 @@ class MaigretDatabase:
             dict: Dictionary of filtered and ranked sites (base top slice plus mirrors),
             with site names as keys and MaigretSite objects as values
         """
-        normalized_names = list(map(str.lower, names))
-        normalized_tags = list(map(str.lower, tags))
-        normalized_excluded_tags = list(map(str.lower, excluded_tags))
+        normalized_names = [n.strip().lower() for n in names]
+        normalized_tags = [t.strip().lower() for t in tags]
+        normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names
@@ -589,7 +600,9 @@ class MaigretDatabase:
         # not leave a truncated database behind.
         tmp_name = f"{filename}.tmp"
         try:
-            with open(tmp_name, "w", encoding="utf-8") as f:
+            # db_meta.json hashes these bytes, so the newlines must not depend
+            # on the OS: text mode would write CRLF on Windows.
+            with open(tmp_name, "w", encoding="utf-8", newline="\n") as f:
                 f.write(json_data)
             os.replace(tmp_name, filename)
         except BaseException:
