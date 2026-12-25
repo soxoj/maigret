@@ -114,6 +114,32 @@ def test_below_threshold_rate_rounding_up_stays_silent():
     assert all('Captcha' not in (n[0] if n else '') for n in notifications), notifications
 
 
+def test_username_format_mismatches_do_not_fire_the_warning():
+    # A site whose regexCheck rejects the username is skipped on purpose. It
+    # stays in the verbose statistics, but is not a problem to warn about.
+    results = {}
+    for i in range(12):
+        results[f'skip{i}'] = {
+            'status': MaigretCheckResult(
+                '',
+                '',
+                '',
+                MaigretCheckStatus.ILLEGAL,
+                error=CheckError('Unsupported username format'),
+            )
+        }
+    for i in range(88):
+        results[f'ok{i}'] = {
+            'status': MaigretCheckResult('', '', '', MaigretCheckStatus.CLAIMED)
+        }
+
+    assert notify_about_errors(results, query_notify=None) == []
+    assert notify_about_errors(results, query_notify=None, show_statistics=True) == [
+        ('Verbose error statistics:', '-'),
+        ('Unsupported username format: 12.0%', '!'),
+    ]
+
+
 # Tests for the DNS-vs-generic split of "Connecting failure" introduced for
 # https://github.com/soxoj/maigret/issues/2688 — when the user's machine
 # cannot reach a DNS server, the result was previously reported as plain
