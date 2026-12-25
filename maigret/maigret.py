@@ -69,7 +69,9 @@ from .utils import (
     decode_percent_username,
     get_dict_ascii_tree,
     has_dot_segment,
+    redact_proxy_url,
     report_filename_part,
+    validate_proxy_url,
 )
 from .settings import Settings
 from .permutator import Permute
@@ -801,6 +803,10 @@ async def main():
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
+    if args.proxy:
+        proxy_error = validate_proxy_url(args.proxy)
+        if proxy_error:
+            arg_parser.error(proxy_error)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
     check_optional_report_backends(args, arg_parser)
@@ -890,7 +896,7 @@ async def main():
 
     # Make prompts
     if args.proxy is not None:
-        print("Using the proxy: " + args.proxy)
+        print("Using the proxy: " + redact_proxy_url(args.proxy))
     if args.with_domains and args.proxy:
         print(
             "Warning: domain checks (--with-domains) are skipped: DNS lookups "
