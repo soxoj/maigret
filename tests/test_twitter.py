@@ -43,6 +43,8 @@ def test_twitter_graphql_probe_claimed_vs_unclaimed(default_db):
     headers.pop("x-guest-token", None)
 
     act = requests.post(site.activation["url"], headers=headers, timeout=45)
+    if act.status_code == 403:
+        pytest.skip("Twitter refuses a guest token to this address")
     assert act.status_code == 200, act.text[:500]
     body = act.json()
     assert "guest_token" in body

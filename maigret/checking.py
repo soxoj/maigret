@@ -438,7 +438,7 @@ class AiodnsDomainResolver(CheckerBase):
         return text, status, error
 
 
-from curl_cffi import CurlError
+from curl_cffi import CurlError, CurlOpt
 from curl_cffi.requests.exceptions import Timeout as CurlTimeout
 from curl_cffi.requests import AsyncSession as CurlCffiAsyncSession
 
@@ -473,6 +473,13 @@ class CurlCffiChecker(CheckerBase):
             session_kwargs['cookies'] = self.cookie_jar
         if self.proxy:
             session_kwargs['proxies'] = {'http': self.proxy, 'https': self.proxy}
+            # An explicit proxy is the route the scan was started with, so it
+            # has to win over the environment per host as well: libcurl applies
+            # NO_PROXY itself and sends a matching host direct, even when the
+            # session ignores the rest of the environment. Clearing it keeps
+            # every tls_fingerprint site on the proxy the rest of the scan uses.
+            session_kwargs['trust_env'] = False
+            session_kwargs['curl_options'] = {CurlOpt.NOPROXY: ''}
 
         # Mirrors SimpleAiohttpChecker's payload-error retry: a rotating
         # proxy's CONNECT tunnel occasionally 502s or drops the TLS
@@ -1525,7 +1532,9 @@ async def maigret(
         )
 
     def dns_checker():
-        if not check_domains:
+        # DNS lookups go to the system resolver and cannot be carried by the
+        # proxy, so making them would disclose the username outside of it.
+        if not check_domains or proxy:
             return CheckerMock()
         return AiodnsDomainResolver(logger=logger)  # type: ignore
 
