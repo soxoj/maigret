@@ -23394,6 +23394,17 @@
             ],
             "alexaRank": 314976
         },
+        "crackmes.one": {
+            "tags": [
+                "coding",
+                "hacking"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://crackmes.one",
+            "url": "https://crackmes.one/user/{username}",
+            "usernameClaimed": "b1trazor",
+            "usernameUnclaimed": "qzx81kfpw2"
+        },
         "not606.com": {
             "engine": "XenForo",
             "alexaRank": 345901,
