@@ -391,6 +391,9 @@ def _build_maigret_graph(username_results: list, db: MaigretDatabase):
                         or k.startswith('is_')
                         or k.endswith('_at')
                         or k == 'image'
+                        # Shared by every account the same scheme parsed, so
+                        # its node would link unrelated people.
+                        or _is_internal_field(k)
                     ):
                         continue
 
@@ -1271,6 +1274,8 @@ def design_xmind_sheet(sheet, username, results):
 
         ids_data = result_status.ids_data or {}
         for k, v in ids_data.items():
+            if _is_internal_field(k):
+                continue
             # suppose target data
             if isinstance(v, list):
                 for currentval in v:
