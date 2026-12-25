@@ -1420,7 +1420,7 @@ async def main():
             file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(username=file_username, postfix='.pdf')
             try:
-                save_pdf_report(filename, report_context)
+                save_pdf_report(filename, report_context, proxy=args.proxy)
             except RuntimeError as e:
                 query_notify.warning(str(e))
             else:
