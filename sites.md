@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
+The file was updated on 2026-12-25. Maigret currently supports 29754 sites.
 
 ## Contents
 
@@ -18,29 +18,29 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28708/29730 = 96.56%
-- **Check types:** message 19737 (68.75%), status_code 8899 (31.0%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18573 sites (62.47%) have no country tag
+- **Enabled sites:** 28732/29754 = 96.57%
+- **Check types:** message 19745 (68.72%), status_code 8913 (31.02%), response_url 74 (0.26%)
+- **Countries:** 95 tagged, 18575 sites (62.43%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12344/28708 = 43.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8899/28708 = 31.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3445/28708 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 290/28708 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12360/28732 = 43.02% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8913/28732 = 31.02% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3447/28732 = 12.0% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/28732 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5645
+- **Sites with probing:** 5651
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 421 (tls_fingerprint 281, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 426 (tls_fingerprint 286, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
 
 - (3418)	`ru`
 - (1413)	`de`
-- (777)	`fr`
+- (799)	`fr`
 - (528)	`pl`
 - (464)	`cn`
 - (429)	`nl`
@@ -57,7 +57,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 
 ### Top 20 profile URLs
 
-- (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
+- (5285)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
 - (1892)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
@@ -66,22 +66,22 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (866)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (743)	`/{username}`
+- (745)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (632)	`/profile/{username}`
+- (633)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
-- (507)	`/@{username}`
-- (503)	`{urlMain}/{username} (GitLab)`
-- (426)	`/u/{username}`
+- (508)	`/@{username}`
+- (504)	`{urlMain}/{username} (GitLab)`
+- (427)	`/u/{username}`
 - (403)	`{urlMain}/a/{username} (PeerTube)`
 
 
 ### Sites by engine
 
-- `phpBB/Search`: 5257/5284 (99.5%)
+- `phpBB/Search`: 5258/5285 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
 - `XenForo`: 1776/1892 (93.9%)
 - `SMF`: 1639/1648 (99.5%)
@@ -94,11 +94,11 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 - `MediaWikiJson`: 556/565 (98.4%)
 - `Discuz`: 546/551 (99.1%)
 - `MyBB`: 516/516 (100.0%)
-- `GitLab`: 501/503 (99.6%)
+- `GitLab`: 502/504 (99.6%)
 - `PeerTube`: 401/403 (99.5%)
 - `Misskey`: 394/394 (100.0%)
+- `Mastodon`: 380/383 (99.2%)
 - `bbPress`: 375/383 (97.9%)
-- `Mastodon`: 374/377 (99.2%)
 - `phpBB`: 239/247 (96.8%)
 - `vBulletin`: 117/212 (55.2%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
@@ -120,26 +120,26 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 
 ### Top 20 tags
 
-- (19575)	`forum`
+- (19577)	`forum`
 - (6154)	`discussion`
-- (3623)	`tech`
-- (2073)	`gaming`
-- (1868)	`social`
-- (1631)	`coding`
+- (3625)	`tech`
+- (2075)	`gaming`
+- (1875)	`social`
+- (1633)	`coding`
 - (1355)	`wiki`
-- (1031)	`hobby`
+- (1033)	`hobby`
 - (1009)	`NO_TAGS` (non-standard)
 - (927)	`auto`
-- (793)	`education`
+- (795)	`education`
 - (690)	`video`
 - (648)	`sport`
-- (635)	`music`
-- (421)	`blog`
-- (380)	`shopping`
-- (375)	`movies`
-- (351)	`business`
+- (636)	`music`
+- (423)	`blog`
+- (382)	`shopping`
+- (377)	`movies`
+- (352)	`business`
 - (315)	`porn`
-- (299)	`news`
+- (301)	`news`
 
 
 
@@ -29877,3 +29877,27 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://footballia.net) [footballia.net (https://footballia.net)](https://footballia.net)*: top 100M, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://haunt.gg/) [haunt.gg (https://haunt.gg/)](https://haunt.gg/)*: top 100M, links*
 1. ![](https://www.google.com/s2/favicons?domain=https://petje.af/) [Petje af (https://petje.af/)](https://petje.af/)*: top 100M, finance, nl*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.senscritique.com/) [SensCritique (https://www.senscritique.com/)](https://www.senscritique.com/)*: top 100M, fr, movies, music, review*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.livraddict.com/) [Livraddict (https://www.livraddict.com/)](https://www.livraddict.com/)*: top 100M, books, fr, reading*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.betaseries.com/) [BetaSeries (https://www.betaseries.com/)](https://www.betaseries.com/)*: top 100M, fr, movies, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://booknode.com/) [Booknode (https://booknode.com/)](https://booknode.com/)*: top 100M, books, fr, reading*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.mangacollec.com/) [Mangacollec (https://www.mangacollec.com/)](https://www.mangacollec.com/)*: top 100M, anime, fr, hobby, reading*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ipernity.com/) [ipernity (https://www.ipernity.com/)](https://www.ipernity.com/)*: top 100M, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://zestedesavoir.com) [Zeste de Savoir (https://zestedesavoir.com)](https://zestedesavoir.com)*: top 100M, coding, education, forum, fr*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.journalduhacker.net) [Journal du hacker (https://www.journalduhacker.net)](https://www.journalduhacker.net)*: top 100M, fr, news, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://forge.apps.education.fr) [forge.apps.education.fr (https://forge.apps.education.fr)](https://forge.apps.education.fr)*: top 100M, coding, education, fr*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.codeur.com) [Codeur.com (https://www.codeur.com)](https://www.codeur.com)*: top 100M, business, fr, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://nationsglory.fr/) [NationsGlory (https://nationsglory.fr/)](https://nationsglory.fr/)*: top 100M, fr, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://rinaorc.com/) [Rinaorc (https://rinaorc.com/)](https://rinaorc.com/)*: top 100M, fr, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://comeup.com) [ComeUp (https://comeup.com)](https://comeup.com)*: top 100M, fr, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.delcampe.net) [Delcampe (https://www.delcampe.net)](https://www.delcampe.net)*: top 100M, hobby, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ungrandmarche.fr) [Un Grand Marché (https://www.ungrandmarche.fr)](https://www.ungrandmarche.fr)*: top 100M, fr, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.myatlas.com/) [MyAtlas (https://www.myatlas.com/)](https://www.myatlas.com/)*: top 100M, blog, fr, travel*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.refuges.info) [refuges.info (https://www.refuges.info)](https://www.refuges.info)*: top 100M, forum, fr, travel*
+1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.zaclys.com) [mastodon.zaclys.com (https://mastodon.zaclys.com)](https://mastodon.zaclys.com)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://pouet.chapril.org) [pouet.chapril.org (https://pouet.chapril.org)](https://pouet.chapril.org)*: top 100M, fr, mastodon, social, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://toot.aquilenet.fr) [toot.aquilenet.fr (https://toot.aquilenet.fr)](https://toot.aquilenet.fr)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.tedomum.net) [mastodon.tedomum.net (https://mastodon.tedomum.net)](https://mastodon.tedomum.net)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://mstdn.fr) [mstdn.fr (https://mstdn.fr)](https://mstdn.fr)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://social.sciences.re) [social.sciences.re (https://social.sciences.re)](https://social.sciences.re)*: top 100M, fr, mastodon, science, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.agoravox.fr) [AgoraVox (https://www.agoravox.fr)](https://www.agoravox.fr)*: top 100M, blog, fr, news*

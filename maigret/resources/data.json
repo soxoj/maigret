@@ -321551,6 +321551,342 @@
             "urlProbe": "https://itaku.ee/api/user_profiles/{username}/",
             "usernameClaimed": "luna",
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "SensCritique": {
+            "tags": [
+                "fr",
+                "movies",
+                "music",
+                "review"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "content=\"Profil SensCritique de "
+            ],
+            "urlMain": "https://www.senscritique.com/",
+            "url": "https://www.senscritique.com/{username}",
+            "usernameClaimed": "Guitsby",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Livraddict": {
+            "tags": [
+                "books",
+                "fr",
+                "reading"
+            ],
+            "protection": [
+                "tls_fingerprint"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "| Profil de "
+            ],
+            "absenceStrs": [
+                "Ce profil n'existe plus."
+            ],
+            "urlMain": "https://www.livraddict.com/",
+            "url": "https://www.livraddict.com/profil/{username}/",
+            "usernameClaimed": "LivraddicT",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "BetaSeries": {
+            "tags": [
+                "fr",
+                "movies",
+                "social"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "<title>Le profil de "
+            ],
+            "absenceStrs": [
+                "<title>Page non trouv"
+            ],
+            "urlMain": "https://www.betaseries.com/",
+            "url": "https://www.betaseries.com/membre/{username}",
+            "usernameClaimed": "BetaSeries",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Booknode": {
+            "tags": [
+                "books",
+                "fr",
+                "reading"
+            ],
+            "protection": [
+                "tls_fingerprint"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://booknode.com/",
+            "url": "https://booknode.com/profil/{username}",
+            "usernameClaimed": "Virgile",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Mangacollec": {
+            "tags": [
+                "anime",
+                "fr",
+                "hobby",
+                "reading"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.mangacollec.com/",
+            "url": "https://www.mangacollec.com/user/{username}/collection",
+            "usernameClaimed": "mangacollec",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ipernity": {
+            "tags": [
+                "photo"
+            ],
+            "checkType": "message",
+            "ignore403": true,
+            "presenseStrs": [
+                "api.ipernity.com/feed/doc?user_id="
+            ],
+            "absenceStrs": [
+                "<title>ipernity: Access Denied",
+                "<title>ipernity: Accès refus"
+            ],
+            "urlMain": "https://www.ipernity.com/",
+            "url": "https://www.ipernity.com/home/{username}",
+            "usernameClaimed": "team",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Zeste de Savoir": {
+            "tags": [
+                "coding",
+                "education",
+                "forum",
+                "fr"
+            ],
+            "checkType": "status_code",
+            "url": "https://zestedesavoir.com/@{username}",
+            "urlMain": "https://zestedesavoir.com",
+            "usernameClaimed": "Clem",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Journal du hacker": {
+            "tags": [
+                "fr",
+                "news",
+                "tech"
+            ],
+            "checkType": "status_code",
+            "url": "https://www.journalduhacker.net/u/{username}",
+            "urlMain": "https://www.journalduhacker.net",
+            "usernameClaimed": "carlchenet",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "forge.apps.education.fr": {
+            "tags": [
+                "coding",
+                "education",
+                "fr"
+            ],
+            "urlMain": "https://forge.apps.education.fr",
+            "usernameClaimed": "alexis.kauffmann",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "engine": "GitLab"
+        },
+        "Codeur.com": {
+            "tags": [
+                "business",
+                "fr",
+                "freelance"
+            ],
+            "checkType": "response_url",
+            "url": "https://www.codeur.com/-{username}",
+            "urlMain": "https://www.codeur.com",
+            "usernameClaimed": "eralion",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "NationsGlory": {
+            "tags": [
+                "fr",
+                "gaming"
+            ],
+            "protection": [
+                "tls_fingerprint"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://nationsglory.fr/",
+            "url": "https://nationsglory.fr/profile/{username}",
+            "usernameClaimed": "iBalix",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Rinaorc": {
+            "tags": [
+                "fr",
+                "gaming"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "<meta property=\"og:description\" content=\"Le profil de "
+            ],
+            "absenceStrs": [
+                "Joueur introuvable | Rinaorc"
+            ],
+            "regexCheck": "^\\.?[A-Za-z0-9_]{3,16}$",
+            "urlMain": "https://rinaorc.com/",
+            "url": "https://rinaorc.com/fr/joueur/{username}",
+            "usernameClaimed": "Rinaorc",
+            "usernameUnclaimed": "noonewouldever7"
+        },
+        "ComeUp": {
+            "tags": [
+                "fr",
+                "freelance"
+            ],
+            "checkType": "status_code",
+            "regexCheck": "^[A-Za-z0-9_-]+$",
+            "urlMain": "https://comeup.com",
+            "url": "https://comeup.com/fr/@{username}",
+            "usernameClaimed": "florianeguilbert",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Delcampe": {
+            "tags": [
+                "hobby",
+                "shopping"
+            ],
+            "checkType": "status_code",
+            "regexCheck": "^[A-Za-z0-9_.-]+$",
+            "urlMain": "https://www.delcampe.net",
+            "url": "https://www.delcampe.net/fr/collections/store/{username}",
+            "usernameClaimed": "Italia_Colleziona_srl",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Un Grand Marché": {
+            "tags": [
+                "fr",
+                "shopping"
+            ],
+            "checkType": "response_url",
+            "presenseStrs": [
+                "property=\"og:url\" content=\"https://www.ungrandmarche.fr/boutique/"
+            ],
+            "regexCheck": "^[A-Za-z0-9-]+$",
+            "urlMain": "https://www.ungrandmarche.fr",
+            "url": "https://www.ungrandmarche.fr/boutique/{username}",
+            "usernameClaimed": "miss-perles",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "MyAtlas": {
+            "tags": [
+                "blog",
+                "fr",
+                "travel"
+            ],
+            "protection": [
+                "tls_fingerprint"
+            ],
+            "checkType": "status_code",
+            "urlMain": "https://www.myatlas.com/",
+            "url": "https://www.myatlas.com/{username}",
+            "usernameClaimed": "MyAtlasTeam",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "refuges.info": {
+            "urlSubpath": "/forum",
+            "engine": "phpBB/Search",
+            "urlMain": "https://www.refuges.info",
+            "usernameClaimed": "sly",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum",
+                "fr",
+                "travel"
+            ]
+        },
+        "mastodon.zaclys.com": {
+            "tags": [
+                "fr",
+                "mastodon",
+                "social"
+            ],
+            "engine": "Mastodon",
+            "urlMain": "https://mastodon.zaclys.com",
+            "usernameClaimed": "zaclys",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "pouet.chapril.org": {
+            "tags": [
+                "fr",
+                "mastodon",
+                "social",
+                "tech"
+            ],
+            "engine": "Mastodon",
+            "urlMain": "https://pouet.chapril.org",
+            "usernameClaimed": "chapriladmin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "toot.aquilenet.fr": {
+            "tags": [
+                "fr",
+                "mastodon",
+                "social"
+            ],
+            "engine": "Mastodon",
+            "urlMain": "https://toot.aquilenet.fr",
+            "usernameClaimed": "Aquilenet",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mastodon.tedomum.net": {
+            "tags": [
+                "fr",
+                "mastodon",
+                "social"
+            ],
+            "engine": "Mastodon",
+            "urlMain": "https://mastodon.tedomum.net",
+            "usernameClaimed": "tedomum",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mstdn.fr": {
+            "tags": [
+                "fr",
+                "mastodon",
+                "social"
+            ],
+            "engine": "Mastodon",
+            "urlMain": "https://mstdn.fr",
+            "usernameClaimed": "support",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "social.sciences.re": {
+            "tags": [
+                "fr",
+                "mastodon",
+                "science",
+                "social"
+            ],
+            "engine": "Mastodon",
+            "urlMain": "https://social.sciences.re",
+            "usernameClaimed": "contact",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "AgoraVox": {
+            "tags": [
+                "blog",
+                "fr",
+                "news"
+            ],
+            "protection": [
+                "tls_fingerprint"
+            ],
+            "checkType": "message",
+            "presenseStrs": [
+                "page=backend&amp;id_auteur="
+            ],
+            "absenceStrs": [
+                "<title>Erreur - AgoraVox"
+            ],
+            "urlMain": "https://www.agoravox.fr",
+            "url": "https://www.agoravox.fr/auteur/{username}",
+            "usernameClaimed": "carlo-revelli",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {
