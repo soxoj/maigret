@@ -186041,13 +186041,6 @@
             "url": "https://o-boto.com/@{username}",
             "checkType": "status_code"
         },
-        "otherkin.net": {
-            "urlMain": "https://otherkin.net",
-            "usernameClaimed": "blackdragon93",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.otherkin.net/@{username}",
-            "checkType": "status_code"
-        },
         "orangeboard.co.kr": {
             "tags": [
                 "kr"

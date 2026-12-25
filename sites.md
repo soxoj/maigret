@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-25. Maigret currently supports 30131 sites.
+The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-25. Maigret currently supports 30131 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29109/30131 = 96.61%
-- **Check types:** message 19789 (67.98%), status_code 9248 (31.77%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18780 sites (62.33%) have no country tag
+- **Enabled sites:** 29108/30130 = 96.61%
+- **Check types:** message 19789 (67.98%), status_code 9247 (31.77%), response_url 72 (0.25%)
+- **Countries:** 95 tagged, 18779 sites (62.33%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12742/29109 = 43.77% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9248/29109 = 31.77% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3494/29109 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 293/29109 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12741/29108 = 43.77% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9247/29108 = 31.77% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3494/29108 = 12.0% (presence or absence strings, not both)
+- **Message checks without presence markers:** 293/29108 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -73,7 +73,7 @@ The file was updated on 2026-12-25. Maigret currently supports 30131 sites.
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
-- (507)	`/@{username}`
+- (506)	`/@{username}`
 - (504)	`{urlMain}/{username} (GitLab)`
 - (426)	`/u/{username}`
 - (409)	`/users/{username}`
@@ -128,7 +128,7 @@ The file was updated on 2026-12-25. Maigret currently supports 30131 sites.
 - (1655)	`coding`
 - (1355)	`wiki`
 - (1077)	`hobby`
-- (1009)	`NO_TAGS` (non-standard)
+- (1008)	`NO_TAGS` (non-standard)
 - (937)	`auto`
 - (822)	`education`
 - (698)	`video`
@@ -17134,7 +17134,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://opendor.me) [opendor.me (https://opendor.me)](https://opendor.me)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://nukesdragons.com) [nukesdragons.com (https://nukesdragons.com)](https://nukesdragons.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://o-boto.com) [o-boto.com (https://o-boto.com)](https://o-boto.com)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://otherkin.net) [otherkin.net (https://otherkin.net)](https://otherkin.net)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://orangeboard.co.kr) [orangeboard.co.kr (https://orangeboard.co.kr)](https://orangeboard.co.kr)*: top 100M, kr*
 1. ![](https://www.google.com/s2/favicons?domain=https://orb.club) [orb.club (https://orb.club)](https://orb.club)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://oxuyan.az) [oxuyan.az (https://oxuyan.az)](https://oxuyan.az)*: top 100M*
