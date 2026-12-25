@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
+The file was updated on 2026-12-25. Maigret currently supports 29731 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28708/29730 = 96.56%
-- **Check types:** message 19737 (68.75%), status_code 8899 (31.0%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18573 sites (62.47%) have no country tag
+- **Enabled sites:** 28709/29731 = 96.56%
+- **Check types:** message 19737 (68.75%), status_code 8900 (31.0%), response_url 72 (0.25%)
+- **Countries:** 95 tagged, 18574 sites (62.47%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12344/28708 = 43.0% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8899/28708 = 31.0% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3445/28708 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 290/28708 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12345/28709 = 43.0% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8900/28709 = 31.0% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3445/28709 = 12.0% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/28709 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -64,7 +64,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1260)	`{urlMain}/u/{username} (Flarum)`
-- (866)	`/user/{username}`
+- (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (743)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
@@ -125,7 +125,7 @@ The file was updated on 2026-12-24. Maigret currently supports 29730 sites.
 - (3623)	`tech`
 - (2073)	`gaming`
 - (1868)	`social`
-- (1631)	`coding`
+- (1632)	`coding`
 - (1355)	`wiki`
 - (1031)	`hobby`
 - (1009)	`NO_TAGS` (non-standard)
@@ -3548,6 +3548,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.animeuknews.net/) [AnimeUKNews (https://forums.animeuknews.net/)](https://forums.animeuknews.net/)*: top 100M, forum, pk*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.questionablequesting.com) [QuestionableQuesting (https://forum.questionablequesting.com)](https://forum.questionablequesting.com)*: top 100M, forum, gb, jp*
 1. ![](https://www.google.com/s2/favicons?domain=http://forums.sailboatowners.com) [forums.sailboatowners.com (http://forums.sailboatowners.com)](http://forums.sailboatowners.com)*: top 100M, forum, hobby, travel*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://crackmes.one) [crackmes.one (https://crackmes.one)](https://crackmes.one)*: top 100M, coding, hacking*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.fanat1k.ru) [fanat1k (https://forum.fanat1k.ru)](https://forum.fanat1k.ru)*: top 100M, forum, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.exkavator.ru) [forum.exkavator.ru (https://forum.exkavator.ru)](https://forum.exkavator.ru)*: top 100M, forum, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://m.smutty.com) [m.smutty.com (https://m.smutty.com)](https://m.smutty.com)*: top 100M, erotic, porn*, search is disabled
