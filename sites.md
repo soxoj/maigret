@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
+The file was updated on 2026-12-25. Maigret currently supports 30129 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29108/30130 = 96.61%
-- **Check types:** message 19789 (67.98%), status_code 9247 (31.77%), response_url 72 (0.25%)
+- **Enabled sites:** 29107/30129 = 96.61%
+- **Check types:** message 19789 (67.99%), status_code 9247 (31.77%), response_url 71 (0.24%)
 - **Countries:** 95 tagged, 18779 sites (62.33%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12741/29108 = 43.77% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9247/29108 = 31.77% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3494/29108 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 293/29108 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12741/29107 = 43.77% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9247/29107 = 31.77% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3494/29107 = 12.0% (presence or absence strings, not both)
+- **Message checks without presence markers:** 293/29107 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -64,7 +64,7 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1260)	`{urlMain}/u/{username} (Flarum)`
-- (867)	`/user/{username}`
+- (866)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (743)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
@@ -1250,7 +1250,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://94intr.com) [94intr.com (https://94intr.com)](https://94intr.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.me.uk) [mastodon.me.uk (https://mastodon.me.uk)](https://mastodon.me.uk)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://aersia.net) [aersia.net (https://aersia.net)](https://aersia.net)*: top 10M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.seoclerks.com) [SeoClerks (https://www.seoclerks.com)](https://www.seoclerks.com)*: top 10M, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://cash.me/) [CashMe (https://cash.me/)](https://cash.me/)*: top 10M, apps, crypto, finance, fintech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.blinker.de) [blinker.de (https://www.blinker.de)](https://www.blinker.de)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nhaccuatui.com/) [NhacCuaTui (https://www.nhaccuatui.com/)](https://www.nhaccuatui.com/)*: top 10M, music, vn*
