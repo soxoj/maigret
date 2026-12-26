@@ -238,6 +238,31 @@ async def test_slash_writer_labels_keep_legacy_sanitization_without_changing_tar
     ]
 
 
+async def test_username_wildcard_expands_to_separators(cli):
+    run, _, _ = cli
+    assert await run(['john{?}doe']) == [
+        ('john_doe', 'username', ['Names']),
+        ('john-doe', 'username', ['Names']),
+        ('john.doe', 'username', ['Names']),
+    ]
+
+
+async def test_username_wildcard_expands_input_file_usernames_only(cli):
+    run, _, _ = cli
+    assert await run([], 'a{?}b\nvk_id:1{?}2\nusername:c{?}d\n') == [
+        ('a_b', 'username', ['Names']),
+        ('a-b', 'username', ['Names']),
+        ('a.b', 'username', ['Names']),
+        ('1{?}2', 'vk_id', ['IDs']),
+        ('c_d', 'username', ['Names']),
+        ('c-d', 'username', ['Names']),
+        ('c.d', 'username', ['Names']),
+    ]
+
+
+async def test_wildcard_is_left_alone_for_other_id_types(cli):
+    run, _, _ = cli
+    assert await run(['--id-type', 'vk_id', '1{?}2']) == [('1{?}2', 'vk_id', ['IDs'])]
 async def test_long_and_unsafe_usernames_still_get_reports(cli, tmp_path):
     run, _, _ = cli
     long_name = 'a' * 300
