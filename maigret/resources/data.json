@@ -326194,22 +326194,6 @@
             "usernameClaimed": "BetaSeries",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Mangacollec": {
-            "tags": [
-                "anime",
-                "fr",
-                "hobby",
-                "reading"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                ">Collection de "
-            ],
-            "urlMain": "https://www.mangacollec.com/",
-            "url": "https://www.mangacollec.com/user/{username}/collection",
-            "usernameClaimed": "mangacollec",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "ipernity": {
             "tags": [
                 "photo"

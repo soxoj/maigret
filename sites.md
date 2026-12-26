@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-26. Maigret currently supports 30152 sites.
+The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-26. Maigret currently supports 30152 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29136/30152 = 96.63%
-- **Check types:** message 19801 (67.96%), status_code 9261 (31.79%), response_url 74 (0.25%)
+- **Enabled sites:** 29135/30151 = 96.63%
+- **Check types:** message 19800 (67.96%), status_code 9261 (31.79%), response_url 74 (0.25%)
 - **Countries:** 95 tagged, 18781 sites (62.29%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12760/29136 = 43.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9261/29136 = 31.79% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3499/29136 = 12.01% (presence or absence strings, not both)
-- **Message checks without presence markers:** 294/29136 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12759/29135 = 43.79% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9261/29135 = 31.79% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3498/29135 = 12.01% (presence or absence strings, not both)
+- **Message checks without presence markers:** 294/29135 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -40,7 +40,7 @@ The file was updated on 2026-12-26. Maigret currently supports 30152 sites.
 
 - (3444)	`ru`
 - (1429)	`de`
-- (827)	`fr`
+- (826)	`fr`
 - (533)	`pl`
 - (473)	`cn`
 - (435)	`nl`
@@ -127,7 +127,7 @@ The file was updated on 2026-12-26. Maigret currently supports 30152 sites.
 - (1911)	`social`
 - (1657)	`coding`
 - (1355)	`wiki`
-- (1079)	`hobby`
+- (1078)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (937)	`auto`
 - (824)	`education`
@@ -30279,7 +30279,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.rolclub.com) [rolclub.com (https://www.rolclub.com)](https://www.rolclub.com)*: top 100M, business, finance, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.livraddict.com/) [Livraddict (https://www.livraddict.com/)](https://www.livraddict.com/)*: top 100M, books, fr, reading*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.betaseries.com/) [BetaSeries (https://www.betaseries.com/)](https://www.betaseries.com/)*: top 100M, fr, movies, social*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.mangacollec.com/) [Mangacollec (https://www.mangacollec.com/)](https://www.mangacollec.com/)*: top 100M, anime, fr, hobby, reading*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.ipernity.com/) [ipernity (https://www.ipernity.com/)](https://www.ipernity.com/)*: top 100M, photo*
 1. ![](https://www.google.com/s2/favicons?domain=https://zestedesavoir.com) [Zeste de Savoir (https://zestedesavoir.com)](https://zestedesavoir.com)*: top 100M, coding, education, forum, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.journalduhacker.net) [Journal du hacker (https://www.journalduhacker.net)](https://www.journalduhacker.net)*: top 100M, fr, news, tech*
