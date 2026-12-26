@@ -11,15 +11,26 @@ from aiohttp import ClientSession, ClientTimeout, TCPConnector
 from colorama import Fore, Style
 
 from .activation import import_aiohttp_cookies
+from .errors import detect
 from .settings import Settings
 from .sites import MaigretDatabase, MaigretEngine, MaigretSite
 from .utils import get_random_user_agent
 from .checking import (
+    SimpleAiohttpChecker,
     site_self_check,
     normalize_proxy_scheme,
     PYTHON_SOCKS_TRANSPORT,
 )
 from .utils import get_match_ratio, generate_random_username
+
+# Same default as the --dns-resolver flag. Every submit-mode request reads the
+# setting through dns_resolver_from_args, so the flag is honored on all platforms.
+DEFAULT_DNS_RESOLVER = "async"
+
+
+def dns_resolver_from_args(args) -> str:
+    """Return the --dns-resolver choice, or the flag's default when args lack it."""
+    return getattr(args, "dns_resolver", None) or DEFAULT_DNS_RESOLVER
 
 
 class Submitter:
@@ -53,10 +64,25 @@ class Submitter:
             else:
                 cookie_jar = import_aiohttp_cookies(args.cookie_file)
 
+        from aiohttp import ThreadedResolver
+        resolver = (
+            ThreadedResolver() if dns_resolver_from_args(self.args) == "threaded" else None
+        )
         ssl_context = __import__('ssl').create_default_context()
         ssl_context.check_hostname = False
         ssl_context.verify_mode = __import__('ssl').CERT_NONE
-        connector = ProxyConnector.from_url(proxy) if proxy else TCPConnector(ssl=ssl_context)
+        if proxy:
+            connector = (
+                ProxyConnector.from_url(proxy, resolver=resolver)
+                if resolver
+                else ProxyConnector.from_url(proxy)
+            )
+        else:
+            connector = (
+                TCPConnector(ssl=ssl_context, resolver=resolver)
+                if resolver
+                else TCPConnector(ssl=ssl_context)
+            )
         self.session = ClientSession(
             connector=connector,
             trust_env=True,
@@ -97,7 +123,7 @@ class Submitter:
             # Don't skip errors in submit mode - we need check both false positives/true negatives
             skip_errors=False,
             cloudflare_bypass=getattr(self, 'cloudflare_bypass', None),
-            dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
+            dns_resolver=dns_resolver_from_args(self.args),
         )
         return changes
 
@@ -185,30 +211,92 @@ class Submitter:
         )
         return entered_username if entered_username else supposed_username
 
-    # TODO: replace with checking.py/SimpleAiohttpChecker call
-    @staticmethod
+    @classmethod
     async def get_html_response_to_compare(
-        url: str, session: Optional[ClientSession] = None, redirects=False, headers: Optional[Dict] = None
-    ):
-        assert session is not None, "session must not be None"
-        async with session.get(
-            url, allow_redirects=redirects, headers=headers
-        ) as response:
-            # Try different encodings or fallback to 'ignore' errors
+        cls,
+        url: str,
+        session: Optional[ClientSession] = None,
+        redirects=False,
+        headers: Optional[Dict] = None,
+        logger=None,
+        proxy=None,
+        cookie_file=None,
+        dns_resolver=DEFAULT_DNS_RESOLVER,
+        timeout=30,
+    ) -> Tuple[Optional[str], Optional[int]]:
+        headers = headers or cls.HEADERS
+
+        if session is not None:
             try:
-                html_response = await response.text(encoding='utf-8')
-            except UnicodeDecodeError:
-                try:
-                    html_response = await response.text(encoding='latin1')
-                except UnicodeDecodeError:
-                    html_response = await response.text(errors='ignore')
-            return html_response, response.status
+                async with session.get(
+                    url, allow_redirects=redirects, headers=headers
+                ) as response:
+                    try:
+                        html_response = await response.text(encoding='utf-8')
+                    except UnicodeDecodeError:
+                        try:
+                            html_response = await response.text(encoding='latin1')
+                        except UnicodeDecodeError:
+                            html_response = await response.text(errors='ignore')
+                    return html_response, response.status
+            except (asyncio.TimeoutError, TimeoutError):
+                # The session ran out of --timeout (#3738). Retrying through
+                # SimpleAiohttpChecker would wait its own 30s, so let it surface.
+                raise
+            except Exception as e:
+                log = logger or logging.getLogger("maigret")
+                log.debug(f"Request via session failed for {url}: {e}, trying SimpleAiohttpChecker")
+
+        return await cls._get_html_with_simple_checker(
+            url,
+            redirects=redirects,
+            headers=headers,
+            logger=logger,
+            proxy=proxy,
+            cookie_file=cookie_file,
+            dns_resolver=dns_resolver,
+            timeout=timeout,
+        )
+
+    @classmethod
+    async def _get_html_with_simple_checker(
+        cls,
+        url: str,
+        redirects=False,
+        headers: Optional[Dict] = None,
+        logger=None,
+        proxy=None,
+        cookie_file=None,
+        dns_resolver=DEFAULT_DNS_RESOLVER,
+        timeout=30,
+    ) -> Tuple[Optional[str], Optional[int]]:
+        cookie_jar = None
+        if cookie_file and os.path.exists(cookie_file):
+            cookie_jar = import_aiohttp_cookies(cookie_file)
+
+        checker = SimpleAiohttpChecker(
+            logger=logger or logging.getLogger("maigret"),
+            proxy=proxy,
+            cookie_jar=cookie_jar,
+            dns_resolver=dns_resolver,
+        )
+        checker.prepare(
+            url=url,
+            headers=headers,
+            allow_redirects=redirects,
+            timeout=timeout,
+            method='get',
+        )
+        html_response, status, err = await checker.check()
+        if status == 0 or err:
+            return None, status
+        return html_response, status
 
     async def check_features_manually(
         self,
         username: str,
         url_exists: str,
-        cookie_filename="",  # TODO: use cookies
+        cookie_filename="",
         session: Optional[ClientSession] = None,
         follow_redirects=False,
         headers: Optional[dict] = None,
@@ -234,15 +322,36 @@ class Submitter:
             lambda _: random_username, url_exists
         )
 
+        cookie_file = cookie_filename or getattr(self.args, "cookie_file", None)
+        proxy = getattr(self.args, "proxy", None)
+        dns_resolver = dns_resolver_from_args(self.args)
+
+        # A session handed in by the caller is closed here, also when a request
+        # fails. self.session belongs to the Submitter and is closed by
+        # Submitter.close(): closing it halfway through the dialog would leave
+        # everything that runs later holding a dead session.
+        close_session = session is not None
         session = session or self.session
         try:
             first_html_response, first_status = await self.get_html_response_to_compare(
-                url_exists, session, follow_redirects, headers
+                url_exists,
+                session=session,
+                redirects=follow_redirects,
+                headers=headers,
+                logger=self.logger,
+                proxy=proxy,
+                cookie_file=cookie_file,
+                dns_resolver=dns_resolver,
             )
-            second_html_response, second_status = (
-                await self.get_html_response_to_compare(
-                    url_of_non_existing_account, session, follow_redirects, headers
-                )
+            second_html_response, second_status = await self.get_html_response_to_compare(
+                url_of_non_existing_account,
+                session=session,
+                redirects=follow_redirects,
+                headers=headers,
+                logger=self.logger,
+                proxy=proxy,
+                cookie_file=cookie_file,
+                dns_resolver=dns_resolver,
             )
         except Exception as e:
             self.logger.error(
@@ -251,7 +360,18 @@ class Submitter:
             )
             return None, None, str(e), random_username, None, None
         finally:
-            await session.close()
+            if close_session:
+                await session.close()
+
+        if first_html_response is None or second_html_response is None:
+            return (
+                None,
+                None,
+                "Failed to retrieve HTTP response",
+                random_username,
+                first_status,
+                second_status,
+            )
 
         self.logger.info(f"URL with existing account: {url_exists}")
         self.logger.info(
@@ -271,17 +391,27 @@ class Submitter:
         )
         self.logger.debug(second_html_response)
 
-        # TODO: filter by errors, move to dialog function
-        if (
+        # Check local submit challenge markers alongside detect()
+        local_challenge = (
             "/cdn-cgi/challenge-platform" in first_html_response
             or "\t\t\t\tnow: " in first_html_response
             or "Sorry, you have been blocked" in first_html_response
-        ):
-            self.logger.info("Cloudflare detected, skipping")
+            or "/cdn-cgi/challenge-platform" in second_html_response
+            or "\t\t\t\tnow: " in second_html_response
+            or "Sorry, you have been blocked" in second_html_response
+        )
+        err = detect(first_html_response) or detect(second_html_response)
+        if local_challenge or err:
+            err_msg = (
+                "Cloudflare detected, skipping"
+                if local_challenge
+                else f"{err.desc or err.type} detected, skipping"
+            )
+            self.logger.info(err_msg)
             return (
                 None,
                 None,
-                "Cloudflare detected, skipping",
+                err_msg,
                 random_username,
                 first_status,
                 second_status,
@@ -315,7 +445,12 @@ class Submitter:
         )
 
         if len(a_minus_b) == len(b_minus_a) == 0:
-            if 200 <= first_status < 300 and second_status >= 400:
+            if (
+                first_status is not None
+                and second_status is not None
+                and 200 <= first_status < 300
+                and second_status >= 400
+            ):
                 return (
                     None,
                     None,
@@ -379,17 +514,18 @@ class Submitter:
                 '6': 'username_unclaimed',
                 '7': 'presense_strs',
                 '8': 'absence_strs',
+                '9': 'url_probe',
             }
 
             for num, field in editable_fields.items():
-                current_value = getattr(site, field)
+                current_value = getattr(site, field, "")
                 print(f"{num}. {field} (current: {current_value})")
 
             print("0. finish editing")
             print("10. reject and block domain")
             print("11. invalid params, remove")
 
-            choice = input("\nSelect field number to edit (0-8): ").strip()
+            choice = input("\nSelect field number to edit (0-9): ").strip()
 
             if choice == '0':
                 break
@@ -408,7 +544,7 @@ class Submitter:
 
             if choice in editable_fields:
                 field = editable_fields[choice]
-                current_value = getattr(site, field)
+                current_value = getattr(site, field, "")
                 new_value = input(
                     f"Enter new value for {field} (current: {current_value}): "
                 ).strip()
@@ -458,8 +594,10 @@ class Submitter:
             )
         )
 
+        url_probe = None
+        url_probe_edited = False
+
         if matched_sites:
-            # TODO: update the existing site
             print(
                 f"{Fore.YELLOW}[!] Sites with domain \"{domain_raw}\" already exists in the Maigret database!{Style.RESET_ALL}"
             )
@@ -505,17 +643,23 @@ class Submitter:
                 print(
                     f'{Fore.GREEN}[+] We will update site "{old_site.name}" in case of success.{Style.RESET_ALL}'
                 )
+                if old_site.url_probe:
+                    url_probe = old_site.url_probe
+                    print(
+                        f"{Fore.BLUE}[*] Existing site uses urlProbe: {url_probe}{Style.RESET_ALL}"
+                    )
+                    edit_probe = input(
+                        f"{Fore.GREEN}[?] Keep or update urlProbe? (Press Enter to keep, or enter new urlProbe): {Style.RESET_ALL}"
+                    ).strip()
+                    if edit_probe:
+                        url_probe = edit_probe
+                        url_probe_edited = True
 
-        # Check if the site check is ordinary or not
-        if old_site and (old_site.url_probe or old_site.activation):
-            skip = input(
-                f"{Fore.RED}[!] The site check depends on activation / probing mechanism! Consider to update it manually. Continue? [yN]{Style.RESET_ALL}"
-            )
-            if skip.lower() in ['n', '']:
-                return False
-
-            # TODO: urlProbe support
-            # TODO: activation support
+                if old_site.activation:
+                    print(
+                        f"{Fore.YELLOW}[!] Existing site has custom activation rules. "
+                        f"Activation token/credential handling is provider-specific and will be preserved.{Style.RESET_ALL}"
+                    )
 
         parsed = urlparse(url_exists)
         url_mainpage = f"{parsed.scheme}://{parsed.netloc}"
@@ -591,9 +735,15 @@ class Submitter:
                     "headers": custom_headers,
                     "checkType": "status_code" if status_code_check else "message",
                 }
-                if not status_code_check:
+                if status_code_check:
+                    site_data["statusCode"] = claimed_status
+                else:
                     site_data["absenceStrs"] = absence_list
                     site_data["presenseStrs"] = presence_list
+
+                if url_probe:
+                    site_data["urlProbe"] = url_probe
+
                 self.logger.info(json.dumps(site_data, indent=4))
 
                 if custom_headers != self.HEADERS:
@@ -682,6 +832,8 @@ class Submitter:
         )
         if new_tags:
             chosen_site.tags = list(map(str.strip, new_tags.split(',')))
+        elif old_site:
+            chosen_site.tags = old_site.tags
         else:
             chosen_site.tags = []
         self.logger.info(f"Site tags are: {', '.join(chosen_site.tags)}")
@@ -689,6 +841,20 @@ class Submitter:
         self.logger.info(chosen_site.json)
         stripped_site = chosen_site.strip_engine_data()
         self.logger.info(stripped_site.json)
+
+        if (
+            old_site
+            and not url_probe_edited
+            and old_site.engine
+            and old_site.engine != chosen_site.engine
+            and url_probe
+            and chosen_site.url_probe == url_probe
+        ):
+            # The kept urlProbe came from the previous engine, which this
+            # update drops, so do not carry it over to the new check.
+            old_engine_probe = (old_site.engine_obj.site or {}).get('urlProbe') if old_site.engine_obj else None
+            if old_engine_probe == url_probe:
+                chosen_site.url_probe = None
 
         if old_site:
             # Update old site with new values and log changes
@@ -703,6 +869,7 @@ class Submitter:
                 'tags': 'Tags',
                 'source': 'Source',
                 'headers': 'Headers',
+                'url_probe': 'urlProbe',
             }
 
             # stripped_site has no url or checkType if they belong to the engine.
@@ -716,8 +883,8 @@ class Submitter:
                 old_site.url_subpath = chosen_site.url_subpath
 
             for field, display_name in fields_to_check.items():
-                old_value = getattr(old_site, field)
-                new_value = getattr(chosen_site, field)
+                old_value = getattr(old_site, field, None)
+                new_value = getattr(chosen_site, field, None)
                 if field == 'tags' and not new_tags:
                     continue
                 if field == 'source' and not new_value:
@@ -728,6 +895,8 @@ class Submitter:
                     )
                 old_site.__dict__[field] = new_value
 
+            if hasattr(stripped_site, 'status_code') and stripped_site.status_code:
+                old_site.status_code = stripped_site.status_code
             if new_name != old_site.name:
                 for site in self.db.sites:
                     if site.source == old_site.name:
