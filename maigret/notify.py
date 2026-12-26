@@ -3,16 +3,132 @@
 This module defines objects for notifying the caller about the results of queries.
 """
 
+import errno
 import importlib.metadata
 import json
 import os
+import re
 import sys
+import unicodedata
+from urllib.request import url2pathname
 
 from colorama import Fore, Style, init
 
 from .__version__ import __version__
 from .result import MaigretCheckStatus, KeywordMatchStatus
 from .utils import get_dict_ascii_tree
+
+
+# Set once stdout's reader has gone away (`maigret USER | head`). Every later
+# write raises BrokenPipeError, and the traceback that follows is the only
+# thing the user gets to see, so output is dropped from then on.
+_STDOUT_GONE = False
+
+def _silence_stdout() -> None:
+    """Stop writing to a stdout whose reader has gone.
+
+    Pointing fd 1 at /dev/null also keeps the interpreter's own shutdown flush
+    from writing to the closed pipe, which otherwise prints an "Exception
+    ignored in: <_io.TextIOWrapper name='<stdout>'>" line after the output has
+    already stopped.
+    """
+    global _STDOUT_GONE
+    _STDOUT_GONE = True
+    try:
+        devnull = os.open(os.devnull, os.O_WRONLY)
+    except OSError:
+        return
+    try:
+        os.dup2(devnull, sys.stdout.fileno())
+    except (AttributeError, OSError, ValueError):
+        # A captured or replaced stdout has no real fd; the flag is enough.
+        pass
+    finally:
+        os.close(devnull)
+
+def _handle_write_error(error: OSError) -> None:
+    """A reader that went away is expected; any other write failure is not.
+
+    A full disk (ENOSPC) or an I/O error means the output the user asked for
+    was not written, and it has to surface instead of being read as a closed
+    pipe and dropped.
+    """
+    if error.errno in (errno.EPIPE, errno.EBADF):
+        _silence_stdout()
+        return
+    raise error
+
+
+def _write_stdout(text: str) -> None:
+    """sys.stdout.write() that survives the reader closing the pipe."""
+    if _STDOUT_GONE:
+        return
+    try:
+        sys.stdout.write(text)
+    except OSError as e:
+        _handle_write_error(e)
+    except ValueError:
+        _silence_stdout()
+# --- what may go on the terminal -------------------------------------------
+
+# Whitespace inside a value is collapsed to a space: the notifier prints one
+# account per line and the extracted-data tree under it assumes single-line
+# values.
+_LINE_BREAKING_CONTROLS = "\t\n\r\v\f"
+
+# A whole escape sequence, not just its ESC: dropping the ESC alone printed a
+# site name of "Ev\x1b[31mil" as "Ev[31mil". CSI (colour, cursor, erase), OSC
+# (window title, hyperlinks) and the two-character escapes are the forms a page
+# can use here.
+_ANSI_SEQUENCE = re.compile(
+    r"\x1b\[[0-?]*[ -/]*[@-~]"  # CSI ... final byte
+    r"|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)?"  # OSC ... BEL or string terminator
+    r"|\x1b[@-_]"  # other two-character escapes
+)
+
+# Kept even though they are format characters: U+200C (ZWNJ) is what joins the
+# letters of a Persian or Urdu word, and U+200D (ZWJ) is what makes a family
+# emoji one glyph. Neither reorders a line, which is what the rest of Cf is
+# dropped for.
+_KEPT_FORMAT_CHARS = "\u200c\u200d"
+
+
+def _printable_text(text) -> str:
+    """Return text as it is safe to put on a terminal line.
+
+    Everything printed here that came from somewhere else (the extracted
+    fields of a profile page, the error text, the site name, the username) is
+    data the terminal will obey. A page whose "full name" is
+    "\\x1b[2J\\x1b]0;pwned\\x07" cleared the screen it was reported on, and a
+    name carrying U+202E reversed the rest of the line. C0/C1 controls and the
+    format characters that reorder or hide text are dropped; printable text,
+    including non-Latin scripts, is left exactly as it is.
+    """
+    text = str(text)
+    if text.isprintable():
+        return text
+    text = _ANSI_SEQUENCE.sub("", text)
+    kept = []
+    for char in text:
+        if char in _LINE_BREAKING_CONTROLS:
+            kept.append(" ")
+        elif char in _KEPT_FORMAT_CHARS:
+            kept.append(char)
+        elif unicodedata.category(char) in ("Cc", "Cf"):
+            continue
+        else:
+            kept.append(char)
+    return "".join(kept)
+
+
+def _printable_value(value):
+    """_printable_text() for one extracted-data field, whose value is a
+    string, or a list of them when the page listed links or accounts."""
+    if isinstance(value, str):
+        return _printable_text(value)
+    if isinstance(value, (list, tuple)):
+        return [_printable_value(item) for item in value]
+    return value
 
 
 class QueryNotifyPrint:
@@ -29,6 +145,7 @@ class QueryNotifyPrint:
         skip_check_errors=False,
         color=True,
         silent=False,
+        show_confidence=False,
     ):
         """Create Query Notify Print Object.
 
@@ -56,6 +173,7 @@ class QueryNotifyPrint:
         self.skip_check_errors = skip_check_errors
         self.color = color
         self.silent = silent
+        self.show_confidence = show_confidence
 
         return
 
@@ -98,6 +216,8 @@ class QueryNotifyPrint:
             return
 
         title = f"Checking {id_type}"
+        if message is not None:
+            message = _printable_text(message)
         if self.color:
             _print_encodable(
                 Style.BRIGHT
@@ -127,14 +247,16 @@ class QueryNotifyPrint:
             _print_encodable(msg)
 
     def success(self, message, symbol="+"):
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.GREEN, msg)
 
     def warning(self, message, symbol="-", advice=None):
         """Print a warning. When ``advice`` is supplied it is appended after
         the headline in *normal* weight (same colour), so the actionable
         text reads as guidance rather than as part of the alarm itself."""
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
+        if advice:
+            advice = _printable_text(advice)
         if advice and self.color:
             # Bold + yellow for the count line; turn off bold for the advice
             # but keep the yellow until the line is reset at the end.
@@ -151,7 +273,7 @@ class QueryNotifyPrint:
             self._colored_print(Fore.YELLOW, msg)
 
     def info(self, message, symbol="*"):
-        msg = f"[{symbol}] {message}"
+        msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.BLUE, msg)
 
     def enrich(self, message, symbol="*", verbose_only=False):
@@ -159,8 +281,8 @@ class QueryNotifyPrint:
         unless the notifier was constructed with verbose=True."""
         if verbose_only and not self.verbose:
             return
-        sys.stdout.write("\x1b[1K\r")
-        msg = f"[{symbol}] {message}"
+        _write_stdout("\x1b[1K\r")
+        msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.MAGENTA, msg)
 
     def update(self, result, is_similar=False):
@@ -188,10 +310,19 @@ class QueryNotifyPrint:
             if not self.verbose:
                 # _extractor is metadata from socid_extractor 0.1+; hide in default view
                 items = [(k, v) for k, v in items if k != "_extractor"]
+            # Both halves of a field are page-controlled, and the tree is
+            # printed as one account's block of lines: a value carrying a
+            # newline or a terminal escape would break out of it.
+            items = [(_printable_text(k), _printable_value(v)) for k, v in items]
             ids_data_text = get_dict_ascii_tree(items, " ")
 
         # Output to the terminal is desired.
         if result.status == MaigretCheckStatus.CLAIMED:
+            site_text = _printable_text(result.site_name)
+            site_url_user = _printable_text(result.site_url_user)
+            if self.show_confidence and result.confidence:
+                # padded to the longest tag, "[conf medium]", so site names line up
+                site_text = f"{f'[conf {result.confidence}]':<13} {site_text}"
             # Check if this is a keyword match
             if (result.keyword_match_status == KeywordMatchStatus.KEYWORD_FOUND and 
                 result.keywords):
@@ -200,10 +331,10 @@ class QueryNotifyPrint:
                 status = "++"
                 notify = self.make_terminal_notify(
                     status,
-                    result.site_name,
+                    site_text,
                     color,
                     color,
-                    result.site_url_user + ids_data_text,
+                    site_url_user + ids_data_text,
                 )
             else:
                 # Normal claimed site
@@ -211,16 +342,16 @@ class QueryNotifyPrint:
                 status = "?" if is_similar else "+"
                 notify = self.make_terminal_notify(
                     status,
-                    result.site_name,
+                    site_text,
                     color,
                     color,
-                    result.site_url_user + ids_data_text,
+                    site_url_user + ids_data_text,
                 )
         elif result.status == MaigretCheckStatus.AVAILABLE:
             if not self.print_found_only:
                 notify = self.make_terminal_notify(
                     "-",
-                    result.site_name,
+                    _printable_text(result.site_name),
                     Fore.RED,
                     Fore.YELLOW,
                     "Not found!" + ids_data_text,
@@ -229,17 +360,17 @@ class QueryNotifyPrint:
             if not self.skip_check_errors:
                 notify = self.make_terminal_notify(
                     "?",
-                    result.site_name,
+                    _printable_text(result.site_name),
                     Fore.RED,
                     Fore.RED,
-                    str(self.result.error) + ids_data_text,
+                    _printable_text(self.result.error) + ids_data_text,
                 )
         elif result.status == MaigretCheckStatus.ILLEGAL:
             if not self.print_found_only:
                 text = "Illegal Username Format For This Site!"
                 notify = self.make_terminal_notify(
                     "-",
-                    result.site_name,
+                    _printable_text(result.site_name),
                     Fore.RED,
                     Fore.YELLOW,
                     text + ids_data_text,
@@ -252,7 +383,7 @@ class QueryNotifyPrint:
             )
 
         if notify:
-            sys.stdout.write("\x1b[1K\r")
+            _write_stdout("\x1b[1K\r")
             _print_encodable(notify)
 
         return notify
@@ -330,7 +461,7 @@ def _version_label() -> str:
         if not commit and (info.get("dir_info") or {}).get("editable"):
             url = info.get("url", "")
             if url.startswith("file://"):
-                commit = _git_head(url[len("file://") :])
+                commit = _git_head(url2pathname(url[len("file://") :]))
         if commit:
             return f"{__version__}+{commit[:7]}"
     except Exception:
@@ -360,13 +491,28 @@ def _print_encodable(text: str) -> None:
     Catching the write rather than reconfiguring the stream is deliberate:
     colorama's init() replaces sys.stdout with a wrapper that has no
     reconfigure(), so a stream-level fix would depend on running first.
+
+    A closed pipe is the other way this write fails. `maigret USER | head`
+    ends the reader after its last line, and the next print raised
+    BrokenPipeError, so the run finished as a traceback in the middle of the
+    user's terminal. Output is dropped from that point instead.
     """
+    if _STDOUT_GONE:
+        return
     try:
         print(text)
     except UnicodeEncodeError:
         encoding = getattr(sys.stdout, "encoding", None) or "ascii"
-        print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
-
+        try:
+            print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
+        except OSError as e:
+            _handle_write_error(e)
+        except ValueError:
+            _silence_stdout()
+    except OSError as e:
+        _handle_write_error(e)
+    except ValueError:
+        _silence_stdout()
 
 def _format_intro(use_color: bool) -> str:
     if not use_color:
@@ -399,10 +545,15 @@ def _format_donate_banner(use_color: bool) -> str:
 
 def print_donate_banner(no_color: bool = False, silent: bool = False) -> None:
     """Print a colored donation banner. Skipped only in silent (--ai) mode."""
-    if silent:
+    if silent or _STDOUT_GONE:
         return
-    if not sys.stdout.isatty():
+    try:
+        is_terminal = sys.stdout.isatty()
+    except (OSError, ValueError):
+        is_terminal = False
+    if not is_terminal:
         # piped output is read by a script or an AI agent, not by a donor
-        print(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
+        _print_encodable(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
         return
     _print_encodable(_format_donate_banner(use_color=not no_color))
+

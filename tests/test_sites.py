@@ -862,3 +862,211 @@ def test_detect_username_keeps_query_when_the_template_uses_it():
     )
 
     assert site.detect_username("https://example.com/profile.php?u=alice") == "alice"
+
+
+def test_site_does_not_equal_empty_or_blank_string():
+    site = MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'})
+
+    assert not (site == '')
+    assert not (site == '   ')
+
+
+def test_database_does_not_contain_empty_string():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'}))
+
+    assert '' not in db
+    assert 'alpha' in db
+    assert ' alpha.example ' in db
+
+
+def _filter_db():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example', 'tags': ['photo']}))
+    db.update_site(MaigretSite('Beta', {'url': 'https://beta.example/{username}', 'urlMain': 'https://beta.example', 'tags': ['music']}))
+    return db
+
+
+def test_ranked_sites_names_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(names=[' alpha '])) == ['Alpha']
+
+
+def test_ranked_sites_tags_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(tags=[' Music'])) == ['Beta']
+
+
+def test_ranked_sites_excluded_tags_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(excluded_tags=[' photo '])) == ['Beta']
+
+
+def test_site_false_override_round_trips_against_true_engine(tmp_path):
+    """Explicit false overriding a true engine default must survive save/reload."""
+    raw_db = {
+        'engines': {
+            'ExampleEngine': {
+                'site': {
+                    'url': '{urlMain}/{username}',
+                    'checkType': 'status_code',
+                    'ignore403': True,
+                }
+            }
+        },
+        'sites': {
+            'Example': {
+                'engine': 'ExampleEngine',
+                'urlMain': 'https://example.com',
+                'ignore403': False,
+            }
+        },
+    }
+    db = MaigretDatabase().load_from_json(raw_db)
+    site = db.sites_dict['Example']
+    assert site.ignore403 is False
+    assert site.strip_engine_data().json['ignore403'] is False
+
+    out_path = tmp_path / 'data.json'
+    db.save_to_file(str(out_path))
+    saved_site = json.loads(out_path.read_text(encoding='utf-8'))['sites']['Example']
+    assert saved_site['ignore403'] is False
+
+    reloaded = MaigretDatabase().load_from_path(str(out_path))
+    assert reloaded.sites_dict['Example'].ignore403 is False
+
+
+def test_site_redundant_false_is_omitted():
+    """Redundant false values matching class or engine defaults are not written."""
+    standalone = MaigretSite(
+        'Standalone',
+        {'urlMain': 'https://example.com', 'disabled': False, 'ignore403': False},
+    )
+    assert 'disabled' not in standalone.json
+    assert 'ignore403' not in standalone.json
+
+    raw_db = {
+        'engines': {
+            'ExampleEngine': {
+                'site': {
+                    'url': '{urlMain}/{username}',
+                    'ignore403': False,
+                }
+            }
+        },
+        'sites': {
+            'Example': {
+                'engine': 'ExampleEngine',
+                'urlMain': 'https://example.com',
+                'ignore403': False,
+            }
+        },
+    }
+    db = MaigretDatabase().load_from_json(raw_db)
+    assert 'ignore403' not in db.sites_dict['Example'].strip_engine_data().json
+
+
+def test_site_zero_and_non_default_values_are_preserved(tmp_path):
+    """Numeric 0 / 0.0 and empty-filter boundaries behave distinctly from False."""
+    db = MaigretDatabase().load_from_json(
+        {
+            'engines': {},
+            'sites': {
+                'Example': {
+                    'urlMain': 'https://example.com',
+                    'rank': 0,
+                    'weight': 0.0,
+                    'usernameClaimed': 'username',
+                    'headers': {},
+                    'tags': [],
+                    'urlProbe': None,
+                    'urlSubpath': '',
+                }
+            },
+        }
+    )
+    dumped = db.sites_dict['Example'].json
+    assert dumped['rank'] == 0
+    assert type(dumped['rank']) is int
+    assert dumped['weight'] == 0.0
+    assert dumped['usernameClaimed'] == 'username'
+    assert 'headers' not in dumped
+    assert 'tags' not in dumped
+    assert 'urlProbe' not in dumped
+    assert 'urlSubpath' not in dumped
+    assert 'type' not in dumped
+
+    out_path = tmp_path / 'data.json'
+    db.save_to_file(str(out_path))
+    reloaded = MaigretDatabase().load_from_path(str(out_path))
+    assert reloaded.sites_dict['Example'].__dict__['rank'] == 0
+    assert reloaded.sites_dict['Example'].__dict__['weight'] == 0.0
+
+
+def test_save_to_file_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypatch):
+    target = tmp_path / "data.json"
+    target.write_text("old contents")
+    db = MaigretDatabase().load_from_str('{"sites": {}, "engines": {}, "tags": []}')
+
+    real_open = open
+
+    def failing_open(name, mode="r", *args, **kwargs):
+        f = real_open(name, mode, *args, **kwargs)
+        if "w" in mode:
+            def boom(_):
+                raise OSError("disk full")
+            f.write = boom
+        return f
+
+    monkeypatch.setattr("builtins.open", failing_open)
+    with pytest.raises(OSError):
+        db.save_to_file(str(target))
+    monkeypatch.undo()
+
+    assert target.read_text() == "old contents"
+    assert [p.name for p in tmp_path.iterdir()] == ["data.json"]
+
+
+def test_extract_id_from_url_decodes_percent_encoded_username():
+    """A profile link found on a page carries a non-ASCII name percent-encoded.
+    Searched as is, it would be encoded a second time ("%25D0...", #459)."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    url = "https://example.com/users/%D0%90%D0%BB%D0%B5%D0%BA%D1%81/"
+
+    assert site.extract_id_from_url(url) == ("Алекс", "username")
+    assert MaigretDatabase().update_site(site).extract_ids_from_url(url) == {
+        "Алекс": "username"
+    }
+
+
+def test_extract_id_from_url_keeps_percent_encoded_slash():
+    """quote_username() leaves "/" as is, so "a/b" would be requested as another path."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    assert site.extract_id_from_url("https://example.com/users/a%2Fb") == (
+        "a%2Fb",
+        "username",
+    )
+
+
+def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
+    id_site = MaigretSite(
+        "Example ID",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/id/{username}",
+            "type": "vk_id",
+        },
+    )
+    assert id_site.extract_id_from_url("https://example.com/id/%41%42") == (
+        "%41%42",
+        "vk_id",
+    )

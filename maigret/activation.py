@@ -1,14 +1,37 @@
+import ipaddress
 import json
 import os
 import os.path as path
 import re
 from http.cookiejar import MozillaCookieJar
 from http.cookies import Morsel
-from typing import Dict
+from typing import Dict, Optional
 
 from aiohttp import ClientSession, CookieJar
+from yarl import URL
 
 from .db_updater import MAIGRET_HOME
+
+
+def _make_session(proxy: Optional[str] = None) -> ClientSession:
+    """Build the session for an activation request.
+
+    An explicit proxy is the route the scan's profile checks are using, so
+    it must win over the environment: with trust_env the session would read
+    HTTP(S)_PROXY and could send the request - and the caller's IP - through
+    a different exit than the checks these tokens are minted for. Without an
+    explicit proxy the environment stays in charge, as before.
+    """
+    if proxy:
+        from aiohttp_socks import ProxyConnector
+
+        return ClientSession(connector=ProxyConnector.from_url(proxy))
+    return ClientSession(trust_env=True)
+
+
+def _json_object(payload) -> dict:
+    """The payload when it is a JSON object, else {} (a list or null has no .get)."""
+    return payload if isinstance(payload, dict) else {}
 
 
 class ParsingActivator:
@@ -17,7 +40,7 @@ class ParsingActivator:
         headers = dict(site.headers)
         headers.pop("x-guest-token", None)
 
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.post(
                 site.activation["url"],
                 headers=headers,
@@ -25,7 +48,12 @@ class ParsingActivator:
             ) as response:
                 logger.info(response)
                 j = await response.json(content_type=None)
-        guest_token = j[site.activation["src"]]
+        guest_token = _json_object(j).get(site.activation["src"])
+        if not guest_token:
+            logger.warning(
+                f"Twitter activation failed: no guest token in {str(j)[:120]!r}"
+            )
+            return
         site.headers[site.activation.get("dst", "x-guest-token")] = guest_token
 
     @staticmethod
@@ -33,7 +61,7 @@ class ParsingActivator:
         headers = dict(site.headers)
         headers.pop("Authorization", None)
 
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.get(
                 site.activation["url"],
                 headers=headers,
@@ -41,7 +69,12 @@ class ParsingActivator:
             ) as response:
                 payload = await response.json(content_type=None)
         logger.debug(f"Vimeo viewer activation: {json.dumps(payload, indent=4)}")
-        jwt_token = payload["jwt"]
+        jwt_token = _json_object(payload).get("jwt")
+        if not jwt_token:
+            logger.warning(
+                f"Vimeo activation failed: no jwt in {str(payload)[:120]!r}"
+            )
+            return
         site.headers["Authorization"] = "jwt " + jwt_token
 
     @staticmethod
@@ -105,7 +138,7 @@ class ParsingActivator:
             hdrs["time"] = t
             hdrs["sign"] = sg
             hdrs.pop("cookie", None)
-            async with ClientSession(trust_env=True) as session:
+            async with _make_session(kwargs.get("proxy")) as session:
                 async with session.get(
                     init_url,
                     headers=hdrs,
@@ -136,7 +169,7 @@ class ParsingActivator:
             k: v for k, v in site.headers.items()
             if k.lower() not in ("authorization", "x-pm-uid")
         }
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.post(
                 site.activation["url"],
                 headers=headers,
@@ -144,6 +177,7 @@ class ParsingActivator:
                 timeout=kwargs.get("timeout"),
             ) as response:
                 payload = await response.json(content_type=None)
+        payload = _json_object(payload)
         uid, token = payload.get("UID"), payload.get("AccessToken")
         if uid and token:
             site.headers["x-pm-uid"] = uid
@@ -165,7 +199,7 @@ class ParsingActivator:
         headers.pop("Cookie", None)
         timeout = kwargs.get("timeout")
 
-        async with ClientSession(trust_env=True) as session:
+        async with _make_session(kwargs.get("proxy")) as session:
             async with session.post(
                 site.activation["url"],
                 headers=headers,
@@ -175,7 +209,11 @@ class ParsingActivator:
                 body = await response.text()
 
         match = re.search(r"\{.*\}", body)
-        data = json.loads(match.group(0)).get("data", {}) if match else {}
+        try:
+            parsed = json.loads(match.group(0)) if match else {}
+        except ValueError:
+            parsed = {}
+        data = _json_object(_json_object(parsed).get("data"))
         sub, subp = data.get("sub"), data.get("subp")
         if sub and subp:
             site.headers["Cookie"] = f"SUB={sub}; SUBP={subp}"
@@ -184,13 +222,21 @@ class ParsingActivator:
             logger.warning(f"Weibo activation failed: no SUB/SUBP in {body[:120]!r}")
 
 
+def _is_ip_address(host):
+    """Whether a cookie file names a bare IP address instead of a host name."""
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return True
+
+
 def import_aiohttp_cookies(cookiestxt_filename):
     cookies_obj = MozillaCookieJar(cookiestxt_filename)
     cookies_obj.load(ignore_discard=True, ignore_expires=True)
 
     cookies = CookieJar()
 
-    cookies_list = []
     # Iterate the jar itself rather than its internal {domain: {path: {name}}}
     # mapping: picking a single path bucket per domain silently dropped every
     # cookie stored under the domain's other paths.
@@ -200,11 +246,29 @@ def import_aiohttp_cookies(cookiestxt_filename):
         # which used to reach the wire as the literal string "None".
         value = cookie.value or ""
         c.set(cookie.name, value, value)
-        c["domain"] = cookie.domain
         c["path"] = cookie.path
-        cookies_list.append((cookie.name, c))
+        if cookie.secure:
+            c["secure"] = True
 
-    cookies.update_cookies(cookies_list)
+        # A Netscape file records the include-subdomains column as
+        # domain_specified, so an entry whose domain has no leading dot is a
+        # host-only cookie. Only a domain cookie may carry a Domain attribute:
+        # giving one to a host-only entry is what let a cookie saved for one
+        # host travel to its subdomains. A host-only entry instead keeps no
+        # Domain attribute and is handed to aiohttp with the origin it was
+        # saved from, which is how the jar records the host-only flag.
+        host = cookie.domain.lstrip(".")
+        if cookie.domain_specified or not host or _is_ip_address(host):
+            # aiohttp refuses an IP address as a cookie origin, and such a
+            # host has no subdomains to scope against, so the domain stays.
+            c["domain"] = cookie.domain
+            origin = URL()
+        else:
+            origin = URL.build(
+                scheme="https" if cookie.secure else "http", host=host
+            )
+
+        cookies.update_cookies([(cookie.name, c)], response_url=origin)
 
     return cookies
 
@@ -245,6 +309,13 @@ def load_activation_cache(db, logger) -> Dict[str, Dict[str, str]]:
     for site in _activation_sites(db):
         cached = cache.get(site.name)
         if isinstance(cached, dict):
+            # Header values go on the wire, so only text pairs are taken: a
+            # number or list from a hand-edited file would fail the request.
+            cached = {
+                k: v
+                for k, v in cached.items()
+                if isinstance(k, str) and isinstance(v, str)
+            }
             # Assign rather than update: MaigretSite.headers defaults to a
             # mutable class attribute shared by every site that doesn't
             # declare its own, and updating it in place would leak these
@@ -278,6 +349,10 @@ def save_activation_cache(db, baseline: Dict[str, Dict[str, str]], logger) -> No
             ACTIVATION_CACHE_PATH, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600
         )
         with os.fdopen(fd, "w", encoding="utf-8") as f:
+            # The mode above only applies when the file is created; one left
+            # behind with wider permissions has to be tightened as well.
+            if hasattr(os, "fchmod"):
+                os.fchmod(f.fileno(), 0o600)
             json.dump(cache, f, indent=2, ensure_ascii=False)
     except OSError as e:
         logger.debug(f"Could not write the activation cache: {e}")

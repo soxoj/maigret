@@ -8,21 +8,68 @@ import json
 import logging
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 
-from maigret.maigret import get_response
-from maigret.sites import MaigretDatabase, MaigretEngine
+import aiohttp
+import alive_progress
 
-async def check_engine_of_site(site_name, sites_with_engines, future, engine_name, semaphore, logger):
+from maigret.checking import site_self_check
+from maigret.sites import MaigretDatabase, MaigretEngine, MaigretSite
+from maigret.utils import CaseConverter
+
+async def check_engine_of_site(site_name, sites_with_engines, session, url, markers, semaphore, logger):
+    """Fetch a site's main page and report whether it shows an engine marker.
+
+    Fetches through the session directly: the get_response helper this
+    used to call no longer exists. A request failure is logged and
+    skipped instead of aborting the whole engine sweep.
+    """
     async with semaphore:
-        response = await get_response(request_future=future,
-                                      site_name=site_name,
-                                      logger=logger)
+        try:
+            async with session.get(url=url, allow_redirects=True, timeout=10) as response:
+                html_text = await response.text()
+        except Exception as e:
+            logger.debug(f'{site_name}: main page request failed: {e}')
+            return False
 
-        html_text, status_code, error_text, expection_text = response
-
-        if html_text and engine_name in html_text:
+        if html_text and any(m in html_text for m in markers):
             sites_with_engines.append(site_name)
             return True
     return False
+
+
+def drop_engine_fields(site, engine):
+    """Remove the fields the engine defines before the engine fills them in.
+
+    update_from_engine only supplies what an entry leaves out, so a site that
+    carries its own checkType, url or markers keeps them and the entry is
+    still checked the old way: the engine's rules are never tested, and the
+    saved entry overrides the engine it was just assigned to.
+    """
+    for key in engine.site:
+        field = CaseConverter.camel_to_snake(key)
+        site.__dict__.pop(field, None)
+        # Dropped values are not the entry's own statement any more, so the
+        # engine's value is not reported as an override either.
+        site.stated_fields.discard(field)
+    return site
+
+
+async def update_site_data(site_name, site_data, db, logger):
+    """Self-check one site against the current checking API.
+
+    The old call passed positional arguments for a site_self_check
+    signature that no longer exists (name, data, logger, no_progressbar),
+    so it could never run. Apply the reported "disabled" outcome to the
+    site and log any issues.
+    """
+    # auto_disable: without it the check reports the issue but never the
+    # disabled verdict, so a site that fails still got the engine saved.
+    changes = await site_self_check(
+        site_data, logger, asyncio.Semaphore(1), db, silent=True, auto_disable=True
+    )
+    for issue in changes.get("issues", []):
+        logger.info(f'{site_name}: {issue}')
+    if changes.get("disabled"):
+        site_data.disabled = True
 
 
 if __name__ == '__main__':
@@ -45,6 +92,8 @@ if __name__ == '__main__':
     logger = logging.getLogger('engines-check')
     logger.setLevel(log_level)
 
+
+async def sweep(args, logger):
     db = MaigretDatabase()
     sites_subset = db.load_from_file(args.base_file).sites
     sites = {site.name: site for site in sites_subset}
@@ -63,35 +112,30 @@ if __name__ == '__main__':
 
         engine_obj = MaigretEngine(engine_name, engine_data)
 
-        # setup connections for checking both engine and usernames
-        connector = aiohttp.TCPConnector(ssl=False)
-        connector.verify_ssl=False
-        session = aiohttp.ClientSession(connector=connector)
-
+        # A connector needs a running loop, so the session is created inside the
+        # one asyncio.run() makes rather than before it exists.
         sem = asyncio.Semaphore(100)
-        loop = asyncio.get_event_loop()
         tasks = []
 
         # check sites without engine if they look like sites on this engine
         new_engine_sites = []
-        for site_name, site_data in sites.items():
-            if site_data.engine:
-                continue
+        markers = engine_data.get('presenseStrs') or [engine_name]
+        async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(ssl=False)) as session:
+            for site_name, site_data in sites.items():
+                if site_data.engine:
+                    continue
 
-            future = session.get(url=site_data.url_main,
-                                 allow_redirects=True,
-                                 timeout=10,
-                                 )
+                check_engine_coro = check_engine_of_site(
+                    site_name, new_engine_sites, session, site_data.url_main, markers, sem, logger
+                )
+                future = asyncio.ensure_future(check_engine_coro)
+                tasks.append(future)
 
-            check_engine_coro = check_engine_of_site(site_name, new_engine_sites, future, engine_name, sem, logger)
-            future = asyncio.ensure_future(check_engine_coro)
-            tasks.append(future)
-
-        # progress bar
-        with alive_progress(len(tasks), title='Checking sites') as progress:
-            for f in asyncio.as_completed(tasks):
-                loop.run_until_complete(f)
-                progress()
+            # progress bar
+            with alive_progress.alive_bar(len(tasks), title='Checking sites') as progress:
+                for f in asyncio.as_completed(tasks):
+                    await f
+                    progress()
 
         print(f'Total detected {len(new_engine_sites)} sites on engine {engine_name}')
         # dict with new found engine sites
@@ -101,11 +145,9 @@ if __name__ == '__main__':
         for site_name, site in new_sites.items():
             site.request_future = None
             site.engine = engine_name
+            drop_engine_fields(site, engine_obj)
             site.update_from_engine(engine_obj)
 
-        async def update_site_data(site_name, site_data, all_sites, logger, no_progressbar):
-            updates = await site_self_check(site_name, site_data, logger, no_progressbar)
-            all_sites[site_name].update(updates)
 
         tasks = []
         # for new_site_name, new_site_data in new_sites.items():
@@ -115,8 +157,15 @@ if __name__ == '__main__':
 
         # asyncio.gather(*tasks)
         for new_site_name, new_site_data in new_sites.items():
-            coro = update_site_data(new_site_name, new_site_data, new_sites, logger, no_progressbar=True)
-            loop.run_until_complete(coro)
+            coro = update_site_data(new_site_name, new_site_data, db, logger)
+            await coro
+
+        # A site that fails the check is left in the base exactly as it was:
+        # the engine was only being tried on it. Done before any save, because
+        # saving a good site writes the whole database, failed sites included.
+        for new_site_name, new_site_data in new_sites.items():
+            if new_site_data.disabled:
+                db.update_site(MaigretSite(new_site_name, sites_info['sites'][new_site_name]))
 
         updated_sites_count = 0
 
@@ -139,6 +188,10 @@ if __name__ == '__main__':
         print(f'Updated total {updated_sites_count} sites!')
         print(f'Checking all sites on engine {engine_name}')
 
-        loop.run_until_complete(session.close())
 
     print("\nFinished updating supported site listing!")
+
+
+
+if __name__ == '__main__':
+    asyncio.run(sweep(args, logger))

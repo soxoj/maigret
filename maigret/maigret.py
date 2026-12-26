@@ -3,18 +3,21 @@ Maigret main module
 """
 
 import asyncio
+import importlib.util
 import logging
 import os
 import sys
 import platform
 import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file
+from maigret.utils import extract_usernames, read_input_file, split_tag_list
 
 try:
     from socid_extractor import extract, parse
+    from socid_extractor.main import HEADERS
 except ImportError as e:
     raise ImportError(
         "Missing dependency: socid_extractor\n\n"
@@ -29,6 +32,8 @@ except ImportError as e:
 
 from .__version__ import __version__
 from .checking import (
+    REQUESTS_TRANSPORT,
+    normalize_proxy_scheme,
     timeout_check,
     SUPPORTED_IDS,
     self_check,
@@ -62,7 +67,15 @@ from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
 from .sites import MaigretDatabase
 from .submit import Submitter
-from .utils import get_dict_ascii_tree
+from .utils import (
+    close_name_matches,
+    decode_percent_username,
+    get_dict_ascii_tree,
+    has_dot_segment,
+    redact_proxy_url,
+    report_filename_part,
+    validate_proxy_url,
+)
 from .settings import Settings
 from .permutator import Permute
 
@@ -70,7 +83,25 @@ from .permutator import Permute
 SFW_EXCLUDED_TAGS = ('porn', 'erotic')
 
 
-def extract_ids_from_page(url, logger, timeout=5) -> dict:
+def _fetch_page(url, headers, timeout, proxy) -> str:
+    if not proxy:
+        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        return page
+
+    # socid_extractor.parse() takes no proxy, so make the same request here
+    request_headers = dict(HEADERS)
+    request_headers.update(headers)
+    proxy = normalize_proxy_scheme(proxy, REQUESTS_TRANSPORT)
+    response = requests.get(
+        url,
+        headers=request_headers,
+        proxies={'http': proxy, 'https': proxy},
+        timeout=timeout,
+    )
+    return response.text
+
+
+def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
     results = {}
     # url, headers
     reqs: List[Tuple[str, set]] = [(url, set())]
@@ -82,10 +113,19 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
     except Exception as e:
         logger.warning(e)
 
-    for req in reqs:
+    for i, req in enumerate(reqs):
         url, headers = req
         print(f'Scanning webpage by URL {url}...')
-        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        try:
+            page = _fetch_page(url, headers, timeout, proxy)
+        except requests.exceptions.RequestException as e:
+            if i == 0:
+                # The page the user asked for: let the caller report it.
+                raise
+            # A failing mutation must not sink the IDs already extracted from
+            # the other URLs.
+            logger.warning(f'Failed to parse {url}: {e}')
+            continue
         logger.debug(page)
         info = extract(page)
         if not info:
@@ -125,6 +165,7 @@ AGENTS_HELP = (
     "  USERNAME is positional, there is no --username flag.\n"
     "  --print-errors tells a blocked or failed check from a real miss.\n"
     "  [?] results are similar-name guesses, not confirmed accounts.\n"
+    "  --confidence tags each account high, medium or low; check low ones.\n"
     "  Found accounts are printed as they come, one `[+] Site: URL` line each.\n"
     "  ./out/report_USERNAME_ndjson.json is written only when the scan ends.\n"
     "  A full -a scan takes minutes: raise the timeout or run it in the background.\n"
@@ -153,6 +194,7 @@ def setup_arguments_parser(settings: Settings):
             super().error(f"{message}\n\n{AGENTS_HELP}")
 
     parser = Parser(
+        prog="maigret",
         formatter_class=RawDescriptionHelpFormatter,
         description=f"Maigret v{__version__}\n"
         "Documentation: https://maigret.readthedocs.io/\n"
@@ -469,6 +511,13 @@ def setup_arguments_parser(settings: Settings):
         help="Print errors messages: connection, captcha, site country ban, etc.",
     )
     output_group.add_argument(
+        "--confidence",
+        action="store_true",
+        default=False,
+        help="Show a confidence level (high, medium, low) for every found "
+        "account. The level is always written to JSON reports.",
+    )
+    output_group.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -613,6 +662,51 @@ def setup_arguments_parser(settings: Settings):
     return parser
 
 
+def _reports_directory_problem(report_dir: str, error: OSError) -> str:
+    """Name what is actually wrong with the reports directory.
+
+    The exception text alone misleads: a path that is a regular file fails with
+    EEXIST, so the old message told the user "File exists" about a directory
+    that cannot exist.
+    """
+    if os.path.exists(report_dir) and not os.path.isdir(report_dir):
+        return 'a file with that name is in the way, not a directory'
+    if isinstance(error, PermissionError):
+        return 'permission denied'
+    return error.strerror or str(error)
+
+
+def _warn_unusable_reports_dir(query_notify, report_dir: str, problem: str) -> None:
+    query_notify.warning(
+        f'Could not use the reports directory {report_dir}: {problem}.', '!'
+    )
+    if os.environ.get('SNAP'):
+        query_notify.warning(
+            'The snap can only write under your home directory or a connected '
+            'removable drive. Run maigret from a folder under your home, '
+            'or pass -fo PATH.',
+            '!',
+        )
+    else:
+        query_notify.warning(
+            'Run maigret from a writable directory, or pass -fo PATH.', '!'
+        )
+
+
+def _reports_dir_is_writable(report_dir: str) -> bool:
+    """True when a report file can actually be created in the directory."""
+    import tempfile
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=report_dir, prefix='.maigret-write-test-', suffix='.tmp'
+        ):
+            pass
+    except OSError:
+        return False
+    return True
+
+
 def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     """Persist the sites database, tolerating a read-only installation.
 
@@ -627,6 +721,61 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     except OSError as e:
         logger.debug(f'Could not write the database to {db_file}: {e}')
         return False
+
+
+def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
+    """Site names and source names that ``--site`` can match."""
+    names: List[str] = []
+    seen = set()
+    for site in db.sites:
+        for value in (site.name, site.source):
+            if not value:
+                continue
+            key = value.lower()
+            if key not in seen:
+                names.append(value)
+                seen.add(key)
+    return names
+
+
+def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
+    """Values that ``--tags`` can match: tags, engines, protocols, and 'disabled'."""
+    names: List[str] = []
+    seen = set()
+
+    def add(value):
+        if not value:
+            return
+        key = str(value).lower()
+        if key not in seen:
+            names.append(str(value))
+            seen.add(key)
+
+    add("disabled")
+    for tag in db._tags:
+        add(tag)
+    for engine in db.engines:
+        add(engine.name)
+    for site in db.sites:
+        for tag in site.tags:
+            add(tag)
+        if isinstance(site.engine, str):
+            add(site.engine)
+        add(site.protocol)
+    return names
+
+
+def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
+    """Name unknown --site/--tags values and suggest close matches."""
+    known_lower = {item.lower() for item in known}
+    for value in values:
+        if value.lower() in known_lower:
+            continue
+        message = f"Unknown {kind}: {value}"
+        suggestions = close_name_matches(value, known)
+        if suggestions:
+            message += f". Did you mean {', '.join(suggestions)}?"
+        query_notify.warning(message)
 
 
 def format_run_flags(args) -> List[str]:
@@ -646,6 +795,19 @@ def format_run_flags(args) -> List[str]:
     if args.all_sites:
         flags.append("--all-sites")
     return flags
+
+
+def check_optional_report_backends(args, arg_parser):
+    """Optional report backends: fail before a long search, not after it."""
+    for flag, module, package in (
+        ("xmind", "xmind", "XMind"),
+        ("graph", "pyvis", "pyvis"),
+    ):
+        if getattr(args, flag) and importlib.util.find_spec(module) is None:
+            arg_parser.error(
+                f"--{flag} needs the optional '{package}' package "
+                f"(pip install {package})"
+            )
 
 
 async def main():
@@ -673,8 +835,20 @@ async def main():
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
+    if args.proxy:
+        proxy_error = validate_proxy_url(args.proxy)
+        if proxy_error:
+            arg_parser.error(proxy_error)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
+    check_optional_report_backends(args, arg_parser)
+    if args.permute and args.id_type == 'username':
+        permute_names = {u for u in args.username if u and u != '-'}
+        if len(permute_names) > Permute.MAX_ELEMENTS:
+            arg_parser.error(
+                f"--permute accepts at most {Permute.MAX_ELEMENTS} usernames, "
+                f"got {len(permute_names)}"
+            )
 
     input_entries: List[Tuple[str, Optional[str]]] = []
     if args.input_file:
@@ -683,8 +857,18 @@ async def main():
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
 
-    if args.cookie_file and not os.path.isfile(args.cookie_file):
-        arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+    if args.cookie_file:
+        if not os.path.isfile(args.cookie_file):
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+        try:
+            MozillaCookieJar(args.cookie_file).load(
+                ignore_discard=True, ignore_expires=True
+            )
+        except (OSError, ValueError) as e:
+            # OSError covers LoadError for a file that is not in Netscape
+            # format; a binary file makes the parser raise UnicodeDecodeError,
+            # which is a ValueError, and used to end in a traceback.
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}: {e}")
 
     # Resolve Cloudflare webgate config (CLI flag OR settings.cloudflare_bypass.enabled)
     cf_bypass_config = build_cloudflare_bypass_config(
@@ -709,12 +893,20 @@ async def main():
         log_level = logging.WARNING
     logger.setLevel(log_level)
 
-    # Usernames initial list
-    usernames = {
-        u: args.id_type
-        for u in args.username
-        if u and u not in ['-'] and u not in args.ignore_ids_list
-    }
+    # Usernames initial list. Shell quoting leaves whitespace on a value
+    # easily (maigret "alice " or an empty variable expanded into an argument),
+    # and a value that is only whitespace is not a username: it used to be
+    # searched for like any other.
+    usernames = {}
+    for raw in args.username:
+        u = raw.strip()
+        if not u or u == '-':
+            continue
+        # A name pasted URL-encoded is searched as the real name (#459)
+        name = decode_percent_username(u) if args.id_type == 'username' else u
+        if u in args.ignore_ids_list or name in args.ignore_ids_list:
+            continue
+        usernames[name] = args.id_type
     original_usernames = ""
     if args.permute and len(usernames) > 1 and args.id_type == 'username':
         original_usernames = " ".join(usernames.keys())
@@ -726,31 +918,46 @@ async def main():
     # Added after permutation on purpose: a file can hold thousands of names and
     # ids of several types, and permuting those makes no sense.
     for value, id_type in input_entries:
-        if value not in args.ignore_ids_list:
-            targets[(value, id_type or args.id_type)] = None
+        id_type = id_type or args.id_type
+        name = decode_percent_username(value) if id_type == 'username' else value
+        if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
+            targets[(name, id_type)] = None
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
 
     # Make prompts
     if args.proxy is not None:
-        print("Using the proxy: " + args.proxy)
+        print("Using the proxy: " + redact_proxy_url(args.proxy))
+    if args.with_domains and args.proxy:
+        print(
+            "Warning: domain checks (--with-domains) are skipped: DNS lookups "
+            "cannot go through the proxy."
+        )
 
 
     if args.parse_url:
         try:
             extracted_ids = extract_ids_from_page(
-                args.parse_url, logger, timeout=args.timeout
+                args.parse_url, logger, timeout=args.timeout, proxy=args.proxy
             )
         except requests.exceptions.RequestException as error:
             arg_parser.error(f"can't parse page {args.parse_url}: {error}")
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
-        args.tags = list(set(str(args.tags).split(',')))
+        tags_given = args.tags
+        args.tags = split_tag_list(args.tags)
+        if not args.tags:
+            # --tags was given and nothing usable is left of it. An empty list
+            # means "no filter", so carrying on would widen the search to every
+            # site; a typo in the filter must not do that.
+            arg_parser.error(
+                f"--tags {tags_given!r} names no tag, so there are no sites to check"
+            )
 
     if args.exclude_tags:
-        args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
+        args.exclude_tags = split_tag_list(args.exclude_tags)
     else:
         args.exclude_tags = []
     if args.sfw:
@@ -789,6 +996,7 @@ async def main():
         skip_check_errors=not args.print_check_errors,
         color=not args.no_color,
         silent=args.ai,
+        show_confidence=args.confidence,
     )
 
     if args.enrich:
@@ -804,6 +1012,14 @@ async def main():
         db = MaigretDatabase().load_from_path(db_file, proxy=args.proxy)
         query_notify.success(f'Using sites database: {db_file} ({len(db.sites)} sites)')
     except Exception as e:
+        # Only an explicit --db should abort. The autoupdate cache
+        # (CACHED_DB_PATH from _best_local) is also not the bundled file,
+        # but a schema-broken cache must keep falling back to bundled.
+        user_passed_custom_db = args.db_file != "resources/data.json"
+        if user_passed_custom_db:
+            arg_parser.error(
+                f"Custom database could not be loaded: {db_file}: {e}"
+            )
         logger.warning(f"Failed to load database from {db_file}: {e}")
         if db_file != BUNDLED_DB_PATH:
             query_notify.warning(
@@ -828,6 +1044,15 @@ async def main():
     )
 
     site_data = get_top_sites_for_id(args.id_type)
+
+    if args.site_list:
+        _warn_unknown_filters(
+            query_notify, "site", args.site_list, _known_site_identifiers(db)
+        )
+    if args.tags:
+        _warn_unknown_filters(
+            query_notify, "tag", args.tags, _known_tag_identifiers(db)
+        )
 
     if args.new_site_to_submit:
         submitter = Submitter(db=db, logger=logger, settings=settings, args=args)
@@ -888,28 +1113,48 @@ async def main():
     if args.stats:
         print(db.get_db_stats())
 
+    # The reports directory is only needed when a report is going to be
+    # written. A run that writes none (--stats, --self-check, a scan with no
+    # report flags) must not fail because the folder is unusable.
+    will_write_report = any(
+        (
+            args.xmind,
+            args.csv,
+            args.txt,
+            args.json,
+            args.html,
+            args.pdf,
+            args.md,
+            args.graph,
+            args.neo4j,
+        )
+    )
+
     report_dir = path.join(os.getcwd(), args.folderoutput)
 
-    # Make reports folder is not exists
-    try:
-        os.makedirs(report_dir, exist_ok=True)
-    except OSError as e:
-        logger.error(str(e))
-        query_notify.warning(
-            f'Could not create the reports directory {report_dir}: {e.strerror}.', '!'
-        )
-        if os.environ.get('SNAP'):
-            query_notify.warning(
-                'The snap can only write under your home directory or a connected '
-                'removable drive. Run maigret from a folder under your home, '
-                'or pass -fo PATH.',
-                '!',
+    if will_write_report:
+        # Make reports folder if it does not exist
+        try:
+            os.makedirs(report_dir, exist_ok=True)
+        except OSError as e:
+            logger.error(str(e))
+            _warn_unusable_reports_dir(
+                query_notify, report_dir, _reports_directory_problem(report_dir, e)
             )
-        else:
-            query_notify.warning(
-                'Run maigret from a writable directory, or pass -fo PATH.', '!'
+            sys.exit(2)
+
+        # An existing directory can still be unusable, and finding that out
+        # when the first report is written turns into a traceback after the
+        # whole scan has run. Check before the search starts.
+        if not os.path.isdir(report_dir):
+            _warn_unusable_reports_dir(
+                query_notify, report_dir, 'it is not a directory'
             )
-        sys.exit(2)
+            sys.exit(2)
+
+        if not _reports_dir_is_writable(report_dir):
+            _warn_unusable_reports_dir(query_notify, report_dir, 'it is not writable')
+            sys.exit(2)
 
     # Define one report filename template
     # The template goes through str.format below, so braces in the folder name
@@ -934,9 +1179,21 @@ async def main():
         return
 
     if not targets:
-        # magic params to exit after init
-        query_notify.warning('No usernames to check, exiting.')
-        sys.exit(0)
+        # Nothing to search for. Actions that only need the database (--stats,
+        # --self-check) and the '-' magic value exit quietly, as before. But
+        # when a search was asked for and nothing usable survived, exiting 0
+        # told a script that piped an empty list that the scan had succeeded.
+        asked_for_a_search = (
+            bool([u for u in args.username if u.strip() != '-'])
+            or bool(args.input_file)
+        )
+        if not asked_for_a_search:
+            query_notify.warning('No usernames to check, exiting.')
+            sys.exit(0)
+        arg_parser.error(
+            'no usernames to check: pass at least one username, or - to load '
+            'the database and exit'
+        )
 
     if len(usernames) > 1 and args.permute and args.id_type == 'username':
         query_notify.warning(
@@ -1041,6 +1298,18 @@ async def main():
             )
             continue
 
+        # A name with a "." or ".." segment is resolved as a path step by every
+        # HTTP client, so the request would leave the profile path the site
+        # template asks for: ".." lands on the site root, "a/../b" on "/b".
+        # The %-decode above runs first, so a pasted "%2E%2E" is caught here.
+        if id_type == 'username' and has_dot_segment(username):
+            query_notify.warning(
+                f'Skip a search by username "{username}": a "." or ".." path '
+                'segment is resolved as a path step, so the request would leave '
+                'the profile path.'
+            )
+            continue
+
         sites_to_check = get_top_sites_for_id(id_type)
 
         # Wrap the per-target search in an asyncio.Task so our SIGINT handler
@@ -1121,26 +1390,30 @@ async def main():
         # reporting for a one username
         if args.xmind:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.xmind')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.xmind')
             save_xmind_report(filename, username, results)
             query_notify.warning(f'XMind report for {username} saved in {filename}')
 
         if args.csv:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.csv')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.csv')
             save_csv_report(filename, username, results)
             query_notify.warning(f'CSV report for {username} saved in {filename}')
 
         if args.txt:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.txt')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.txt')
             save_txt_report(filename, username, results)
             query_notify.warning(f'TXT report for {username} saved in {filename}')
 
         if args.json:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix=f'_{args.json}.json'
+                username=file_username, postfix=f'_{args.json}.json'
             )
             save_json_report(filename, username, results, report_type=args.json)
             query_notify.warning(
@@ -1169,17 +1442,19 @@ async def main():
 
         if args.html:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_plain.html'
+                username=file_username, postfix='_plain.html'
             )
             save_html_report(filename, report_context)
             query_notify.warning(f'HTML report on all usernames saved in {filename}')
 
         if args.pdf:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.pdf')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.pdf')
             try:
-                save_pdf_report(filename, report_context)
+                save_pdf_report(filename, report_context, proxy=args.proxy)
             except RuntimeError as e:
                 query_notify.warning(str(e))
             else:
@@ -1189,7 +1464,8 @@ async def main():
 
         if args.md:
             username = username.replace('/', '_')
-            filename = report_filepath_tpl.format(username=username, postfix='.md')
+            file_username = report_filename_part(username)
+            filename = report_filepath_tpl.format(username=file_username, postfix='.md')
             run_flags = format_run_flags(args)
             run_info = {
                 "sites_count": sum(len(d) for _, _, d in general_results),
@@ -1200,16 +1476,18 @@ async def main():
 
         if args.graph:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_graph.html'
+                username=file_username, postfix='_graph.html'
             )
             save_graph_report(filename, general_results, db)
             query_notify.warning(f'Graph report on all usernames saved in {filename}')
 
         if args.neo4j:
             username = username.replace('/', '_')
+            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
-                username=username, postfix='_neo4j.cypher'
+                username=file_username, postfix='_neo4j.cypher'
             )
             save_neo4j_report(filename, general_results, db)
             query_notify.warning(f'Neo4j report on all usernames saved in {filename}')
@@ -1242,6 +1520,7 @@ async def main():
                     api_base_url=getattr(
                         settings, 'openai_api_base_url', 'https://api.openai.com/v1'
                     ),
+                    proxy=args.proxy,
                 )
             except Exception as e:
                 query_notify.warning(f'AI analysis failed: {e}')
