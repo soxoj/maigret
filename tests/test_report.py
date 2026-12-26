@@ -430,6 +430,14 @@ def test_generate_csv_report():
     ]
 
 
+def test_generate_csv_report_skips_similar():
+    csvfile = StringIO()
+    generate_csv_report('test', _results_with_similar(), csvfile)
+
+    rows = csvfile.getvalue().splitlines()[1:]
+    assert [row.split(',')[1] for row in rows] == ['GitHub']
+
+
 def test_generate_csv_report_broken():
     csvfile = StringIO()
     generate_csv_report('test', BROKEN_RESULTS, csvfile)
@@ -531,6 +539,28 @@ def test_generate_txt_report():
 
     assert data == [
         'https://www.github.com/test\n',
+        'Total Websites Username Detected On : 1',
+    ]
+
+
+def _results_with_similar():
+    status = copy.deepcopy(GOOD_RESULT)
+    status.site_url_user = 'https://other.com/search?q=test'
+    similar = {
+        **EXAMPLE_RESULTS['GitHub'],
+        'url_user': status.site_url_user,
+        'is_similar': True,
+        'status': status,
+    }
+    return {**EXAMPLE_RESULTS, 'Similar': similar}
+
+
+def test_generate_txt_report_skips_similar():
+    txtfile = StringIO()
+    generate_txt_report('test', _results_with_similar(), txtfile)
+
+    assert txtfile.getvalue().splitlines() == [
+        'https://www.github.com/test',
         'Total Websites Username Detected On : 1',
     ]
 
@@ -639,6 +669,22 @@ def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
         'https://gitlab.com/test',
     ]
     assert by_title['Undefined'] == []
+
+
+def test_save_xmind_report_skips_similar(tmp_path):
+    filename = str(tmp_path / 'similar.xmind')
+    results = _results_with_similar()
+    failed = copy.deepcopy(results['Similar'])
+    failed['status'].status = MaigretCheckStatus.UNKNOWN
+    failed['status'].error = CheckError('Connecting failure')
+    results['Failed similar'] = failed
+    save_xmind_report(filename, 'test', results)
+
+    topics = xmind.load(filename).getPrimarySheet().getData()['topic']['topics']
+    labels = [
+        site['label'] for section in topics for site in section.get('topics') or []
+    ]
+    assert labels == ['https://www.github.com/test']
 
 
 def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
