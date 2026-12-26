@@ -145,7 +145,7 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 
 ## List of supported sites (search methods)
 
-Rank data fetched from Majestic Million by domains.
+Rank data fetched from Majestic Million by domains, with the NetAPI Top 1M as a fallback for domains Majestic does not list.
 
 1. ![](https://www.google.com/s2/favicons?domain=https://www.facebook.com/) [Facebook (https://www.facebook.com/)](https://www.facebook.com/)*: top 2, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.youtube.com/) [YouTube (https://www.youtube.com/)](https://www.youtube.com/)*: top 3, social, streaming, video*
