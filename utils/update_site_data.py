@@ -123,21 +123,23 @@ def fetch_netapi_top1m():
     ranks = {}
     url = "https://netapi.com/netapi_top1mln.csv"
     try:
-        response = requests.get(url, stream=True)
-        response.raise_for_status()
+        with requests.get(url, stream=True, timeout=60) as response:
+            response.raise_for_status()
 
-        csv_file = io.StringIO(response.text)
-        reader = csv.reader(csv_file)
-        next(reader)  # skip headers
+            # Parse the rows as they arrive, the file is never held in memory as a whole.
+            lines = response.iter_lines(chunk_size=64 * 1024)
+            reader = csv.reader(line.decode("utf-8") for line in lines)
+            next(reader)  # skip headers
 
-        for row in reader:
-            if not row or len(row) < 2:
-                continue
-            rank = int(row[0])
-            domain = row[1].lower()
-            ranks[domain] = rank
+            for row in reader:
+                if not row or len(row) < 2:
+                    continue
+                rank = int(row[0])
+                domain = row[1].lower()
+                ranks[domain] = rank
     except Exception as e:
         logging.error(f"Error fetching NetAPI Top 1M: {e}")
+        ranks = {}  # a download that broke off must not rank only a part of the sites
 
     print(f"Loaded {len(ranks)} domains from NetAPI Top 1M.")
     return ranks
