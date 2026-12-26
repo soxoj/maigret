@@ -1156,6 +1156,10 @@ async def main():
         from maigret.web.app import app
 
         app.config["MAIGRET_DB_FILE"] = db_file
+        app.config["PROXY_URL"] = args.proxy
+        app.config["TOR_PROXY_URL"] = args.tor_proxy
+        app.config["I2P_PROXY_URL"] = args.i2p_proxy
+        app.config["CLOUDFLARE_BYPASS"] = args.cloudflare_bypass
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
