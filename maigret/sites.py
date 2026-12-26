@@ -4,6 +4,7 @@
 import copy
 import json
 import os
+import re
 import logging
 import sys
 from typing import Optional, List, Dict, Any, Tuple
@@ -39,6 +40,35 @@ class MaigretEngine:
     @property
     def json(self):
         return self.__dict__
+
+
+CHECK_TYPES = ("status_code", "message", "response_url")
+
+# Fields the checker reads as a list of strings.
+LIST_FIELDS = ("tags", "presense_strs", "absence_strs", "protection", "mirrors")
+
+# Either one substitutes the username into a site URL.
+USERNAME_PLACEHOLDERS = ("{}", "{username}")
+
+# Field names as they appear in data.json, for error messages people can act on.
+FIELD_LABELS = {
+    "url": "url",
+    "url_main": "urlMain",
+    "url_probe": "urlProbe",
+    "tags": "tags",
+    "presense_strs": "presenseStrs",
+    "absence_strs": "absenceStrs",
+    "protection": "protection",
+    "mirrors": "mirrors",
+    "alexa_rank": "alexaRank",
+    "check_type": "checkType",
+    "request_head_only": "requestHeadOnly",
+    "regex_check": "regexCheck",
+}
+
+
+class SiteEntryError(ValueError):
+    """A site entry cannot be used as written."""
 
 
 class MaigretSite:
@@ -219,7 +249,9 @@ class MaigretSite:
         return False
 
     def update_detectors(self):
-        if "url" in self.__dict__:
+        # A null url is reported by validate(); building a regexp from it here
+        # would raise a TypeError that names no site.
+        if "url" in self.__dict__ and isinstance(self.url, str):
             url = self.url
             for group in ["urlMain", "urlSubpath"]:
                 if group in url:
@@ -228,9 +260,82 @@ class MaigretSite:
                         self.__dict__[CaseConverter.camel_to_snake(group)],
                     )
 
-            self.url_regexp = URLMatcher.make_profile_url_regexp(
-                url, self.regex_check or ""
+            try:
+                self.url_regexp = URLMatcher.make_profile_url_regexp(
+                    url, self.regex_check or ""
+                )
+            except re.error:
+                # A regexp that does not compile is reported by validate(),
+                # which names the site; raising here would end the whole load.
+                pass
+
+    def validate(self) -> None:
+        """Reject an entry the checker would misuse instead of failing later.
+
+        Each rule below guards a failure that used to surface somewhere the
+        entry cannot be seen from: a null url crashed the URL regexp builder
+        with a TypeError naming no site, a string alexaRank crashed the
+        ranking sort with a comparison TypeError, a string presenseStrs made
+        the check look for single characters and report a hit for nearly
+        every page, and a misspelled checkType only failed once a scan
+        reached that site.
+        """
+
+        def fail(field: str, problem: str) -> None:
+            label = FIELD_LABELS.get(field, field)
+            raise SiteEntryError(f"Site {self.name!r}: {label} {problem}")
+
+        if not isinstance(self.url, str) or not self.url:
+            fail("url", f"must be a non-empty string, got {self.url!r}")
+
+        # An empty urlMain is tolerated elsewhere in this class; only a
+        # non-string one breaks it.
+        if not isinstance(self.url_main, str):
+            fail("url_main", f"must be a string, got {self.url_main!r}")
+
+        probe = self.url_probe
+        if probe is not None and not isinstance(probe, str):
+            fail("urlProbe", f"must be a string, got {probe!r}")
+
+        # The username can travel in the URL, the probe URL or a POST payload;
+        # Discord sends it in the payload of a fixed probe endpoint.
+        carried = [self.url, probe or ""]
+        if self.request_payload:
+            carried.append(json.dumps(self.request_payload))
+        carried += [str(value) for value in (self.get_params or {}).values()]
+        if not any(p in text for text in carried for p in USERNAME_PLACEHOLDERS):
+            fail(
+                "url",
+                "has no {} or {username} placeholder in the url, urlProbe or "
+                "requestPayload, so every username would be checked against "
+                "the same address",
             )
+
+        for field in LIST_FIELDS:
+            value = getattr(self, field)
+            if not isinstance(value, list) or any(
+                not isinstance(item, str) for item in value
+            ):
+                fail(field, f"must be a list of strings, got {value!r}")
+
+        if not isinstance(self.alexa_rank, int) or isinstance(self.alexa_rank, bool):
+            fail(
+                "alexaRank",
+                f"must be an integer, got {self.alexa_rank!r}; a string "
+                "breaks the ranking sort",
+            )
+
+        if self.check_type not in CHECK_TYPES:
+            fail(
+                "checkType",
+                f"must be one of {', '.join(CHECK_TYPES)}, got {self.check_type!r}",
+            )
+
+        if self.regex_check:
+            try:
+                re.compile(self.regex_check)
+            except re.error as error:
+                fail("regexCheck", f"is not a valid regular expression: {error}")
 
     def detect_username(self, url: str) -> Optional[str]:
         # A username regexp that allows '?' or '#' (``^[^\.]+$`` and the like)
@@ -432,6 +537,14 @@ class MaigretDatabase:
         self._tags: list = []
         self._sites: list = []
         self._engines: list = []
+        # Entries that failed validation, kept exactly as the file had them so
+        # a save writes them back instead of dropping them.
+        self._unvalidated_sites: Dict[str, Any] = {}
+        # Every entry name in the order the file listed them, skipped ones
+        # included, so a save keeps the database in its original order. A dict
+        # keeps that order and makes the membership test constant-time: a list
+        # here made loading the 29k-site base about twice as slow.
+        self._site_order: Dict[str, None] = {}
 
     @property
     def sites(self):
@@ -588,8 +701,22 @@ class MaigretDatabase:
         if '://' in filename:
             return self
 
+        valid = {site.name: site.strip_engine_data().json for site in self._sites}
+
+        # An entry that failed validation is written back unchanged: a typo in
+        # a custom database must not delete the site on the next save.
+        sites: Dict[str, Any] = {}
+        for name in self._site_order:
+            if name in valid:
+                sites[name] = valid[name]
+            elif name in self._unvalidated_sites:
+                sites[name] = self._unvalidated_sites[name]
+        for name, entry in valid.items():
+            if name not in sites:
+                sites[name] = entry
+
         db_data = {
-            "sites": {site.name: site.strip_engine_data().json for site in self._sites},
+            "sites": sites,
             "engines": {engine.name: engine.json for engine in self._engines},
             "tags": self._tags,
         }
@@ -616,9 +743,38 @@ class MaigretDatabase:
 
     def load_from_json(self, json_data: dict) -> "MaigretDatabase":
         # Add all of site information from the json file to internal site list.
+        if not isinstance(json_data, dict):
+            raise ValueError("Problem parsing the database: the root must be an object.")
+
         site_data = json_data.get("sites", {})
         engines_data = json_data.get("engines", {})
         tags = json_data.get("tags", [])
+
+        # Checked before anything is added, so a database of the wrong shape is
+        # reported whole rather than half-loaded.
+        for key, value, kind in (
+            ("sites", site_data, dict),
+            ("engines", engines_data, dict),
+            ("tags", tags, list),
+        ):
+            if not isinstance(value, kind):
+                raise ValueError(
+                    f"Problem parsing the database: '{key}' must be "
+                    f"{'an object' if kind is dict else 'a list'}."
+                )
+
+        for site_name, site_info in site_data.items():
+            if not isinstance(site_info, dict):
+                raise ValueError(
+                    f"Problem parsing json content for site {site_name}: "
+                    f"the entry must be an object."
+                )
+        for engine_name, engine_info in engines_data.items():
+            if not isinstance(engine_info, dict):
+                raise ValueError(
+                    f"Problem parsing json content for engine {engine_name}: "
+                    f"the entry must be an object."
+                )
 
         self._tags += tags
 
@@ -626,12 +782,28 @@ class MaigretDatabase:
             self._engines.append(MaigretEngine(engine_name, engines_data[engine_name]))
 
         for site_name in site_data:
+            self._site_order[site_name] = None
+
             try:
                 maigret_site = MaigretSite(site_name, site_data[site_name])
 
                 engine = site_data[site_name].get("engine")
                 if engine:
                     maigret_site.update_from_engine(self.engines_dict[engine])
+
+                # Checked after the engine fills in what the entry left out,
+                # so an engine template is held to the same rules. A bad entry
+                # is skipped and named rather than taking the whole database
+                # with it: one broken site must not cost the other 28k.
+                try:
+                    maigret_site.validate()
+                except SiteEntryError as error:
+                    self._unvalidated_sites[site_name] = site_data[site_name]
+                    # Printed rather than logged: the database is loaded before
+                    # the log level is set, and a site that will not be checked
+                    # has to be visible without --verbose.
+                    print(f"Warning: skipping site {site_name}: {error}", file=sys.stderr)
+                    continue
 
                 self._sites.append(maigret_site)
             except KeyError as error:
