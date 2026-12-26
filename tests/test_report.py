@@ -687,6 +687,25 @@ def test_save_xmind_report_skips_similar(tmp_path):
     assert labels == ['https://www.github.com/test']
 
 
+def test_save_xmind_report_adds_a_subtopic_for_each_list_value(tmp_path):
+    filename = str(tmp_path / 'lists.xmind')
+    results: dict = copy.deepcopy(EXAMPLE_RESULTS)
+    # socid_extractor returns every field as a string
+    results['GitHub']['status'].ids_data = {
+        'links': "['https://a.example', 'https://b.example']",
+        'bio': '[dev] at home',
+    }
+    save_xmind_report(filename, 'test', results)
+
+    topics = xmind.load(filename).getPrimarySheet().getData()['topic']['topics']
+    account = next(t for t in topics if t['title'] == 'test_tag')['topics'][0]
+    assert [t['title'] for t in account['topics']] == [
+        'links: https://a.example',
+        'links: https://b.example',
+        'bio: [dev] at home',
+    ]
+
+
 def test_xmind_report_has_complete_manifest_and_valid_zip(tmp_path):
     filename = tmp_path / 'unicode-report.xmind'
 
@@ -1358,6 +1377,13 @@ def test_sort_report_by_data_points():
 
 def test_md_format_value_list():
     assert _md_format_value(['a', 'b', 'c']) == 'a, b, c'
+
+
+def test_md_format_value_list_with_double_quotes():
+    # the YouTube extractor stores its links as JSON
+    assert _md_format_value('["https://a.example", "https://b.example"]') == (
+        "[https://a.example](https://a.example), [https://b.example](https://b.example)"
+    )
 
 
 def test_md_format_value_url():

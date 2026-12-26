@@ -618,16 +618,7 @@ def _md_format_value(value) -> str:
     backticks would change how the rest of the line renders. Links keep
     working, with the characters that end a link destination encoded.
     """
-    if isinstance(value, str) and value.startswith("['"):
-        # extractors store lists as their repr; show them as a list of links.
-        # A repr that holds an unhashable value inside a set raises TypeError
-        # from the literal parse; such a value is shown as the text it is.
-        try:
-            parsed = ascii_data_display(value)
-        except TypeError:
-            parsed = value
-        if isinstance(parsed, list):
-            value = parsed
+    value = _as_list(value)
     if isinstance(value, list):
         return ", ".join(_md_format_value(v) for v in value)
     s = " ".join(str(value).split())
@@ -1315,6 +1306,7 @@ def design_xmind_sheet(sheet, username, results):
             if _is_internal_field(k):
                 continue
             # suppose target data
+            v = _as_list(v)
             if isinstance(v, list):
                 for currentval in v:
                     add_xmind_subtopic(userlink, k, currentval, supposed_data)
