@@ -430,6 +430,14 @@ def test_generate_csv_report():
     ]
 
 
+def test_generate_csv_report_skips_similar():
+    csvfile = StringIO()
+    generate_csv_report('test', _results_with_similar(), csvfile)
+
+    rows = csvfile.getvalue().splitlines()[1:]
+    assert [row.split(',')[1] for row in rows] == ['GitHub']
+
+
 def test_generate_csv_report_broken():
     csvfile = StringIO()
     generate_csv_report('test', BROKEN_RESULTS, csvfile)
@@ -665,7 +673,12 @@ def test_save_xmind_report_groups_every_site_under_a_shared_tag(tmp_path):
 
 def test_save_xmind_report_skips_similar(tmp_path):
     filename = str(tmp_path / 'similar.xmind')
-    save_xmind_report(filename, 'test', _results_with_similar())
+    results = _results_with_similar()
+    failed = copy.deepcopy(results['Similar'])
+    failed['status'].status = MaigretCheckStatus.UNKNOWN
+    failed['status'].error = CheckError('Connecting failure')
+    results['Failed similar'] = failed
+    save_xmind_report(filename, 'test', results)
 
     topics = xmind.load(filename).getPrimarySheet().getData()['topic']['topics']
     labels = [
