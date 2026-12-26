@@ -988,6 +988,8 @@ def generate_csv_report(username: str, results: dict, csvfile):
         ]
     )
     for site in results:
+        if results[site].get("is_similar"):
+            continue
         status = 'Unknown'
         result_status = results[site].get("status")
         error_reason = _get_result_error_reason(result_status)
@@ -1029,6 +1031,8 @@ def generate_txt_report(username: str, results: dict, file):
     exists_counter = 0
     for website_name in results:
         dictionary = results[website_name]
+        if dictionary.get("is_similar"):
+            continue
         if (
             dictionary.get("status")
             and dictionary["status"].status == MaigretCheckStatus.CLAIMED
@@ -1267,6 +1271,9 @@ def design_xmind_sheet(sheet, username, results):
 
     for website_name in results:
         dictionary = results[website_name]
+        if dictionary.get("is_similar"):
+            continue
+
         result_status = dictionary.get("status")
         if not result_status or result_status.status != MaigretCheckStatus.CLAIMED:
             error_reason = _get_result_error_reason(result_status)
