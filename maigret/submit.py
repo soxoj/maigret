@@ -452,7 +452,9 @@ class Submitter:
         )
         matched_sites = list(
             filter(
-                lambda x: domain_re.search(x.url_main + x.url), self.db.sites
+                # match them apart, the url of an engine entry starts with "{urlMain}"
+                lambda x: domain_re.search(x.url_main) or domain_re.search(x.url),
+                self.db.sites,
             )
         )
 
@@ -703,9 +705,19 @@ class Submitter:
                 'headers': 'Headers',
             }
 
+            # stripped_site has no url or checkType if they belong to the engine.
+            # Take the full values below, saving the database strips them again.
+            if old_site.engine != chosen_site.engine:
+                # drop what the previous engine added to the entry
+                old_site.__dict__ = old_site.strip_engine_data().__dict__
+            if old_site.engine or chosen_site.engine:
+                old_site.engine = chosen_site.engine
+                old_site.engine_obj = chosen_site.engine_obj
+                old_site.url_subpath = chosen_site.url_subpath
+
             for field, display_name in fields_to_check.items():
                 old_value = getattr(old_site, field)
-                new_value = getattr(stripped_site, field)
+                new_value = getattr(chosen_site, field)
                 if field == 'tags' and not new_tags:
                     continue
                 if field == 'source' and not new_value:

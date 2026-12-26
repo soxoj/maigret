@@ -15,7 +15,7 @@ def _run(monkeypatch, results):
     async def fake_stream(job, usernames, options):
         return results
 
-    def failing_reports(general_results, usernames, session_key):
+    def failing_reports(general_results, usernames, session_key, proxy=None):
         raise OSError("No space left on device")
 
     monkeypatch.setattr(webapp, '_stream_search', fake_stream)
@@ -51,7 +51,7 @@ def test_failed_report_build_is_reported_to_the_browser(monkeypatch):
 
 
 def test_successful_report_build_carries_no_error(monkeypatch):
-    def working_reports(general_results, usernames, session_key):
+    def working_reports(general_results, usernames, session_key, proxy=None):
         return {
             'status': 'completed',
             'session_folder': f'search_{session_key}',
