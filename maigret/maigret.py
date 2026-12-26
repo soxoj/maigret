@@ -57,6 +57,7 @@ from .notify import (
     QueryNotifyPrint,
     print_donate_banner,
     print_intro_banner,
+    printable_fields,
 )
 from .report import (
     save_csv_report,
@@ -138,7 +139,7 @@ def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
         if not info:
             print('Nothing extracted')
         else:
-            print(get_dict_ascii_tree(info.items(), new_line=False), ' ')
+            print(get_dict_ascii_tree(printable_fields(info.items()), new_line=False), ' ')
         for k, v in info.items():
             # keys containing "username" are owned by extract_usernames() below,
             # which validates them; adding them here would bypass that check
