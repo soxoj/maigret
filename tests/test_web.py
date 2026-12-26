@@ -338,15 +338,27 @@ def test_search_omits_cloudflare_bypass_when_disabled(client, web_app, monkeypat
     assert captured.get('cloudflare_bypass') is None
 
 
+CLI_PROXIES = {
+    'proxy': 'socks5://cli.test:1080',
+    'tor_proxy': 'socks5://cli.test:9050',
+    'i2p_proxy': 'http://cli.test:4444',
+}
+SAVED_PROXIES = {
+    'proxy': 'socks5://web.test:1080',
+    'tor_proxy': 'socks5://web.test:9050',
+    'i2p_proxy': 'http://web.test:4444',
+}
+
+
 @pytest.mark.parametrize(
-    'saved_proxy, expected_proxy',
-    [('', 'socks5://cli.test:1080'), ('socks5://web.test:1080',) * 2],
+    'saved_proxies, expected_proxies',
+    [({}, CLI_PROXIES), (SAVED_PROXIES, SAVED_PROXIES)],
 )
-def test_web_search_uses_command_line_proxy_and_bypass(
-    client, web_app, monkeypatch, saved_proxy, expected_proxy
+def test_web_search_uses_command_line_proxies_and_bypass(
+    client, web_app, monkeypatch, saved_proxies, expected_proxies
 ):
-    """`maigret --web --proxy ... --cloudflare-bypass` must reach the searches
-    started from the browser; a proxy saved in the web settings still wins."""
+    """The proxies and --cloudflare-bypass given to `maigret --web` must reach the
+    searches started from the browser; proxies saved in the web settings still win."""
     from maigret import maigret as cli
 
     captured = {}
@@ -356,11 +368,11 @@ def test_web_search_uses_command_line_proxy_and_bypass(
         return {}
 
     monkeypatch.setitem(web_app.app.config, 'PROXY_URL', None)
+    monkeypatch.setitem(web_app.app.config, 'TOR_PROXY_URL', None)
+    monkeypatch.setitem(web_app.app.config, 'I2P_PROXY_URL', None)
     monkeypatch.setitem(web_app.app.config, 'CLOUDFLARE_BYPASS', False)
     monkeypatch.setattr(web_app.app, 'run', lambda **kwargs: None)
-    monkeypatch.setattr(
-        logging.getLogger('maigret'), 'level', logging.getLogger('maigret').level
-    )
+    monkeypatch.setattr(logging.getLogger('maigret'), 'level', logging.NOTSET)
     monkeypatch.setattr(
         'sys.argv',
         [
@@ -371,20 +383,24 @@ def test_web_search_uses_command_line_proxy_and_bypass(
             TEST_DB,
             '--no-autoupdate',
             '--proxy',
-            'socks5://cli.test:1080',
+            CLI_PROXIES['proxy'],
+            '--tor-proxy',
+            CLI_PROXIES['tor_proxy'],
+            '--i2p-proxy',
+            CLI_PROXIES['i2p_proxy'],
             '--cloudflare-bypass',
         ],
     )
     asyncio.run(cli.main())
 
-    web_app.save_settings({**web_app.DEFAULT_SETTINGS, 'proxy': saved_proxy})
+    web_app.save_settings({**web_app.DEFAULT_SETTINGS, **saved_proxies})
     monkeypatch.setattr(maigret, 'search', fake_search)
     monkeypatch.setattr(web_app, 'build_reports', lambda *args: {})
     monkeypatch.setattr(web_app, 'Thread', _SyncThread)
 
     client.post('/search', data={'usernames': 'testuser'})
 
-    assert captured['proxy'] == expected_proxy
+    assert {name: captured[name] for name in CLI_PROXIES} == expected_proxies
     assert captured['cloudflare_bypass'] is not None
 
 
