@@ -450,6 +450,33 @@ def test_process_site_result_status_code_available():
     assert out["status"].status == MaigretCheckStatus.AVAILABLE
 
 
+def test_process_site_result_status_code_202_is_unknown_not_claimed():
+    site = _make_site({"checkType": "status_code"})
+    info = {
+        "username": "randomuser123",
+        "parsing_enabled": False,
+        "url_user": "https://x/randomuser123",
+    }
+    out = process_site_result(("", 202, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.UNKNOWN
+    assert out["status"].error is not None
+    assert out["status"].error.type == "Bot protection"
+    assert out["http_status"] == 202
+
+
+def test_process_site_result_message_absence_only_202_is_unknown_not_claimed():
+    site = _make_site({"checkType": "message", "absenceStrs": ["Not Found"]})
+    info = {
+        "username": "randomuser123",
+        "parsing_enabled": False,
+        "url_user": "https://x/randomuser123",
+    }
+    out = process_site_result(("<script>challenge()</script>", 202, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.UNKNOWN
+    assert out["status"].error is not None
+    assert out["status"].error.type == "Bot protection"
+
+
 def test_process_site_result_message_claimed():
     site = _make_site({
         "checkType": "message",

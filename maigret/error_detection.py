@@ -15,13 +15,15 @@ def detect_error_page(
     Three signals, checked in order:
       1. Site-specific failure markers (``fail_flags`` substring match).
       2. Generic provider / bot-protection wording (``errors.detect``).
-      3. HTTP status — 403 (unless suppressed), 401 auth, 429 rate limit,
-         >=500 server. HTTP 999 (LinkedIn anti-bot) is deliberately left
-         alone, see below.
+      3. HTTP status — 202 bot-challenge interstitials, 403 (unless
+         suppressed), 401 auth, 407 proxy auth, 429 rate limit, 451 legal
+         block, 999 (LinkedIn anti-bot), and >=500 server.
 
-    A refused request is never evidence that the username is free: without an
-    error here the caller falls through to the checkType branch, where any
-    non-2xx code means AVAILABLE — a silent false negative.
+    A refused or challenged request is never evidence that the username is
+    free or claimed: without an error here the caller falls through to the
+    checkType branch, where any non-2xx code means AVAILABLE (a silent false
+    negative) and HTTP 202 means CLAIMED on status_code sites (a false
+    positive).
     """
     if fail_flags and html_text:
         for flag, msg in fail_flags.items():
@@ -31,6 +33,14 @@ def detect_error_page(
     err = errors.detect(html_text)
     if err:
         return err
+
+    if status_code == 202:
+        # HTTP 202 Accepted does not carry a rendered profile page; WAFs and
+        # CDNs (e.g. AWS WAF JS challenge, SiteGround SG-CDN, PoW challenges)
+        # answer 202 on every path for challenged clients. Falling through to
+        # the checkType branch turned every username into CLAIMED on
+        # status_code sites (such as Strikingly and dorisday.net/forum).
+        return CheckError("Bot protection", "202 status code")
 
     if status_code == 403 and not ignore_403:
         return CheckError("Access denied", f"403 status code, {errors.PROXY_RECOMMENDATION}")

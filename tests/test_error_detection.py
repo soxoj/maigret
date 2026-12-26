@@ -173,3 +173,31 @@ def test_451_is_an_error_not_an_absence():
     # ignore403 is about 403 only
     assert detect_error_page("", 451, {}, ignore_403=True) is not None
     assert detect_error_page("", 404, {}, ignore_403=False) is None
+
+
+def test_http_202_challenge_is_bot_protection():
+    # WAFs/CDNs (e.g. AWS WAF JS challenge, SiteGround SG-CDN) return HTTP 202
+    # with an empty or unrecognized body for every path. Treating 202 as a
+    # normal 2xx caused status_code sites to report random usernames as CLAIMED.
+    err = detect_error_page("", 202, {}, ignore_403=False)
+    assert err is not None
+    assert err.type == "Bot protection"
+    assert "202" in err.desc
+
+
+def test_http_202_preserves_specific_body_markers():
+    # Specific fail_flags and COMMON_ERRORS markers still take precedence over
+    # the generic 202 fallback.
+    site_err = detect_error_page(
+        "custom challenge", 202, {"custom challenge": "Custom WAF"}, ignore_403=False
+    )
+    assert site_err is not None
+    assert site_err.type == "Site-specific"
+    assert site_err.desc == "Custom WAF"
+
+    pow_err = detect_error_page(
+        "window.POW_CHALLENGE_DATA={};", 202, {}, ignore_403=False
+    )
+    assert pow_err is not None
+    assert pow_err.type == "Bot protection"
+    assert pow_err.desc == "PoW challenge"
