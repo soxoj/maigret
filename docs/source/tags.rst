@@ -37,6 +37,9 @@ You can exclude sites with certain tags from the search using ``--exclude-tags``
 
 ``--exclude-tags ru`` -- skip all Russian sites.
 
+``--sfw`` -- skip adult sites (``porn`` and ``erotic``). It adds those two tags to
+``--exclude-tags``, so ``--sfw --exclude-tags dating`` skips all three.
+
 You can combine ``--tags`` and ``--exclude-tags`` to fine-tune your search:
 
 ``--tags forum --exclude-tags ru`` -- search on forum sites, but skip Russian ones.

@@ -80,6 +80,9 @@ from .settings import Settings
 from .permutator import Permute
 
 
+SFW_EXCLUDED_TAGS = ('porn', 'erotic')
+
+
 def _fetch_page(url, headers, timeout, proxy) -> str:
     if not proxy:
         page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
@@ -404,6 +407,14 @@ def setup_arguments_parser(settings: Settings):
         dest="exclude_tags",
         default='',
         help="Specify tags to exclude from search (blacklist).",
+    )
+    filter_group.add_argument(
+        "--sfw",
+        action="store_true",
+        dest="sfw",
+        default=False,
+        help="Skip adult sites (tags: porn, erotic). Shortcut for "
+        "--exclude-tags porn,erotic, which it adds to.",
     )
     filter_group.add_argument(
         "--keywords",
@@ -949,6 +960,8 @@ async def main():
         args.exclude_tags = split_tag_list(args.exclude_tags)
     else:
         args.exclude_tags = []
+    if args.sfw:
+        args.exclude_tags = list(dict.fromkeys([*args.exclude_tags, *SFW_EXCLUDED_TAGS]))
 
     from .db_updater import resolve_db_path, force_update, BUNDLED_DB_PATH
 
