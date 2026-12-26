@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
+The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 
 ## Contents
 
@@ -18,29 +18,29 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29108/30130 = 96.61%
-- **Check types:** message 19789 (67.98%), status_code 9247 (31.77%), response_url 72 (0.25%)
-- **Countries:** 95 tagged, 18779 sites (62.33%) have no country tag
+- **Enabled sites:** 29135/30151 = 96.63%
+- **Check types:** message 19800 (67.96%), status_code 9261 (31.79%), response_url 74 (0.25%)
+- **Countries:** 95 tagged, 18781 sites (62.29%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12741/29108 = 43.77% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9247/29108 = 31.77% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3494/29108 = 12.0% (presence or absence strings, not both)
-- **Message checks without presence markers:** 293/29108 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12759/29135 = 43.79% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9261/29135 = 31.79% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3498/29135 = 12.01% (presence or absence strings, not both)
+- **Message checks without presence markers:** 294/29135 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5645
+- **Sites with probing:** 5651
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 421 (tls_fingerprint 281, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 425 (tls_fingerprint 285, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
 
 - (3444)	`ru`
 - (1429)	`de`
-- (807)	`fr`
+- (826)	`fr`
 - (533)	`pl`
 - (473)	`cn`
 - (435)	`nl`
@@ -57,7 +57,7 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 
 ### Top 20 profile URLs
 
-- (5284)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
+- (5285)	`{urlMain}{urlSubpath}/search.php?author={username} (phpBB/Search)`
 - (3459)	`{urlMain}/u/{username}/summary (Discourse)`
 - (1892)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
@@ -66,22 +66,22 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (743)	`/{username}`
+- (744)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (633)	`/profile/{username}`
+- (634)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
-- (506)	`/@{username}`
-- (504)	`{urlMain}/{username} (GitLab)`
-- (426)	`/u/{username}`
+- (507)	`/@{username}`
+- (505)	`{urlMain}/{username} (GitLab)`
+- (427)	`/u/{username}`
 - (409)	`/users/{username}`
 
 
 ### Sites by engine
 
-- `phpBB/Search`: 5257/5284 (99.5%)
+- `phpBB/Search`: 5258/5285 (99.5%)
 - `Discourse`: 3431/3459 (99.2%)
 - `XenForo`: 1776/1892 (93.9%)
 - `SMF`: 1639/1648 (99.5%)
@@ -89,16 +89,16 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 - `DiscourseJson`: 1271/1296 (98.1%)
 - `Flarum`: 1256/1260 (99.7%)
 - `DLE`: 821/827 (99.3%)
-- `Gitea`: 706/741 (95.3%)
+- `Gitea`: 707/741 (95.4%)
 - `uCoz`: 601/709 (84.8%)
 - `MediaWikiJson`: 556/565 (98.4%)
 - `Discuz`: 546/551 (99.1%)
 - `MyBB`: 516/516 (100.0%)
-- `GitLab`: 502/504 (99.6%)
+- `GitLab`: 504/505 (99.8%)
 - `PeerTube`: 401/403 (99.5%)
 - `bbPress`: 395/403 (98.0%)
 - `Misskey`: 394/394 (100.0%)
-- `Mastodon`: 374/377 (99.2%)
+- `Mastodon`: 380/383 (99.2%)
 - `phpBB`: 239/247 (96.8%)
 - `vBulletin`: 120/215 (55.8%)
 - `MediaWikiJson/w`: 211/211 (100.0%)
@@ -120,26 +120,26 @@ The file was updated on 2026-12-25. Maigret currently supports 30130 sites.
 
 ### Top 20 tags
 
-- (19683)	`forum`
+- (19685)	`forum`
 - (6164)	`discussion`
-- (3694)	`tech`
-- (2124)	`gaming`
-- (1904)	`social`
-- (1655)	`coding`
+- (3696)	`tech`
+- (2126)	`gaming`
+- (1911)	`social`
+- (1657)	`coding`
 - (1355)	`wiki`
-- (1077)	`hobby`
+- (1078)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (937)	`auto`
-- (822)	`education`
+- (824)	`education`
 - (698)	`video`
 - (668)	`sport`
 - (660)	`music`
-- (431)	`blog`
-- (392)	`shopping`
-- (382)	`movies`
-- (377)	`business`
+- (433)	`blog`
+- (394)	`shopping`
+- (383)	`movies`
+- (378)	`business`
 - (315)	`porn`
-- (305)	`news`
+- (307)	`news`
 
 
 
@@ -210,7 +210,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.theverge.com) [TheVerge (https://www.theverge.com)](https://www.theverge.com)*: top 500, gaming, news, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://scholar.google.com/) [Google Scholar (https://scholar.google.com/)](https://scholar.google.com/)*: top 500, education, research*
 1. ![](https://www.google.com/s2/favicons?domain=https://imgur.com) [Imgur (https://imgur.com)](https://imgur.com)*: top 500, photo, sharing, social*
-1. ![](https://www.google.com/s2/favicons?domain=http://www.yelp.com) [Yelp (http://www.yelp.com)](http://www.yelp.com)*: top 500, business, review, social*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=http://www.yelp.com) [Yelp (http://www.yelp.com)](http://www.yelp.com)*: top 500, business, review, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.yelp.com) [Yelp (by id) (https://www.yelp.com)](https://www.yelp.com)*: top 500, business, review, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://myspace.com/) [Myspace (https://myspace.com/)](https://myspace.com/)*: top 500, music, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://themeforest.net) [ThemeForest (https://themeforest.net)](https://themeforest.net)*: top 500, apps, business, coding, design, shopping*
@@ -704,7 +704,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://lobste.rs/) [Lobsters (https://lobste.rs/)](https://lobste.rs/)*: top 100K, coding, discussion, news, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://tryhackme.com/) [TryHackMe (https://tryhackme.com/)](https://tryhackme.com/)*: top 100K, education, hacking*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.jeffbullas.com) [jeffbullas.com (https://www.jeffbullas.com)](https://www.jeffbullas.com)*: top 100K, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://leetcode.cn/) [LeetCode CN (https://leetcode.cn/)](https://leetcode.cn/)*: top 100K, cn, coding*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://leetcode.cn/) [LeetCode CN (https://leetcode.cn/)](https://leetcode.cn/)*: top 100K, cn, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.ifunny.co) [iFunny (https://www.ifunny.co)](https://www.ifunny.co)*: top 100K, sharing, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://topcoder.com/) [Topcoder (https://topcoder.com/)](https://topcoder.com/)*: top 100K, business, coding, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.sevenforums.com) [SevenForums (https://www.sevenforums.com)](https://www.sevenforums.com)*: top 100K, discussion, forum, tech*, search is disabled
@@ -1586,7 +1586,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.defensivecarry.com) [DefensiveCarry (https://www.defensivecarry.com)](https://www.defensivecarry.com)*: top 10M, hobby, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.frontendmentor.io/) [Frontend Mentor (https://www.frontendmentor.io/)](https://www.frontendmentor.io/)*: top 10M, coding, education*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-stock.win) [wiki-stock.win (https://wiki-stock.win)](https://wiki-stock.win)*: top 10M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://gotovim-doma.ru) [GotovimDoma (https://gotovim-doma.ru)](https://gotovim-doma.ru)*: top 10M, cooking, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://gotovim-doma.ru) [GotovimDoma (https://gotovim-doma.ru)](https://gotovim-doma.ru)*: top 10M, cooking, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.chollometro.com/) [Chollometro (https://www.chollometro.com/)](https://www.chollometro.com/)*: top 10M, es, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://baumkunde.de/forum) [baumkunde.de/forum (https://baumkunde.de/forum)](https://baumkunde.de/forum)*: top 10M, de, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumton.org) [forumton.org (https://forumton.org)](https://forumton.org)*: top 10M, forum*
@@ -6822,7 +6822,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://necyklopedie.org) [necyklopedie.org (https://necyklopedie.org)](https://necyklopedie.org)*: top 100M, cz, discussion, forum, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://rhein-neckar-wiki.de) [rhein-neckar-wiki.de (https://rhein-neckar-wiki.de)](https://rhein-neckar-wiki.de)*: top 100M, de, discussion, forum, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://smart-button-community.de) [smart-button-community.de (https://smart-button-community.de)](https://smart-button-community.de)*: top 100M, de, discussion, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://tchumim.com) [tchumim.com (https://tchumim.com)](https://tchumim.com)*: top 100M, discussion, forum, il*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://tchumim.com) [tchumim.com (https://tchumim.com)](https://tchumim.com)*: top 100M, discussion, forum, il*
 1. ![](https://www.google.com/s2/favicons?domain=https://blog.taursnd.haus) [blog.taursnd.haus (https://blog.taursnd.haus)](https://blog.taursnd.haus)*: top 100M, blog, global, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://bnebrak.com) [bnebrak.com (https://bnebrak.com)](https://bnebrak.com)*: top 100M, discussion, forum, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://books.superawesomecorp.space) [books.superawesomecorp.space (https://books.superawesomecorp.space)](https://books.superawesomecorp.space)*: top 100M, books, reading, social*
@@ -7132,7 +7132,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.thuvienphapluat.vn) [gitlab.thuvienphapluat.vn (https://gitlab.thuvienphapluat.vn)](https://gitlab.thuvienphapluat.vn)*: top 100M, coding, tech, vn*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.trevenque.es) [gitlab.trevenque.es (https://gitlab.trevenque.es)](https://gitlab.trevenque.es)*: top 100M, coding, es, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.tu-clausthal.de) [gitlab.tu-clausthal.de (https://gitlab.tu-clausthal.de)](https://gitlab.tu-clausthal.de)*: top 100M, coding, de, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.tudelft.nl) [gitlab.tudelft.nl (https://gitlab.tudelft.nl)](https://gitlab.tudelft.nl)*: top 100M, coding, nl, tech*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.tudelft.nl) [gitlab.tudelft.nl (https://gitlab.tudelft.nl)](https://gitlab.tudelft.nl)*: top 100M, coding, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.tue.nl) [gitlab.tue.nl (https://gitlab.tue.nl)](https://gitlab.tue.nl)*: top 100M, coding, nl, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.tugraz.at) [gitlab.tugraz.at (https://gitlab.tugraz.at)](https://gitlab.tugraz.at)*: top 100M, at, coding, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitlab.tulane.edu) [gitlab.tulane.edu (https://gitlab.tulane.edu)](https://gitlab.tulane.edu)*: top 100M, coding, global, tech*
@@ -7525,7 +7525,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.ivysaur.me) [git.ivysaur.me (https://git.ivysaur.me)](https://git.ivysaur.me)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.kabelsalat.ch) [git.kabelsalat.ch (https://git.kabelsalat.ch)](https://git.kabelsalat.ch)*: top 100M, coding, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.interlegis.leg.br) [git.interlegis.leg.br (https://git.interlegis.leg.br)](https://git.interlegis.leg.br)*: top 100M, br, coding*
-1. ![](https://www.google.com/s2/favicons?domain=https://git.keks.cloud) [git.keks.cloud (https://git.keks.cloud)](https://git.keks.cloud)*: top 100M, coding, tech*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://git.keks.cloud) [git.keks.cloud (https://git.keks.cloud)](https://git.keks.cloud)*: top 100M, coding, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.kantos.pl) [git.kantos.pl (https://git.kantos.pl)](https://git.kantos.pl)*: top 100M, coding, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.kescher.at) [git.kescher.at (https://git.kescher.at)](https://git.kescher.at)*: top 100M, coding*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.kmsign.org) [git.kmsign.org (https://git.kmsign.org)](https://git.kmsign.org)*: top 100M, coding, tech*
@@ -30277,3 +30277,24 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.lumine.io) [git.lumine.io (https://git.lumine.io)](https://git.lumine.io)*: top 100M, coding, gaming, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://penismightier.com) [penismightier.com (https://penismightier.com)](https://penismightier.com)*: top 100M, blog, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.rolclub.com) [rolclub.com (https://www.rolclub.com)](https://www.rolclub.com)*: top 100M, business, finance, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.livraddict.com/) [Livraddict (https://www.livraddict.com/)](https://www.livraddict.com/)*: top 100M, books, fr, reading*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.betaseries.com/) [BetaSeries (https://www.betaseries.com/)](https://www.betaseries.com/)*: top 100M, fr, movies, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ipernity.com/) [ipernity (https://www.ipernity.com/)](https://www.ipernity.com/)*: top 100M, photo*
+1. ![](https://www.google.com/s2/favicons?domain=https://zestedesavoir.com) [Zeste de Savoir (https://zestedesavoir.com)](https://zestedesavoir.com)*: top 100M, coding, education, forum, fr*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.journalduhacker.net) [Journal du hacker (https://www.journalduhacker.net)](https://www.journalduhacker.net)*: top 100M, fr, news, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://forge.apps.education.fr) [forge.apps.education.fr (https://forge.apps.education.fr)](https://forge.apps.education.fr)*: top 100M, coding, education, fr*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.codeur.com) [Codeur.com (https://www.codeur.com)](https://www.codeur.com)*: top 100M, business, fr, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://nationsglory.fr/) [NationsGlory (https://nationsglory.fr/)](https://nationsglory.fr/)*: top 100M, fr, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://rinaorc.com/) [Rinaorc (https://rinaorc.com/)](https://rinaorc.com/)*: top 100M, fr, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://comeup.com) [ComeUp (https://comeup.com)](https://comeup.com)*: top 100M, fr, freelance*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.delcampe.net) [Delcampe (https://www.delcampe.net)](https://www.delcampe.net)*: top 100M, hobby, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ungrandmarche.fr) [Un Grand Marché (https://www.ungrandmarche.fr)](https://www.ungrandmarche.fr)*: top 100M, fr, shopping*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.myatlas.com/) [MyAtlas (https://www.myatlas.com/)](https://www.myatlas.com/)*: top 100M, blog, fr, travel*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.refuges.info) [refuges.info (https://www.refuges.info)](https://www.refuges.info)*: top 100M, forum, fr, travel*
+1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.zaclys.com) [mastodon.zaclys.com (https://mastodon.zaclys.com)](https://mastodon.zaclys.com)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://pouet.chapril.org) [pouet.chapril.org (https://pouet.chapril.org)](https://pouet.chapril.org)*: top 100M, fr, mastodon, social, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://toot.aquilenet.fr) [toot.aquilenet.fr (https://toot.aquilenet.fr)](https://toot.aquilenet.fr)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.tedomum.net) [mastodon.tedomum.net (https://mastodon.tedomum.net)](https://mastodon.tedomum.net)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://mstdn.fr) [mstdn.fr (https://mstdn.fr)](https://mstdn.fr)*: top 100M, fr, mastodon, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://social.sciences.re) [social.sciences.re (https://social.sciences.re)](https://social.sciences.re)*: top 100M, fr, mastodon, science, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.agoravox.fr) [AgoraVox (https://www.agoravox.fr)](https://www.agoravox.fr)*: top 100M, blog, fr, news*
