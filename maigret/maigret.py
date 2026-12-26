@@ -1220,7 +1220,7 @@ async def main():
             )
 
     already_checked = set()
-    general_results = []
+    general_results: List[Any] = []
     interrupted = False
 
     # Install our own SIGINT handler. asyncio.run installs a default one
@@ -1342,18 +1342,16 @@ async def main():
             results = partial_results
             partial_count = len(partial_results)
             remaining = len(targets) + 1
-            general_results.append((username, id_type, results))
-            total_so_far = sum(len(d) for _, _, d in general_results)
+            total_so_far = partial_count + sum(len(d) for _, _, d in general_results)
             query_notify.warning(
                 f'Search interrupted by user (Ctrl+C). Kept {partial_count} '
                 f'partial site result(s) for "{username}"; skipping {remaining} '
                 f'remaining target(s); generating report from '
                 f'{total_so_far} total site result(s) across '
-                f'{len(general_results)} username(s). '
+                f'{len(general_results) + 1} username(s). '
                 f'Press Ctrl+C again to exit without a report.',
                 symbol='!',
             )
-            break
         finally:
             _current_search_task[0] = None
 
