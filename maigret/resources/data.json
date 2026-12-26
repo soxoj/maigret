@@ -115498,6 +115498,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://dorisday.net/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
+            "errors": {
+                "/.well-known/sgcaptcha/": "Bot protection (SiteGround)"
+            },
             "alexaRank": 855205
         },
         "dungeon-master.com/forum": {
