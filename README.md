@@ -1,6 +1,11 @@
 # Maigret
 
 <div align="center">
+  <p>
+    <a href="https://maigret.app/readme-top">
+        <img alt="Try Maigret in Telegram, no install" src="https://img.shields.io/badge/Telegram-try_it%2C_no_install-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" />
+    </a>
+  </p>
   <div>
     <a href="https://pypi.org/project/maigret/">
         <img alt="PyPI version badge for Maigret" src="https://img.shields.io/pypi/v/maigret?style=flat-square" />
