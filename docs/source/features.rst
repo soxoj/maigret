@@ -305,6 +305,12 @@ sites that fail checks. Without it, issues are only reported. Use ``--diagnose``
 to print detailed per-site diagnosis including the check type, specific issues,
 and recommendations.
 
+The recorded pair is not enough on its own: a check that reports a profile for
+*any* username still passes it whenever the recorded unclaimed name is
+special-cased or answered from a cache. So the self-check also probes a fresh
+random username per site (``--self-check-probes N``, default 1, 0 disables),
+and a site that claims it is reported as a false positive.
+
 .. code-block:: console
 
   # Report-only mode (no changes to the database)

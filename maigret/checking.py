@@ -8,7 +8,9 @@ import math
 import os
 import random
 import re
+import secrets
 import ssl
+import string
 import sys
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, List, Optional, Tuple
@@ -1669,6 +1671,93 @@ def timeout_check(value):
     return timeout
 
 
+def probes_count(value):
+    """Validate --self-check-probes.
+
+    Every probe is one more request per site, so a stray large value would turn
+    a whole-database self-check into a flood. Ten names is far past the point
+    where one more finds anything new.
+    """
+    from argparse import ArgumentTypeError
+
+    try:
+        count = int(value)
+    except ValueError:
+        raise ArgumentTypeError(f"Probe count '{value}' must be a number.")
+    if count < 0:
+        raise ArgumentTypeError("Probe count must be 0 or more.")
+    if count > 10:
+        raise ArgumentTypeError("Probe count must be 10 or less.")
+    return count
+
+
+# The control names live in thousands of data.json entries, so a site or its
+# CDN can answer them from a cache or special-case them and a broken check
+# still passes the recorded pair. A probe has to be a name no entry ever used.
+SELF_CHECK_PROBE_AVOID = ('noonewouldeverusethis', 'noonewouldeverusethis7')
+
+PROBE_USERNAME_LENGTH = 8
+
+
+def make_probe_usernames(
+    count, avoid=(), regex_check=None, length=PROBE_USERNAME_LENGTH
+):
+    """Build fresh random usernames for the false-positive probe.
+
+    Lowercase letters and digits, always starting with a letter: that keeps the
+    name inside the length limit and the pattern of most entries. When the site
+    carries a regexCheck only names it accepts are returned, so the probe really
+    exercises the check instead of being skipped as an unsupported identifier.
+    Returns fewer names than asked when the site's own pattern cannot be
+    satisfied, which the caller reports rather than treating as a pass.
+    """
+    banned = {name for name in (*SELF_CHECK_PROBE_AVOID, *avoid) if name}
+    alphabet = string.ascii_lowercase + string.digits
+    names: List[str] = []
+    for _ in range(100 * max(count, 1)):
+        if len(names) >= count:
+            break
+        candidate = secrets.choice(string.ascii_lowercase) + ''.join(
+            secrets.choice(alphabet) for _ in range(max(length - 1, 0))
+        )
+        if candidate in banned or candidate in names:
+            continue
+        if regex_check and re.search(regex_check, candidate) is None:
+            continue
+        names.append(candidate)
+    return names
+
+
+# The site refused the request itself: a bot check, a login wall, a rate
+# limiter or a censoring proxy. The entry's check never ran, so a refusal says
+# nothing about whether the entry is right. Counting it as a broken check
+# sends a maintainer after something that is not his problem, which is what
+# happens when --self-check runs from a datacenter address.
+SELF_CHECK_BLOCKED_ERRORS = {
+    "Access denied",
+    "Login required",
+    "Rate limited",
+    "Bot protection",
+    "Captcha",
+    "Censorship",
+    "Request blocked",
+}
+
+
+def self_check_blocked(result) -> Optional[str]:
+    """Why a self-check result is a refusal rather than a disagreement."""
+    error = getattr(result, "error", None)
+    if error is None and hasattr(result, "type"):
+        error = result
+    if not error:
+        return None
+    error_type = getattr(error, "type", "") or ""
+    if error_type not in SELF_CHECK_BLOCKED_ERRORS:
+        return None
+    desc = getattr(error, "desc", "") or ""
+    return f"{error_type} ({desc})" if desc else error_type
+
+
 async def site_self_check(
     site: MaigretSite,
     logger: logging.Logger,
@@ -1684,6 +1773,7 @@ async def site_self_check(
     diagnose=False,
     cloudflare_bypass: Optional[Dict[str, Any]] = None,
     dns_resolver: str = 'async',
+    probes: int = 1,
 ):
     """
     Self-check a site configuration.
@@ -1692,11 +1782,19 @@ async def site_self_check(
         auto_disable: If True, automatically disable sites that fail checks.
                      If False (default), only report issues without disabling.
         diagnose: If True, print detailed diagnosis information.
+        probes: How many fresh random usernames to check in addition to the
+                     recorded pair. Any of them coming back CLAIMED proves the
+                     check accepts every name, which the recorded pair cannot
+                     show. 0 keeps the old two-request behaviour.
     """
     changes: Dict[str, Any] = {
         "disabled": False,
         "issues": [],
         "recommendations": [],
+        "false_positives": [],
+        "probes": [],
+        "blocked": [],
+        "not_probed": [],
     }
 
     try:
@@ -1752,7 +1850,16 @@ async def site_self_check(
             if site_status == status:
                 successful_checks += 1
             else:
-                if site_status == MaigretCheckStatus.UNKNOWN:
+                if site_status == MaigretCheckStatus.UNKNOWN and self_check_blocked(result):
+                    # The site said no to this client. The check never got its
+                    # chance, so it is reported apart from the broken entries.
+                    blocked_reason = self_check_blocked(result)
+                    changes["blocked"].append(f"{username}: {blocked_reason}")
+                    logger.info(
+                        f"{site.name} refused the check of {username} "
+                        f"({blocked_reason}), the entry itself is unverified"
+                    )
+                elif site_status == MaigretCheckStatus.UNKNOWN:
                     msgs = site.absence_strs
                     etype = site.check_type
                     error_msg = f"Error checking {username}: {result.context}"
@@ -1787,6 +1894,104 @@ async def site_self_check(
         # successful validation of a previously disabled entry.
         if skip_errors and site.disabled and successful_checks != len(check_data):
             changes["disabled"] = True
+
+        # Second filter: the recorded pair only proves the two names are told
+        # apart. A check that answers CLAIMED for every name still passes it
+        # whenever the recorded unclaimed name is special-cased or cached, so
+        # probe names no entry has ever used. Only entries that passed the
+        # recorded pair are probed: one that already failed is reported as
+        # broken, and probing it would only add requests.
+        #
+        # A blocked control is not a passed one. The site refused that request,
+        # so the pair was never compared: probing anyway can turn "the baseline
+        # was never verified" into "this entry claims every name", which is a
+        # verdict (and an auto-disable) the evidence does not support.
+        probe_count = max(0, int(probes or 0))
+        if probe_count and not changes["issues"] and not changes["blocked"]:
+            probe_names = make_probe_usernames(
+                probe_count,
+                avoid=(site.username_claimed, site.username_unclaimed),
+                regex_check=site.regex_check,
+            )
+            # A probe that never produced a verdict leaves the entry exactly as
+            # unverified as it was before: say so instead of letting it pass.
+            verdicts = 0
+            skipped = []
+            if len(probe_names) < probe_count:
+                skipped.append('the username pattern accepts no generated name')
+                logger.debug(
+                    f"Only {len(probe_names)} of {probe_count} probe names fit "
+                    f"{site.name}'s username pattern"
+                )
+            for probe in probe_names:
+                async with semaphore:
+                    probe_results = await maigret(
+                        username=probe,
+                        site_dict={site.name: site},
+                        logger=logger,
+                        timeout=30,
+                        id_type=site.type,
+                        forced=True,
+                        no_progressbar=True,
+                        retries=1,
+                        proxy=proxy,
+                        tor_proxy=tor_proxy,
+                        i2p_proxy=i2p_proxy,
+                        cookies=cookies,
+                        cloudflare_bypass=cloudflare_bypass,
+                        dns_resolver=dns_resolver,
+                    )
+
+                if site.name not in probe_results:
+                    skipped.append('the probe did not run for this entry')
+                    logger.debug(
+                        f"Probe '{probe}' did not run for {site.name} (wrong id_type?)"
+                    )
+                    continue
+
+                probe_status = probe_results[site.name]["status"]
+                if probe_status.status == MaigretCheckStatus.ILLEGAL:
+                    # The name does not fit this entry, so the check was never
+                    # exercised and the probe says nothing about it.
+                    skipped.append('the entry rejected the probe name')
+                    logger.debug(
+                        f"Probe '{probe}' skipped for {site.name}: {probe_status.context}"
+                    )
+                    continue
+                if probe_status.status == MaigretCheckStatus.UNKNOWN:
+                    # A refused or failed request is not evidence about the
+                    # check itself.
+                    skipped.append('the site refused the probe request')
+                    logger.debug(
+                        f"Probe '{probe}' errored on {site.name}: {probe_status.context}"
+                    )
+                    changes["probes"].append(probe)
+                    continue
+
+                verdicts += 1
+                changes["probes"].append(probe)
+                if probe_status.status == MaigretCheckStatus.CLAIMED:
+                    changes["false_positives"].append(probe)
+                    changes["issues"].append(
+                        f"Random username '{probe}' detected as claimed"
+                    )
+                    changes["recommendations"].append(
+                        "The check accepts any name, so it will report a profile for "
+                        "every username: tighten presenseStrs/absenceStrs, switch to a "
+                        "urlProbe that answers per name, or disable the entry"
+                    )
+                    logger.warning(
+                        f"Found `{probe}` in {site.name}, a random name must be available"
+                    )
+                    if auto_disable:
+                        changes["disabled"] = True
+
+            if verdicts == 0:
+                reason = skipped[0] if skipped else 'no probe name was available'
+                changes["not_probed"].append(reason)
+                logger.info(
+                    f"{site.name} could not be probed ({reason}), the entry is unverified"
+                )
 
         logger.info(f"Site {site.name} checking is finished")
 
@@ -1835,6 +2040,10 @@ async def site_self_check(
                 print("  Recommendations:")
                 for rec in changes["recommendations"]:
                     print(f"    -> {rec}")
+            if changes["probes"]:
+                print(f"  Probed names: {', '.join(changes['probes'])}")
+            if changes["not_probed"]:
+                print(f"  Not probed: {'; '.join(changes['not_probed'])}")
 
         # Only modify site if auto_disable is enabled
         if auto_disable and changes["disabled"] != site.disabled:
@@ -1884,6 +2093,7 @@ async def self_check(
     no_progressbar=False,
     cloudflare_bypass: Optional[Dict[str, Any]] = None,
     dns_resolver: str = 'async',
+    probes: int = 1,
 ) -> dict:
     """
     Run self-check on sites.
@@ -1892,6 +2102,8 @@ async def self_check(
         auto_disable: If True, automatically disable sites that fail checks.
                      If False (default), only report issues without disabling.
         diagnose: If True, print detailed diagnosis for each failing site.
+        probes: How many fresh random usernames to check per site, see
+                     site_self_check(). 0 disables the probe.
 
     Returns:
         dict with 'needs_update' bool and 'results' list of check results
@@ -1917,6 +2129,7 @@ async def self_check(
             diagnose=diagnose,
             cloudflare_bypass=cloudflare_bypass,
             dns_resolver=dns_resolver,
+            probes=probes,
         )
         future = asyncio.ensure_future(check_coro)
         tasks.append((site.name, future))
@@ -1949,6 +2162,11 @@ async def self_check(
 
     # Count issues
     total_issues = sum(1 for r in all_results if r.get('issues'))
+    false_positive_sites = [
+        r['site_name'] for r in all_results if r.get('false_positives')
+    ]
+    blocked_sites = [r['site_name'] for r in all_results if r.get('blocked')]
+    not_probed_sites = [r['site_name'] for r in all_results if r.get('not_probed')]
 
     if auto_disable and total_disabled:
         if total_disabled >= 0:
@@ -1967,6 +2185,34 @@ async def self_check(
         print("Use --auto-disable to automatically disable failing sites")
         print("Use --diagnose to see detailed diagnosis for each site")
 
+    if blocked_sites and not silent:
+        shown = ', '.join(blocked_sites[:5])
+        more = len(blocked_sites) - 5
+        print(
+            f"\n{len(blocked_sites)} site(s) refused the check itself "
+            f"(bot protection, login wall, rate limit or censorship), so their "
+            f"entries stay unverified rather than broken: {shown}"
+            + (f" and {more} more" if more > 0 else "")
+        )
+
+    if not_probed_sites and not silent:
+        shown = ', '.join(not_probed_sites[:5])
+        more = len(not_probed_sites) - 5
+        print(
+            f"\n{len(not_probed_sites)} site(s) could not be probed, so their "
+            f"checks stay unverified instead of passing: {shown}"
+            + (f" and {more} more" if more > 0 else "")
+        )
+
+    if false_positive_sites and not silent:
+        shown = ', '.join(false_positive_sites[:5])
+        more = len(false_positive_sites) - 5
+        print(
+            f"\n{len(false_positive_sites)} site(s) claim a random username, "
+            f"so their check reports a profile for every name: {shown}"
+            + (f" and {more} more" if more > 0 else "")
+        )
+
     if unchecked_new_count != unchecked_old_count:
         print(f"Unchecked sites verified: {unchecked_old_count - unchecked_new_count}")
 
@@ -1979,6 +2225,9 @@ async def self_check(
         'needs_update': needs_update,
         'results': all_results,
         'total_issues': total_issues,
+        'false_positives': false_positive_sites,
+        'blocked': blocked_sites,
+        'not_probed': not_probed_sites,
     }
 
 
