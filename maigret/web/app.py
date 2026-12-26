@@ -354,7 +354,7 @@ def sanitize_username_for_path(username: str) -> str:
     return sanitized or '_'
 
 
-def build_reports(general_results, usernames, session_key):
+def build_reports(general_results, usernames, session_key, proxy=None):
     """Write per-username CSV/JSON/PDF/HTML reports + combined graph to disk.
 
     Shared by the background /search job and the live SSE /api/scan job, so
@@ -402,7 +402,7 @@ def build_reports(general_results, usernames, session_key):
         )
         pdf_error = None
         try:
-            maigret.report.save_pdf_report(pdf_path, context)
+            maigret.report.save_pdf_report(pdf_path, context, proxy=proxy)
         except maigret.report.PdfSupportUnavailable as exc:
             # PDF is optional; keep the other completed reports usable.
             logging.warning("PDF report unavailable for %s: %s", username, exc)
@@ -463,7 +463,9 @@ def process_search_task(usernames, options, timestamp):
         general_results = loop.run_until_complete(
             search_multiple_usernames(usernames, options)
         )
-        job_results[timestamp] = build_reports(general_results, usernames, timestamp)
+        job_results[timestamp] = build_reports(
+            general_results, usernames, timestamp, proxy=options.get('proxy')
+        )
 
     except Exception as e:
         logging.error(f"Error in search task for timestamp {timestamp}: {str(e)}")
@@ -574,7 +576,9 @@ def run_stream_job(job_id, usernames, options):
     done_event = {'type': 'done'}
     if general_results:
         try:
-            job_results[job_id] = build_reports(general_results, usernames, job_id)
+            job_results[job_id] = build_reports(
+                general_results, usernames, job_id, proxy=options.get('proxy')
+            )
             job_results[job_id]['started_at'] = started_at
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:

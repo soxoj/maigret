@@ -3,6 +3,7 @@
 This module defines objects for notifying the caller about the results of queries.
 """
 
+import errno
 import importlib.metadata
 import json
 import os
@@ -18,6 +19,56 @@ from .result import MaigretCheckStatus, KeywordMatchStatus
 from .utils import get_dict_ascii_tree
 
 
+# Set once stdout's reader has gone away (`maigret USER | head`). Every later
+# write raises BrokenPipeError, and the traceback that follows is the only
+# thing the user gets to see, so output is dropped from then on.
+_STDOUT_GONE = False
+
+def _silence_stdout() -> None:
+    """Stop writing to a stdout whose reader has gone.
+
+    Pointing fd 1 at /dev/null also keeps the interpreter's own shutdown flush
+    from writing to the closed pipe, which otherwise prints an "Exception
+    ignored in: <_io.TextIOWrapper name='<stdout>'>" line after the output has
+    already stopped.
+    """
+    global _STDOUT_GONE
+    _STDOUT_GONE = True
+    try:
+        devnull = os.open(os.devnull, os.O_WRONLY)
+    except OSError:
+        return
+    try:
+        os.dup2(devnull, sys.stdout.fileno())
+    except (AttributeError, OSError, ValueError):
+        # A captured or replaced stdout has no real fd; the flag is enough.
+        pass
+    finally:
+        os.close(devnull)
+
+def _handle_write_error(error: OSError) -> None:
+    """A reader that went away is expected; any other write failure is not.
+
+    A full disk (ENOSPC) or an I/O error means the output the user asked for
+    was not written, and it has to surface instead of being read as a closed
+    pipe and dropped.
+    """
+    if error.errno in (errno.EPIPE, errno.EBADF):
+        _silence_stdout()
+        return
+    raise error
+
+
+def _write_stdout(text: str) -> None:
+    """sys.stdout.write() that survives the reader closing the pipe."""
+    if _STDOUT_GONE:
+        return
+    try:
+        sys.stdout.write(text)
+    except OSError as e:
+        _handle_write_error(e)
+    except ValueError:
+        _silence_stdout()
 # --- what may go on the terminal -------------------------------------------
 
 # Whitespace inside a value is collapsed to a space: the notifier prints one
@@ -230,7 +281,7 @@ class QueryNotifyPrint:
         unless the notifier was constructed with verbose=True."""
         if verbose_only and not self.verbose:
             return
-        sys.stdout.write("\x1b[1K\r")
+        _write_stdout("\x1b[1K\r")
         msg = f"[{symbol}] {_printable_text(message)}"
         self._colored_print(Fore.MAGENTA, msg)
 
@@ -332,7 +383,7 @@ class QueryNotifyPrint:
             )
 
         if notify:
-            sys.stdout.write("\x1b[1K\r")
+            _write_stdout("\x1b[1K\r")
             _print_encodable(notify)
 
         return notify
@@ -440,12 +491,28 @@ def _print_encodable(text: str) -> None:
     Catching the write rather than reconfiguring the stream is deliberate:
     colorama's init() replaces sys.stdout with a wrapper that has no
     reconfigure(), so a stream-level fix would depend on running first.
+
+    A closed pipe is the other way this write fails. `maigret USER | head`
+    ends the reader after its last line, and the next print raised
+    BrokenPipeError, so the run finished as a traceback in the middle of the
+    user's terminal. Output is dropped from that point instead.
     """
+    if _STDOUT_GONE:
+        return
     try:
         print(text)
     except UnicodeEncodeError:
         encoding = getattr(sys.stdout, "encoding", None) or "ascii"
-        print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
+        try:
+            print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
+        except OSError as e:
+            _handle_write_error(e)
+        except ValueError:
+            _silence_stdout()
+    except OSError as e:
+        _handle_write_error(e)
+    except ValueError:
+        _silence_stdout()
 
 def _format_intro(use_color: bool) -> str:
     if not use_color:
@@ -478,11 +545,15 @@ def _format_donate_banner(use_color: bool) -> str:
 
 def print_donate_banner(no_color: bool = False, silent: bool = False) -> None:
     """Print a colored donation banner. Skipped only in silent (--ai) mode."""
-    if silent:
+    if silent or _STDOUT_GONE:
         return
-    if not sys.stdout.isatty():
+    try:
+        is_terminal = sys.stdout.isatty()
+    except (OSError, ValueError):
+        is_terminal = False
+    if not is_terminal:
         # piped output is read by a script or an AI agent, not by a donor
-        print(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
+        _print_encodable(f"[i] Running from a script or an AI agent? {AGENTS_DOCS_URL}")
         return
     _print_encodable(_format_donate_banner(use_color=not no_color))
 
