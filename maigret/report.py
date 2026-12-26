@@ -1048,7 +1048,7 @@ def generate_txt_report(username: str, results: dict, file):
 # cookie matching the site, json.dumps raised
 # "TypeError: Object of type CookieJar is not JSON serializable" and the whole
 # report was lost after the scan had finished.
-_INTERNAL_RESULT_FIELDS = ("cookies", "future", "checker")
+_INTERNAL_RESULT_FIELDS = ("cookies", "future", "checker", "proxy_retry")
 
 
 def _result_for_json(site_result: dict) -> dict:

@@ -45,6 +45,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'confidence': False,
     'print_not_found': False,
     'proxy': None,
+    'proxy_policy': 'always',
     'reports_sorting': 'default',
     'retries': 0,
     'self_check': False,
@@ -127,6 +128,21 @@ def test_args_self_check_mode(argparser):
         assert getattr(args, arg) == want_args[arg]
 
 
+def test_args_proxy_policy(argparser):
+    args = argparser.parse_args('--proxy-policy retry username'.split())
+
+    assert args.proxy_policy == 'retry'
+
+
+def test_args_proxy_policy_default(argparser):
+    args = argparser.parse_args('username'.split())
+
+    assert args.proxy_policy == 'always'
+
+
+def test_args_proxy_policy_rejects_unknown(argparser):
+    with pytest.raises(SystemExit):
+        argparser.parse_args('--proxy-policy sometimes username'.split())
 def test_args_multiple_sites(argparser):
     args = argparser.parse_args(
         '--site GitHub VK --site PornHub --site Taringa,Steam'.split()
@@ -324,6 +340,16 @@ def test_agents_block_fits_a_terminal():
     assert max(len(l) for l in AGENTS_HELP.splitlines()) <= 80
 
 
+def test_proxy_policy_default_comes_from_settings():
+    from maigret.maigret import setup_arguments_parser
+    from maigret.settings import Settings
+
+    settings = Settings()
+    settings.load()
+    settings.proxy_policy = 'censorship'
+    parser = setup_arguments_parser(settings)
+
+    assert parser.parse_args('username'.split()).proxy_policy == 'censorship'
 @pytest.mark.parametrize('tags_value', [',', ' ', ' , ,'])
 @pytest.mark.asyncio
 async def test_a_tags_filter_that_names_nothing_stops_the_run(
