@@ -864,6 +864,41 @@ def test_detect_username_keeps_query_when_the_template_uses_it():
     assert site.detect_username("https://example.com/profile.php?u=alice") == "alice"
 
 
+def test_site_does_not_equal_empty_or_blank_string():
+    site = MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'})
+
+    assert not (site == '')
+    assert not (site == '   ')
+
+
+def test_database_does_not_contain_empty_string():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example'}))
+
+    assert '' not in db
+    assert 'alpha' in db
+    assert ' alpha.example ' in db
+
+
+def _filter_db():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('Alpha', {'url': 'https://alpha.example/{username}', 'urlMain': 'https://alpha.example', 'tags': ['photo']}))
+    db.update_site(MaigretSite('Beta', {'url': 'https://beta.example/{username}', 'urlMain': 'https://beta.example', 'tags': ['music']}))
+    return db
+
+
+def test_ranked_sites_names_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(names=[' alpha '])) == ['Alpha']
+
+
+def test_ranked_sites_tags_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(tags=[' Music'])) == ['Beta']
+
+
+def test_ranked_sites_excluded_tags_ignore_surrounding_spaces():
+    assert list(_filter_db().ranked_sites_dict(excluded_tags=[' photo '])) == ['Beta']
+
+
 def test_site_false_override_round_trips_against_true_engine(tmp_path):
     """Explicit false overriding a true engine default must survive save/reload."""
     raw_db = {
@@ -987,3 +1022,51 @@ def test_save_to_file_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypa
 
     assert target.read_text() == "old contents"
     assert [p.name for p in tmp_path.iterdir()] == ["data.json"]
+
+
+def test_extract_id_from_url_decodes_percent_encoded_username():
+    """A profile link found on a page carries a non-ASCII name percent-encoded.
+    Searched as is, it would be encoded a second time ("%25D0...", #459)."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    url = "https://example.com/users/%D0%90%D0%BB%D0%B5%D0%BA%D1%81/"
+
+    assert site.extract_id_from_url(url) == ("Алекс", "username")
+    assert MaigretDatabase().update_site(site).extract_ids_from_url(url) == {
+        "Алекс": "username"
+    }
+
+
+def test_extract_id_from_url_keeps_percent_encoded_slash():
+    """quote_username() leaves "/" as is, so "a/b" would be requested as another path."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/users/{username}",
+        },
+    )
+    assert site.extract_id_from_url("https://example.com/users/a%2Fb") == (
+        "a%2Fb",
+        "username",
+    )
+
+
+def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
+    id_site = MaigretSite(
+        "Example ID",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/id/{username}",
+            "type": "vk_id",
+        },
+    )
+    assert id_site.extract_id_from_url("https://example.com/id/%41%42") == (
+        "%41%42",
+        "vk_id",
+    )

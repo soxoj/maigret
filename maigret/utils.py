@@ -7,6 +7,7 @@ import random
 import string
 import sys
 from typing import Any, List, Optional, Tuple
+from urllib.parse import quote, unquote
 
 from markupsafe import Markup, escape
 
@@ -103,6 +104,20 @@ class CaseConverter:
         return " ".join(words)
 
 
+def split_tag_list(text: Any) -> List[str]:
+    """Split a comma-separated --tags value, keeping the first-seen order.
+
+    Spaces around a tag ("photo, music") and empty entries ("a,,b" or a
+    trailing comma) are dropped, since neither can name a tag.
+    """
+    tags: List[str] = []
+    for tag in str(text).split(","):
+        tag = tag.strip()
+        if tag and tag not in tags:
+            tags.append(tag)
+    return tags
+
+
 def is_country_tag(tag: str) -> bool:
     """detect if tag represent a country"""
     return bool(re.match("^([a-zA-Z]){2}$", tag)) or tag == "global"
@@ -142,10 +157,12 @@ class URLMatcher:
     def make_profile_url_regexp(self, url: str, username_regexp: str = ""):
         url_main_part = self.extract_main_part(url)
         prepared_username_regexp = (username_regexp or ".+?").lstrip('^').rstrip('$')
-        if username_regexp.startswith('^') and not username_regexp.endswith('$'):
-            # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
-            # not start with a digit", and the rest of the username is free.
+        # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
+        # not start with a digit", and the rest of the username is free.
+        if username_regexp and not username_regexp.endswith('$'):
             prepared_username_regexp += r"[^/?#]*"
+        if username_regexp and not username_regexp.startswith('^'):
+            prepared_username_regexp = r"[^/?#]*" + prepared_username_regexp
 
         url_regexp = f"({prepared_username_regexp})".join(
             re.escape(part) for part in url_main_part.split("{username}")
@@ -168,7 +185,7 @@ class URLMatcher:
 def ascii_data_display(data: str) -> Any:
     try:
         return ast.literal_eval(data)
-    except (ValueError, SyntaxError):
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
         return data
 
 
@@ -186,11 +203,14 @@ def get_dict_ascii_tree(items, prepend="", new_line=True):
 
         if isinstance(item, tuple):
             field_name, field_value = item
-            if isinstance(field_value, str) and field_value.startswith("['"):
-                is_last_item = num == len(items) - 1
-                prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+            if isinstance(field_value, str) and field_value.startswith(("['", '["')):
                 data = ascii_data_display(field_value)
-                field_value = get_dict_ascii_tree(data, prepend_symbols)
+                # Text that merely starts like a list (a bio such as
+                # "['90s kid") stays as it is.
+                if isinstance(data, list):
+                    is_last_item = num == len(items) - 1
+                    prepend_symbols = " " * 3 if is_last_item else f" {skip_result} "
+                    field_value = get_dict_ascii_tree(data, prepend_symbols)
             text += f"\n{prepend}{box_symbol}{field_name}: {field_value}"
         else:
             text += f"\n{prepend}{box_symbol} {item}"
@@ -224,6 +244,56 @@ def generate_random_username():
     return ''.join(random.choices(string.ascii_lowercase, k=10))
 
 
+_PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def quote_username(username: str) -> str:
+    """Percent-encode a username for a site URL, keeping its "/" separators.
+
+    A few entries put a path in the name on purpose (XShaker's claimed
+    account is "tube/lily89", requested as /tube/lily89.html), so "/" stays.
+
+    Dot segments are deliberately not encoded here. Encoding them does not
+    survive the wire: yarl and libcurl treat "%2E" as an unreserved
+    character, decode it and then resolve the segment, so "%2E%2E" still
+    climbs out of the profile path. A name carrying a "." or ".." segment is
+    refused before any request instead, see has_dot_segment().
+    """
+    return quote(username)
+
+
+def has_dot_segment(username: str) -> bool:
+    """True when a "/"-separated part of the name is "." or "..".
+
+    Every HTTP client resolves such a part as a path step before it sends, so
+    the request goes to a page the name does not describe: ".." arrives at
+    the site root and "a/../b" at the parent's "/b". No account name is "."
+    or "..", so a name with one of those segments is skipped before any
+    request is made.
+    """
+    return any(part in (".", "..") for part in username.split("/"))
+
+
+def decode_percent_username(username: str) -> str:
+    """Turn a username pasted in its URL-encoded form back into the real name.
+
+    "%D0%90%D0%BB%D0%B5%D0%BA%D1%81" would otherwise be encoded a second time
+    ("%25D0%2590...") and every site would be asked about a different, bogus
+    account (#459). Only a value whose every "%" starts a valid escape that
+    decodes to UTF-8 is touched, so a name that merely contains a lone "%"
+    is left as typed.
+    """
+    if "%" not in username:
+        return username
+    if len(_PERCENT_ENCODED_RE.findall(username)) != username.count("%"):
+        return username
+    try:
+        decoded = unquote(username, errors="strict")
+    except UnicodeDecodeError:
+        return username
+    return decoded if decoded.strip() else username
+
+
 def is_plausible_username(value: Any) -> bool:
     """Reject obviously non-username strings extracted from sites' identity data.
 
@@ -241,7 +311,10 @@ def is_plausible_username(value: Any) -> bool:
         return False
     if "://" in s or s.startswith(("http://", "https://", "www.", "//")):
         return False
-    if "/" in s:
+    if "/" in s or "\\" in s:
+        return False
+    if not s.strip("."):
+        # "." and ".." are path segments, not names
         return False
     if any(c.isspace() for c in s):
         return False
@@ -284,3 +357,84 @@ def extract_usernames(info, logger):
                 logger.warning(e)
 
     return results
+
+
+def close_name_matches(
+    name: str, known: List[str], n: int = 3, cutoff: float = 0.6
+) -> List[str]:
+    """Return up to ``n`` close matches, keeping the original spelling of each."""
+    lower_to_canonical: dict[str, str] = {}
+    for item in known:
+        lower_to_canonical.setdefault(item.lower(), item)
+    matches = difflib.get_close_matches(
+        name.lower(), list(lower_to_canonical.keys()), n=n, cutoff=cutoff
+    )
+    return [lower_to_canonical[match] for match in matches]
+
+
+SUPPORTED_PROXY_SCHEMES = (
+    "http",
+    "socks4",
+    "socks5",
+    "socks5h",
+)
+
+
+def redact_proxy_url(proxy: str) -> str:
+    """Hide userinfo in a proxy URL so logs and errors never show credentials."""
+    if not proxy:
+        return proxy
+    if "://" in proxy:
+        scheme, _, rest = proxy.partition("://")
+        if "@" not in rest:
+            return proxy
+        userinfo, _, hostport = rest.rpartition("@")
+        redacted = "***:***@" if ":" in userinfo else "***@"
+        return f"{scheme}://{redacted}{hostport}"
+    if "@" not in proxy:
+        return proxy
+    userinfo, _, hostport = proxy.rpartition("@")
+    redacted = "***:***@" if ":" in userinfo else "***@"
+    return f"{redacted}{hostport}"
+
+
+def validate_proxy_url(proxy: str) -> Optional[str]:
+    """Return a one-line error if ``proxy`` is unusable, else None.
+
+    A valid value needs a supported scheme (http, socks4, socks5 or
+    socks5h), a host and a port. The returned message uses
+    ``redact_proxy_url`` so a typo in a credentialed URL cannot leak the
+    password.
+    """
+    from urllib.parse import urlparse
+
+    shown = redact_proxy_url(proxy)
+    schemes = ", ".join(SUPPORTED_PROXY_SCHEMES)
+    if "://" not in proxy:
+        return (
+            f"invalid --proxy URL {shown!r}: must include a supported scheme "
+            f"({schemes}) and a host"
+        )
+    try:
+        parsed = urlparse(proxy)
+        hostname = parsed.hostname
+    except ValueError:
+        return f"invalid --proxy URL {shown!r}: URL is malformed"
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in SUPPORTED_PROXY_SCHEMES:
+        return (
+            f"invalid --proxy URL {shown!r}: scheme {parsed.scheme!r} is not "
+            f"supported (use {schemes})"
+        )
+    if not hostname:
+        return f"invalid --proxy URL {shown!r}: URL must include a host"
+    try:
+        port = parsed.port
+    except ValueError:
+        port = None
+    if port is None:
+        return (
+            f"invalid --proxy URL {shown!r}: URL must include a valid port, "
+            f"e.g. {scheme}://host:8080"
+        )
+    return None
