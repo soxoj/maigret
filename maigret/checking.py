@@ -322,7 +322,14 @@ class SimpleAiohttpChecker(CheckerBase):
             except asyncio.TimeoutError as e:
                 return None, 0, CheckError("Request timeout", str(e))
             except ClientConnectorError as e:
-                err_type = "Connecting failure (DNS)" if _is_dns_error(e) else "Connecting failure"
+                dns = _is_dns_error(e)
+                # aiodns gives up on a slow authoritative server, or under a
+                # full-base run, where the system resolver would still answer;
+                # the retry usually finds the name cached. NXDOMAIN is final.
+                if dns and "Timeout while contacting DNS" in str(e) and attempt < transient_retries:
+                    logger.debug(f"DNS timeout, retrying: {e}")
+                    continue
+                err_type = "Connecting failure (DNS)" if dns else "Connecting failure"
                 return None, 0, CheckError(err_type, str(e))
             except ServerDisconnectedError as e:
                 if attempt < transient_retries:
