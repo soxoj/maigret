@@ -1489,7 +1489,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Yelp": {
-            "disabled": true,
             "absenceStrs": [
                 "viewName",
                 " dropdown_user-name"
@@ -4021,8 +4020,7 @@
             "presenseStrs": [
                 "\"userAvatar\""
             ],
-            "alexaRank": 19184,
-            "disabled": true
+            "alexaRank": 19184
         },
         "Bangumi": {
             "tags": [
@@ -22101,7 +22099,6 @@
             "disabled": true
         },
         "GotovimDoma": {
-            "disabled": true,
             "tags": [
                 "cooking",
                 "ru"
@@ -70649,8 +70646,7 @@
             "usernameClaimed": "dovid",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://tchumim.com/user/{username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "tunnel.ru": {
             "tags": [
@@ -74867,7 +74863,6 @@
             "engine": "GitLab"
         },
         "gitlab.tudelft.nl": {
-            "disabled": true,
             "tags": [
                 "coding",
                 "nl",
@@ -79424,8 +79419,7 @@
             "urlMain": "https://git.keks.cloud",
             "usernameClaimed": "kekskurse",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea",
-            "disabled": true
+            "engine": "Gitea"
         },
         "git.kantos.pl": {
             "tags": [
