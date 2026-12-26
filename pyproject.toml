@@ -77,7 +77,7 @@ pyvis = "^0.3.2"
 reportlab = ">=4.4.3,<6.0.0"
 flask = {extras = ["async"], version = "^3.1.1"}
 platformdirs = "^4.3.8"
-curl-cffi = ">=0.16,<0.17.1"
+curl-cffi = ">=0.16,<0.17.2"
 
 
 [tool.poetry.extras]
