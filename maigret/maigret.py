@@ -10,9 +10,10 @@ import sys
 import platform
 import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file
+from maigret.utils import extract_usernames, read_input_file, split_tag_list
 
 try:
     from socid_extractor import extract, parse
@@ -71,7 +72,9 @@ from .utils import (
     decode_percent_username,
     get_dict_ascii_tree,
     has_dot_segment,
+    redact_proxy_url,
     report_filename_part,
+    validate_proxy_url,
 )
 from .settings import Settings
 from .permutator import Permute
@@ -821,6 +824,10 @@ async def main():
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
+    if args.proxy:
+        proxy_error = validate_proxy_url(args.proxy)
+        if proxy_error:
+            arg_parser.error(proxy_error)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
     check_optional_report_backends(args, arg_parser)
@@ -839,8 +846,18 @@ async def main():
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
 
-    if args.cookie_file and not os.path.isfile(args.cookie_file):
-        arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+    if args.cookie_file:
+        if not os.path.isfile(args.cookie_file):
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+        try:
+            MozillaCookieJar(args.cookie_file).load(
+                ignore_discard=True, ignore_expires=True
+            )
+        except (OSError, ValueError) as e:
+            # OSError covers LoadError for a file that is not in Netscape
+            # format; a binary file makes the parser raise UnicodeDecodeError,
+            # which is a ValueError, and used to end in a traceback.
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}: {e}")
 
     # Resolve Cloudflare webgate config (CLI flag OR settings.cloudflare_bypass.enabled)
     cf_bypass_config = build_cloudflare_bypass_config(
@@ -900,7 +917,7 @@ async def main():
 
     # Make prompts
     if args.proxy is not None:
-        print("Using the proxy: " + args.proxy)
+        print("Using the proxy: " + redact_proxy_url(args.proxy))
     if args.with_domains and args.proxy:
         print(
             "Warning: domain checks (--with-domains) are skipped: DNS lookups "
@@ -918,10 +935,18 @@ async def main():
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
-        args.tags = list(set(str(args.tags).split(',')))
+        tags_given = args.tags
+        args.tags = split_tag_list(args.tags)
+        if not args.tags:
+            # --tags was given and nothing usable is left of it. An empty list
+            # means "no filter", so carrying on would widen the search to every
+            # site; a typo in the filter must not do that.
+            arg_parser.error(
+                f"--tags {tags_given!r} names no tag, so there are no sites to check"
+            )
 
     if args.exclude_tags:
-        args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
+        args.exclude_tags = split_tag_list(args.exclude_tags)
     else:
         args.exclude_tags = []
 
@@ -1416,7 +1441,7 @@ async def main():
             file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(username=file_username, postfix='.pdf')
             try:
-                save_pdf_report(filename, report_context)
+                save_pdf_report(filename, report_context, proxy=args.proxy)
             except RuntimeError as e:
                 query_notify.warning(str(e))
             else:
@@ -1482,6 +1507,7 @@ async def main():
                     api_base_url=getattr(
                         settings, 'openai_api_base_url', 'https://api.openai.com/v1'
                     ),
+                    proxy=args.proxy,
                 )
             except Exception as e:
                 query_notify.warning(f'AI analysis failed: {e}')

@@ -21,7 +21,7 @@ def local_reports(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(web, "job_results", {})
 
-    def local_pdf(filename, context):
+    def local_pdf(filename, context, proxy=None):
         # PDF is optional. Preserve its per-result content and filename contract.
         Path(filename).write_text(context["username"], encoding="utf-8")
 
