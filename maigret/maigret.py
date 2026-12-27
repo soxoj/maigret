@@ -13,11 +13,15 @@ from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file, split_tag_list
+from maigret.utils import (
+    extract_usernames,
+    get_random_user_agent,
+    read_input_file,
+    split_tag_list,
+)
 
 try:
     from socid_extractor import extract, parse
-    from socid_extractor.main import HEADERS
 except ImportError as e:
     raise ImportError(
         "Missing dependency: socid_extractor\n\n"
@@ -28,6 +32,12 @@ except ImportError as e:
         "Then run Maigret as:\n"
         "    python -m maigret <username>"
     ) from e
+
+try:
+    from socid_extractor.main import HEADERS
+except ImportError:
+    # Not a documented export, a later version may move it
+    HEADERS = {}
 
 
 from .__version__ import __version__
@@ -86,7 +96,7 @@ def _fetch_page(url, headers, timeout, proxy) -> str:
         return page
 
     # socid_extractor.parse() takes no proxy, so make the same request here
-    request_headers = dict(HEADERS)
+    request_headers = dict(HEADERS or {'User-Agent': get_random_user_agent()})
     request_headers.update(headers)
     proxy = normalize_proxy_scheme(proxy, REQUESTS_TRANSPORT)
     response = requests.get(
@@ -828,6 +838,17 @@ async def main():
         proxy_error = validate_proxy_url(args.proxy)
         if proxy_error:
             arg_parser.error(proxy_error)
+    # Same check for the Tor and I2P gateways. A malformed value used to
+    # surface only inside each worker, as a traceback per site, and the run
+    # still ended with exit code 0. An empty value keeps meaning "no gateway".
+    for option, gateway in (
+        ("--tor-proxy", args.tor_proxy),
+        ("--i2p-proxy", args.i2p_proxy),
+    ):
+        if gateway:
+            gateway_error = validate_proxy_url(gateway, option=option)
+            if gateway_error:
+                arg_parser.error(gateway_error)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
     check_optional_report_backends(args, arg_parser)
@@ -1156,9 +1177,21 @@ async def main():
         from maigret.web.app import app
 
         app.config["MAIGRET_DB_FILE"] = db_file
+        app.config["PROXY_URL"] = args.proxy
+        app.config["TOR_PROXY_URL"] = args.tor_proxy
+        app.config["I2P_PROXY_URL"] = args.i2p_proxy
+        app.config["CLOUDFLARE_BYPASS"] = args.cloudflare_bypass
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
+
+        # Out of range, the port is not refused: a negative one ends in an
+        # OverflowError traceback, and one above 65535 is taken modulo 65536,
+        # so the server comes up on a port nobody asked for.
+        if not 1 <= port <= 65535:
+            arg_parser.error(
+                f"--web port must be between 1 and 65535, got {port}"
+            )
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
@@ -1220,7 +1253,7 @@ async def main():
             )
 
     already_checked = set()
-    general_results = []
+    general_results: List[Any] = []
     interrupted = False
 
     # Install our own SIGINT handler. asyncio.run installs a default one
@@ -1342,18 +1375,16 @@ async def main():
             results = partial_results
             partial_count = len(partial_results)
             remaining = len(targets) + 1
-            general_results.append((username, id_type, results))
-            total_so_far = sum(len(d) for _, _, d in general_results)
+            total_so_far = partial_count + sum(len(d) for _, _, d in general_results)
             query_notify.warning(
                 f'Search interrupted by user (Ctrl+C). Kept {partial_count} '
                 f'partial site result(s) for "{username}"; skipping {remaining} '
                 f'remaining target(s); generating report from '
                 f'{total_so_far} total site result(s) across '
-                f'{len(general_results)} username(s). '
+                f'{len(general_results) + 1} username(s). '
                 f'Press Ctrl+C again to exit without a report.',
                 symbol='!',
             )
-            break
         finally:
             _current_search_task[0] = None
 

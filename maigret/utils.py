@@ -398,13 +398,16 @@ def redact_proxy_url(proxy: str) -> str:
     return f"{redacted}{hostport}"
 
 
-def validate_proxy_url(proxy: str) -> Optional[str]:
+def validate_proxy_url(proxy: str, option: str = "--proxy") -> Optional[str]:
     """Return a one-line error if ``proxy`` is unusable, else None.
 
     A valid value needs a supported scheme (http, socks4, socks5 or
     socks5h), a host and a port. The returned message uses
     ``redact_proxy_url`` so a typo in a credentialed URL cannot leak the
     password.
+
+    The option argument names the flag the value came from in the message,
+    so the same check can report a bad --tor-proxy or --i2p-proxy.
     """
     from urllib.parse import urlparse
 
@@ -412,29 +415,29 @@ def validate_proxy_url(proxy: str) -> Optional[str]:
     schemes = ", ".join(SUPPORTED_PROXY_SCHEMES)
     if "://" not in proxy:
         return (
-            f"invalid --proxy URL {shown!r}: must include a supported scheme "
+            f"invalid {option} URL {shown!r}: must include a supported scheme "
             f"({schemes}) and a host"
         )
     try:
         parsed = urlparse(proxy)
         hostname = parsed.hostname
     except ValueError:
-        return f"invalid --proxy URL {shown!r}: URL is malformed"
+        return f"invalid {option} URL {shown!r}: URL is malformed"
     scheme = (parsed.scheme or "").lower()
     if scheme not in SUPPORTED_PROXY_SCHEMES:
         return (
-            f"invalid --proxy URL {shown!r}: scheme {parsed.scheme!r} is not "
+            f"invalid {option} URL {shown!r}: scheme {parsed.scheme!r} is not "
             f"supported (use {schemes})"
         )
     if not hostname:
-        return f"invalid --proxy URL {shown!r}: URL must include a host"
+        return f"invalid {option} URL {shown!r}: URL must include a host"
     try:
         port = parsed.port
     except ValueError:
         port = None
     if port is None:
         return (
-            f"invalid --proxy URL {shown!r}: URL must include a valid port, "
+            f"invalid {option} URL {shown!r}: URL must include a valid port, "
             f"e.g. {scheme}://host:8080"
         )
     return None

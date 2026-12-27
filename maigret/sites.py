@@ -265,6 +265,13 @@ class MaigretSite:
         _id = self.detect_username(url)
         if _id is None:
             return None
+        # Without a regexCheck a deeper path matches as well, so a link to a
+        # post (/alice/my-track) would give the name "alice/my-track". Keep a
+        # "/" only where it can belong to a name: in a query string, or on a
+        # site that has such accounts (XShaker's "tube/lily89").
+        is_in_path = "?" not in self.url.split("{username}", 1)[0]
+        if "/" in _id and is_in_path and "/" not in self.username_claimed:
+            return None
         _type = self.type
         if _type == "username":
             # A link on a profile page spells a non-ASCII name percent-encoded;
