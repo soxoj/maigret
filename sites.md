@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-27. Maigret currently supports 30483 sites.
+The file was updated on 2026-12-27. Maigret currently supports 30481 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-27. Maigret currently supports 30483 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29467/30483 = 96.67%
-- **Check types:** message 20063 (68.09%), status_code 9330 (31.66%), response_url 74 (0.25%)
+- **Enabled sites:** 29466/30481 = 96.67%
+- **Check types:** message 20063 (68.09%), status_code 9329 (31.66%), response_url 74 (0.25%)
 - **Countries:** 97 tagged, 18889 sites (61.97%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12989/29467 = 44.08% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9330/29467 = 31.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3659/29467 = 12.42% (presence or absence strings, not both)
-- **Message checks without presence markers:** 297/29467 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12988/29466 = 44.08% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9329/29466 = 31.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3659/29466 = 12.42% (presence or absence strings, not both)
+- **Message checks without presence markers:** 297/29466 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-27. Maigret currently supports 30483 sites.
 
 ### Top 15 countries
 
-- (3461)	`ru`
+- (3459)	`ru`
 - (1444)	`de`
 - (840)	`fr`
 - (546)	`cn`
@@ -66,7 +66,7 @@ The file was updated on 2026-12-27. Maigret currently supports 30483 sites.
 - (1261)	`{urlMain}/u/{username} (Flarum)`
 - (890)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (744)	`/{username}`
+- (743)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (711)	`/profile/{username}`
 - (709)	`{urlMain}/index/8-0-{username} (uCoz)`
@@ -765,8 +765,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wishlistr.com) [Wishlistr (https://www.wishlistr.com)](https://www.wishlistr.com)*: top 100K, apps, shopping, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.travelblog.org) [Travelblog (https://www.travelblog.org)](https://www.travelblog.org)*: top 100K, blog, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fatsecret.com) [Fatsecret (https://www.fatsecret.com)](https://www.fatsecret.com)*: top 100K, au*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by uguid) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.cosmos.so/) [Cosmos (https://www.cosmos.so/)](https://www.cosmos.so/)*: top 100K, bookmarks, design*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.play56.net) [play56.net (https://www.play56.net)](https://www.play56.net)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hardwareluxx.de) [hardwareluxx.de (https://www.hardwareluxx.de)](https://www.hardwareluxx.de)*: top 100K, forum, tech*
