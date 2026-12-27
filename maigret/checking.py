@@ -1012,9 +1012,38 @@ def process_site_result(
                 for absence_flag in site.absence_strs
             ]
         )
-        if not is_absence_detected and is_presense_detected:
+        if is_absence_detected:
+            result = build_result(MaigretCheckStatus.AVAILABLE)
+        elif is_presense_detected:
             result = build_result(MaigretCheckStatus.CLAIMED)
+        elif site.presense_strs and site.absence_strs and status_code not in (
+            404,
+            410,
+        ):
+            # The entry says what a profile page looks like and what a missing
+            # one looks like, and this response is neither: a login wall, a
+            # challenge the error table did not catch, a proxy error page, a
+            # redesigned profile or a stale marker. Reporting AVAILABLE here
+            # claims the username is free on no evidence at all, and the user
+            # cannot tell that apart from a real absence.
+            #
+            # 404 and 410 are excluded because they are the site's own
+            # statement that the page is not there: an entry whose absence
+            # text only covers deleted accounts (VC.ru, DTF) still gets a
+            # plain 404 page for a name that never existed, and that status
+            # is the negative evidence its markers did not supply.
+            unrecognized = CheckError(
+                "Unrecognized page",
+                "the response matched neither a presence nor an absence marker",
+            )
+            result = build_result(
+                MaigretCheckStatus.UNKNOWN,
+                error=unrecognized,
+                context=str(unrecognized),
+            )
         else:
+            # No absence markers to look for: "not the page we know" is the
+            # only negative signal this entry has, so it stays AVAILABLE.
             result = build_result(MaigretCheckStatus.AVAILABLE)
     elif check_type == "status_code":
         # Checks if the status code of the response is 2XX

@@ -473,6 +473,89 @@ def test_process_site_result_message_available_by_absence():
     assert out["status"].status == MaigretCheckStatus.AVAILABLE
 
 
+def _message_site(**overrides):
+    data = {
+        "checkType": "message",
+        "presenseStrs": ["profile-name"],
+        "absenceStrs": ["not found"],
+    }
+    data.update(overrides)
+    return _make_site(data)
+
+
+def test_process_site_result_message_unrecognised_page_is_unknown():
+    """Neither marker matched: the entry says what a missing profile looks
+    like and this page is not it, so the answer is unknown, not "free"."""
+    site = _message_site()
+    info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result(
+        ("<html><title>Welcome</title><p>Hello</p></html>", 200, None),
+        Mock(), Mock(), info, site,
+    )
+    assert out["status"].status == MaigretCheckStatus.UNKNOWN
+    assert out["status"].error is not None
+    assert out["status"].error.type == "Unrecognized page"
+    # an unknown result never carries a confidence level
+    assert out["status"].confidence is None
+
+
+def test_process_site_result_message_empty_body_is_unknown():
+    site = _message_site()
+    info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result(("", 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.UNKNOWN
+
+
+def test_process_site_result_message_uncaught_challenge_is_unknown():
+    """A challenge page the generic marker table does not know: no presence
+    marker, no absence marker, so nothing supports either answer."""
+    site = _message_site()
+    body = (
+        "<html><head><title>One moment, please</title></head><body>"
+        "<script src='https://challenges.cloudflare.com/turnstile/v0/api.js'></script>"
+        "</body></html>"
+    )
+    info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result((body, 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.UNKNOWN
+
+
+def test_process_site_result_message_presence_only_entry_stays_available():
+    """Without absence markers, "not the page we know" is the only negative
+    signal the entry has, so it keeps meaning AVAILABLE."""
+    site = _message_site(absenceStrs=[])
+    info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result(
+        ("<html><title>Welcome</title></html>", 200, None), Mock(), Mock(), info, site
+    )
+    assert out["status"].status == MaigretCheckStatus.AVAILABLE
+
+
+def test_process_site_result_message_404_page_is_absence_evidence():
+    """A 404 or 410 is the site saying the page is not there, so an entry
+    whose absence text only covers deleted accounts still reads a plain 404
+    as AVAILABLE rather than unknown."""
+    site = _message_site()
+    info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+    for status in (404, 410):
+        out = process_site_result(
+            ("<html><body>Not here</body></html>", status, None),
+            Mock(), Mock(), info, site,
+        )
+        assert out["status"].status == MaigretCheckStatus.AVAILABLE
+
+
+def test_process_site_result_message_absence_only_entry_stays_claimed():
+    """presenceStrs empty means presence is true for any page (absence-only
+    entries), and that default is untouched by this change."""
+    site = _message_site(presenseStrs=[])
+    info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result(
+        ("<html><title>Welcome</title></html>", 200, None), Mock(), Mock(), info, site
+    )
+    assert out["status"].status == MaigretCheckStatus.CLAIMED
+
+
 def test_process_site_result_message_non_ascii_username_no_match():
     """#2633: non-ASCII (e.g. Chinese) username with empty presenseStrs and
     response that doesn't contain the username → NOT claimed (avoid false positive)."""
@@ -549,7 +632,8 @@ def test_gitlab_requires_user_json(default_db):
 
     assert claimed["status"].status == MaigretCheckStatus.CLAIMED
     assert missing["status"].status == MaigretCheckStatus.AVAILABLE
-    assert generic["status"].status == MaigretCheckStatus.AVAILABLE
+    # an unrecognised page (a challenge here) is not evidence of absence
+    assert generic["status"].status == MaigretCheckStatus.UNKNOWN
     assert rate_limited["status"].status == MaigretCheckStatus.UNKNOWN
 
 
@@ -575,7 +659,8 @@ def test_rajce_requires_profile_marker(default_db):
 
     assert claimed["status"].status == MaigretCheckStatus.CLAIMED
     assert missing["status"].status == MaigretCheckStatus.AVAILABLE
-    assert generic["status"].status == MaigretCheckStatus.AVAILABLE
+    # a bare site page matches neither marker: unknown, not "free"
+    assert generic["status"].status == MaigretCheckStatus.UNKNOWN
 
 
 def test_radioscanner_requires_presence_marker_and_respects_errors(default_db):
@@ -608,7 +693,7 @@ def test_radioscanner_requires_presence_marker_and_respects_errors(default_db):
     assert missing["status"].status == MaigretCheckStatus.AVAILABLE
     assert waf_429["status"].status == MaigretCheckStatus.UNKNOWN
     assert flood_200["status"].status == MaigretCheckStatus.UNKNOWN
-    assert generic["status"].status == MaigretCheckStatus.AVAILABLE
+    assert generic["status"].status == MaigretCheckStatus.UNKNOWN
 
 
 @pytest.mark.asyncio

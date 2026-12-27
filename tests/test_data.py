@@ -788,13 +788,15 @@ def test_dota2_missing_user_is_available(default_db):
     )
 
 
-def test_dota2_unexpected_200_page_is_not_claimed(default_db):
+def test_dota2_unexpected_200_page_is_unknown(default_db):
     """Datacenter HTTP 200 responses lacking both the search results list and
-    the Russian absence text must not be treated as claimed (#3477)."""
+    the Russian absence text must not be treated as claimed (#3477). They are
+    not evidence of absence either: the page is a block, not a missing
+    profile."""
     body = "<html><head><title>dota2.ru</title></head><body>Please wait...</body></html>"
     assert (
         _dota2_status(default_db, body, 200, "qtXQfA-uQ7RDI.Wt7")
-        == MaigretCheckStatus.AVAILABLE
+        == MaigretCheckStatus.UNKNOWN
     )
 
 
@@ -873,11 +875,11 @@ def test_vsemayki_missing_designer_is_available(default_db):
     )
 
 
-def test_vsemayki_unrecognized_200_page_is_not_claimed(default_db):
+def test_vsemayki_unrecognized_200_page_is_unknown(default_db):
     """Soft 200 responses lacking the designer canonical link must not read as
-    found accounts (#3266)."""
+    found accounts (#3266), and they do not prove the name is free either."""
     body = "<!DOCTYPE html><html lang='ru'><head><title>Vsemayki</title></head><body></body></html>"
-    assert _vsemayki_status(default_db, body, 200, "zq8xk2vb91") == MaigretCheckStatus.AVAILABLE
+    assert _vsemayki_status(default_db, body, 200, "zq8xk2vb91") == MaigretCheckStatus.UNKNOWN
 
 
 def _aryion_status(default_db, body, http_status, username):
