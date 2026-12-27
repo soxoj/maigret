@@ -21891,16 +21891,20 @@
             "disabled": true
         },
         "Loveplanet": {
-            "disabled": true,
             "tags": [
                 "dating",
                 "ru"
             ],
             "checkType": "message",
             "errors": {
-                "has been temporarily blocked": "IP ban"
+                "has been temporarily blocked": "IP ban",
+                "Подтвердите, что вы не робот": "Captcha detected"
             },
+            "presenseStrs": [
+                "| {username} | loveplanet.ru"
+            ],
             "absenceStrs": [
+                "__status-notfound",
                 "Запрошенная вами страница не найдена.",
                 "Данные о выбранном пользователе не существуют",
                 "Information on selected user does not exist"
@@ -22358,12 +22362,14 @@
             "usernameClaimed": "admin"
         },
         "Chipmaker": {
-            "disabled": true,
             "tags": [
                 "forum",
                 "ru"
             ],
             "checkType": "message",
+            "presenseStrs": [
+                "title=\"Перейти в профиль {username}\""
+            ],
             "absenceStrs": [
                 "Результатов поиска нет. Расширьте критерии поиска."
             ],
