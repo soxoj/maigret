@@ -733,6 +733,13 @@ class CloudflareWebgateChecker(CheckerBase):
         solution = data.get("solution") or {}
         upstream_status = int(solution.get("status") or 0)
         response_text = solution.get("response") or ""
+        if not upstream_status:
+            # A solver answer without the upstream status means it did not
+            # reach the site. Handing back status 0 let a status_code or
+            # response_url check read the missing status as "not found".
+            return None, 0, CheckError(
+                "Webgate", "solver returned no upstream status"
+            )
 
         # Diagnostic: warn if FlareSolverr returned the CF challenge page
         # itself (challenge not fully solved) rather than the real content.
@@ -920,10 +927,14 @@ def process_site_result(
         debug_response_logging(url, html_text, status_code, check_error)
 
     # additional check for errors
-    if status_code and not check_error:
+    # The content markers are consulted whatever the status is. Gating this on
+    # a truthy status code meant a response that carried no status at all
+    # skipped the whole block, so the same challenge page came back UNKNOWN at
+    # 200 and AVAILABLE at 0.
+    if not check_error:
         check_error = detect_error_page(
-            html_text,
-            status_code,
+            html_text or "",
+            status_code or 0,
             site.errors_dict,
             site.ignore403,
         )

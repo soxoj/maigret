@@ -74,6 +74,24 @@ async def test_flaresolverr_success(httpserver):
 
 
 @pytest.mark.asyncio
+async def test_flaresolverr_answer_without_upstream_status_is_an_error(httpserver):
+    # A solved answer that carries no upstream status cannot be judged by a
+    # status_code or response_url check; status 0 used to read as "not found".
+    httpserver.expect_request("/v1", method="POST").respond_with_json({
+        "status": "ok",
+        "solution": {"response": "<html>profile</html>", "url": "https://site/u"},
+    })
+    config = {
+        "modules": [{"name": "fs", "method": "json_api", "url": httpserver.url_for("/v1")}],
+    }
+    c = CloudflareWebgateChecker(logger=Mock(), config=config)
+    c.prepare(url="https://site/u", timeout=5)
+    body, status, err = await c.check()
+    assert err is not None
+    assert "no upstream status" in err.desc
+
+
+@pytest.mark.asyncio
 async def test_flaresolverr_solver_error_propagates(httpserver):
     httpserver.expect_request("/v1", method="POST").respond_with_json({
         "status": "error",
