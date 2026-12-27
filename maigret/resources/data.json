@@ -19620,14 +19620,22 @@
             ],
             "checkType": "message",
             "absenceStrs": [
-                "https://likee.video/@/"
+                "\"isEmpty\":1"
             ],
             "presenseStrs": [
-                "user_name"
+                "\"isEmpty\":0"
             ],
             "alexaRank": 92663,
             "url": "https://likee.video/@{username}",
             "urlMain": "https://likee.video",
+            "urlProbe": "https://api.like-video.com/likee-activity-flow-micro/official_website/WebView/getProfileDetail",
+            "requestMethod": "POST",
+            "requestPayload": {
+                "likeeId": "{username}"
+            },
+            "headers": {
+                "Content-Type": "application/json"
+            },
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
