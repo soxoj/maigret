@@ -696,7 +696,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
 
     # Summary
     lines.append("## Summary\n")
-    lines.append(f"{' '.join(str(brief).split())}\n")
+    lines.append(f"{_md_plain(brief)}\n")
 
     if all_fields:
         lines.append("**Information extracted from accounts:**\n")
