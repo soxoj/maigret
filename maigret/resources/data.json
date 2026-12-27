@@ -320884,6 +320884,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "Strikingly": {
+            "disabled": true,
+            "protection": [
+                "aws_waf_js_challenge"
+            ],
             "tags": [
                 "business"
             ],
