@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
+The file was updated on 2026-12-27. Maigret currently supports 30146 sites.
 
 ## Contents
 
@@ -18,9 +18,9 @@ The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29135/30151 = 96.63%
+- **Enabled sites:** 29135/30146 = 96.65%
 - **Check types:** message 19800 (67.96%), status_code 9261 (31.79%), response_url 74 (0.25%)
-- **Countries:** 95 tagged, 18781 sites (62.29%) have no country tag
+- **Countries:** 95 tagged, 18781 sites (62.3%) have no country tag
 
 ### Check strength
 
@@ -38,15 +38,15 @@ The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 
 ### Top 15 countries
 
-- (3444)	`ru`
-- (1429)	`de`
+- (3439)	`ru`
+- (1428)	`de`
 - (826)	`fr`
 - (533)	`pl`
 - (473)	`cn`
 - (435)	`nl`
 - (377)	`it`
 - (341)	`gb`
-- (259)	`ua`
+- (258)	`ua`
 - (239)	`cz`
 - (232)	`es`
 - (199)	`tr`
@@ -66,10 +66,10 @@ The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 - (1260)	`{urlMain}/u/{username} (Flarum)`
 - (867)	`/user/{username}`
 - (827)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (744)	`/{username}`
+- (742)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
-- (709)	`{urlMain}/index/8-0-{username} (uCoz)`
-- (634)	`/profile/{username}`
+- (708)	`{urlMain}/index/8-0-{username} (uCoz)`
+- (633)	`/profile/{username}`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -90,7 +90,7 @@ The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 - `Flarum`: 1256/1260 (99.7%)
 - `DLE`: 821/827 (99.3%)
 - `Gitea`: 707/741 (95.4%)
-- `uCoz`: 601/709 (84.8%)
+- `uCoz`: 601/708 (84.9%)
 - `MediaWikiJson`: 556/565 (98.4%)
 - `Discuz`: 546/551 (99.1%)
 - `MyBB`: 516/516 (100.0%)
@@ -132,14 +132,14 @@ The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 - (937)	`auto`
 - (824)	`education`
 - (698)	`video`
-- (668)	`sport`
-- (660)	`music`
+- (667)	`sport`
+- (659)	`music`
 - (433)	`blog`
 - (394)	`shopping`
 - (383)	`movies`
 - (378)	`business`
 - (315)	`porn`
-- (307)	`news`
+- (306)	`news`
 
 
 
@@ -449,7 +449,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.metal-archives.com) [Metal-archives (https://www.metal-archives.com)](https://www.metal-archives.com)*: top 5K, archive, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://figshare.com/) [figshare (https://figshare.com/)](https://figshare.com/)*: top 5K, education, research*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.kongregate.com/) [Kongregate (https://www.kongregate.com/)](https://www.kongregate.com/)*: top 5K, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://music.yandex.ru/) [YandexMusic (https://music.yandex.ru/)](https://music.yandex.ru/)*: top 5K, music, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://luma.com/) [Luma (https://luma.com/)](https://luma.com/)*: top 5K, networking, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://alternativeto.net/) [AlternativeTo (https://alternativeto.net/)](https://alternativeto.net/)*: top 5K, apps, discussion, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://crates.io/) [crates.io (https://crates.io/)](https://crates.io/)*: top 5K, coding*
@@ -545,7 +544,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.periscope.tv/) [PeriscopeMain (https://www.periscope.tv/)](https://www.periscope.tv/)*: top 10K, social, streaming, video*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://mssg.me) [mssg.me (https://mssg.me)](https://mssg.me)*: top 10K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nairaland.com/) [Nairaland Forum (https://www.nairaland.com/)](https://www.nairaland.com/)*: top 10K, forum, ng*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.sports.ru/) [sports.ru (https://www.sports.ru/)](https://www.sports.ru/)*: top 10K, ru, sport*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://banki.ru) [banki.ru (https://banki.ru)](https://banki.ru)*: top 10K, finance, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=http://colourlovers.com) [ColourLovers (http://colourlovers.com)](http://colourlovers.com)*: top 10K, art, design*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://lazada.sg) [lazada.sg (https://lazada.sg)](https://lazada.sg)*: top 10K, sg, shopping*
@@ -1080,7 +1078,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://phpc.social) [phpc.social (https://phpc.social)](https://phpc.social)*: top 100K, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://haxorware.com) [haxorware.com/forums (https://haxorware.com)](https://haxorware.com)*: top 100K, forum, hacking*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.root-me.org) [Root-me (https://www.root-me.org)](https://www.root-me.org)*: top 100K, hacking, ir, pk*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://tripster.ru) [Tripster (https://tripster.ru)](https://tripster.ru)*: top 100K, de, ru, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://lslv168.com) [lslv168.com (https://lslv168.com)](https://lslv168.com)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://vgtimes.ru) [Vgtimes/Games (https://vgtimes.ru)](https://vgtimes.ru)*: top 100K, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://vgtimes.ru) [Vgtimes (https://vgtimes.ru)](https://vgtimes.ru)*: top 100K, gaming, news, ru*
@@ -2102,7 +2099,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://camperforum.nl) [camperforum.nl (https://camperforum.nl)](https://camperforum.nl)*: top 10M, discussion, forum, nl*
 1. ![](https://www.google.com/s2/favicons?domain=https://xentr.net) [xentr.net (https://xentr.net)](https://xentr.net)*: top 10M, discussion, forum, tech, tr*
 1. ![](https://www.google.com/s2/favicons?domain=http://tv-games.ru/) [Tv-games (http://tv-games.ru/)](http://tv-games.ru/)*: top 10M, forum, ru*
-1. ![](https://www.google.com/s2/favicons?domain=http://rybnoe.net) [rybnoe.net (http://rybnoe.net)](http://rybnoe.net)*: top 10M, news, ru, ua*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://villagersandheroes.com) [villagersandheroes.com (https://villagersandheroes.com)](https://villagersandheroes.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://ufopaedia.org) [ufopaedia.org (https://ufopaedia.org)](https://ufopaedia.org)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.mdshooters.com) [Mdshooters (https://www.mdshooters.com)](https://www.mdshooters.com)*: top 10M, forum, us*, search is disabled
@@ -2176,7 +2172,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://movilab.org) [movilab.org (https://movilab.org)](https://movilab.org)*: top 10M, discussion, forum, fr, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wikirouge.net) [wikirouge.net (https://wikirouge.net)](https://wikirouge.net)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://harrika.fi/juttutupa) [harrika.fi/juttutupa (https://harrika.fi/juttutupa)](https://harrika.fi/juttutupa)*: top 10M, discussion, fi, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://nekto.me) [Nekto (https://nekto.me)](https://nekto.me)*: top 10M, dating, pt, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://wineberserkers.com/forum) [wineberserkers.com/forum (https://wineberserkers.com/forum)](https://wineberserkers.com/forum)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://systemli.social) [systemli.social (https://systemli.social)](https://systemli.social)*: top 10M, mastodon, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://tubefree.org) [tubefree.org (https://tubefree.org)](https://tubefree.org)*: top 10M, streaming, video*

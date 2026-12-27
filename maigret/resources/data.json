@@ -1928,24 +1928,6 @@
             "usernameClaimed": "6j2uh4rhp5d9gqgbynaqy2p75m",
             "usernameUnclaimed": "noonewouldeverusethis77777"
         },
-        "YandexMusic": {
-            "disabled": true,
-            "tags": [
-                "music",
-                "ru"
-            ],
-            "ignore403": true,
-            "headers": {
-                "Referer": "https://music.yandex.ru/users/test/playlists"
-            },
-            "checkType": "status_code",
-            "urlMain": "https://music.yandex.ru/",
-            "url": "https://music.yandex.ru/users/{username}/playlists",
-            "source": "Yandex",
-            "usernameClaimed": "YandexMusic",
-            "usernameUnclaimed": "noonewouldeverusethis77777",
-            "alexaRank": 4592
-        },
         "YandexZnatoki": {
             "tags": [
                 "ru"
@@ -11708,19 +11690,6 @@
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "sports.ru": {
-            "tags": [
-                "ru",
-                "sport"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 7886,
-            "urlMain": "https://www.sports.ru/",
-            "url": "https://www.sports.ru/profile/{username}/",
-            "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
         "Rodgersforum": {
             "tags": [
                 "forum",
@@ -18594,20 +18563,6 @@
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "Tripster": {
-            "disabled": true,
-            "tags": [
-                "de",
-                "ru",
-                "travel"
-            ],
-            "checkType": "status_code",
-            "alexaRank": 66129,
-            "urlMain": "https://tripster.ru",
-            "url": "https://tripster.ru/{username}/",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Chessclub": {
             "tags": [
                 "gaming"
@@ -24680,19 +24635,6 @@
                 "ru"
             ]
         },
-        "rybnoe.net": {
-            "disabled": true,
-            "tags": [
-                "news",
-                "ru",
-                "ua"
-            ],
-            "engine": "uCoz",
-            "alexaRank": 468763,
-            "urlMain": "http://rybnoe.net",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Pogovorim": {
             "tags": [
                 "by",
@@ -25442,21 +25384,6 @@
             "alexaRank": 612390,
             "urlMain": "http://www.forumjizni.ru",
             "usernameClaimed": "luhoy2",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "disabled": true
-        },
-        "Nekto": {
-            "tags": [
-                "dating",
-                "pt",
-                "ru"
-            ],
-            "regexCheck": "^[^\\.]+$",
-            "checkType": "response_url",
-            "alexaRank": 501199,
-            "urlMain": "https://nekto.me",
-            "url": "https://nekto.me/{username}/",
-            "usernameClaimed": "green",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "disabled": true
         },
