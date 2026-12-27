@@ -1752,3 +1752,56 @@ def test_hipforums_configuration(default_db):
     )
     assert site.presense_strs == ['"username":"{username}"']
     assert site.absence_strs == ['{"results":[]}']
+
+
+def _engine_entry_status(default_db, engine, body, username="noonewouldeverusethis7"):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    name = next(n for n, s in default_db.sites_dict.items() if s.engine == engine)
+    site = default_db.sites_dict[name]
+    url = site.url.format(
+        urlMain=site.url_main, urlSubpath=site.url_subpath, username=username
+    )
+    info = {"username": username, "parsing_enabled": False, "url_user": url, "url_probe": url}
+    return process_site_result((body, 200, None), Mock(), Mock(), info, site)["status"]
+
+
+def test_login_wall_is_not_presence_evidence(default_db):
+    """A board that refuses to show a profile to a guest says nothing about
+    whether the account exists. Three engines used the refusal wording as a
+    presence marker, so a login wall came back CLAIMED at high confidence."""
+    for engine, wall in (
+        (
+            "XenForo",
+            "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+        ),
+        ("phpBB", "You must be logged in to do that."),
+        ("uCoz", "Гостям запрещено просматривать персональные страницы пользователей."),
+    ):
+        result = _engine_entry_status(default_db, engine, f"<html><body>{wall}</body></html>")
+        assert result.status == MaigretCheckStatus.UNKNOWN, engine
+        # an unknown result never carries a confidence level
+        assert result.confidence is None, engine
+
+
+def test_no_engine_treats_a_login_wall_as_a_presence_marker(default_db):
+    """Login-wall wording belongs in the entry's errors table (a refusal is
+    not evidence of an account), never in presenseStrs."""
+    phrases = (
+        "must be logged in",
+        "must be logged-in",
+        "авторизованы",
+        "войти на форум",
+        "гостям запрещено",
+        "eingeloggt",
+        "ingelogd",
+        "להתחבר",
+    )
+    offenders = []
+    for engine in default_db.engines:
+        for marker in engine.site.get("presenseStrs") or []:
+            if any(phrase in marker.lower() for phrase in phrases):
+                offenders.append((engine.name, marker))
+    assert not offenders, offenders

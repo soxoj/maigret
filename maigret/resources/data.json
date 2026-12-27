@@ -332031,20 +332031,22 @@
                     "Het gespecificeerde lid kan niet gevonden worden."
                 ],
                 "presenseStrs": [
-                    "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
-                    "Для того, чтобы это сделать, нужно сначала войти на форум.",
-                    "You must be logged-in to do that.",
-                    "You must be logged in to do that.",
-                    "הינך נדרש להתחבר כדי לבצע פעולה זו.",
-                    "برای انجام این کار باید به انجمن ورود کنید",
                     "memberHeader-content",
-                    "profilePage",
-                    "Du musst eingeloggt sein, um das zu tun.",
-                    "Dazu muss man eingeloggt sein.",
-                    "Je moet ingelogd zijn om dat te doen."
+                    "profilePage"
                 ],
                 "checkType": "message",
-                "url": "{urlMain}{urlSubpath}/members/?username={username}"
+                "url": "{urlMain}{urlSubpath}/members/?username={username}",
+                "errors": {
+                    "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.": "Member profile is hidden from guests",
+                    "Для того, чтобы это сделать, нужно сначала войти на форум.": "Member profile is hidden from guests",
+                    "You must be logged-in to do that.": "Member profile is hidden from guests",
+                    "You must be logged in to do that.": "Member profile is hidden from guests",
+                    "הינך נדרש להתחבר כדי לבצע פעולה זו.": "Member profile is hidden from guests",
+                    "برای انجام این کار باید به انجمن ورود کنید": "Member profile is hidden from guests",
+                    "Du musst eingeloggt sein, um das zu tun.": "Member profile is hidden from guests",
+                    "Dazu muss man eingeloggt sein.": "Member profile is hidden from guests",
+                    "Je moet ingelogd zijn om dat te doen.": "Member profile is hidden from guests"
+                }
             },
             "presenseStrs": [
                 "XenForo"
@@ -332084,11 +332086,11 @@
                     "Не найдено ни одного пользователя по заданным критериям"
                 ],
                 "presenseStrs": [
-                    "You must be logged in to do that.",
                     "./memberlist.php?mode=viewprofile"
                 ],
                 "errors": {
-                    "Je moet geregistreerd en aangemeld zijn om toegang te hebben tot de ledenlijst.": "Member list requires login"
+                    "Je moet geregistreerd en aangemeld zijn om toegang te hebben tot de ledenlijst.": "Member list requires login",
+                    "You must be logged in to do that.": "Member list requires login"
                 },
                 "checkType": "message",
                 "url": "{urlMain}{urlSubpath}/memberlist.php?username={username}"
@@ -332122,18 +332124,20 @@
                 ],
                 "presenseStrs": [
                     "udtlb\">Пользователь:</div>",
-                    "Гостям запрещено просматривать данную страницу, пожалуйста войдите на сайт как пользователь.",
                     "<center><b>Личные данные</b>",
-                    "Гостям запрещено просматривать данную страницу, пожалуйста, войдите на сайт как пользователь.",
                     "<img alt=\"\" name=\"rankimg\" border=\"0\" src=\"/.s/rnk/",
-                    "Гостям запрещено просматривать персональные страницы пользователей.",
                     "profile-section-name",
                     "webo4ka_dannii",
                     "Дата регистрации"
                 ],
                 "checkType": "message",
                 "regexCheck": "^[^\\.\\-]+$",
-                "url": "{urlMain}/index/8-0-{username}"
+                "url": "{urlMain}/index/8-0-{username}",
+                "errors": {
+                    "Гостям запрещено просматривать данную страницу, пожалуйста войдите на сайт как пользователь.": "Profile is hidden from guests",
+                    "Гостям запрещено просматривать данную страницу, пожалуйста, войдите на сайт как пользователь.": "Profile is hidden from guests",
+                    "Гостям запрещено просматривать персональные страницы пользователей.": "Profile is hidden from guests"
+                }
             }
         },
         "vBulletin": {
