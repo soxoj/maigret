@@ -7552,9 +7552,6 @@
                 "news",
                 "tech"
             ],
-            "errors": {
-                "You must be logged-in to do that.": "Login required"
-            },
             "engine": "XenForo",
             "alexaRank": 2509,
             "urlMain": "http://www.techspot.com/community/",
@@ -15577,9 +15574,6 @@
                 "sport"
             ],
             "engine": "XenForo",
-            "errors": {
-                "You must be logged-in to do that.": "Login required"
-            },
             "urlMain": "https://forums.golfmonthly.com",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -20279,9 +20273,6 @@
                 "forum",
                 "tech"
             ],
-            "errors": {
-                "You must be logged-in to do that.": "Login required"
-            },
             "engine": "XenForo",
             "alexaRank": 126462,
             "urlMain": "http://www.droidforums.net/",
@@ -28638,9 +28629,6 @@
                 "hacking",
                 "ru"
             ],
-            "errors": {
-                "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.": "Login required"
-            },
             "engine": "XenForo",
             "urlMain": "https://xss.is",
             "usernameClaimed": "adam",
