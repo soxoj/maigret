@@ -828,6 +828,17 @@ async def main():
         proxy_error = validate_proxy_url(args.proxy)
         if proxy_error:
             arg_parser.error(proxy_error)
+    # Same check for the Tor and I2P gateways. A malformed value used to
+    # surface only inside each worker, as a traceback per site, and the run
+    # still ended with exit code 0. An empty value keeps meaning "no gateway".
+    for option, gateway in (
+        ("--tor-proxy", args.tor_proxy),
+        ("--i2p-proxy", args.i2p_proxy),
+    ):
+        if gateway:
+            gateway_error = validate_proxy_url(gateway, option=option)
+            if gateway_error:
+                arg_parser.error(gateway_error)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
     check_optional_report_backends(args, arg_parser)
