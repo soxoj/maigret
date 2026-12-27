@@ -103,6 +103,8 @@ This is recommended for **Docker containers**, **CI pipelines**, and **air-gappe
      - GitHub raw URL
      - URL of the metadata file (for custom mirrors)
 
+**Sites you added** with ``--submit`` are kept when the database is updated, unless the new database has a site of the same name. They are listed in ``~/.maigret/local_sites.json``; remove one there to drop it for good. Other local edits, such as changes to an existing site or sites disabled by ``--self-check --auto-disable``, are replaced; use your own file with ``--db`` to keep them.
+
 **Using a custom database** with ``--db`` always skips auto-update — you are explicitly choosing your data source.
 
 .. _activation-token-cache:

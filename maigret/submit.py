@@ -749,5 +749,6 @@ class Submitter:
                 print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
                 final_site.disabled = False
         self.db.update_site(final_site)
+        self.added_site = None if old_site else final_site
 
         return True

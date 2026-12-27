@@ -46,6 +46,7 @@ DEFAULT_CHECK_INTERVAL_HOURS = 24
 MAIGRET_HOME = path.expanduser("~/.maigret")
 CACHED_DB_PATH = path.join(MAIGRET_HOME, "data.json")
 STATE_PATH = path.join(MAIGRET_HOME, "autoupdate_state.json")
+LOCAL_SITES_PATH = path.join(MAIGRET_HOME, "local_sites.json")
 BUNDLED_DB_PATH = path.join(path.dirname(path.realpath(__file__)), "resources", "data.json")
 
 
@@ -190,6 +191,9 @@ def _download_and_verify(
             _print_warning("DB auto-update: invalid database structure")
             return None
 
+        if _add_local_sites(data):
+            content = json.dumps(data, indent=4, ensure_ascii=False).encode("utf-8")
+
         pending = memoryview(content)
         while pending:
             written = os.write(tmp_fd, pending)
@@ -222,6 +226,49 @@ def _best_local() -> str:
         except (json.JSONDecodeError, UnicodeDecodeError, OSError):
             pass
     return BUNDLED_DB_PATH
+
+
+def _load_local_sites() -> dict:
+    try:
+        with open(LOCAL_SITES_PATH, "r", encoding="utf-8") as f:
+            local_sites = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(local_sites, dict):
+        return {}
+    return {name: site for name, site in local_sites.items() if isinstance(site, dict)}
+
+
+def remember_local_site(name: str, entry: dict) -> None:
+    """Keep a site added with --submit, for _add_local_sites() to restore."""
+    local_sites = _load_local_sites()
+    local_sites[name] = entry
+    try:
+        _ensure_maigret_home()
+        with open(LOCAL_SITES_PATH, "w", encoding="utf-8") as f:
+            json.dump(local_sites, f, indent=4, ensure_ascii=False)
+    except OSError as e:
+        _print_warning(f"The next database update will remove {name}: {e}")
+
+
+def _add_local_sites(data: dict) -> bool:
+    """Put the user's own sites into a downloaded database.
+
+    An update replaces the whole file --submit wrote to. A site the downloaded
+    database has as well is left as downloaded: it was accepted upstream and is
+    maintained there from now on.
+    """
+    missing = {
+        name: entry
+        for name, entry in _load_local_sites().items()
+        if name not in data["sites"]
+        # an engine dropped upstream would make the whole database unreadable
+        and entry.get("engine") in (None, *data["engines"])
+    }
+    if missing:
+        data["sites"].update(missing)
+        _print_info(f"DB auto-update: kept your own sites: {', '.join(missing)}")
+    return bool(missing)
 
 
 def _now_iso() -> str:
