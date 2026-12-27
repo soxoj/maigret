@@ -414,6 +414,7 @@ def build_reports(general_results, usernames, session_key, proxy=None):
             if (
                 site_data.get('status')
                 and site_data['status'].status == MaigretCheckStatus.CLAIMED
+                and not site_data.get('is_similar')
             ):
                 claimed_profiles.append(
                     {
