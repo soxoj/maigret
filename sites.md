@@ -18,16 +18,16 @@ The file was updated on 2026-12-27. Maigret currently supports 30578 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29567/30578 = 96.69%
-- **Check types:** message 20063 (67.86%), status_code 9430 (31.89%), response_url 74 (0.25%)
+- **Enabled sites:** 29569/30578 = 96.7%
+- **Check types:** message 20065 (67.86%), status_code 9430 (31.89%), response_url 74 (0.25%)
 - **Countries:** 99 tagged, 18896 sites (61.8%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13089/29567 = 44.27% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9430/29567 = 31.89% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3659/29567 = 12.38% (presence or absence strings, not both)
-- **Message checks without presence markers:** 297/29567 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13089/29569 = 44.27% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9430/29569 = 31.89% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3659/29569 = 12.37% (presence or absence strings, not both)
+- **Message checks without presence markers:** 297/29569 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -1559,7 +1559,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wikiberal.org) [wikiberal.org/wiki (https://www.wikiberal.org)](https://www.wikiberal.org)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-quicky.win) [wiki-quicky.win (https://wiki-quicky.win)](https://wiki-quicky.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://tabletennisdaily.com/forum) [tabletennisdaily.com/forum (https://tabletennisdaily.com/forum)](https://tabletennisdaily.com/forum)*: top 10M, discussion, forum, sport*
-1. ![](https://www.google.com/s2/favicons?domain=https://loveplanet.ru) [Loveplanet (https://loveplanet.ru)](https://loveplanet.ru)*: top 10M, dating, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://loveplanet.ru) [Loveplanet (https://loveplanet.ru)](https://loveplanet.ru)*: top 10M, dating, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://sevenstring.org) [sevenstring.org (https://sevenstring.org)](https://sevenstring.org)*: top 10M, forum, hobby, music*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-saloon.win) [wiki-saloon.win (https://wiki-saloon.win)](https://wiki-saloon.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://criu.org) [criu.org (https://criu.org)](https://criu.org)*: top 10M, coding, tech, wiki*
@@ -1645,7 +1645,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-cable.win) [wiki-cable.win (https://wiki-cable.win)](https://wiki-cable.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://scicomm.xyz) [scicomm.xyz (https://scicomm.xyz)](https://scicomm.xyz)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.michigan-sportsman.com/forum/) [michigan-sportsman.com (http://www.michigan-sportsman.com/forum/)](http://www.michigan-sportsman.com/forum/)*: top 10M, forum, us*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.chipmaker.ru) [Chipmaker (https://www.chipmaker.ru)](https://www.chipmaker.ru)*: top 10M, forum, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.chipmaker.ru) [Chipmaker (https://www.chipmaker.ru)](https://www.chipmaker.ru)*: top 10M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-club.win) [wiki-club.win (https://wiki-club.win)](https://wiki-club.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki-neon.win) [wiki-neon.win (https://wiki-neon.win)](https://wiki-neon.win)*: top 10M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://ifwiki.org) [ifwiki.org (https://ifwiki.org)](https://ifwiki.org)*: top 10M, wiki*
