@@ -13,11 +13,15 @@ from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file, split_tag_list
+from maigret.utils import (
+    extract_usernames,
+    get_random_user_agent,
+    read_input_file,
+    split_tag_list,
+)
 
 try:
     from socid_extractor import extract, parse
-    from socid_extractor.main import HEADERS
 except ImportError as e:
     raise ImportError(
         "Missing dependency: socid_extractor\n\n"
@@ -28,6 +32,12 @@ except ImportError as e:
         "Then run Maigret as:\n"
         "    python -m maigret <username>"
     ) from e
+
+try:
+    from socid_extractor.main import HEADERS
+except ImportError:
+    # Not a documented export, a later version may move it
+    HEADERS = {}
 
 
 from .__version__ import __version__
@@ -86,7 +96,7 @@ def _fetch_page(url, headers, timeout, proxy) -> str:
         return page
 
     # socid_extractor.parse() takes no proxy, so make the same request here
-    request_headers = dict(HEADERS)
+    request_headers = dict(HEADERS or {'User-Agent': get_random_user_agent()})
     request_headers.update(headers)
     proxy = normalize_proxy_scheme(proxy, REQUESTS_TRANSPORT)
     response = requests.get(
