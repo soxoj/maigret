@@ -974,6 +974,20 @@ def generate_report_context(username_results: list):
     }
 
 
+# A spreadsheet evaluates a cell that starts with one of these, so a scanned
+# name or an extracted field shaped like a formula runs when the report is
+# opened. Prefixing an apostrophe is the convention Excel, LibreOffice and
+# Sheets all read as "literal text".
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _csv_safe(value):
+    """Return ``value`` so a spreadsheet reads it as text, not as a formula."""
+    if isinstance(value, str) and value[:1] in _CSV_FORMULA_PREFIXES:
+        return "'" + value
+    return value
+
+
 def generate_csv_report(username: str, results: dict, csvfile):
     writer = csv.writer(csvfile)
     writer.writerow(
@@ -997,13 +1011,13 @@ def generate_csv_report(username: str, results: dict, csvfile):
             status = str(result_status.status)
         writer.writerow(
             [
-                username,
-                site,
-                results[site].get("url_main", ""),
-                results[site].get("url_user", ""),
-                status,
+                _csv_safe(username),
+                _csv_safe(site),
+                _csv_safe(results[site].get("url_main", "")),
+                _csv_safe(results[site].get("url_user", "")),
+                _csv_safe(status),
                 results[site].get("http_status", 0),
-                error_reason,
+                _csv_safe(error_reason),
             ]
         )
 
