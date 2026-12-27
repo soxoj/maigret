@@ -1160,6 +1160,14 @@ async def main():
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
 
+        # Out of range, the port is not refused: a negative one ends in an
+        # OverflowError traceback, and one above 65535 is taken modulo 65536,
+        # so the server comes up on a port nobody asked for.
+        if not 1 <= port <= 65535:
+            arg_parser.error(
+                f"--web port must be between 1 and 65535, got {port}"
+            )
+
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
         app.run(host=host, port=port)
