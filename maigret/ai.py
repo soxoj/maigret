@@ -152,6 +152,14 @@ async def _stream_response(resp, spinner, first_token):
             chunk = json.loads(data_str)
         except json.JSONDecodeError:
             continue
+        error = chunk.get("error")
+        if error:
+            # The 200 is already sent when a reply fails halfway, so the server
+            # reports it as an event instead of an HTTP status.
+            if not first_token:
+                print()
+            message = error.get("message") if isinstance(error, dict) else None
+            raise RuntimeError(f"OpenAI API error: {str(message or error)[:500]}")
         choices = chunk.get("choices", [])
         if not choices:
             continue
