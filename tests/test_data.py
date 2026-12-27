@@ -123,6 +123,15 @@ def test_cgtrader_disabled_behind_aws_waf(default_db):
     assert "aws_waf_js_challenge" in site.protection
 
 
+def test_strikingly_disabled_behind_aws_waf(default_db):
+    """Strikingly answers random profile probes from datacenter addresses with
+    an AWS WAF challenge (HTTP 202, then a 404 on refetch), which its
+    status_code check reads as a found account (#3886)."""
+    site = default_db.sites_dict["Strikingly"]
+    assert site.disabled is True
+    assert "aws_waf_js_challenge" in site.protection
+
+
 def test_wikiapiary_reload_page_is_an_error(default_db):
     """While its proxy reloads, the site answers every username with HTTP 200
     and the same waiting page (#3870)."""

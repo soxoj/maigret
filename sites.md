@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
+The file was updated on 2026-12-27. Maigret currently supports 30151 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-26. Maigret currently supports 30151 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29135/30151 = 96.63%
-- **Check types:** message 19800 (67.96%), status_code 9261 (31.79%), response_url 74 (0.25%)
+- **Enabled sites:** 29134/30151 = 96.63%
+- **Check types:** message 19800 (67.96%), status_code 9260 (31.78%), response_url 74 (0.25%)
 - **Countries:** 95 tagged, 18781 sites (62.29%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12759/29135 = 43.79% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9261/29135 = 31.79% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3498/29135 = 12.01% (presence or absence strings, not both)
-- **Message checks without presence markers:** 294/29135 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12758/29134 = 43.79% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9260/29134 = 31.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3498/29134 = 12.01% (presence or absence strings, not both)
+- **Message checks without presence markers:** 294/29134 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -423,7 +423,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://ultimate-guitar.com/) [Ultimate-Guitar (https://ultimate-guitar.com/)](https://ultimate-guitar.com/)*: top 5K, education, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://chaturbate.com) [ChaturBate (https://chaturbate.com)](https://chaturbate.com)*: top 5K, porn, streaming, video, webcam*
 1. ![](https://www.google.com/s2/favicons?domain=https://hackerone.com/) [HackerOne (https://hackerone.com/)](https://hackerone.com/)*: top 5K, coding, hacking, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://mystrikingly.com/) [Strikingly (https://mystrikingly.com/)](https://mystrikingly.com/)*: top 5K, business*
+1. ![](https://www.google.com/s2/favicons?domain=https://mystrikingly.com/) [Strikingly (https://mystrikingly.com/)](https://mystrikingly.com/)*: top 5K, business*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://heylink.me/) [HeyLink.me (https://heylink.me/)](https://heylink.me/)*: top 5K, links*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.myfitnesspal.com/) [MyFitnessPal (https://www.myfitnesspal.com/)](https://www.myfitnesspal.com/)*: top 5K, apps, sport*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.bible.com/) [Bible.com (https://www.bible.com/)](https://www.bible.com/)*: top 5K, education, reading, social*
