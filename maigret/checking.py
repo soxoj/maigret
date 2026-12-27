@@ -144,6 +144,59 @@ SUPPORTED_IDS = (
 
 BAD_CHARS = "#"
 
+# A response body is attacker-controlled: the site decides its length. Without a
+# bound, one page (or one redirect target) sets the memory ceiling for the whole
+# run, and the web UI scans inside a shared process. 10 MiB is far above a real
+# profile page (the largest run into a few MiB), so ordinary checks are
+# unaffected; a longer body is cut at the cap and the check still runs on what
+# arrived.
+MAX_RESPONSE_BYTES = 10 * 1024 * 1024
+RESPONSE_CHUNK_BYTES = 64 * 1024
+
+
+async def _read_body_limited(response, limit: int) -> Tuple[bytes, bool]:
+    """Read at most ``limit`` bytes of an aiohttp response body.
+
+    Returns the bytes read and whether the body was longer than the limit. The
+    connection is closed when iteration stops early, so the rest of an oversized
+    body is never pulled into memory.
+    """
+    buffer = bytearray()
+    async for chunk in response.content.iter_chunked(RESPONSE_CHUNK_BYTES):
+        room = limit - len(buffer)
+        if len(chunk) > room:
+            buffer.extend(chunk[:room])
+            return bytes(buffer), True
+        buffer.extend(chunk)
+    return bytes(buffer), False
+
+
+async def _read_curl_body_limited(response, limit: int) -> Tuple[bytes, bool]:
+    """The same bound for a curl_cffi response opened with ``stream=True``."""
+    buffer = bytearray()
+    async for chunk in response.aiter_content():
+        room = limit - len(buffer)
+        if len(chunk) > room:
+            buffer.extend(chunk[:room])
+            return bytes(buffer), True
+        buffer.extend(chunk)
+    return bytes(buffer), False
+
+
+def _decode_curl_body(response, raw: bytes) -> str:
+    """Decode like ``curl_cffi``'s ``Response.text`` does.
+
+    ``text`` decodes the buffered body with the response encoding (header
+    charset or utf-8) and falls back to utf-8-sig when that codec is unknown;
+    the streaming path has to reproduce it because it never buffers ``.content``.
+    """
+    if not raw:
+        return ""
+    try:
+        return raw.decode(response.encoding, errors="replace")
+    except (UnicodeDecodeError, LookupError):
+        return raw.decode("utf-8-sig", errors="replace")
+
 
 def build_cloudflare_bypass_config(
     settings_obj: Optional[Any], force_enable: bool = False
@@ -306,7 +359,14 @@ class SimpleAiohttpChecker(CheckerBase):
                     ):
                         logger.debug(f"Self-redirect to {url}, retrying")
                         continue
-                    response_content = await response.content.read()
+                    response_content, truncated = await _read_body_limited(
+                        response, MAX_RESPONSE_BYTES
+                    )
+                    if truncated:
+                        logger.warning(
+                            f"Response body from {url} exceeded "
+                            f"{MAX_RESPONSE_BYTES} bytes, truncated"
+                        )
                     charset = self.encoding or response.charset or "utf-8"
                     try:
                         decoded_content = response_content.decode(charset, "ignore")
@@ -522,17 +582,35 @@ class CurlCffiChecker(CheckerBase):
                         else:
                             kwargs['json'] = self.payload
 
+                    # stream=True keeps libcurl from buffering the whole body
+                    # before it is handed over; the cap is applied while reading.
+                    stream = self.method.lower() != 'head'
                     if self.method.lower() == 'post':
-                        response = await session.post(**kwargs)
+                        response = await session.post(stream=stream, **kwargs)
                     elif self.method.lower() == 'head':
                         response = await session.head(**kwargs)
                     else:
-                        response = await session.get(**kwargs)
+                        response = await session.get(stream=stream, **kwargs)
 
                     status_code = response.status_code
                     if self.encoding:
                         response.encoding = self.encoding
-                    decoded_content = response.text
+                    try:
+                        if stream:
+                            raw, truncated = await _read_curl_body_limited(
+                                response, MAX_RESPONSE_BYTES
+                            )
+                            if truncated:
+                                self.logger.warning(
+                                    f"Response body from {self.url} exceeded "
+                                    f"{MAX_RESPONSE_BYTES} bytes, truncated"
+                                )
+                            decoded_content = _decode_curl_body(response, raw)
+                        else:
+                            decoded_content = response.text
+                    finally:
+                        if stream:
+                            await response.aclose()
 
                     self.logger.debug(decoded_content)
 
