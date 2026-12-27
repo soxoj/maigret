@@ -1,5 +1,6 @@
 """Offline CLI coverage for identifier values shared by different ID types."""
 
+import asyncio
 import importlib
 import json
 import logging
@@ -246,3 +247,24 @@ async def test_long_and_unsafe_usernames_still_get_reports(cli, tmp_path):
     assert 'report_x_y.txt' in names
     assert len(names) == 2
     assert all(len(n.encode()) < 255 for n in names)
+
+
+@pytest.mark.parametrize(
+    'flags, filename',
+    [
+        (['--txt'], 'report_alice.txt'),
+        (['--csv'], 'report_alice.csv'),
+        (['--json', 'simple'], 'report_alice_simple.json'),
+        (['--xmind'], 'report_alice.xmind'),
+    ],
+)
+async def test_interrupted_username_gets_its_report(cli, tmp_path, flags, filename):
+    run, search, reports = cli
+    search.side_effect = asyncio.CancelledError
+
+    calls = await run([*flags, 'alice', 'bob'])
+
+    assert [username for username, _, _ in calls] == ['alice']
+    assert (tmp_path / filename).exists()
+    assert not list(tmp_path.glob('report_bob*'))
+    assert [u for u, _, _ in reports.call_args.args[0]] == ['alice']
