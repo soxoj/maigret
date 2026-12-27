@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-27. Maigret currently supports 30484 sites.
+The file was updated on 2026-12-27. Maigret currently supports 30483 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-27. Maigret currently supports 30484 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29468/30484 = 96.67%
-- **Check types:** message 20063 (68.08%), status_code 9331 (31.66%), response_url 74 (0.25%)
-- **Countries:** 97 tagged, 18889 sites (61.96%) have no country tag
+- **Enabled sites:** 29467/30483 = 96.67%
+- **Check types:** message 20063 (68.09%), status_code 9330 (31.66%), response_url 74 (0.25%)
+- **Countries:** 97 tagged, 18889 sites (61.97%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 12990/29468 = 44.08% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9331/29468 = 31.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3659/29468 = 12.42% (presence or absence strings, not both)
-- **Message checks without presence markers:** 297/29468 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 12989/29467 = 44.08% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9330/29467 = 31.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3659/29467 = 12.42% (presence or absence strings, not both)
+- **Message checks without presence markers:** 297/29467 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -41,7 +41,7 @@ The file was updated on 2026-12-27. Maigret currently supports 30484 sites.
 - (3461)	`ru`
 - (1444)	`de`
 - (840)	`fr`
-- (547)	`cn`
+- (546)	`cn`
 - (536)	`pl`
 - (437)	`nl`
 - (384)	`it`
@@ -75,7 +75,7 @@ The file was updated on 2026-12-27. Maigret currently supports 30484 sites.
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (507)	`/@{username}`
 - (505)	`{urlMain}/{username} (GitLab)`
-- (430)	`/u/{username}`
+- (429)	`/u/{username}`
 - (412)	`/users/{username}`
 
 
@@ -121,7 +121,7 @@ The file was updated on 2026-12-27. Maigret currently supports 30484 sites.
 ### Top 20 tags
 
 - (19816)	`forum`
-- (6180)	`discussion`
+- (6179)	`discussion`
 - (3734)	`tech`
 - (2190)	`gaming`
 - (1948)	`social`
@@ -30322,7 +30322,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://asianfilmweb.de) [asianfilmweb.de (https://asianfilmweb.de)](https://asianfilmweb.de)*: top 100M, de, forum, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://atlas.dustforce.com) [atlas.dustforce.com (https://atlas.dustforce.com)](https://atlas.dustforce.com)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://automobili.hr) [automobili.hr (https://automobili.hr)](https://automobili.hr)*: top 100M, auto, hr*
-1. ![](https://www.google.com/s2/favicons?domain=https://balacha.com) [balacha.com (https://balacha.com)](https://balacha.com)*: top 100M, cn, discussion, medicine*
 1. ![](https://www.google.com/s2/favicons?domain=https://banana.by) [banana.by (https://banana.by)](https://banana.by)*: top 100M, by, discussion*
 1. ![](https://www.google.com/s2/favicons?domain=https://bbs.23pili.com) [bbs.23pili.com (https://bbs.23pili.com)](https://bbs.23pili.com)*: top 100M, anime, cn, forum, movies*
 1. ![](https://www.google.com/s2/favicons?domain=https://bbs.agenew.cn) [bbs.agenew.cn (https://bbs.agenew.cn)](https://bbs.agenew.cn)*: top 100M, cn, forum, tech*

@@ -326758,18 +326758,6 @@
                 "class=\"ppress-dpf-profile-body-item\""
             ]
         },
-        "balacha.com": {
-            "tags": [
-                "cn",
-                "discussion",
-                "medicine"
-            ],
-            "urlMain": "https://balacha.com",
-            "usernameClaimed": "haresome",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://balacha.com/u/{username}",
-            "checkType": "status_code"
-        },
         "banana.by": {
             "tags": [
                 "by",
@@ -330462,7 +330450,7 @@
                 "tw"
             ],
             "urlMain": "https://eprice.com.tw",
-            "usernameClaimed": "jigfnopm",
+            "usernameClaimed": "kukugi",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.eprice.com.tw/member/blog/?u={username}",
             "checkType": "message",
