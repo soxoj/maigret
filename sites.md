@@ -18,16 +18,16 @@ The file was updated on 2026-12-28. Maigret currently supports 29100 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28067/29100 = 96.45%
-- **Check types:** message 19637 (69.96%), status_code 8358 (29.78%), response_url 72 (0.26%)
+- **Enabled sites:** 28068/29100 = 96.45%
+- **Check types:** message 19637 (69.96%), status_code 8359 (29.78%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 18184 sites (62.49%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11720/28067 = 41.76% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8358/28067 = 29.78% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3362/28067 = 11.98% (presence or absence strings, not both)
-- **Message checks without presence markers:** 290/28067 = 1.03% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11721/28068 = 41.76% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8359/28068 = 29.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3362/28068 = 11.98% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/28068 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -8670,7 +8670,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://palsta.keskuskentta.fi) [palsta.keskuskentta.fi (https://palsta.keskuskentta.fi)](https://palsta.keskuskentta.fi)*: top 100M, discussion, fi, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://panelium.com.tr) [panelium.com.tr (https://panelium.com.tr)](https://panelium.com.tr)*: top 100M, discussion, forum, tr*
 1. ![](https://www.google.com/s2/favicons?domain=https://pankreatitu.info) [pankreatitu.info (https://pankreatitu.info)](https://pankreatitu.info)*: top 100M, discussion, forum, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://pari-ot-internet.com) [pari-ot-internet.com (https://pari-ot-internet.com)](https://pari-ot-internet.com)*: top 100M, business, discussion, finance, forum*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://pari-ot-internet.com) [pari-ot-internet.com (https://pari-ot-internet.com)](https://pari-ot-internet.com)*: top 100M, business, discussion, finance, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://picaxeforum.co.uk) [picaxeforum.co.uk (https://picaxeforum.co.uk)](https://picaxeforum.co.uk)*: top 100M, discussion, forum, gb, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://pigeon-vole.fr/forum) [pigeon-vole.fr/forum (https://pigeon-vole.fr/forum)](https://pigeon-vole.fr/forum)*: top 100M, discussion, forum, fr, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://platforma.slovensko.digital) [platforma.slovensko.digital (https://platforma.slovensko.digital)](https://platforma.slovensko.digital)*: top 100M, discussion, forum, tech*

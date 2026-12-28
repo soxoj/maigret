@@ -93425,8 +93425,7 @@
             "usernameClaimed": "wseobg",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://pari-ot-internet.com/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "picaxeforum.co.uk": {
             "tags": [
@@ -314182,8 +314181,7 @@
                     "Profilini görüntülemek istediğiniz üye bulunamadı.",
                     "您查询的帐号资料不存在。",
                     "العضو الذي تحاول أن مشاهد معلوماته الشخصية غير موجود.",
-                    "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।",
-                    "dessen Profil Sie anschauen möchten, existiert nicht"
+                    "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।"
                 ],
                 "errors": {
                     "Many apologies, but you can't view profiles.": "Profiles are hidden from guests",
