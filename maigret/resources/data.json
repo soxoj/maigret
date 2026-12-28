@@ -336427,6 +336427,816 @@
             "absenceStrs": [
                 ">Пользователь с таким именем не найден.<"
             ]
+        },
+        "dangly.parts": {
+            "engine": "PeerTube",
+            "urlMain": "https://dangly.parts",
+            "usernameClaimed": "kirashop",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "virtual-girls-are.definitely-for.me": {
+            "engine": "PeerTube",
+            "urlMain": "https://virtual-girls-are.definitely-for.me",
+            "usernameClaimed": "eatyourmbr",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.pavel-english.ru": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.pavel-english.ru",
+            "usernameClaimed": "pavel_tomsk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.rijnijssel.nl": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.rijnijssel.nl",
+            "usernameClaimed": "m.poelmans",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.pcf.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.pcf.fr",
+            "usernameClaimed": "pcf69",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.plataformess.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.plataformess.org",
+            "usernameClaimed": "xes",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tv.nizika.tv": {
+            "engine": "PeerTube",
+            "urlMain": "https://tv.nizika.tv",
+            "usernameClaimed": "pantsu_prophet",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.rs-einrich.de": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.rs-einrich.de",
+            "usernameClaimed": "c.meyer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "cec-ptube.mpu.edu.mo": {
+            "engine": "PeerTube",
+            "urlMain": "https://cec-ptube.mpu.edu.mo",
+            "usernameClaimed": "jovy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos.coletivos.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos.coletivos.org",
+            "usernameClaimed": "sharpknives",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.luanti.ru": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.luanti.ru",
+            "usernameClaimed": "doubrasp",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.audiovisuel-participatif.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.audiovisuel-participatif.org",
+            "usernameClaimed": "videosurmarne",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "ritatube.ritacollege.be": {
+            "engine": "PeerTube",
+            "urlMain": "https://ritatube.ritacollege.be",
+            "usernameClaimed": "2300067",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.interior.edu.uy": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.interior.edu.uy",
+            "usernameClaimed": "dprieto",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tubulus.openlatin.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://tubulus.openlatin.org",
+            "usernameClaimed": "pelliculaelatinae",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos.yeswiki.net": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos.yeswiki.net",
+            "usernameClaimed": "parlementdesliens",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "oetube.service.tib.eu": {
+            "engine": "PeerTube",
+            "urlMain": "https://oetube.service.tib.eu",
+            "usernameClaimed": "simon_worthington",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.nogafa.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.nogafa.org",
+            "usernameClaimed": "nogafa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.casually.cat": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.casually.cat",
+            "usernameClaimed": "casuallynoted",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.tn": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.tn",
+            "usernameClaimed": "anas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.distrilab.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.distrilab.fr",
+            "usernameClaimed": "lab_12",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "watch.tacticaltech.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://watch.tacticaltech.org",
+            "usernameClaimed": "youth",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "digitalcourage.video": {
+            "engine": "PeerTube",
+            "urlMain": "https://digitalcourage.video",
+            "usernameClaimed": "digitalcourage.de",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tv.undersco.re": {
+            "engine": "PeerTube",
+            "urlMain": "https://tv.undersco.re",
+            "usernameClaimed": "coopcloud",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "outcast.am": {
+            "engine": "PeerTube",
+            "urlMain": "https://outcast.am",
+            "usernameClaimed": "lifesminder",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.na-prostem.si": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.na-prostem.si",
+            "usernameClaimed": "testman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peer.madiator.cloud": {
+            "engine": "PeerTube",
+            "urlMain": "https://peer.madiator.cloud",
+            "usernameClaimed": "troler",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos-libr.es": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos-libr.es",
+            "usernameClaimed": "sebastien",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.nomagic.uk": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.nomagic.uk",
+            "usernameClaimed": "ultidonki",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.contactsplus.live": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.contactsplus.live",
+            "usernameClaimed": "contactsplus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos.fsci.in": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos.fsci.in",
+            "usernameClaimed": "tanzeem",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.graafschapcollege.nl": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.graafschapcollege.nl",
+            "usernameClaimed": "tjitskewisselink",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.lernado-base.ru": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.lernado-base.ru",
+            "usernameClaimed": "vaperlin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.lern.link": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.lern.link",
+            "usernameClaimed": "guido.hornig",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "flipboard.video": {
+            "engine": "PeerTube",
+            "urlMain": "https://flipboard.video",
+            "usernameClaimed": "flipboard",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.lacambre.be": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.lacambre.be",
+            "usernameClaimed": "communication_lacambre.be",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "kadras.live": {
+            "engine": "PeerTube",
+            "urlMain": "https://kadras.live",
+            "usernameClaimed": "vaizdas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "partners.eqtube.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://partners.eqtube.org",
+            "usernameClaimed": "semnasemtv",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "merci-la-police.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://merci-la-police.fr",
+            "usernameClaimed": "hoper",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.moncollege-valdoise.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.moncollege-valdoise.fr",
+            "usernameClaimed": "actions.educatives",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.european-pirates.eu": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.european-pirates.eu",
+            "usernameClaimed": "patrick_breyer_mep",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.blueben.net": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.blueben.net",
+            "usernameClaimed": "technology",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "francetube.infojournal.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://francetube.infojournal.fr",
+            "usernameClaimed": "karoljurisic",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.virtuelle-ph.at": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.virtuelle-ph.at",
+            "usernameClaimed": "info",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "canard.tube": {
+            "engine": "PeerTube",
+            "urlMain": "https://canard.tube",
+            "usernameClaimed": "yohan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.picasoft.net": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.picasoft.net",
+            "usernameClaimed": "assoscenari",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.qlub.social": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.qlub.social",
+            "usernameClaimed": "tvgaspe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.blender.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.blender.org",
+            "usernameClaimed": "blender",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.safegrow.eu": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.safegrow.eu",
+            "usernameClaimed": "marc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.sct.pf": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.sct.pf",
+            "usernameClaimed": "m.faucon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.pustule.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.pustule.org",
+            "usernameClaimed": "tfa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.digisprong.be": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.digisprong.be",
+            "usernameClaimed": "cyber_security",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.stwst.at": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.stwst.at",
+            "usernameClaimed": "stwst_videoarchiv",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "aipi.video": {
+            "engine": "PeerTube",
+            "urlMain": "https://aipi.video",
+            "usernameClaimed": "aipi.de",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.doronichi.com": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.doronichi.com",
+            "usernameClaimed": "stepanova",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.davduf.net": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.davduf.net",
+            "usernameClaimed": "auposte",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "sfba.video": {
+            "engine": "PeerTube",
+            "urlMain": "https://sfba.video",
+            "usernameClaimed": "mccsf",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.risedsky.ovh": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.risedsky.ovh",
+            "usernameClaimed": "aznum_shark",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "media.nolog.cz": {
+            "engine": "PeerTube",
+            "urlMain": "https://media.nolog.cz",
+            "usernameClaimed": "angry_unicorn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos.squat.net": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos.squat.net",
+            "usernameClaimed": "root",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.extinctionrebellion.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.extinctionrebellion.fr",
+            "usernameClaimed": "changementderegime",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "pt.bsuir.by": {
+            "engine": "PeerTube",
+            "urlMain": "https://pt.bsuir.by",
+            "usernameClaimed": "moodlebsuir",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos.ijug.eu": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos.ijug.eu",
+            "usernameClaimed": "mcpringle_jugch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.azbyka.ru": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.azbyka.ru",
+            "usernameClaimed": "azbyka",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "watch.ocaml.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://watch.ocaml.org",
+            "usernameClaimed": "bactrian",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videoteca.ibict.br": {
+            "engine": "PeerTube",
+            "urlMain": "https://videoteca.ibict.br",
+            "usernameClaimed": "marcelo_votto",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.dlearning.nl": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.dlearning.nl",
+            "usernameClaimed": "dlearning",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.dirt.social": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.dirt.social",
+            "usernameClaimed": "tony",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.chbmeyer.de": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.chbmeyer.de",
+            "usernameClaimed": "c.meyer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.interhop.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.interhop.org",
+            "usernameClaimed": "interhop",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "videos.supertuxkart.net": {
+            "engine": "PeerTube",
+            "urlMain": "https://videos.supertuxkart.net",
+            "usernameClaimed": "fouks",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.beeldengeluid.nl": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.beeldengeluid.nl",
+            "usernameClaimed": "ihc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.iridescent.nz": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.iridescent.nz",
+            "usernameClaimed": "isaac_freeman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "p2b.drjpdns.com": {
+            "engine": "PeerTube",
+            "urlMain": "https://p2b.drjpdns.com",
+            "usernameClaimed": "jaypee",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "m.bbbdn.jp": {
+            "engine": "PeerTube",
+            "urlMain": "https://m.bbbdn.jp",
+            "usernameClaimed": "cydonianbanana",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.nuages.cloud": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.nuages.cloud",
+            "usernameClaimed": "gpunk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "media.inno3.eu": {
+            "engine": "PeerTube",
+            "urlMain": "https://media.inno3.eu",
+            "usernameClaimed": "ospo.alliance",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.funfacts.de": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.funfacts.de",
+            "usernameClaimed": "marcuwekling",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.medienzentrum-harburg.de": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.medienzentrum-harburg.de",
+            "usernameClaimed": "brueggemann",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "arc-a-7-cordes.fr": {
+            "engine": "PeerTube",
+            "urlMain": "https://arc-a-7-cordes.fr",
+            "usernameClaimed": "nul_la_loi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.grap.coop": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.grap.coop",
+            "usernameClaimed": "tutos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "media.zat.im": {
+            "engine": "PeerTube",
+            "urlMain": "https://media.zat.im",
+            "usernameClaimed": "taziden",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.taboulisme.com": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.taboulisme.com",
+            "usernameClaimed": "marine",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "video.adullact.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://video.adullact.org",
+            "usernameClaimed": "adullact",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.hlpnet.dk": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.hlpnet.dk",
+            "usernameClaimed": "sbs",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "tube.sasek.tv": {
+            "engine": "PeerTube",
+            "urlMain": "https://tube.sasek.tv",
+            "usernameClaimed": "sasek.tv_de",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.zveronline.ru": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.zveronline.ru",
+            "usernameClaimed": "zveronline",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "cfnumerique.tv": {
+            "engine": "PeerTube",
+            "urlMain": "https://cfnumerique.tv",
+            "usernameClaimed": "cfeditions",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "film.node9.org": {
+            "engine": "PeerTube",
+            "urlMain": "https://film.node9.org",
+            "usernameClaimed": "root",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
+        },
+        "peertube.marienschule.de": {
+            "engine": "PeerTube",
+            "urlMain": "https://peertube.marienschule.de",
+            "usernameClaimed": "bms",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "video"
+            ]
         }
     },
     "engines": {
