@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-23. Maigret currently supports 29100 sites.
+The file was updated on 2026-12-28. Maigret currently supports 29100 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-23. Maigret currently supports 29100 sites.
 
 ### Coverage
 
-- **Enabled sites:** 28065/29100 = 96.44%
-- **Check types:** message 19637 (69.97%), status_code 8356 (29.77%), response_url 72 (0.26%)
+- **Enabled sites:** 28067/29100 = 96.45%
+- **Check types:** message 19637 (69.96%), status_code 8358 (29.78%), response_url 72 (0.26%)
 - **Countries:** 95 tagged, 18184 sites (62.49%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 11718/28065 = 41.75% (status code checks, plus message checks missing a string)
-- **Status code checks:** 8356/28065 = 29.77% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3362/28065 = 11.98% (presence or absence strings, not both)
-- **Message checks without presence markers:** 290/28065 = 1.03% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 11720/28067 = 41.76% (status code checks, plus message checks missing a string)
+- **Status code checks:** 8358/28067 = 29.78% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3362/28067 = 11.98% (presence or absence strings, not both)
+- **Message checks without presence markers:** 290/28067 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -4828,7 +4828,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://developers.maxon.net) [developers.maxon.net (https://developers.maxon.net)](https://developers.maxon.net)*: top 100M, 3d, coding, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://foro.hardlimit.com) [foro.hardlimit.com (https://foro.hardlimit.com)](https://foro.hardlimit.com)*: top 100M, discussion, es, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://fortreeforums.xyz) [fortreeforums.xyz (https://fortreeforums.xyz)](https://fortreeforums.xyz)*: top 100M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.cloudron.io) [forum.cloudron.io (https://forum.cloudron.io)](https://forum.cloudron.io)*: top 100M, discussion, forum, tech*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.cloudron.io) [forum.cloudron.io (https://forum.cloudron.io)](https://forum.cloudron.io)*: top 100M, discussion, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.netgate.com) [forum.netgate.com (https://forum.netgate.com)](https://forum.netgate.com)*: top 100M, discussion, forum, networking*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.qt.io) [forum.qt.io (https://forum.qt.io)](https://forum.qt.io)*: top 100M, coding, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.vivaldi.net) [forum.vivaldi.net (https://forum.vivaldi.net)](https://forum.vivaldi.net)*: top 100M, discussion, forum, tech*, search is disabled
@@ -29091,7 +29091,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://vampfreaks.com) [vampfreaks.com (https://vampfreaks.com)](https://vampfreaks.com)*: top 100M, discussion, forum, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://vietnamanswer.com) [vietnamanswer.com (https://vietnamanswer.com)](https://vietnamanswer.com)*: top 100M, discussion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://warioforums.com) [warioforums.com (https://warioforums.com)](https://warioforums.com)*: top 100M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://werbespass.ch) [werbespass.ch (https://werbespass.ch)](https://werbespass.ch)*: top 100M, discussion, q&a*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://werbespass.ch) [werbespass.ch (https://werbespass.ch)](https://werbespass.ch)*: top 100M, discussion, q&a*
 1. ![](https://www.google.com/s2/favicons?domain=https://yellowsforum.co.uk) [yellowsforum.co.uk (https://yellowsforum.co.uk)](https://yellowsforum.co.uk)*: top 100M, discussion, forum, gb*
 1. ![](https://www.google.com/s2/favicons?domain=https://x2game.net) [x2game.net (https://x2game.net)](https://x2game.net)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://xe360.com) [xe360.com (https://xe360.com)](https://xe360.com)*: top 100M, auto, vn*

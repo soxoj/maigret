@@ -45820,8 +45820,7 @@
             "usernameClaimed": "lukas",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://forum.cloudron.io/user/{username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "forum.netgate.com": {
             "tags": [
@@ -311778,8 +311777,7 @@
             "usernameClaimed": "Guenther19",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://werbespass.ch/user/{username}",
-            "checkType": "status_code",
-            "disabled": true
+            "checkType": "status_code"
         },
         "yellowsforum.co.uk": {
             "tags": [
