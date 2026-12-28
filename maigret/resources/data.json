@@ -342506,6 +342506,457 @@
             "checkType": "status_code",
             "usernameClaimed": "BarMorHazut",
             "usernameUnclaimed": "AVAILABLE"
+        },
+        "chroniclogic.com": {
+            "usernameClaimed": "BulletFingers",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://www.chroniclogic.com",
+            "urlSubpath": "/smf",
+            "tags": [
+                "forum"
+            ]
+        },
+        "kalassa.net": {
+            "usernameClaimed": "Miika",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://www.kalassa.net",
+            "urlSubpath": "/keskustelut",
+            "tags": [
+                "forum"
+            ]
+        },
+        "ixox.fr": {
+            "usernameClaimed": "albertswift",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://ixox.fr",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.kamsha.ru": {
+            "usernameClaimed": "Colombo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "http://forum.kamsha.ru",
+            "tags": [
+                "forum"
+            ]
+        },
+        "boincatpoland.org": {
+            "usernameClaimed": "Szopler",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://boincatpoland.org",
+            "tags": [
+                "forum",
+                "pl"
+            ]
+        },
+        "elbilforum.no": {
+            "usernameClaimed": "elekTrond",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://elbilforum.no",
+            "tags": [
+                "forum",
+                "no"
+            ]
+        },
+        "4dimensions.org": {
+            "usernameClaimed": "reyesfull",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://4dimensions.org",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forums.kc-mm.com": {
+            "usernameClaimed": "NightBlade15",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://forums.kc-mm.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "kayiprihtim.org": {
+            "usernameClaimed": "BlueSedai",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://www.kayiprihtim.org",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "gamoover.net": {
+            "usernameClaimed": "MonsieurPazzo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://www.gamoover.net",
+            "urlSubpath": "/Forums",
+            "tags": [
+                "forum",
+                "fr"
+            ]
+        },
+        "trisaster.de": {
+            "usernameClaimed": "Takeshi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://www.trisaster.de",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "de"
+            ]
+        },
+        "olom.info": {
+            "usernameClaimed": "شرشبيل",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "http://olom.info",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.locusmap.eu": {
+            "usernameClaimed": "Tapio",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://forum.locusmap.eu",
+            "tags": [
+                "forum"
+            ]
+        },
+        "gaaboard.com": {
+            "usernameClaimed": "ClubScene13",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://gaaboard.com",
+            "urlSubpath": "/board",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.gocurrycracker.com": {
+            "usernameClaimed": "gocurrycracker",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://forum.gocurrycracker.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "solomoxen.com": {
+            "usernameClaimed": "atigrou",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "http://solomoxen.com",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "fr"
+            ]
+        },
+        "forum.solarus-games.org": {
+            "usernameClaimed": "Eugeneturner",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://forum.solarus-games.org",
+            "urlSubpath": "/en",
+            "tags": [
+                "forum"
+            ]
+        },
+        "smfhacks.com": {
+            "usernameClaimed": "JamesWhitfield",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://www.smfhacks.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "boutcheetah.zylongaming.com": {
+            "usernameClaimed": "flwurksk1",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://boutcheetah.zylongaming.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "alarme.asso.fr": {
+            "usernameClaimed": "joao",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://alarme.asso.fr",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.cyclestopvalves.com": {
+            "usernameClaimed": "Cary Austin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://forum.cyclestopvalves.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "thefuriousangels.com": {
+            "usernameClaimed": "Subb",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://www.thefuriousangels.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "awg.bplaced.net": {
+            "usernameClaimed": "tobeGemy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "http://awg.bplaced.net",
+            "urlSubpath": "/smf",
+            "tags": [
+                "forum"
+            ]
+        },
+        "fantasticbombastic.net": {
+            "usernameClaimed": "Peterfranke",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "http://fantasticbombastic.net",
+            "urlSubpath": "/cuckforum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "chastete-masculine.com": {
+            "usernameClaimed": "Messoa",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://chastete-masculine.com",
+            "tags": [
+                "forum",
+                "fr"
+            ]
+        },
+        "electricstuff.co.uk": {
+            "usernameClaimed": "Mickyblueeyes",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "http://electricstuff.co.uk",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.e-gulden.org": {
+            "usernameClaimed": "bitwise-shifted",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "http://forum.e-gulden.org",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.lem.pl": {
+            "usernameClaimed": "skrzat",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://forum.lem.pl",
+            "tags": [
+                "forum",
+                "pl"
+            ]
+        },
+        "atvforum.se": {
+            "usernameClaimed": "MarcusLundberg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "absenceStrs": [
+                "Ett fel har uppstått!"
+            ],
+            "engine": "SMF",
+            "urlMain": "https://www.atvforum.se",
+            "urlSubpath": "/Forum",
+            "tags": [
+                "forum",
+                "se"
+            ]
+        },
+        "rmvoz.ru": {
+            "usernameClaimed": "Ярослав",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://rmvoz.ru",
+            "urlSubpath": "/forums",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "forum.root.cz": {
+            "usernameClaimed": "Wangarad",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://forum.root.cz",
+            "tags": [
+                "forum"
+            ]
+        },
+        "pro-ldap.ru": {
+            "usernameClaimed": "egor",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "SMF",
+            "urlMain": "https://pro-ldap.ru",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
+        },
+        "auriculares.org": {
+            "usernameClaimed": "Carlos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "ignore403": true,
+            "engine": "SMF",
+            "urlMain": "https://www.auriculares.org",
+            "urlSubpath": "/foro",
+            "tags": [
+                "forum",
+                "es"
+            ]
+        },
+        "greenguysboard.com": {
+            "usernameClaimed": "HGBAlta28807",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "http://greenguysboard.com",
+            "urlSubpath": "/board",
+            "tags": [
+                "forum"
+            ]
+        },
+        "forum.transladyboy.com": {
+            "usernameClaimed": "DelilahBer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "https://forum.transladyboy.com",
+            "tags": [
+                "forum"
+            ]
+        },
+        "bmw-e36club.ru": {
+            "usernameClaimed": "Alexey_V",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "http://bmw-e36club.ru",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "saab-club.su": {
+            "usernameClaimed": "$stratus$",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "http://saab-club.su",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "hl2forever.ru": {
+            "usernameClaimed": "Fabler",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "http://hl2forever.ru",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "lada-xray.net": {
+            "usernameClaimed": "DzamaUselt",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "http://www.lada-xray.net",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "puzyaka.ru": {
+            "usernameClaimed": "antonsimonfv",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "http://puzyaka.ru",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum",
+                "ru"
+            ]
+        },
+        "quantrinet.com": {
+            "usernameClaimed": "Natashathn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "engine": "vBulletin",
+            "urlMain": "https://www.quantrinet.com",
+            "urlSubpath": "/forum",
+            "tags": [
+                "forum"
+            ]
         }
     },
     "engines": {
