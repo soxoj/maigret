@@ -84,6 +84,17 @@ def test_editable_checkout_reads_the_checked_out_commit(direct_url, tmp_path):
     assert notify._version_label() == f"{__version__}+{SHORT}"
 
 
+def test_editable_url_is_decoded_into_a_path(direct_url, tmp_path):
+    """pip writes a percent-encoded file URL ("my%20code"), and on Windows it
+    puts a slash before the drive letter ("file:///C:/...")."""
+    checkout = tmp_path / "my code"
+    git = checkout / ".git"
+    git.mkdir(parents=True)
+    (git / "HEAD").write_text(SHA + "\n", encoding="utf-8")
+    direct_url(json.dumps({"dir_info": {"editable": True}, "url": checkout.as_uri()}))
+    assert notify._version_label() == f"{__version__}+{SHORT}"
+
+
 # --- shapes a real checkout can be in --------------------------------------
 
 

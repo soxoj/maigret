@@ -267,6 +267,19 @@ def test_extract_ids_from_results_aggregates_usernames_and_links(default_db):
     }
 
 
+def test_extract_ids_from_results_skips_links_to_posts(default_db):
+    """A link to a track must not start a search for "alice/my-track"."""
+    example: dict = {
+        'SiteA': {
+            'ids_links': [
+                'https://soundcloud.com/alice/my-track',
+                'https://soundcloud.com/bob',
+            ]
+        },
+    }
+    assert extract_ids_from_results(example, default_db) == {'bob': 'username'}
+
+
 def test_extract_ids_from_results_merges_ids_usernames_across_sites(default_db):
     """ids_usernames from every site must be merged into the result dict,
     keyed by username with the per-site id type as the value."""
@@ -381,3 +394,31 @@ def test_save_db_safely_writes_when_target_is_writable(default_db, tmp_path):
 
     assert save_db_safely(default_db, str(target), logger) is True
     assert "sites" in json.loads(target.read_text())
+
+
+def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, capsys):
+    import requests
+    import maigret.maigret as maigret_mod
+    import socid_extractor
+
+    monkeypatch.setattr(
+        socid_extractor,
+        "mutate_url",
+        lambda url: [("https://api.example.com/u/alice", {"X-Api": "1"})],
+    )
+
+    def fake_parse(url, cookies_str="", headers=None, timeout=5):
+        if "api.example.com" in url:
+            raise requests.exceptions.ConnectionError("refused")
+        return "<html>main page</html>", None
+
+    monkeypatch.setattr(maigret_mod, "parse", fake_parse)
+    monkeypatch.setattr(
+        maigret_mod, "extract", lambda page: {"steam_id": "42", "other": "x"}
+    )
+
+    results = maigret_mod.extract_ids_from_page(
+        "https://example.com/alice", Mock(), timeout=1
+    )
+
+    assert results == {"42": "steam_id"}
