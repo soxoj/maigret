@@ -9,7 +9,7 @@ import os
 import sys
 import platform
 import requests
-from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
@@ -57,6 +57,7 @@ from .notify import (
     QueryNotifyPrint,
     print_donate_banner,
     print_intro_banner,
+    printable_fields,
 )
 from .report import (
     save_csv_report,
@@ -138,7 +139,7 @@ def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
         if not info:
             print('Nothing extracted')
         else:
-            print(get_dict_ascii_tree(info.items(), new_line=False), ' ')
+            print(get_dict_ascii_tree(printable_fields(info.items()), new_line=False), ' ')
         for k, v in info.items():
             # keys containing "username" are owned by extract_usernames() below,
             # which validates them; adding them here would bypass that check
@@ -830,6 +831,16 @@ async def main():
 
     arg_parser = setup_arguments_parser(settings)
     args = arg_parser.parse_args()
+    # --timeout is checked by timeout_check, but argparse only runs a type
+    # converter on a default when that default is a string. A numeric timeout
+    # from a settings file is used as it is, so a negative one makes every
+    # request fail and the run still exits 0, and null ends in a traceback.
+    try:
+        args.timeout = timeout_check(args.timeout)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
+    except TypeError:
+        arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
     if args.retries < 0:
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
@@ -1184,6 +1195,14 @@ async def main():
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
+
+        # Out of range, the port is not refused: a negative one ends in an
+        # OverflowError traceback, and one above 65535 is taken modulo 65536,
+        # so the server comes up on a port nobody asked for.
+        if not 1 <= port <= 65535:
+            arg_parser.error(
+                f"--web port must be between 1 and 65535, got {port}"
+            )
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')

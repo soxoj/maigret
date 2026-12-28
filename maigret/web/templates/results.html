@@ -33,11 +33,6 @@
        gap: 8px;
     }
     
-    .favicon {
-       width: 16px;
-       height: 16px;
-    }
-    
     .tag-container {
        display: flex;
        flex-wrap: wrap;
@@ -117,7 +112,6 @@
                         {% for profile in report.claimed_profiles %}
                         <li class="profile-item">
                             <div class="profile-link">
-                                <img class="favicon" src="https://www.google.com/s2/favicons?domain={{ profile.url }}" onerror="this.style.display='none'" alt="">
                                 <a href="{{ profile.url }}" target="_blank">{{ profile.site_name }}</a>
                             </div>
                             {% if profile.tags %}
