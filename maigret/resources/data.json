@@ -40976,7 +40976,7 @@
         "sketchfab.com": {
             "checkType": "message",
             "presenseStrs": [
-                "\"results\":[{\"uid\":"
+                "\"profileUrl\""
             ],
             "absenceStrs": [
                 "\"results\":[]"

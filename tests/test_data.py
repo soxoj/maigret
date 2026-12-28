@@ -148,6 +148,11 @@ def test_wikiapiary_reload_page_is_an_error(default_db):
             '"username":"adam","profileUrl":"https:\\/\\/sketchfab.com\\/adam"}]}',
             "CLAIMED",
         ),
+        (
+            '{"results": [{"username": "adam", "profileUrl": "https://sketchfab.com/adam", '
+            '"uid": "2c0192869c534be9ad1dbc0f4fdb45f4"}]}',
+            "CLAIMED",
+        ),
         ('{"next":null,"previous":null,"results":[]}', "AVAILABLE"),
     ],
 )
