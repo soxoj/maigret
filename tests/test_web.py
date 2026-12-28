@@ -1084,3 +1084,60 @@ def test_live_page_sends_token_header_on_stop(client, web_app, monkeypatch):
     monkeypatch.setitem(web_app.live_jobs, 'job1', {'queue': None})
     page = client.get('/live/job1').get_data(as_text=True)
     assert "'X-CSRF-Token': \"test-token\"" in page
+
+
+def test_build_reports_skips_similar_name_guesses(client, web_app, monkeypatch):
+    """Similar-name search pages must not be listed as claimed profiles or counted in found_count."""
+    monkeypatch.setattr(maigret.report, 'save_pdf_report', lambda *a, **kw: None)
+    monkeypatch.setattr(maigret.report, 'save_graph_report', lambda *a, **kw: None)
+
+    results = {
+        'GitHub': {
+            'url_main': 'https://github.com/',
+            'url_user': 'https://github.com/alice',
+            'status': MaigretCheckResult(
+                'alice', 'GitHub', 'https://github.com/alice', MaigretCheckStatus.CLAIMED, tags=['coding']
+            ),
+            'is_similar': False,
+        },
+        'GitLab': {
+            'url_main': 'https://gitlab.com/',
+            'url_user': 'https://gitlab.com/alice',
+            'status': MaigretCheckResult(
+                'alice', 'GitLab', 'https://gitlab.com/alice', MaigretCheckStatus.CLAIMED
+            ),
+        },
+        'StackOverflow': {
+            'url_main': 'https://stackoverflow.com/',
+            'url_user': 'https://stackoverflow.com/users?tab=users&filter=alice',
+            'status': MaigretCheckResult(
+                'alice',
+                'StackOverflow',
+                'https://stackoverflow.com/users?tab=users&filter=alice',
+                MaigretCheckStatus.CLAIMED,
+            ),
+            'is_similar': True,
+        },
+        'Example': {
+            'url_main': 'https://example.com/',
+            'url_user': 'https://example.com/alice',
+            'status': MaigretCheckResult(
+                'alice', 'Example', 'https://example.com/alice', MaigretCheckStatus.AVAILABLE
+            ),
+            'is_similar': False,
+        },
+    }
+
+    report = web_app.build_reports([('alice', 'username', results)], ['alice'], 'sim')
+    web_app.job_results['sim'] = report
+
+    assert report['found_count'] == 2
+    claimed_names = [
+        p['site_name'] for p in report['individual_reports'][0]['claimed_profiles']
+    ]
+    assert claimed_names == ['GitHub', 'GitLab']
+
+    results_page = client.get('/results/search_sim').get_data(as_text=True)
+    assert 'GitHub' in results_page
+    assert 'GitLab' in results_page
+    assert 'StackOverflow' not in results_page
