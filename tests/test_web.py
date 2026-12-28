@@ -227,6 +227,21 @@ def test_results_page_sends_no_profile_url_to_another_site(client, web_app):
     assert 'href="https://example.com/soxoj"' in body
 
 
+def test_password_protects_every_page(raw_client, web_app, monkeypatch):
+    monkeypatch.setenv('MAIGRET_WEB_PASSWORD', 'sésame')
+
+    for path in ('/', '/history', '/results/search_x', '/reports/x.csv', '/api/sites'):
+        assert raw_client.get(path).status_code == 401
+        assert raw_client.get(path, auth=('me', 'wrong')).status_code == 401
+    assert raw_client.post('/settings', data={'proxy': 'http://x'}).status_code == 401
+    assert raw_client.get('/', auth=('me', 'sésame')).status_code == 200
+
+
+def test_no_password_by_default(raw_client, monkeypatch):
+    monkeypatch.delenv('MAIGRET_WEB_PASSWORD', raising=False)
+    assert raw_client.get('/').status_code == 200
+
+
 def test_failed_task_redirects_to_index(client, web_app, monkeypatch):
     def failing_task(usernames, options, timestamp):
         web_app.job_results[timestamp] = {'status': 'failed', 'error': 'boom'}

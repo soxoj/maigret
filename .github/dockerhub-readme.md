@@ -47,13 +47,19 @@ docker run --rm soxoj/maigret --help                # everything else
 ## Web interface
 
 ```bash
-docker run --rm -p 5000:5000 soxoj/maigret:web
+docker run --rm -p 127.0.0.1:5000:5000 soxoj/maigret:web
 ```
 
 Then open http://localhost:5000. To use another port:
 
 ```bash
-docker run --rm -e PORT=8080 -p 8080:8080 soxoj/maigret:web
+docker run --rm -e PORT=8080 -p 127.0.0.1:8080:8080 soxoj/maigret:web
+```
+
+To use it from other devices on your network, publish the port without `127.0.0.1:` and set a password (any username works):
+
+```bash
+docker run --rm -e MAIGRET_WEB_PASSWORD=choose-one -p 5000:5000 soxoj/maigret:web
 ```
 
 ## Building the images yourself

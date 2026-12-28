@@ -256,10 +256,10 @@ docker pull soxoj/maigret
 docker run -v /mydir:/app/reports soxoj/maigret:latest username --html
 
 # Web UI (open http://localhost:5000)
-docker run -p 5000:5000 soxoj/maigret:web
+docker run -p 127.0.0.1:5000:5000 soxoj/maigret:web
 
 # Web UI on a custom port
-docker run -e PORT=8080 -p 8080:8080 soxoj/maigret:web
+docker run -e PORT=8080 -p 127.0.0.1:8080:8080 soxoj/maigret:web
 
 # manual build
 docker build -t maigret .                  # CLI image (default target)
@@ -319,7 +319,7 @@ Don't want to run it yourself? Deploy the published `soxoj/maigret:web` Docker i
 
 <a href="https://render.com/deploy?repo=https://github.com/soxoj/maigret&path=utils/render.yaml"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="40"></a>
 
-Runs on Render's free tier (spins down after 15 min idle, spins back up on the next request). No login is set up on the instance, so anyone with the URL can use it.
+Runs on Render's free tier (spins down after 15 min idle, spins back up on the next request). A password is generated for the instance: copy `MAIGRET_WEB_PASSWORD` from the Environment tab in the Render dashboard. Any username works.
 
 <details>
 <summary>Web Interface Screenshots</summary>

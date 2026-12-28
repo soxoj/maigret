@@ -259,10 +259,10 @@ docker pull soxoj/maigret
 docker run -v /mydir:/app/reports soxoj/maigret:latest username --html
 
 # Web UI(在 http://localhost:5000 打开)
-docker run -p 5000:5000 soxoj/maigret:web
+docker run -p 127.0.0.1:5000:5000 soxoj/maigret:web
 
 # 自定义 Web UI 端口
-docker run -e PORT=8080 -p 8080:8080 soxoj/maigret:web
+docker run -e PORT=8080 -p 127.0.0.1:8080:8080 soxoj/maigret:web
 
 # 手动构建
 docker build -t maigret .                  # CLI 镜像(默认 target)
@@ -323,7 +323,7 @@ Maigret 内置一个 Web UI,提供结果图谱视图和报告下载。
 
 <a href="https://render.com/deploy?repo=https://github.com/soxoj/maigret&path=utils/render.yaml"><img src="https://render.com/images/deploy-to-render-button.svg" alt="部署到 Render" height="40"></a>
 
-运行在 Render 的免费套餐上(闲置 15 分钟后休眠,收到下一个请求时自动唤醒)。该实例未设置登录,因此任何拿到 URL 的人都能使用。
+运行在 Render 的免费套餐上(闲置 15 分钟后休眠,收到下一个请求时自动唤醒)。系统会为该实例生成一个密码:请在 Render 控制台的 Environment 标签页中复制 `MAIGRET_WEB_PASSWORD`,用户名可任意填写。
 
 <details>
 <summary>Web 界面截图</summary>
