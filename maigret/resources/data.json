@@ -341369,6 +341369,1143 @@
             "urlProbe": "https://wiki.vorratsdatenspeicherung.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
             "usernameClaimed": "Padeluun",
             "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "Acast": {
+            "url": "https://shows.acast.com/{username}",
+            "urlMain": "https://shows.acast.com",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "TAPiTAG": {
+            "url": "https://account.tapitag.co/tapitag/api/v1/{username}",
+            "urlMain": "https://account.tapitag.co",
+            "usernameClaimed": "JonathanWallace",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "User details are Showing"
+            ],
+            "absenceStrs": [
+                "The rf number is not valid"
+            ]
+        },
+        "Internet": {
+            "url": "https://suedtirolnews.it/user/{username}",
+            "urlMain": "https://suedtirolnews.it",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "profile-meta ",
+                " profile-body"
+            ]
+        },
+        "Cropty": {
+            "url": "https://api.cropty.io/v1/auth/{username}",
+            "urlMain": "https://api.cropty.io",
+            "usernameClaimed": "dosash",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"name\":"
+            ],
+            "absenceStrs": [
+                "\"errors\":"
+            ]
+        },
+        "destream": {
+            "url": "https://api.destream.net/siteapi/v2/live/details/{username}",
+            "urlMain": "https://api.destream.net",
+            "usernameClaimed": "skromnuy_fifa",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"userName\":"
+            ]
+        },
+        "X": {
+            "url": "https://api.x.com/i/users/username_available.json?username={username}",
+            "urlMain": "https://api.x.com",
+            "usernameClaimed": "OSINT_Tactical",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"reason\":\"taken\""
+            ],
+            "absenceStrs": [
+                "\"reason\":\"available\""
+            ]
+        },
+        "Arsmate": {
+            "url": "https://arsmate.com/api/creators/{username}",
+            "urlMain": "https://arsmate.com",
+            "usernameClaimed": "Angelic",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"success\":true"
+            ],
+            "absenceStrs": [
+                "404,\"Server Error"
+            ]
+        },
+        "GeeksForGeeks": {
+            "url": "https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle={username}",
+            "urlMain": "https://authapi.geeksforgeeks.org",
+            "usernameClaimed": "harshrajsinghsiwan",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"message\":\"data retrieved successfully\""
+            ],
+            "absenceStrs": [
+                "\"message\":\"User not found!\""
+            ]
+        },
+        "Cal.com": {
+            "url": "https://cal.com/{username}",
+            "urlMain": "https://cal.com",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Cameo": {
+            "url": "https://www.cameo.com/api/v2/users/{username}",
+            "urlMain": "https://cameo.com",
+            "usernameClaimed": "michael_owen10",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"_id\":"
+            ],
+            "absenceStrs": [
+                "\"message\":\"We could not find the user:"
+            ]
+        },
+        "Campsite": {
+            "url": "https://campsite.bio/{username}",
+            "urlMain": "https://campsite.bio",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "CLIST": {
+            "url": "https://clist.by/coder/{username}/",
+            "urlMain": "https://clist.by",
+            "usernameClaimed": "alex",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Common Sense Media": {
+            "url": "https://www.commonsensemedia.org/users/{username}",
+            "urlMain": "https://commonsensemedia.org",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Garmin Connect": {
+            "url": "https://connect.garmin.com/app/profile/{username}",
+            "urlMain": "https://connect.garmin.com",
+            "usernameClaimed": "tommy",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "window.VIEWER_USERPREFERENCES = {"
+            ],
+            "absenceStrs": [
+                "window.VIEWER_USERPREFERENCES = null"
+            ]
+        },
+        "DDRaceNetwork": {
+            "url": "https://ddnet.org/players/{username}",
+            "urlMain": "https://ddnet.org",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "DevDojo": {
+            "url": "https://devdojo.com/user/{username}",
+            "urlMain": "https://devdojo.com",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Disquiet": {
+            "url": "https://disquiet.io/@{username}",
+            "urlMain": "https://disquiet.io",
+            "usernameClaimed": "disquiet",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Wiki": {
+            "url": "https://withoutvowels.org/wiki/User:{username}",
+            "urlMain": "https://withoutvowels.org",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "DOTAFire": {
+            "url": "https://www.dotafire.com/ajax/searchSite?text={username}&search=members",
+            "urlMain": "https://dotafire.com",
+            "usernameClaimed": "DotaCoachApp",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "href=\"/profile/"
+            ],
+            "absenceStrs": [
+                ">No results found</span>"
+            ]
+        },
+        "Eitaa": {
+            "url": "https://eitaa.com/{username}",
+            "urlMain": "https://eitaa.com",
+            "usernameClaimed": "eitaa",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "absenceStrs": [
+                "<title>ایتا - Contact @"
+            ]
+        },
+        "datezone": {
+            "url": "https://en.datezone.com/users/{username}",
+            "urlMain": "https://en.datezone.com",
+            "usernameClaimed": "carllos",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "property=\"og:url\""
+            ],
+            "absenceStrs": [
+                "<title>Page not found</title>"
+            ]
+        },
+        "EpicDuel": {
+            "url": "https://epicduel.artix.com/charpage.asp?id={username}",
+            "urlMain": "https://epicduel.artix.com",
+            "usernameClaimed": "nightwraith",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "absenceStrs": [
+                "Search by Character Name"
+            ]
+        },
+        "Twitcast": {
+            "url": "https://frontendapi.twitcasting.tv/users/{username}",
+            "urlMain": "https://frontendapi.twitcasting.tv",
+            "usernameClaimed": "2_t0_",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"user\":{"
+            ],
+            "absenceStrs": [
+                "\"message\":\"User Not Found\""
+            ]
+        },
+        "DonationPay": {
+            "url": "https://give.donationpay.org/hopewell-fund/{username}/",
+            "urlMain": "https://give.donationpay.org",
+            "usernameClaimed": "leadershipnow",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"dp-payment-form\""
+            ],
+            "absenceStrs": [
+                "<title>404 Not Found</title>"
+            ]
+        },
+        "Community and Society > Romance and Relationships": {
+            "url": "https://gotinder.com/@{username}",
+            "urlMain": "https://gotinder.com",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"_id\""
+            ]
+        },
+        "Gyroscope": {
+            "url": "https://gyrosco.pe/{username}/",
+            "urlMain": "https://gyrosco.pe",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "HackAdvisor": {
+            "url": "https://hackadvisor.io/api/v2/profile/{username}/",
+            "urlMain": "https://hackadvisor.io",
+            "usernameClaimed": "WorstWurst",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ],
+            "absenceStrs": [
+                "{\"detail\":\"Username not found\"}"
+            ]
+        },
+        "hamaha": {
+            "url": "https://hamaha.net/{username}",
+            "urlMain": "https://hamaha.net",
+            "usernameClaimed": "misha",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"profile\""
+            ],
+            "absenceStrs": [
+                "content=\"HAMAHA  Биткоин форум. Торговля на бирже - ➨ Обучение Криптовалютам, Биткоин и NYSE \""
+            ]
+        },
+        "Hasgeek": {
+            "url": "https://hasgeek.com/{username}",
+            "urlMain": "https://hasgeek.com",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "HiHello": {
+            "url": "https://www.hihello.com/author/{username}",
+            "urlMain": "https://hihello.com",
+            "usernameClaimed": "kortnee-paiha",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"mainEntity\": {"
+            ],
+            "absenceStrs": [
+                "class=\"utility-page-wrap-404\""
+            ]
+        },
+        "Huffduffer": {
+            "url": "https://huffduffer.com/{username}",
+            "urlMain": "https://huffduffer.com",
+            "usernameClaimed": "alex",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "icq-chat": {
+            "url": "https://icq.icqchat.co/members/{username}/",
+            "urlMain": "https://icq.icqchat.co",
+            "usernameClaimed": "bigdaddy.77",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"memberHeader-mainContent"
+            ],
+            "absenceStrs": [
+                "<title>Oops! We ran into some problems."
+            ]
+        },
+        "WordPress.org (Forums)": {
+            "url": "https://login.wordpress.org/wp-json/wporg/v1/username-available/{username}",
+            "urlMain": "https://login.wordpress.org",
+            "usernameClaimed": "david",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"error\":\"That username is already in use."
+            ],
+            "absenceStrs": [
+                "\"available\":true"
+            ]
+        },
+        "Loop": {
+            "url": "https://loopapp.me/profile/{username}",
+            "urlMain": "https://loopapp.me",
+            "usernameClaimed": "thetradingguy01",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Malpedia Actors": {
+            "url": "https://malpedia.caad.fkie.fraunhofer.de/actor/{username}",
+            "urlMain": "https://malpedia.caad.fkie.fraunhofer.de",
+            "usernameClaimed": "AeroBlade",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "href=\"/actors\""
+            ],
+            "absenceStrs": [
+                "Page not Found."
+            ]
+        },
+        "morph.io": {
+            "url": "https://morph.io/{username}",
+            "urlMain": "https://morph.io",
+            "usernameClaimed": "theabbie",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "MusicboxManiacs": {
+            "url": "https://musicboxmaniacs.com/people/{username}/",
+            "urlMain": "https://musicboxmaniacs.com",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "MUYZORRAS": {
+            "url": "https://www.muyzorras.com/usuarios/{username}",
+            "urlMain": "https://muyzorras.com",
+            "usernameClaimed": "anuel",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "og:title"
+            ],
+            "absenceStrs": [
+                "<title>Error 404"
+            ]
+        },
+        "visnesscard": {
+            "url": "https://my.visnesscard.com/Home/GetCard/{username}",
+            "urlMain": "https://my.visnesscard.com",
+            "usernameClaimed": "Bill-Schaeffer",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "end_point"
+            ],
+            "absenceStrs": [
+                "card_id\": 0"
+            ]
+        },
+        "Nih Buat Jajan": {
+            "url": "https://www.nihbuatjajan.com/manifest/{username}.json",
+            "urlMain": "https://nihbuatjajan.com",
+            "usernameClaimed": "banyusadewa",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"name\":"
+            ],
+            "absenceStrs": [
+                "\"error\":\"Creator not found\""
+            ]
+        },
+        "Notefolio": {
+            "url": "https://notefolio.net/{username}",
+            "urlMain": "https://notefolio.net",
+            "usernameClaimed": "notefolio",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "absenceStrs": [
+                "<title>노트폴리오</title>"
+            ]
+        },
+        "oj.uz": {
+            "url": "https://oj.uz/profile/{username}",
+            "urlMain": "https://oj.uz",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "oncyber.io": {
+            "url": "https://oncyber.io/{username}",
+            "urlMain": "https://oncyber.io",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "/{username} ",
+                " \"info\""
+            ]
+        },
+        "Kakao Chat": {
+            "url": "https://open.kakao.com/me/{username}",
+            "urlMain": "https://open.kakao.com",
+            "usernameClaimed": "john",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "absenceStrs": [
+                "This chatroom is no longer available."
+            ]
+        },
+        "Kattis": {
+            "url": "https://open.kattis.com/users/{username}",
+            "urlMain": "https://open.kattis.com",
+            "usernameClaimed": "tourist",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "LevelBlue": {
+            "url": "https://otx.alienvault.com/otxapi/auth/validate?username={username}",
+            "urlMain": "https://otx.alienvault.com",
+            "usernameClaimed": "BotnetExposer",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\": [\"This username is already taken\"]"
+            ],
+            "absenceStrs": [
+                "{}"
+            ]
+        },
+        "Patriots Win": {
+            "url": "https://patriots.win/api/v2/user/about.json?user={username}",
+            "urlMain": "https://patriots.win",
+            "usernameClaimed": "MemeFactory",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"users\":[{"
+            ],
+            "absenceStrs": [
+                "\"error\":\"invalid user\""
+            ]
+        },
+        "Podomatic": {
+            "url": "https://www.podomatic.com/podcasts/{username}",
+            "urlMain": "https://podomatic.com",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "portfolio.commishes.com": {
+            "url": "https://portfolio.commishes.com/user/{username}/",
+            "urlMain": "https://portfolio.commishes.com",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "user-profile ",
+                " profile-info"
+            ]
+        },
+        "Postype": {
+            "url": "https://www.postype.com/@{username}",
+            "urlMain": "https://postype.com",
+            "usernameClaimed": "postype",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Pronouny": {
+            "url": "https://pronouny.xyz/api/users/profile/username/{username}",
+            "urlMain": "https://pronouny.xyz",
+            "usernameClaimed": "donna",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ],
+            "absenceStrs": [
+                "That user doesn't exist"
+            ]
+        },
+        "reach.at": {
+            "url": "https://reach.at/{username}",
+            "urlMain": "https://reach.at",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"title\" ",
+                " \"subtitle\""
+            ]
+        },
+        "Refind": {
+            "url": "https://refind.com/{username}",
+            "urlMain": "https://refind.com",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "risk.ru": {
+            "url": "https://risk.ru/people/{username}",
+            "urlMain": "https://risk.ru",
+            "usernameClaimed": "igor1",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "— Люди — Risk.ru"
+            ],
+            "absenceStrs": [
+                "404 — Risk.ru"
+            ]
+        },
+        "Scored": {
+            "url": "https://scored.co/api/v2/user/about.json?user={username}",
+            "urlMain": "https://scored.co",
+            "usernameClaimed": "LowEnergyFaggot",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"status\":true"
+            ],
+            "absenceStrs": [
+                "\"status\":false"
+            ]
+        },
+        "Searchengines": {
+            "url": "https://searchengines.guru/ru/search?keyword=&author={username}&sortByDate=true",
+            "urlMain": "https://searchengines.guru",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"search-result__item\""
+            ],
+            "absenceStrs": [
+                "class=\"nothing-found\""
+            ]
+        },
+        "Sepia Search (PeerTube)": {
+            "url": "https://sepiasearch.org/api/v1/search/video-channels?search=%22{username}%22&start=0&count=10",
+            "urlMain": "https://sepiasearch.org",
+            "usernameClaimed": "sustainable_sailing",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"data\":[{"
+            ],
+            "absenceStrs": [
+                "\"data\":[]"
+            ]
+        },
+        "SlackHoles": {
+            "url": "https://slackholes.com/actor/{username}/",
+            "urlMain": "https://slackholes.com",
+            "usernameClaimed": "alexbreecooper",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "Pussy and Ass Sizes"
+            ],
+            "absenceStrs": [
+                "It looks like nothing was found at this location"
+            ]
+        },
+        "SoroushPlus": {
+            "url": "https://splus.ir/{username}",
+            "urlMain": "https://splus.ir",
+            "usernameClaimed": "soroushplus",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "absenceStrs": [
+                ">اطلاعات مرتبط با لینک یافت نشد.</div>"
+            ]
+        },
+        "stocktwits.com": {
+            "url": "https://stocktwits.com/{username}",
+            "urlMain": "https://stocktwits.com",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "/{username} ",
+                " (@{username})"
+            ]
+        },
+        "Stripchat": {
+            "url": "https://stripchat.com/api/front/users/checkUsername?username={username}",
+            "urlMain": "https://stripchat.com",
+            "usernameClaimed": "DulcieRichard",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"error\":\"This username already exists\""
+            ],
+            "absenceStrs": [
+                "[]"
+            ]
+        },
+        "sukebei.nyaa.si": {
+            "url": "https://sukebei.nyaa.si/user/{username}",
+            "urlMain": "https://sukebei.nyaa.si",
+            "usernameClaimed": "Rektr0",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "'s torrents"
+            ],
+            "absenceStrs": [
+                "404 Not Found"
+            ]
+        },
+        "Tito": {
+            "url": "https://ti.to/{username}",
+            "urlMain": "https://ti.to",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Tryst": {
+            "url": "https://tryst.link/escort/{username}",
+            "urlMain": "https://tryst.link",
+            "usernameClaimed": "kansasgirl69",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "Caters to</div>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found"
+            ]
+        },
+        "Tweetapus": {
+            "url": "https://tweetapus.tiag.workers.dev/@{username}.json",
+            "urlMain": "https://tweetapus.tiag.workers.dev",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"username\":"
+            ],
+            "absenceStrs": [
+                "\"error\": \"User not found\""
+            ]
+        },
+        "WatchMeMore": {
+            "url": "https://watchmemore.com/{username}/",
+            "urlMain": "https://watchmemore.com",
+            "usernameClaimed": "ladykingaxxx",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"dateCreated\":"
+            ],
+            "absenceStrs": [
+                "\"Account not exists"
+            ]
+        },
+        "WeTransfer": {
+            "url": "https://wepresent.wetransfer.com/artists/{username}",
+            "urlMain": "https://wepresent.wetransfer.com",
+            "usernameClaimed": "jeremy-pope",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "name\":\"WePresent ",
+                " "
+            ],
+            "absenceStrs": [
+                "text-display-4\">404 error"
+            ]
+        },
+        "XNXX": {
+            "url": "https://www.xnxx.com/mobile/profile/{username}",
+            "urlMain": "https://xnxx.com",
+            "usernameClaimed": "lia-lin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "<table id=\"profile\">"
+            ],
+            "absenceStrs": [
+                "<title>Bad request"
+            ]
+        },
+        "Yazawaj": {
+            "url": "https://www.yazawaj.com/profile/{username}",
+            "urlMain": "https://yazawaj.com",
+            "usernameClaimed": "LordMohy",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "profile-description"
+            ],
+            "absenceStrs": [
+                "<title>nodata"
+            ]
+        },
+        "chatango.com": {
+            "url": "https://{username}.chatango.com",
+            "urlMain": "https://{username}.chatango.com",
+            "usernameClaimed": "7nights",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "<title>Chatango!"
+            ],
+            "absenceStrs": [
+                "<title>Unknown User!"
+            ]
+        },
+        "shopify": {
+            "url": "https://{username}.myshopify.com",
+            "urlMain": "https://{username}.myshopify.com",
+            "usernameClaimed": "daniel",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "home"
+            ],
+            "absenceStrs": [
+                "Sorry, this shop is currently unavailable."
+            ]
+        },
+        "Statuspage": {
+            "url": "https://{username}.statuspage.io/api/v2/status.json",
+            "urlMain": "https://{username}.statuspage.io",
+            "usernameClaimed": "8713981tpdlg",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "updated_at"
+            ],
+            "absenceStrs": [
+                "<html><body>You are being <a href=\"https://www.statuspage.io\">redirected</a>.</body></html>"
+            ]
+        },
+        "askubuntu.com": {
+            "url": "https://askubuntu.com/users/{username}",
+            "urlMain": "https://askubuntu.com",
+            "checkType": "status_code",
+            "usernameClaimed": "guiverc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "superuser.com": {
+            "url": "https://superuser.com/users/{username}",
+            "urlMain": "https://superuser.com",
+            "checkType": "status_code",
+            "usernameClaimed": "giacomo1968",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "www.ign.com": {
+            "url": "https://www.ign.com/person/{username}",
+            "urlMain": "https://www.ign.com",
+            "checkType": "status_code",
+            "usernameClaimed": "chrislreed",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "www.intechopen.com": {
+            "url": "https://www.intechopen.com/profiles/{username}",
+            "urlMain": "https://www.intechopen.com",
+            "checkType": "status_code",
+            "usernameClaimed": "63994",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "avada.com": {
+            "url": "https://avada.com/author/{username}/",
+            "urlMain": "https://avada.com",
+            "checkType": "status_code",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "blog.github.com": {
+            "url": "https://blog.github.com/author/{username}/",
+            "urlMain": "https://blog.github.com",
+            "checkType": "status_code",
+            "usernameClaimed": "ttschuemp",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "collider.com": {
+            "url": "https://collider.com/author/{username}/",
+            "urlMain": "https://collider.com",
+            "checkType": "status_code",
+            "usernameClaimed": "tania-hussain",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "deadspin.com": {
+            "url": "https://deadspin.com/author/{username}/",
+            "urlMain": "https://deadspin.com",
+            "checkType": "status_code",
+            "usernameClaimed": "dave-b",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "earthsky.org": {
+            "url": "https://earthsky.org/author/{username}/",
+            "urlMain": "https://earthsky.org",
+            "checkType": "status_code",
+            "usernameClaimed": "marcy",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "harpers.org": {
+            "url": "https://harpers.org/author/{username}/",
+            "urlMain": "https://harpers.org",
+            "checkType": "status_code",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "librivox.org": {
+            "url": "https://librivox.org/author/{username}/",
+            "urlMain": "https://librivox.org",
+            "checkType": "status_code",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "www.404media.co": {
+            "url": "https://www.404media.co/author/{username}/",
+            "urlMain": "https://www.404media.co",
+            "checkType": "status_code",
+            "usernameClaimed": "ash",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "www.findarticles.com": {
+            "url": "https://www.findarticles.com/author/{username}/",
+            "urlMain": "https://www.findarticles.com",
+            "checkType": "status_code",
+            "usernameClaimed": "bill",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "www.irishtimes.com": {
+            "url": "https://www.irishtimes.com/author/{username}/",
+            "urlMain": "https://www.irishtimes.com",
+            "checkType": "status_code",
+            "usernameClaimed": "conor-lally",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "www.nationalreview.com": {
+            "url": "https://www.nationalreview.com/author/{username}",
+            "urlMain": "https://www.nationalreview.com",
+            "checkType": "status_code",
+            "usernameClaimed": "inez-stepman",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "www.openstreetmap.fr": {
+            "url": "https://www.openstreetmap.fr/author/{username}/",
+            "urlMain": "https://www.openstreetmap.fr",
+            "checkType": "status_code",
+            "usernameClaimed": "antoineriche",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "www.pressherald.com": {
+            "url": "https://www.pressherald.com/author/{username}/",
+            "urlMain": "https://www.pressherald.com",
+            "checkType": "status_code",
+            "usernameClaimed": "travis-lazarczyk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
+        "www.winnipegfreepress.com": {
+            "url": "https://www.winnipegfreepress.com/author/{username}/",
+            "urlMain": "https://www.winnipegfreepress.com",
+            "checkType": "status_code",
+            "usernameClaimed": "aanders",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "diendannhansu.com": {
+            "urlMain": "https://diendannhansu.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "quechi2020",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "finforum.pro": {
+            "urlMain": "https://finforum.pro",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "accira",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "milfat.com": {
+            "urlMain": "https://milfat.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "جدو سامى 🕊️ 𓁈",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "metabunk.org": {
+            "urlMain": "https://metabunk.org",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "mendel",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "forum.universityupdates.in": {
+            "urlMain": "https://forum.universityupdates.in",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "hassaan",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "forumketoan.com": {
+            "urlMain": "https://forumketoan.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "flexorajoint",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "jdmchat.com": {
+            "urlMain": "https://jdmchat.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "Initial",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "forum.lkds.ru": {
+            "urlMain": "https://forum.lkds.ru",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "anatoliyrnd",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "itnull.me": {
+            "urlMain": "https://itnull.me",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "Zephira",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "forum.heimnetz.de": {
+            "urlMain": "https://forum.heimnetz.de",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "sjens",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "turbobazar.ru": {
+            "urlMain": "https://turbobazar.ru",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "induke",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "xn--12c4db3b2bb9h.net": {
+            "urlMain": "https://xn--12c4db3b2bb9h.net",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "เผด็จการที่รัก",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "wildberries-analytics.ru": {
+            "urlMain": "https://wildberries-analytics.ru",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "vadimsolonicin",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "medhouse.ru": {
+            "urlMain": "https://medhouse.ru",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "Anna Mart",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "freeskladchina.org": {
+            "urlMain": "https://freeskladchina.org",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "gatsby",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "neopvc.com": {
+            "urlMain": "https://neopvc.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "cmdrmonkey",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "oregonfishingforum.com": {
+            "urlMain": "https://oregonfishingforum.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "stillcreeksam",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "forumexe.tr": {
+            "urlMain": "https://forumexe.tr",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "sadecesen",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "kursstore.com": {
+            "urlMain": "https://kursstore.com",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "Moderator",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "lanxi520.com": {
+            "urlMain": "https://lanxi520.com",
+            "urlSubpath": "",
+            "engine": "Discuz",
+            "usernameClaimed": "phpvista",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "aiwulongrencai.com": {
+            "urlMain": "https://aiwulongrencai.com",
+            "urlSubpath": "",
+            "engine": "Discuz",
+            "usernameClaimed": "点点叉叉",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "for-umm.pt": {
+            "urlMain": "https://for-umm.pt",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "bjc",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "3d-drucker-community.de": {
+            "urlMain": "https://3d-drucker-community.de",
+            "urlSubpath": "",
+            "engine": "XenForo",
+            "usernameClaimed": "willy",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "wiki.freephile.org": {
+            "url": "https://wiki.freephile.org/wiki/User:{username}",
+            "urlMain": "https://wiki.freephile.org",
+            "checkType": "status_code",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "inflearn.com": {
+            "url": "https://www.inflearn.com/users/@{username}",
+            "urlMain": "https://inflearn.com",
+            "checkType": "status_code",
+            "usernameClaimed": "inflearn",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "acmicpc.net": {
+            "url": "https://www.acmicpc.net/user/{username}",
+            "urlMain": "https://acmicpc.net",
+            "checkType": "status_code",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "api.freecodecamp.org": {
+            "url": "https://api.freecodecamp.org/users/get-public-profile?username={username}",
+            "urlMain": "https://api.freecodecamp.org",
+            "checkType": "status_code",
+            "usernameClaimed": "caesarsage",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "akbrny.com": {
+            "url": "https://akbrny.com/{username}",
+            "urlMain": "https://akbrny.com",
+            "checkType": "message",
+            "presenseStrs": [
+                "مصاب - اخبرني"
+            ],
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "shikimori.io": {
+            "url": "https://shikimori.io/{username}",
+            "urlMain": "https://shikimori.io",
+            "checkType": "status_code",
+            "usernameClaimed": "Morozka",
+            "usernameUnclaimed": "AVAILABLE"
+        },
+        "cheezburger.com": {
+            "url": "https://cheezburger.com/Editor/{username}",
+            "urlMain": "https://cheezburger.com",
+            "checkType": "status_code",
+            "usernameClaimed": "BarMorHazut",
+            "usernameUnclaimed": "AVAILABLE"
         }
     },
     "engines": {
