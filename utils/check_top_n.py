@@ -279,6 +279,10 @@ def load_sites(db_path: Path) -> Dict[str, dict]:
 
 def get_top_sites(sites: Dict[str, dict], n: int) -> List[Tuple[str, dict]]:
     """Get top N sites by Alexa rank."""
+    if n < 0:
+        # ranked[:n] with a negative n would silently drop sites from the end
+        # and return almost the whole database.
+        raise ValueError(f"top sites count must be zero or greater, got {n}")
     ranked = []
     for name, config in sites.items():
         rank = config.get("alexaRank", 999999)
@@ -291,6 +295,10 @@ def get_top_sites(sites: Dict[str, dict], n: int) -> List[Tuple[str, dict]]:
 async def check_sites_batch(sites: List[Tuple[str, dict]], parallel: int = 5,
                             timeout: int = 15, progress_callback=None) -> List[SiteCheckResult]:
     """Check multiple sites with parallelism control."""
+    if parallel < 1:
+        # asyncio.Semaphore(0) blocks every acquire: the batch would wait
+        # forever without a single request going out.
+        raise ValueError(f"parallel must be at least 1, got {parallel}")
     results = []
     semaphore = asyncio.Semaphore(parallel)
 

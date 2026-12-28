@@ -28,7 +28,11 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
-from maigret.utils import decode_percent_username, has_dot_segment
+from maigret.utils import (
+    decode_percent_username,
+    has_dot_segment,
+    report_filename_part,
+)
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -133,6 +137,12 @@ app.config["COOKIES_FILE"] = "cookies.txt"
 app.config["UPLOAD_FOLDER"] = 'uploads'
 app.config["REPORTS_FOLDER"] = os.path.abspath('/tmp/maigret_reports')
 app.config["SETTINGS_FILE"] = "web_settings.json"
+# Set by the CLI from --proxy, --tor-proxy, --i2p-proxy (or their settings) and
+# --cloudflare-bypass
+app.config["PROXY_URL"] = None
+app.config["TOR_PROXY_URL"] = None
+app.config["I2P_PROXY_URL"] = None
+app.config["CLOUDFLARE_BYPASS"] = False
 
 # Search-wide defaults, editable from the Settings modal (base.html). Persisted
 # to app.config["SETTINGS_FILE"] so they survive a process restart.
@@ -246,7 +256,9 @@ async def maigret_search(username, options, query_notify=None):
     try:
         settings = maigret.settings.Settings()
         settings.load()
-        cf_bypass_config = build_cloudflare_bypass_config(settings)
+        cf_bypass_config = build_cloudflare_bypass_config(
+            settings, force_enable=app.config["CLOUDFLARE_BYPASS"]
+        )
         if cf_bypass_config:
             modules_summary = ", ".join(
                 f"{m.get('name', m.get('method'))}({m.get('url')})"
@@ -338,15 +350,16 @@ async def search_multiple_usernames(usernames, options):
 
 def sanitize_username_for_path(username: str) -> str:
     """Remove path separators and dangerous components from username for safe file path usage."""
-    # Replace path separators and null bytes
-    sanitized = username.replace('/', '_').replace('\\', '_').replace('\0', '_')
+    # Same rule as the CLI reports: separators, control characters and the
+    # characters Windows forbids become "_", and over-long names are cut
+    sanitized = report_filename_part(username)
     # Remove . and .. components
     sanitized = sanitized.strip('.')
     # If empty after sanitization, use a fallback
     return sanitized or '_'
 
 
-def build_reports(general_results, usernames, session_key):
+def build_reports(general_results, usernames, session_key, proxy=None):
     """Write per-username CSV/JSON/PDF/HTML reports + combined graph to disk.
 
     Shared by the background /search job and the live SSE /api/scan job, so
@@ -394,7 +407,7 @@ def build_reports(general_results, usernames, session_key):
         )
         pdf_error = None
         try:
-            maigret.report.save_pdf_report(pdf_path, context)
+            maigret.report.save_pdf_report(pdf_path, context, proxy=proxy)
         except maigret.report.PdfSupportUnavailable as exc:
             # PDF is optional; keep the other completed reports usable.
             logging.warning("PDF report unavailable for %s: %s", username, exc)
@@ -406,6 +419,7 @@ def build_reports(general_results, usernames, session_key):
             if (
                 site_data.get('status')
                 and site_data['status'].status == MaigretCheckStatus.CLAIMED
+                and not site_data.get('is_similar')
             ):
                 claimed_profiles.append(
                     {
@@ -455,7 +469,9 @@ def process_search_task(usernames, options, timestamp):
         general_results = loop.run_until_complete(
             search_multiple_usernames(usernames, options)
         )
-        job_results[timestamp] = build_reports(general_results, usernames, timestamp)
+        job_results[timestamp] = build_reports(
+            general_results, usernames, timestamp, proxy=options.get('proxy')
+        )
 
     except Exception as e:
         logging.error(f"Error in search task for timestamp {timestamp}: {str(e)}")
@@ -499,9 +515,10 @@ def parse_search_options(form):
         'disable_recursive_search': settings['disable_recursive_search'],
         'disable_extracting': settings['disable_extracting'],
         'with_domains': settings['with_domains'],
-        'proxy': settings['proxy'] or None,
-        'tor_proxy': settings['tor_proxy'] or None,
-        'i2p_proxy': settings['i2p_proxy'] or None,
+        # Proxies saved in the web settings win over the command line ones
+        'proxy': settings['proxy'] or app.config["PROXY_URL"] or None,
+        'tor_proxy': settings['tor_proxy'] or app.config["TOR_PROXY_URL"] or None,
+        'i2p_proxy': settings['i2p_proxy'] or app.config["I2P_PROXY_URL"] or None,
         'permute': settings['permute'],
         'tags': settings['tags'],
         'excluded_tags': settings['excluded_tags'],
@@ -565,7 +582,9 @@ def run_stream_job(job_id, usernames, options):
     done_event = {'type': 'done'}
     if general_results:
         try:
-            job_results[job_id] = build_reports(general_results, usernames, job_id)
+            job_results[job_id] = build_reports(
+                general_results, usernames, job_id, proxy=options.get('proxy')
+            )
             job_results[job_id]['started_at'] = started_at
             done_event['redirect'] = f"/results/search_{job_id}"
         except Exception as e:

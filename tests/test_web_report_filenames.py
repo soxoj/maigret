@@ -1,5 +1,6 @@
 """Web report links must identify the same result as their displayed username."""
 
+import os
 from pathlib import Path
 
 import pytest
@@ -21,7 +22,7 @@ def local_reports(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(web, "job_results", {})
 
-    def local_pdf(filename, context):
+    def local_pdf(filename, context, proxy=None):
         # PDF is optional. Preserve its per-result content and filename contract.
         Path(filename).write_text(context["username"], encoding="utf-8")
 
@@ -104,3 +105,21 @@ def test_unambiguous_filenames_stay_unchanged(local_reports):
                 report[f"{extension}_file"]
                 == f"search_plain/report_{report['username']}.{extension}"
             )
+
+
+def test_characters_windows_forbids_and_long_names_get_downloadable_files(
+    local_reports, tmp_path
+):
+    # A pasted profile URL or "id:42" is read as a username. On Windows ":" wrote
+    # the report into a hidden NTFS stream and "?" lost the reports of the whole
+    # search; a very long name did the latter on every system.
+    usernames = ["alice", "https://github.com/alice", "id:42", "who?", "a" * 300]
+    result = web.build_reports(local_results(usernames), usernames, "unsafe")
+
+    for report in result["individual_reports"]:
+        for extension in ["csv", "json", "html", "pdf"]:
+            path = report[f"{extension}_file"]
+            name = Path(path).name
+            assert not set(name) & set('\\/:*?"<>|')
+            assert name in os.listdir(tmp_path / "search_unsafe")
+            assert local_reports.get(f"/reports/{path}").status_code == 200

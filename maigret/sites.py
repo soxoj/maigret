@@ -166,7 +166,10 @@ class MaigretSite:
         return f"{self.name} ({self.url_main})"
 
     def __is_equal_by_url_or_name(self, url_or_name_str: str):
-        lower_url_or_name_str = url_or_name_str.lower()
+        lower_url_or_name_str = url_or_name_str.strip().lower()
+        if not lower_url_or_name_str:
+            # "" is a substring of every url, so it used to equal every site
+            return False
         lower_url = self.url.lower()
         lower_name = self.name.lower()
         lower_url_main = self.url_main.lower()
@@ -261,6 +264,13 @@ class MaigretSite:
         """
         _id = self.detect_username(url)
         if _id is None:
+            return None
+        # Without a regexCheck a deeper path matches as well, so a link to a
+        # post (/alice/my-track) would give the name "alice/my-track". Keep a
+        # "/" only where it can belong to a name: in a query string, or on a
+        # site that has such accounts (XShaker's "tube/lily89").
+        is_in_path = "?" not in self.url.split("{username}", 1)[0]
+        if "/" in _id and is_in_path and "/" not in self.username_claimed:
             return None
         _type = self.type
         if _type == "username":
@@ -481,9 +491,9 @@ class MaigretDatabase:
             dict: Dictionary of filtered and ranked sites (base top slice plus mirrors),
             with site names as keys and MaigretSite objects as values
         """
-        normalized_names = list(map(str.lower, names))
-        normalized_tags = list(map(str.lower, tags))
-        normalized_excluded_tags = list(map(str.lower, excluded_tags))
+        normalized_names = [n.strip().lower() for n in names]
+        normalized_tags = [t.strip().lower() for t in tags]
+        normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names

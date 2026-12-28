@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import json
 import re
 import os
@@ -99,6 +100,13 @@ class Submitter:
             dns_resolver=getattr(self.args, 'dns_resolver', 'async'),
         )
         return changes
+
+    def reload_site(self, site: MaigretSite) -> MaigretSite:
+        """Return the entry as it will be read back from the saved database."""
+        saved = MaigretSite(site.name, copy.deepcopy(site.strip_engine_data().json))
+        if saved.engine:
+            saved.update_from_engine(self.db.engines_dict[saved.engine])
+        return saved
 
     def generate_additional_fields_dialog(self, engine: MaigretEngine, dialog):
         fields = {}
@@ -444,7 +452,9 @@ class Submitter:
         )
         matched_sites = list(
             filter(
-                lambda x: domain_re.search(x.url_main + x.url), self.db.sites
+                # match them apart, the url of an engine entry starts with "{urlMain}"
+                lambda x: domain_re.search(x.url_main) or domain_re.search(x.url),
+                self.db.sites,
             )
         )
 
@@ -654,8 +664,14 @@ class Submitter:
             or default_site_name
         )
         if new_name != default_site_name:
-            self.logger.info(f"New site name is {new_name}")
-            chosen_site.name = new_name
+            if old_site and any(s.name == new_name for s in self.db.sites):
+                print(
+                    f'{Fore.RED}[!] Site "{new_name}" already exists, keeping the name "{default_site_name}".{Style.RESET_ALL}'
+                )
+                new_name = default_site_name
+            else:
+                self.logger.info(f"New site name is {new_name}")
+                chosen_site.name = new_name
 
         default_tags_str = ""
         if old_site:
@@ -689,10 +705,22 @@ class Submitter:
                 'headers': 'Headers',
             }
 
+            # stripped_site has no url or checkType if they belong to the engine.
+            # Take the full values below, saving the database strips them again.
+            if old_site.engine != chosen_site.engine:
+                # drop what the previous engine added to the entry
+                old_site.__dict__ = old_site.strip_engine_data().__dict__
+            if old_site.engine or chosen_site.engine:
+                old_site.engine = chosen_site.engine
+                old_site.engine_obj = chosen_site.engine_obj
+                old_site.url_subpath = chosen_site.url_subpath
+
             for field, display_name in fields_to_check.items():
                 old_value = getattr(old_site, field)
-                new_value = getattr(stripped_site, field)
+                new_value = getattr(chosen_site, field)
                 if field == 'tags' and not new_tags:
+                    continue
+                if field == 'source' and not new_value:
                     continue
                 if str(old_value) != str(new_value):
                     print(
@@ -700,8 +728,26 @@ class Submitter:
                     )
                 old_site.__dict__[field] = new_value
 
+            if new_name != old_site.name:
+                for site in self.db.sites:
+                    if site.source == old_site.name:
+                        site.source = new_name
+                old_site.name = new_name
+
         # update the site
         final_site = old_site if old_site else stripped_site
+        if old_site and old_site.disabled:
+            # Only the new values were checked so far. The entry also keeps old
+            # ones (regexCheck, errors, engine...), so check it as a whole.
+            final_site = self.reload_site(old_site)
+            result = await self.site_self_check(final_site, sem, silent=True)
+            if result["issues"]:
+                print(
+                    f"{Fore.RED}[!] Site stays disabled, the updated entry did not pass the check: {'; '.join(result['issues'])}{Style.RESET_ALL}"
+                )
+            else:
+                print(f"{Fore.YELLOW}[*] Site enabled{Style.RESET_ALL}")
+                final_site.disabled = False
         self.db.update_site(final_site)
 
         return True
