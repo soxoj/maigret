@@ -28717,7 +28717,8 @@
         "BeReal": {
             "checkType": "message",
             "presenseStrs": [
-                "bere.al/og-image?url="
+                "bere.al/og-image?url=",
+                "/preview-card/"
             ],
             "urlMain": "https://bereal.com",
             "url": "https://bere.al/{username}",
