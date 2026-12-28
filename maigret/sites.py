@@ -623,9 +623,43 @@ class MaigretDatabase:
 
     def load_from_json(self, json_data: dict) -> "MaigretDatabase":
         # Add all of site information from the json file to internal site list.
+        #
+        # A database is the one file maigret is asked to trust whole, and it is
+        # often hand-edited or truncated. Every shape the loader walks is
+        # checked here so a bad document raises the ValueError this method
+        # documents, naming the part that is wrong, instead of an AttributeError
+        # or TypeError from a `.get`/`.items` call deeper in (#3953):
+        # `--db db.json` holding `[]` used to report
+        # "'list' object has no attribute 'get'".
+        if not isinstance(json_data, dict):
+            raise ValueError(
+                "Problem parsing database: expected a JSON object holding "
+                "'sites', 'engines' and 'tags', got "
+                f"{type(json_data).__name__}."
+            )
+
         site_data = json_data.get("sites", {})
         engines_data = json_data.get("engines", {})
         tags = json_data.get("tags", [])
+
+        if not isinstance(site_data, dict):
+            raise ValueError(
+                "Problem parsing database: 'sites' must be a JSON object "
+                f"mapping a site name to its data, got {type(site_data).__name__}."
+            )
+
+        if not isinstance(engines_data, dict):
+            raise ValueError(
+                "Problem parsing database: 'engines' must be a JSON object "
+                f"mapping an engine name to its data, got "
+                f"{type(engines_data).__name__}."
+            )
+
+        if not isinstance(tags, list):
+            raise ValueError(
+                "Problem parsing database: 'tags' must be a JSON array, got "
+                f"{type(tags).__name__}."
+            )
 
         self._tags += tags
 
@@ -633,11 +667,28 @@ class MaigretDatabase:
             self._engines.append(MaigretEngine(engine_name, engines_data[engine_name]))
 
         for site_name in site_data:
-            try:
-                maigret_site = MaigretSite(site_name, site_data[site_name])
+            site_information = site_data[site_name]
+            if not isinstance(site_information, dict):
+                raise ValueError(
+                    f"Problem parsing json content for site {site_name}: "
+                    f"expected a JSON object, got "
+                    f"{type(site_information).__name__}."
+                )
 
-                engine = site_data[site_name].get("engine")
+            try:
+                maigret_site = MaigretSite(site_name, site_information)
+
+                engine = site_information.get("engine")
                 if engine:
+                    # A site naming an engine the database does not carry is a
+                    # reference error, not a missing attribute: saying so keeps
+                    # a hand-edited database's mistake findable.
+                    if engine not in self.engines_dict:
+                        raise ValueError(
+                            f"Problem parsing json content for site {site_name}: "
+                            f"unknown engine '{engine}'."
+                        )
+
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
                 self._sites.append(maigret_site)
