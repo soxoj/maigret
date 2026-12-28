@@ -194,6 +194,39 @@ def test_results_report_links_open_in_new_tab(client, web_app, monkeypatch):
         assert 'target="_blank"' in tag, f'{label} link missing target="_blank"'
 
 
+def test_results_page_sends_no_profile_url_to_another_site(client, web_app):
+    """The page asked Google for an icon of every profile found, which told it
+    who was searched for and where. The profile links are the only place a
+    profile URL may appear."""
+    web_app.job_results['job'] = {
+        'status': 'completed',
+        'session_folder': 'search_job',
+        'graph_file': 'search_job/combined_graph.html',
+        'usernames': ['soxoj'],
+        'individual_reports': [
+            {
+                'username': 'soxoj',
+                'csv_file': 'search_job/report_soxoj.csv',
+                'json_file': 'search_job/report_soxoj.json',
+                'pdf_file': 'search_job/report_soxoj.pdf',
+                'html_file': 'search_job/report_soxoj.html',
+                'claimed_profiles': [
+                    {
+                        'site_name': 'Example',
+                        'url': 'https://example.com/soxoj',
+                        'tags': [],
+                    }
+                ],
+            }
+        ],
+    }
+
+    body = client.get('/results/search_job').get_data(as_text=True)
+
+    assert body.count('example.com/soxoj') == 1
+    assert 'href="https://example.com/soxoj"' in body
+
+
 def test_failed_task_redirects_to_index(client, web_app, monkeypatch):
     def failing_task(usernames, options, timestamp):
         web_app.job_results[timestamp] = {'status': 'failed', 'error': 'boom'}
