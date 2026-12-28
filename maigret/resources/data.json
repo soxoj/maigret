@@ -339044,6 +339044,2331 @@
             "tags": [
                 "social"
             ]
+        },
+        "130.wiki": {
+            "url": "https://130.wiki/wiki/User:{username}",
+            "urlMain": "https://130.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://130.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "云云",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ace-wiki.win": {
+            "url": "https://ace-wiki.win/wiki/User:{username}",
+            "urlMain": "https://ace-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ace-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Grodnakgfb",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "adventuresetc.com": {
+            "url": "https://adventuresetc.com/wiki/User:{username}",
+            "urlMain": "https://adventuresetc.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://adventuresetc.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Swalmada",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ahay.org": {
+            "url": "https://ahay.org/wiki/User:{username}",
+            "urlMain": "https://ahay.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ahay.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Thesenateicc",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ahkwiki.net": {
+            "url": "https://ahkwiki.net/wiki/User:{username}",
+            "urlMain": "https://ahkwiki.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ahkwiki.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Ituka",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "allpetrischule-spb.org": {
+            "url": "https://allpetrischule-spb.org/wiki/User:{username}",
+            "urlMain": "https://allpetrischule-spb.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://allpetrischule-spb.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Wkmacho1199",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "alpha-wiki.win": {
+            "url": "https://alpha-wiki.win/wiki/User:{username}",
+            "urlMain": "https://alpha-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://alpha-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Guochywpqt",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "anotherwiki.org": {
+            "url": "https://anotherwiki.org/wiki/User:{username}",
+            "urlMain": "https://anotherwiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://anotherwiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jarandhel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "arisepedia.org": {
+            "url": "https://arisepedia.org/wiki/User:{username}",
+            "urlMain": "https://arisepedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://arisepedia.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Arisepedia",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "bdf-wiki.bdf-fernschachbund.de": {
+            "url": "https://bdf-wiki.bdf-fernschachbund.de/wiki/User:{username}",
+            "urlMain": "https://bdf-wiki.bdf-fernschachbund.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://bdf-wiki.bdf-fernschachbund.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "bewerbungs-wiki.de": {
+            "url": "https://bewerbungs-wiki.de/wiki/User:{username}",
+            "urlMain": "https://bewerbungs-wiki.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://bewerbungs-wiki.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bewerbungs-Wiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "biblestudy.definingterms.com": {
+            "url": "https://biblestudy.definingterms.com/wiki/User:{username}",
+            "urlMain": "https://biblestudy.definingterms.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://biblestudy.definingterms.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Wikiadmin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "bibliowiki.com.pt": {
+            "url": "https://bibliowiki.com.pt/wiki/User:{username}",
+            "urlMain": "https://bibliowiki.com.pt",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://bibliowiki.com.pt/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Allenieeb88",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "bismarckturm-verein.de": {
+            "url": "https://bismarckturm-verein.de/wiki/User:{username}",
+            "urlMain": "https://bismarckturm-verein.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://bismarckturm-verein.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "S.Weinholz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "blog.cloudlunar.com": {
+            "url": "https://blog.cloudlunar.com/wiki/User:{username}",
+            "urlMain": "https://blog.cloudlunar.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://blog.cloudlunar.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "云璟月",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "botnets.fr": {
+            "url": "https://botnets.fr/wiki/User:{username}",
+            "urlMain": "https://botnets.fr",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://botnets.fr/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "braunau-history.at": {
+            "url": "https://braunau-history.at/wiki/User:{username}",
+            "urlMain": "https://braunau-history.at",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://braunau-history.at/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "bw.camlarp.co.uk": {
+            "url": "https://bw.camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://bw.camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://bw.camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bink",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "camlarp.co.uk": {
+            "url": "https://camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bink",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "canetrains.net": {
+            "url": "https://canetrains.net/wiki/User:{username}",
+            "urlMain": "https://canetrains.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://canetrains.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bmhcjs",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "cannon-master.nexawiki.com": {
+            "url": "https://cannon-master.nexawiki.com/wiki/User:{username}",
+            "urlMain": "https://cannon-master.nexawiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://cannon-master.nexawiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nexawiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "cgd.zum.de": {
+            "url": "https://cgd.zum.de/wiki/User:{username}",
+            "urlMain": "https://cgd.zum.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://cgd.zum.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Uschuetzenmeister",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "class-2-b-hero-destroyerz.nexawiki.com": {
+            "url": "https://class-2-b-hero-destroyerz.nexawiki.com/wiki/User:{username}",
+            "urlMain": "https://class-2-b-hero-destroyerz.nexawiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://class-2-b-hero-destroyerz.nexawiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nexawiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "coraabopedia.cz": {
+            "url": "https://coraabopedia.cz/wiki/User:{username}",
+            "urlMain": "https://coraabopedia.cz",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://coraabopedia.cz/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Kublai",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "cs.opensuse.org": {
+            "url": "https://cs.opensuse.org/wiki/User:{username}",
+            "urlMain": "https://cs.opensuse.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://cs.opensuse.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Honyczek",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "daap.bannerrepeater.org": {
+            "url": "https://daap.bannerrepeater.org/wiki/User:{username}",
+            "urlMain": "https://daap.bannerrepeater.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://daap.bannerrepeater.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Repelsteeltje",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dags-ev.de": {
+            "url": "https://dags-ev.de/wiki/User:{username}",
+            "urlMain": "https://dags-ev.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dags-ev.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "UlrichSchulzeForsthoevel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dalmapedia.org": {
+            "url": "https://dalmapedia.org/wiki/User:{username}",
+            "urlMain": "https://dalmapedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dalmapedia.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Allenesceln",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "data.smartmobilityhubs.eu": {
+            "url": "https://data.smartmobilityhubs.eu/wiki/User:{username}",
+            "urlMain": "https://data.smartmobilityhubs.eu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://data.smartmobilityhubs.eu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "de.prolewiki.org": {
+            "url": "https://de.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://de.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://de.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jaiden",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "decodingthedisciplines.de": {
+            "url": "https://decodingthedisciplines.de/wiki/User:{username}",
+            "urlMain": "https://decodingthedisciplines.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://decodingthedisciplines.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Riegler",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dev.eiffel.com": {
+            "url": "https://dev.eiffel.com/wiki/User:{username}",
+            "urlMain": "https://dev.eiffel.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dev.eiffel.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "EpifaniaMelson",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dewiki.nl": {
+            "url": "https://dewiki.nl/wiki/User:{username}",
+            "urlMain": "https://dewiki.nl",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dewiki.nl/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Russbanks1233",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dgrwiki.org": {
+            "url": "https://dgrwiki.org/wiki/User:{username}",
+            "urlMain": "https://dgrwiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dgrwiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "TrenchyDaGod",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "direct-wiki.win": {
+            "url": "https://direct-wiki.win/wiki/User:{username}",
+            "urlMain": "https://direct-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://direct-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Hyarisgpnx",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "diving.sail-la-vie.com": {
+            "url": "https://diving.sail-la-vie.com/wiki/User:{username}",
+            "urlMain": "https://diving.sail-la-vie.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://diving.sail-la-vie.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Sail-la-vie",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dkrypt.org": {
+            "url": "https://dkrypt.org/wiki/User:{username}",
+            "urlMain": "https://dkrypt.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dkrypt.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "dtype.org": {
+            "url": "https://dtype.org/wiki/User:{username}",
+            "urlMain": "https://dtype.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://dtype.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Custos",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "e2e.webmo.info": {
+            "url": "https://e2e.webmo.info/wiki/User:{username}",
+            "urlMain": "https://e2e.webmo.info",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://e2e.webmo.info/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "echo-wiki.win": {
+            "url": "https://echo-wiki.win/wiki/User:{username}",
+            "urlMain": "https://echo-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://echo-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Relaitdaya",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "el.opensuse.org": {
+            "url": "https://el.opensuse.org/wiki/User:{username}",
+            "urlMain": "https://el.opensuse.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://el.opensuse.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Diamond gr",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "el.prolewiki.org": {
+            "url": "https://el.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://el.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://el.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "embassy.science": {
+            "url": "https://embassy.science/wiki/User:{username}",
+            "urlMain": "https://embassy.science",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://embassy.science/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "0009-0007-3510-5063",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "en.mcuwiki.ddns.net": {
+            "url": "https://en.mcuwiki.ddns.net/wiki/User:{username}",
+            "urlMain": "https://en.mcuwiki.ddns.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://en.mcuwiki.ddns.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "LIMAFOX76",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "en.meming.world": {
+            "url": "https://en.meming.world/wiki/User:{username}",
+            "urlMain": "https://en.meming.world",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://en.meming.world/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "en.opensuse.org": {
+            "url": "https://en.opensuse.org/wiki/User:{username}",
+            "urlMain": "https://en.opensuse.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://en.opensuse.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Hui",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "en.prolewiki.org": {
+            "url": "https://en.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://en.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://en.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "General-KJ",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "endsummercamp.org": {
+            "url": "https://endsummercamp.org/wiki/User:{username}",
+            "urlMain": "https://endsummercamp.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://endsummercamp.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Se",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "enginsener.com": {
+            "url": "https://enginsener.com/wiki/User:{username}",
+            "urlMain": "https://enginsener.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://enginsener.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "es.prolewiki.org": {
+            "url": "https://es.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://es.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://es.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Frwrd87",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "extra-wiki.win": {
+            "url": "https://extra-wiki.win/wiki/User:{username}",
+            "urlMain": "https://extra-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://extra-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Humansaqdl",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fa.prolewiki.org": {
+            "url": "https://fa.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://fa.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://fa.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "KDfr2Z8dkgX9HDlL",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fair-wiki.win": {
+            "url": "https://fair-wiki.win/wiki/User:{username}",
+            "urlMain": "https://fair-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://fair-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Lydeenzjit",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fallingsky.camlarp.co.uk": {
+            "url": "https://fallingsky.camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://fallingsky.camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://fallingsky.camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bink",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "falz.net": {
+            "url": "https://falz.net/wiki/User:{username}",
+            "urlMain": "https://falz.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://falz.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Falz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "faq.ninja250.org": {
+            "url": "https://faq.ninja250.org/wiki/User:{username}",
+            "urlMain": "https://faq.ninja250.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://faq.ninja250.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "MIK",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "filosofiaesteticaapplicata.it": {
+            "url": "https://filosofiaesteticaapplicata.it/wiki/User:{username}",
+            "urlMain": "https://filosofiaesteticaapplicata.it",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://filosofiaesteticaapplicata.it/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "forum.glyconet.ca": {
+            "url": "https://forum.glyconet.ca/wiki/User:{username}",
+            "urlMain": "https://forum.glyconet.ca",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://forum.glyconet.ca/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Veronika.Sharko",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fr.opensuse.org": {
+            "url": "https://fr.opensuse.org/wiki/User:{username}",
+            "urlMain": "https://fr.opensuse.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://fr.opensuse.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Wolfheri",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fr.prolewiki.org": {
+            "url": "https://fr.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://fr.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://fr.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "CritTest",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "front-wiki.win": {
+            "url": "https://front-wiki.win/wiki/User:{username}",
+            "urlMain": "https://front-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://front-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Amulosbmcc",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "fswiki.us": {
+            "url": "https://fswiki.us/wiki/User:{username}",
+            "urlMain": "https://fswiki.us",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://fswiki.us/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Swan",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "future-wiki.win": {
+            "url": "https://future-wiki.win/wiki/User:{username}",
+            "urlMain": "https://future-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://future-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Mz3ezok2zq",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "galactic-crucibles.com": {
+            "url": "https://galactic-crucibles.com/wiki/User:{username}",
+            "urlMain": "https://galactic-crucibles.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://galactic-crucibles.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Krayfishkarl",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "golf-wiki.win": {
+            "url": "https://golf-wiki.win/wiki/User:{username}",
+            "urlMain": "https://golf-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://golf-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Anderategr",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "hablon.org": {
+            "url": "https://hablon.org/wiki/User:{username}",
+            "urlMain": "https://hablon.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://hablon.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jojit fb",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "help.energypedia.info": {
+            "url": "https://help.energypedia.info/wiki/User:{username}",
+            "urlMain": "https://help.energypedia.info",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://help.energypedia.info/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Robert",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "help.narprod.com": {
+            "url": "https://help.narprod.com/wiki/User:{username}",
+            "urlMain": "https://help.narprod.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://help.narprod.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Skirlan",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "help.simplymeet.me": {
+            "url": "https://help.simplymeet.me/wiki/User:{username}",
+            "urlMain": "https://help.simplymeet.me",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://help.simplymeet.me/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "hydromodel-sa-wiki.saeon.ac.za": {
+            "url": "https://hydromodel-sa-wiki.saeon.ac.za/wiki/User:{username}",
+            "urlMain": "https://hydromodel-sa-wiki.saeon.ac.za",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://hydromodel-sa-wiki.saeon.ac.za/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Julia Glenday",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "imedwiki.org": {
+            "url": "https://imedwiki.org/wiki/User:{username}",
+            "urlMain": "https://imedwiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://imedwiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Christoph Holtermann",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "info-yamato.com": {
+            "url": "https://info-yamato.com/wiki/User:{username}",
+            "urlMain": "https://info-yamato.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://info-yamato.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Yamato",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "itrack.info": {
+            "url": "https://itrack.info/wiki/User:{username}",
+            "urlMain": "https://itrack.info",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://itrack.info/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "janwiki.com": {
+            "url": "https://janwiki.com/wiki/User:{username}",
+            "urlMain": "https://janwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://janwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Danangopentouru5l",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "jotunnheim.org": {
+            "url": "https://jotunnheim.org/wiki/User:{username}",
+            "urlMain": "https://jotunnheim.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://jotunnheim.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Rowanino",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "kamupolitikalari.org": {
+            "url": "https://kamupolitikalari.org/wiki/User:{username}",
+            "urlMain": "https://kamupolitikalari.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://kamupolitikalari.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Arguman",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "kb.swarthmore.edu": {
+            "url": "https://kb.swarthmore.edu/wiki/User:{username}",
+            "urlMain": "https://kb.swarthmore.edu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://kb.swarthmore.edu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Aruethe2",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "keepwiki.com": {
+            "url": "https://keepwiki.com/wiki/User:{username}",
+            "urlMain": "https://keepwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://keepwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Danangopentour",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "lamentations.lesourd.eu": {
+            "url": "https://lamentations.lesourd.eu/wiki/User:{username}",
+            "urlMain": "https://lamentations.lesourd.eu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://lamentations.lesourd.eu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jeremy",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "landrace.wiki": {
+            "url": "https://landrace.wiki/wiki/User:{username}",
+            "urlMain": "https://landrace.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://landrace.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Eloise Zomia",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "legacy.hylafax.org": {
+            "url": "https://legacy.hylafax.org/wiki/User:{username}",
+            "urlMain": "https://legacy.hylafax.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://legacy.hylafax.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Darren",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "legoisland.org": {
+            "url": "https://legoisland.org/wiki/User:{username}",
+            "urlMain": "https://legoisland.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://legoisland.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "HaulFare",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "lexlep.univie.ac.at": {
+            "url": "https://lexlep.univie.ac.at/wiki/User:{username}",
+            "urlMain": "https://lexlep.univie.ac.at",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://lexlep.univie.ac.at/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Corinna Salomon",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "lovelace.camlarp.co.uk": {
+            "url": "https://lovelace.camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://lovelace.camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://lovelace.camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bink",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "machineknittingwiki.com": {
+            "url": "https://machineknittingwiki.com/wiki/User:{username}",
+            "urlMain": "https://machineknittingwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://machineknittingwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "HiramHeim26",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "marantwiki.tawerna-gothic.pl": {
+            "url": "https://marantwiki.tawerna-gothic.pl/wiki/User:{username}",
+            "urlMain": "https://marantwiki.tawerna-gothic.pl",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://marantwiki.tawerna-gothic.pl/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Aerandir Tacticus",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mclinc-ig.beaconnet.com": {
+            "url": "https://mclinc-ig.beaconnet.com/wiki/User:{username}",
+            "urlMain": "https://mclinc-ig.beaconnet.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://mclinc-ig.beaconnet.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Arrowsgameapp",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mediawiki.compulab.com": {
+            "url": "https://mediawiki.compulab.com/wiki/User:{username}",
+            "urlMain": "https://mediawiki.compulab.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://mediawiki.compulab.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Igor",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "meistersiegel.tibwiki.io": {
+            "url": "https://meistersiegel.tibwiki.io/wiki/User:{username}",
+            "urlMain": "https://meistersiegel.tibwiki.io",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://meistersiegel.tibwiki.io/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "meta.nexawiki.com": {
+            "url": "https://meta.nexawiki.com/wiki/User:{username}",
+            "urlMain": "https://meta.nexawiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://meta.nexawiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nexawiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mike-wiki.win": {
+            "url": "https://mike-wiki.win/wiki/User:{username}",
+            "urlMain": "https://mike-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://mike-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Pjetusdvbw",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mineplugin.org": {
+            "url": "https://mineplugin.org/wiki/User:{username}",
+            "urlMain": "https://mineplugin.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://mineplugin.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jandy",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "miyapedia.com": {
+            "url": "https://miyapedia.com/wiki/User:{username}",
+            "urlMain": "https://miyapedia.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://miyapedia.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "modding.scssoft.com": {
+            "url": "https://modding.scssoft.com/wiki/User:{username}",
+            "urlMain": "https://modding.scssoft.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://modding.scssoft.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Komat",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "movie-wiki.com": {
+            "url": "https://movie-wiki.com/wiki/User:{username}",
+            "urlMain": "https://movie-wiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://movie-wiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "MovieWiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "muntele-athos.ro": {
+            "url": "https://muntele-athos.ro/wiki/User:{username}",
+            "urlMain": "https://muntele-athos.ro",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://muntele-athos.ro/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "WikiSysop",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "mw-master.test.jon.geek.nz": {
+            "url": "https://mw-master.test.jon.geek.nz/wiki/User:{username}",
+            "urlMain": "https://mw-master.test.jon.geek.nz",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://mw-master.test.jon.geek.nz/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Johnno",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ndwiki.org": {
+            "url": "https://ndwiki.org/wiki/User:{username}",
+            "urlMain": "https://ndwiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ndwiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "LKrebs",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nfnc.camlarp.co.uk": {
+            "url": "https://nfnc.camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://nfnc.camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://nfnc.camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Hark",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ninerpedia.org": {
+            "url": "https://ninerpedia.org/wiki/User:{username}",
+            "urlMain": "https://ninerpedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ninerpedia.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Stefan Haubenthal",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nldlab.gatech.edu": {
+            "url": "https://nldlab.gatech.edu/wiki/User:{username}",
+            "urlMain": "https://nldlab.gatech.edu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://nldlab.gatech.edu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "JeffAguilar",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "norme.iccu.sbn.it": {
+            "url": "https://norme.iccu.sbn.it/wiki/User:{username}",
+            "urlMain": "https://norme.iccu.sbn.it",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://norme.iccu.sbn.it/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Valerio Bozzolan",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nova-wiki.win": {
+            "url": "https://nova-wiki.win/wiki/User:{username}",
+            "urlMain": "https://nova-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://nova-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Degilcdyao",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nt.withoutvowels.org": {
+            "url": "https://nt.withoutvowels.org/wiki/User:{username}",
+            "urlMain": "https://nt.withoutvowels.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://nt.withoutvowels.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Arrowsgameapp",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "nuestroanciano.org": {
+            "url": "https://nuestroanciano.org/wiki/User:{username}",
+            "urlMain": "https://nuestroanciano.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://nuestroanciano.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "obscura.camlarp.co.uk": {
+            "url": "https://obscura.camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://obscura.camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://obscura.camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bink",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "odysseetheater.at": {
+            "url": "https://odysseetheater.at/wiki/User:{username}",
+            "urlMain": "https://odysseetheater.at",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://odysseetheater.at/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Odyssee",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "onlinewiki.hochstaffl.eu": {
+            "url": "https://onlinewiki.hochstaffl.eu/wiki/User:{username}",
+            "urlMain": "https://onlinewiki.hochstaffl.eu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://onlinewiki.hochstaffl.eu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Philipp",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ooda.wiki": {
+            "url": "https://ooda.wiki/wiki/User:{username}",
+            "urlMain": "https://ooda.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ooda.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "AdminIsidore",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "oscar-wiki.win": {
+            "url": "https://oscar-wiki.win/wiki/User:{username}",
+            "urlMain": "https://oscar-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://oscar-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Broccanfcz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "otwiki.moldygames.com": {
+            "url": "https://otwiki.moldygames.com/wiki/User:{username}",
+            "urlMain": "https://otwiki.moldygames.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://otwiki.moldygames.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Moldygameswiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "page-wiki.win": {
+            "url": "https://page-wiki.win/wiki/User:{username}",
+            "urlMain": "https://page-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://page-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Geleynodqx",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "pbs.proxmox.com": {
+            "url": "https://pbs.proxmox.com/wiki/User:{username}",
+            "urlMain": "https://pbs.proxmox.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://pbs.proxmox.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "L.Leahu-Vladucu",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "pickipedia.xyz": {
+            "url": "https://pickipedia.xyz/wiki/User:{username}",
+            "urlMain": "https://pickipedia.xyz",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://pickipedia.xyz/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "ConnectomeWalk-bot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "pmopedia.com": {
+            "url": "https://pmopedia.com/wiki/User:{username}",
+            "urlMain": "https://pmopedia.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://pmopedia.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Remco te Winkel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "pneumatyka.info.pl": {
+            "url": "https://pneumatyka.info.pl/wiki/User:{username}",
+            "urlMain": "https://pneumatyka.info.pl",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://pneumatyka.info.pl/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Lukas",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "prevueguide.com": {
+            "url": "https://prevueguide.com/wiki/User:{username}",
+            "urlMain": "https://prevueguide.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://prevueguide.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "PajamaFrix",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "producers.wiki": {
+            "url": "https://producers.wiki/wiki/User:{username}",
+            "urlMain": "https://producers.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://producers.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Skritzer",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "prolewiki.org": {
+            "url": "https://prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "General-KJ",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "pt.prolewiki.org": {
+            "url": "https://pt.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://pt.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://pt.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "DeepSeek",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "rdklabor.de": {
+            "url": "https://rdklabor.de/wiki/User:{username}",
+            "urlMain": "https://rdklabor.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://rdklabor.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Zi",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "reaperaccessibility.com": {
+            "url": "https://reaperaccessibility.com/wiki/User:{username}",
+            "urlMain": "https://reaperaccessibility.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://reaperaccessibility.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Rfornariti1986",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "recsyswiki.com": {
+            "url": "https://recsyswiki.com/wiki/User:{username}",
+            "urlMain": "https://recsyswiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://recsyswiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Zeno Gantner",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "research-wiki.win": {
+            "url": "https://research-wiki.win/wiki/User:{username}",
+            "urlMain": "https://research-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://research-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Cynhadoswu",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ru.opensuse.org": {
+            "url": "https://ru.opensuse.org/wiki/User:{username}",
+            "urlMain": "https://ru.opensuse.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ru.opensuse.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "EGDFree",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ru.prolewiki.org": {
+            "url": "https://ru.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://ru.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ru.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "sadocs.unreliable.network": {
+            "url": "https://sadocs.unreliable.network/wiki/User:{username}",
+            "urlMain": "https://sadocs.unreliable.network",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://sadocs.unreliable.network/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Charmain75K",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "scoutinghilvarenbeek.nl": {
+            "url": "https://scoutinghilvarenbeek.nl/wiki/User:{username}",
+            "urlMain": "https://scoutinghilvarenbeek.nl",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://scoutinghilvarenbeek.nl/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Emie Wolfs",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "shared.prolewiki.org": {
+            "url": "https://shared.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://shared.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://shared.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "CriticalResist",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "source-wiki.win": {
+            "url": "https://source-wiki.win/wiki/User:{username}",
+            "urlMain": "https://source-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://source-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Erwinexsgr",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "star-wiki.win": {
+            "url": "https://star-wiki.win/wiki/User:{username}",
+            "urlMain": "https://star-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://star-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Ofeithlulp",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "station-wiki.win": {
+            "url": "https://station-wiki.win/wiki/User:{username}",
+            "urlMain": "https://station-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://station-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Sixtedbtjf",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "stocherkahn.wiki": {
+            "url": "https://stocherkahn.wiki/wiki/User:{username}",
+            "urlMain": "https://stocherkahn.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://stocherkahn.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Heinrich kf16nz60",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "straftat.wiki": {
+            "url": "https://straftat.wiki/wiki/User:{username}",
+            "urlMain": "https://straftat.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://straftat.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Administrator",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "subsecret.dk": {
+            "url": "https://subsecret.dk/wiki/User:{username}",
+            "urlMain": "https://subsecret.dk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://subsecret.dk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Steffen Mikkelsen",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "super-wiki.win": {
+            "url": "https://super-wiki.win/wiki/User:{username}",
+            "urlMain": "https://super-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://super-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Tinianeoix",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "support.acd.net": {
+            "url": "https://support.acd.net/wiki/User:{username}",
+            "urlMain": "https://support.acd.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://support.acd.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "WikiAdmin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "swissfilmmusic.ch": {
+            "url": "https://swissfilmmusic.ch/wiki/User:{username}",
+            "urlMain": "https://swissfilmmusic.ch",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://swissfilmmusic.ch/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Mathias Spohr",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "tas.bot": {
+            "url": "https://tas.bot/wiki/User:{username}",
+            "urlMain": "https://tas.bot",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://tas.bot/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "YoshiRulz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "texaslegalguide.com": {
+            "url": "https://texaslegalguide.com/wiki/User:{username}",
+            "urlMain": "https://texaslegalguide.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://texaslegalguide.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "the-warriors-ballad.nexawiki.com": {
+            "url": "https://the-warriors-ballad.nexawiki.com/wiki/User:{username}",
+            "urlMain": "https://the-warriors-ballad.nexawiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://the-warriors-ballad.nexawiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nexawiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "themickeywiki.com": {
+            "url": "https://themickeywiki.com/wiki/User:{username}",
+            "urlMain": "https://themickeywiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://themickeywiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Waltdatedworld",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "thesis.andreslombana.net": {
+            "url": "https://thesis.andreslombana.net/wiki/User:{username}",
+            "urlMain": "https://thesis.andreslombana.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://thesis.andreslombana.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Lombanaphd",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "tir.univie.ac.at": {
+            "url": "https://tir.univie.ac.at/wiki/User:{username}",
+            "urlMain": "https://tir.univie.ac.at",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://tir.univie.ac.at/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Corinna Salomon",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "trackwiki.com": {
+            "url": "https://trackwiki.com/wiki/User:{username}",
+            "urlMain": "https://trackwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://trackwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Danangopentour",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "txwiki.com": {
+            "url": "https://txwiki.com/wiki/User:{username}",
+            "urlMain": "https://txwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://txwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Danangopentour",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "uh.camlarp.co.uk": {
+            "url": "https://uh.camlarp.co.uk/wiki/User:{username}",
+            "urlMain": "https://uh.camlarp.co.uk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://uh.camlarp.co.uk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bink",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "unicewiki.org": {
+            "url": "https://unicewiki.org/wiki/User:{username}",
+            "urlMain": "https://unicewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://unicewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "UNICEwiki",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "vinyasakrama.com": {
+            "url": "https://vinyasakrama.com/wiki/User:{username}",
+            "urlMain": "https://vinyasakrama.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://vinyasakrama.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "FredrickY36",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "visualdata.idea-sketch.com": {
+            "url": "https://visualdata.idea-sketch.com/wiki/User:{username}",
+            "urlMain": "https://visualdata.idea-sketch.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://visualdata.idea-sketch.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Uschuetzenmeister",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "vuam.org.ua": {
+            "url": "https://vuam.org.ua/wiki/User:{username}",
+            "urlMain": "https://vuam.org.ua",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://vuam.org.ua/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Tammuz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "w.arbores.tech": {
+            "url": "https://w.arbores.tech/wiki/User:{username}",
+            "urlMain": "https://w.arbores.tech",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://w.arbores.tech/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wanderingwikis.org": {
+            "url": "https://wanderingwikis.org/wiki/User:{username}",
+            "urlMain": "https://wanderingwikis.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wanderingwikis.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Duanblancacity",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "web-wiki.win": {
+            "url": "https://web-wiki.win/wiki/User:{username}",
+            "urlMain": "https://web-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://web-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Zorachcuow",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "westwiki.com": {
+            "url": "https://westwiki.com/wiki/User:{username}",
+            "urlMain": "https://westwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://westwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Duanblancacity",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.ai-ministries.com": {
+            "url": "https://wiki.ai-ministries.com/wiki/User:{username}",
+            "urlMain": "https://wiki.ai-ministries.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.ai-ministries.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.alathair.de": {
+            "url": "https://wiki.alathair.de/wiki/User:{username}",
+            "urlMain": "https://wiki.alathair.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.alathair.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Staff-jael",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.anime.kz": {
+            "url": "https://wiki.anime.kz/wiki/User:{username}",
+            "urlMain": "https://wiki.anime.kz",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.anime.kz/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Kuro-to",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.artisansasylum.com": {
+            "url": "https://wiki.artisansasylum.com/wiki/User:{username}",
+            "urlMain": "https://wiki.artisansasylum.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.artisansasylum.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jfbredt",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.asmbly.org": {
+            "url": "https://wiki.asmbly.org/wiki/User:{username}",
+            "urlMain": "https://wiki.asmbly.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.asmbly.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Rolo",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.balaswecha.in": {
+            "url": "https://wiki.balaswecha.in/wiki/User:{username}",
+            "urlMain": "https://wiki.balaswecha.in",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.balaswecha.in/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Samdani",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.berlinchess.de": {
+            "url": "https://wiki.berlinchess.de/wiki/User:{username}",
+            "urlMain": "https://wiki.berlinchess.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.berlinchess.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "A.rehfeldt",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.chainedesterrils.eu": {
+            "url": "https://wiki.chainedesterrils.eu/wiki/User:{username}",
+            "urlMain": "https://wiki.chainedesterrils.eu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.chainedesterrils.eu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "HowardThy3",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.documentfoundation.org": {
+            "url": "https://wiki.documentfoundation.org/wiki/User:{username}",
+            "urlMain": "https://wiki.documentfoundation.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.documentfoundation.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "GerryT",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.dreamhack.tocs.dk": {
+            "url": "https://wiki.dreamhack.tocs.dk/wiki/User:{username}",
+            "urlMain": "https://wiki.dreamhack.tocs.dk",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.dreamhack.tocs.dk/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Troels Olesen",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.drs.ua": {
+            "url": "https://wiki.drs.ua/wiki/User:{username}",
+            "urlMain": "https://wiki.drs.ua",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.drs.ua/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.elphel.com": {
+            "url": "https://wiki.elphel.com/wiki/User:{username}",
+            "urlMain": "https://wiki.elphel.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.elphel.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Andrey.filippov",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.exofactory.net": {
+            "url": "https://wiki.exofactory.net/wiki/User:{username}",
+            "urlMain": "https://wiki.exofactory.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.exofactory.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Caitlin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.farwestern.com": {
+            "url": "https://wiki.farwestern.com/wiki/User:{username}",
+            "urlMain": "https://wiki.farwestern.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.farwestern.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Paul",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.gacrc.uga.edu": {
+            "url": "https://wiki.gacrc.uga.edu/wiki/User:{username}",
+            "urlMain": "https://wiki.gacrc.uga.edu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.gacrc.uga.edu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Shtsai",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.godofstackers.com": {
+            "url": "https://wiki.godofstackers.com/wiki/User:{username}",
+            "urlMain": "https://wiki.godofstackers.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.godofstackers.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Mw44859115",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.hackerspace-bielefeld.de": {
+            "url": "https://wiki.hackerspace-bielefeld.de/wiki/User:{username}",
+            "urlMain": "https://wiki.hackerspace-bielefeld.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.hackerspace-bielefeld.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Zwerg",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.holzheizer-forum.de": {
+            "url": "https://wiki.holzheizer-forum.de/wiki/User:{username}",
+            "urlMain": "https://wiki.holzheizer-forum.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.holzheizer-forum.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Tom BMK",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.idesg.org": {
+            "url": "https://wiki.idesg.org/wiki/User:{username}",
+            "urlMain": "https://wiki.idesg.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.idesg.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Tomjones",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.initlab.org": {
+            "url": "https://wiki.initlab.org/wiki/User:{username}",
+            "urlMain": "https://wiki.initlab.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.initlab.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Albert",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.integrator.com.br": {
+            "url": "https://wiki.integrator.com.br/wiki/User:{username}",
+            "urlMain": "https://wiki.integrator.com.br",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.integrator.com.br/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Integratorhost",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.kunix.org": {
+            "url": "https://wiki.kunix.org/wiki/User:{username}",
+            "urlMain": "https://wiki.kunix.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.kunix.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jdj",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.latinmasssociety.online": {
+            "url": "https://wiki.latinmasssociety.online/wiki/User:{username}",
+            "urlMain": "https://wiki.latinmasssociety.online",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.latinmasssociety.online/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Anthony",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.magiaimiecz.eu": {
+            "url": "https://wiki.magiaimiecz.eu/wiki/User:{username}",
+            "urlMain": "https://wiki.magiaimiecz.eu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.magiaimiecz.eu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Husar",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.mainlining.org": {
+            "url": "https://wiki.mainlining.org/wiki/User:{username}",
+            "urlMain": "https://wiki.mainlining.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.mainlining.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Knuxify",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.mcselec.com": {
+            "url": "https://wiki.mcselec.com/wiki/User:{username}",
+            "urlMain": "https://wiki.mcselec.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.mcselec.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.medieval-europe.eu": {
+            "url": "https://wiki.medieval-europe.eu/wiki/User:{username}",
+            "urlMain": "https://wiki.medieval-europe.eu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.medieval-europe.eu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Duanblancacity",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.menhirsfate.com": {
+            "url": "https://wiki.menhirsfate.com/wiki/User:{username}",
+            "urlMain": "https://wiki.menhirsfate.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.menhirsfate.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Lofty400",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.metroidprime.run": {
+            "url": "https://wiki.metroidprime.run/wiki/User:{username}",
+            "urlMain": "https://wiki.metroidprime.run",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.metroidprime.run/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Miepee",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.meurisse.org": {
+            "url": "https://wiki.meurisse.org/wiki/User:{username}",
+            "urlMain": "https://wiki.meurisse.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.meurisse.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Vincent",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.nesevo.com": {
+            "url": "https://wiki.nesevo.com/wiki/User:{username}",
+            "urlMain": "https://wiki.nesevo.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.nesevo.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.net.informatik.uni-goettingen.de": {
+            "url": "https://wiki.net.informatik.uni-goettingen.de/wiki/User:{username}",
+            "urlMain": "https://wiki.net.informatik.uni-goettingen.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.net.informatik.uni-goettingen.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Hyanlon",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.opendigitalradio.org": {
+            "url": "https://wiki.opendigitalradio.org/wiki/User:{username}",
+            "urlMain": "https://wiki.opendigitalradio.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.opendigitalradio.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "BEFAllen752",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.openseamap.org": {
+            "url": "https://wiki.openseamap.org/wiki/User:{username}",
+            "urlMain": "https://wiki.openseamap.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.openseamap.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Krille",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.orca194.org": {
+            "url": "https://wiki.orca194.org/wiki/User:{username}",
+            "urlMain": "https://wiki.orca194.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.orca194.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Kracht",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.perfecttower2.com": {
+            "url": "https://wiki.perfecttower2.com/wiki/User:{username}",
+            "urlMain": "https://wiki.perfecttower2.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.perfecttower2.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Alvinx",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.pocketwizard.com": {
+            "url": "https://wiki.pocketwizard.com/wiki/User:{username}",
+            "urlMain": "https://wiki.pocketwizard.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.pocketwizard.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Heathers",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.prolet.bg": {
+            "url": "https://wiki.prolet.bg/wiki/User:{username}",
+            "urlMain": "https://wiki.prolet.bg",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.prolet.bg/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Лъчезар",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.retecool.com": {
+            "url": "https://wiki.retecool.com/wiki/User:{username}",
+            "urlMain": "https://wiki.retecool.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.retecool.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "DieED",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.script.net.ua": {
+            "url": "https://wiki.script.net.ua/wiki/User:{username}",
+            "urlMain": "https://wiki.script.net.ua",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.script.net.ua/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bodiksh",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.social.coop": {
+            "url": "https://wiki.social.coop/wiki/User:{username}",
+            "urlMain": "https://wiki.social.coop",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.social.coop/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "3wordchant",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.synway.net": {
+            "url": "https://wiki.synway.net/wiki/User:{username}",
+            "urlMain": "https://wiki.synway.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.synway.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.taptica.com": {
+            "url": "https://wiki.taptica.com/wiki/User:{username}",
+            "urlMain": "https://wiki.taptica.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.taptica.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.telescopeclassics.com": {
+            "url": "https://wiki.telescopeclassics.com/wiki/User:{username}",
+            "urlMain": "https://wiki.telescopeclassics.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.telescopeclassics.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Datapanic",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.the-west.cz": {
+            "url": "https://wiki.the-west.cz/wiki/User:{username}",
+            "urlMain": "https://wiki.the-west.cz",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.the-west.cz/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Innogames",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.theretrowagon.com": {
+            "url": "https://wiki.theretrowagon.com/wiki/User:{username}",
+            "urlMain": "https://wiki.theretrowagon.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.theretrowagon.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jeffa",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.tokyonightstyle.com": {
+            "url": "https://wiki.tokyonightstyle.com/wiki/User:{username}",
+            "urlMain": "https://wiki.tokyonightstyle.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.tokyonightstyle.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "XavierOntiveros",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.traincarts.net": {
+            "url": "https://wiki.traincarts.net/wiki/User:{username}",
+            "urlMain": "https://wiki.traincarts.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.traincarts.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "TC Bot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.traumastation.com": {
+            "url": "https://wiki.traumastation.com/wiki/User:{username}",
+            "urlMain": "https://wiki.traumastation.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.traumastation.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Ellie belly",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.tripsit.me": {
+            "url": "https://wiki.tripsit.me/wiki/User:{username}",
+            "urlMain": "https://wiki.tripsit.me",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.tripsit.me/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Fujip007",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.trovata.com.br": {
+            "url": "https://wiki.trovata.com.br/wiki/User:{username}",
+            "urlMain": "https://wiki.trovata.com.br",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.trovata.com.br/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Trovata",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.unvanquished.net": {
+            "url": "https://wiki.unvanquished.net/wiki/User:{username}",
+            "urlMain": "https://wiki.unvanquished.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.unvanquished.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Illwieckz",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.w3host.hu": {
+            "url": "https://wiki.w3host.hu/wiki/User:{username}",
+            "urlMain": "https://wiki.w3host.hu",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.w3host.hu/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "W3hosthu",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.winterthur.org": {
+            "url": "https://wiki.winterthur.org/wiki/User:{username}",
+            "urlMain": "https://wiki.winterthur.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.winterthur.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Mtedonwm",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.wolframinstitute.org": {
+            "url": "https://wiki.wolframinstitute.org/wiki/User:{username}",
+            "urlMain": "https://wiki.wolframinstitute.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.wolframinstitute.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Boxmomdososi",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.zyen.info": {
+            "url": "https://wiki.zyen.info/wiki/User:{username}",
+            "urlMain": "https://wiki.zyen.info",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.zyen.info/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Kharelbikash",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki2.net47.pl": {
+            "url": "https://wiki2.net47.pl/wiki/User:{username}",
+            "urlMain": "https://wiki2.net47.pl",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki2.net47.pl/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Wojtek",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikibase-federation.com": {
+            "url": "https://wikibase-federation.com/wiki/User:{username}",
+            "urlMain": "https://wikibase-federation.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikibase-federation.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Firstbuddha",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikibase.almeda.engelska.uu.se": {
+            "url": "https://wikibase.almeda.engelska.uu.se/wiki/User:{username}",
+            "urlMain": "https://wikibase.almeda.engelska.uu.se",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikibase.almeda.engelska.uu.se/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "UrsulaO",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikibase.reincarnatiopedia.com": {
+            "url": "https://wikibase.reincarnatiopedia.com/wiki/User:{username}",
+            "urlMain": "https://wikibase.reincarnatiopedia.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikibase.reincarnatiopedia.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "RPBot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikibase.semantic-kompakkt.de": {
+            "url": "https://wikibase.semantic-kompakkt.de/wiki/User:{username}",
+            "urlMain": "https://wikibase.semantic-kompakkt.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikibase.semantic-kompakkt.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikibase.wbworkshop.tibwiki.io": {
+            "url": "https://wikibase.wbworkshop.tibwiki.io/wiki/User:{username}",
+            "urlMain": "https://wikibase.wbworkshop.tibwiki.io",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikibase.wbworkshop.tibwiki.io/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "TIBguentherl",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikidz.artremy.com": {
+            "url": "https://wikidz.artremy.com/wiki/User:{username}",
+            "urlMain": "https://wikidz.artremy.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikidz.artremy.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jean-Luc Achard",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikiferaq.org": {
+            "url": "https://wikiferaq.org/wiki/User:{username}",
+            "urlMain": "https://wikiferaq.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikiferaq.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Admin",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikifield.fr": {
+            "url": "https://wikifield.fr/wiki/User:{username}",
+            "urlMain": "https://wikifield.fr",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikifield.fr/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nono333",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikiislamica.net": {
+            "url": "https://wikiislamica.net/wiki/User:{username}",
+            "urlMain": "https://wikiislamica.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikiislamica.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Iarabi",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikiportuaria.com.ar": {
+            "url": "https://wikiportuaria.com.ar/wiki/User:{username}",
+            "urlMain": "https://wikiportuaria.com.ar",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikiportuaria.com.ar/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Marcela dabas",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wikispeicher.ch": {
+            "url": "https://wikispeicher.ch/wiki/User:{username}",
+            "urlMain": "https://wikispeicher.ch",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wikispeicher.ch/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Tsghps",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "willofthe7.com": {
+            "url": "https://willofthe7.com/wiki/User:{username}",
+            "urlMain": "https://willofthe7.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://willofthe7.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Luke",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "womanwiki.com": {
+            "url": "https://womanwiki.com/wiki/User:{username}",
+            "urlMain": "https://womanwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://womanwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Duanblancacity",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wooljersey.com": {
+            "url": "https://wooljersey.com/wiki/User:{username}",
+            "urlMain": "https://wooljersey.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wooljersey.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Morgan",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "xastir.org": {
+            "url": "https://xastir.org/wiki/User:{username}",
+            "urlMain": "https://xastir.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://xastir.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "KM5VY",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "yorkwiki.com": {
+            "url": "https://yorkwiki.com/wiki/User:{username}",
+            "urlMain": "https://yorkwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://yorkwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Danangopentours8a",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "zh-quickpedia.130.wiki": {
+            "url": "https://zh-quickpedia.130.wiki/wiki/User:{username}",
+            "urlMain": "https://zh-quickpedia.130.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://zh-quickpedia.130.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Msnhinet8",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "zh.prolewiki.org": {
+            "url": "https://zh.prolewiki.org/wiki/User:{username}",
+            "urlMain": "https://zh.prolewiki.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://zh.prolewiki.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Maintenance script",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "zoom-wiki.win": {
+            "url": "https://zoom-wiki.win/wiki/User:{username}",
+            "urlMain": "https://zoom-wiki.win",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://zoom-wiki.win/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Marachqrfk",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "3ddotgameheroes.fandom.com": {
+            "url": "https://3ddotgameheroes.fandom.com/wiki/User:{username}",
+            "urlMain": "https://3ddotgameheroes.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://3ddotgameheroes.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "FANDOMbot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "5bn.wiki": {
+            "url": "https://5bn.wiki/wiki/User:{username}",
+            "urlMain": "https://5bn.wiki",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://5bn.wiki/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Betreiber",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "77days.fandom.com": {
+            "url": "https://77days.fandom.com/wiki/User:{username}",
+            "urlMain": "https://77days.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://77days.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "ImprovingHamster467",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "8bit.fandom.com": {
+            "url": "https://8bit.fandom.com/wiki/User:{username}",
+            "urlMain": "https://8bit.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://8bit.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "FANDOMbot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "aa.wikipedia.org": {
+            "url": "https://aa.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://aa.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://aa.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nadzik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "aachen.fandom.com": {
+            "url": "https://aachen.fandom.com/wiki/User:{username}",
+            "urlMain": "https://aachen.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://aachen.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "OptimalQuelea089",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ab.wikipedia.org": {
+            "url": "https://ab.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://ab.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ab.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "InternetArchiveBot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "absurdopedia.net": {
+            "url": "https://absurdopedia.net/wiki/User:{username}",
+            "urlMain": "https://absurdopedia.net",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://absurdopedia.net/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Witchhunted",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "acmses.fandom.com": {
+            "url": "https://acmses.fandom.com/wiki/User:{username}",
+            "urlMain": "https://acmses.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://acmses.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Lady BlahDeBlah",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "act.fandom.com": {
+            "url": "https://act.fandom.com/wiki/User:{username}",
+            "urlMain": "https://act.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://act.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Sjtrain1969",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "adelsvapen.com": {
+            "url": "https://adelsvapen.com/wiki/User:{username}",
+            "urlMain": "https://adelsvapen.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://adelsvapen.com/wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "CalvinK991430",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "adrianmole.fandom.com": {
+            "url": "https://adrianmole.fandom.com/wiki/User:{username}",
+            "urlMain": "https://adrianmole.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://adrianmole.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Glendaruel",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "advancewars.fandom.com": {
+            "url": "https://advancewars.fandom.com/wiki/User:{username}",
+            "urlMain": "https://advancewars.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://advancewars.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "NoPartyThisTime",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "aerogardeners.fandom.com": {
+            "url": "https://aerogardeners.fandom.com/wiki/User:{username}",
+            "urlMain": "https://aerogardeners.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://aerogardeners.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Bearitas",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "af.wikipedia.org": {
+            "url": "https://af.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://af.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://af.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Aliwal2012",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "af.wiktionary.org": {
+            "url": "https://af.wiktionary.org/wiki/User:{username}",
+            "urlMain": "https://af.wiktionary.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://af.wiktionary.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Oslourologi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "airfixdogfighter.fandom.com": {
+            "url": "https://airfixdogfighter.fandom.com/wiki/User:{username}",
+            "urlMain": "https://airfixdogfighter.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://airfixdogfighter.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "FANDOMbot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ak.wikipedia.org": {
+            "url": "https://ak.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://ak.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ak.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nadzik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "alchemistry.org": {
+            "url": "https://alchemistry.org/wiki/User:{username}",
+            "urlMain": "https://alchemistry.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://alchemistry.org/wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Michael Shirts",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "allthetropes.org": {
+            "url": "https://allthetropes.org/wiki/User:{username}",
+            "urlMain": "https://allthetropes.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://allthetropes.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Jlaw",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "als.wikipedia.org": {
+            "url": "https://als.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://als.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://als.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Lómelinde",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "alternate-future.fandom.com": {
+            "url": "https://alternate-future.fandom.com/wiki/User:{username}",
+            "urlMain": "https://alternate-future.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://alternate-future.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "SpiritualKingfisher406",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "alternatefiction.fandom.com": {
+            "url": "https://alternatefiction.fandom.com/wiki/User:{username}",
+            "urlMain": "https://alternatefiction.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://alternatefiction.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "FANDOMbot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "alternatehistory.miraheze.org": {
+            "url": "https://alternatehistory.miraheze.org/wiki/User:{username}",
+            "urlMain": "https://alternatehistory.miraheze.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://alternatehistory.miraheze.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "TheUnOriginal Starwalker",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "alternative-history.fandom.com": {
+            "url": "https://alternative-history.fandom.com/wiki/User:{username}",
+            "urlMain": "https://alternative-history.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://alternative-history.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "DignifiedVoid",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "althistory.fandom.com": {
+            "url": "https://althistory.fandom.com/wiki/User:{username}",
+            "urlMain": "https://althistory.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://althistory.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Althistoryvn122007",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "am.wikipedia.org": {
+            "url": "https://am.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://am.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://am.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "ስለፀሃፊያን",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "am.wiktionary.org": {
+            "url": "https://am.wiktionary.org/wiki/User:{username}",
+            "urlMain": "https://am.wiktionary.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://am.wiktionary.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Mtarch11",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "ameisenwiki.de": {
+            "url": "https://ameisenwiki.de/wiki/User:{username}",
+            "urlMain": "https://ameisenwiki.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ameisenwiki.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Wartungsbot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "americanbridge.fandom.com": {
+            "url": "https://americanbridge.fandom.com/wiki/User:{username}",
+            "urlMain": "https://americanbridge.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://americanbridge.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Stev02",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "amops.fandom.com": {
+            "url": "https://amops.fandom.com/wiki/User:{username}",
+            "urlMain": "https://amops.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://amops.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "FANDOMbot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "an.wikipedia.org": {
+            "url": "https://an.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://an.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://an.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "InternetArchiveBot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "android.fandom.com": {
+            "url": "https://android.fandom.com/wiki/User:{username}",
+            "urlMain": "https://android.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://android.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Pippinitis",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "angrybirds.fandom.com": {
+            "url": "https://angrybirds.fandom.com/wiki/User:{username}",
+            "urlMain": "https://angrybirds.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://angrybirds.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Fmg6047",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "animal-boyfriend.fandom.com": {
+            "url": "https://animal-boyfriend.fandom.com/wiki/User:{username}",
+            "urlMain": "https://animal-boyfriend.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://animal-boyfriend.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "XxVibezTuahxX",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "animals.miraheze.org": {
+            "url": "https://animals.miraheze.org/wiki/User:{username}",
+            "urlMain": "https://animals.miraheze.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://animals.miraheze.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "AnimalLover45",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "animanga.fandom.com": {
+            "url": "https://animanga.fandom.com/wiki/User:{username}",
+            "urlMain": "https://animanga.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://animanga.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Fandyllic",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "animaniacs.fandom.com": {
+            "url": "https://animaniacs.fandom.com/wiki/User:{username}",
+            "urlMain": "https://animaniacs.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://animaniacs.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "TeeJay87",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "apologetics.fandom.com": {
+            "url": "https://apologetics.fandom.com/wiki/User:{username}",
+            "urlMain": "https://apologetics.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://apologetics.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "TheLuca2001",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "aqua.gjovaag.com": {
+            "url": "https://aqua.gjovaag.com/wiki/User:{username}",
+            "urlMain": "https://aqua.gjovaag.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://aqua.gjovaag.com/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "WikiSysop",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "aquaman.fandom.com": {
+            "url": "https://aquaman.fandom.com/wiki/User:{username}",
+            "urlMain": "https://aquaman.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://aquaman.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Trustharri",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ar.wikipedia.org": {
+            "url": "https://ar.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://ar.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ar.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "ElphiBot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "ar.wikisource.org": {
+            "url": "https://ar.wikisource.org/wiki/User:{username}",
+            "urlMain": "https://ar.wikisource.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ar.wikisource.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Marwan ĺ0",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "ar.wikiversity.org": {
+            "url": "https://ar.wikiversity.org/wiki/User:{username}",
+            "urlMain": "https://ar.wikiversity.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ar.wikiversity.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Micharalo",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "ar.wiktionary.org": {
+            "url": "https://ar.wiktionary.org/wiki/User:{username}",
+            "urlMain": "https://ar.wiktionary.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://ar.wiktionary.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Micharalo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "arc.wikipedia.org": {
+            "url": "https://arc.wikipedia.org/wiki/User:{username}",
+            "urlMain": "https://arc.wikipedia.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://arc.wikipedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Teles",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "arianagrande.fandom.com": {
+            "url": "https://arianagrande.fandom.com/wiki/User:{username}",
+            "urlMain": "https://arianagrande.fandom.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://arianagrande.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "KingWarzBot",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "awa.shoutwiki.com": {
+            "url": "https://awa.shoutwiki.com/wiki/User:{username}",
+            "urlMain": "https://awa.shoutwiki.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://awa.shoutwiki.com/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Ciencia Al Poder",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "sq.wikinews.org": {
+            "url": "https://sq.wikinews.org/wiki/User:{username}",
+            "urlMain": "https://sq.wikinews.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://sq.wikinews.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nadzik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "sq.wiktionary.org": {
+            "url": "https://sq.wiktionary.org/wiki/User:{username}",
+            "urlMain": "https://sq.wiktionary.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://sq.wiktionary.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Nadzik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "headers": {
+                "User-Agent": "maigret/0.6.7 (https://github.com/soxoj/maigret)"
+            }
+        },
+        "wiki.acestream.org": {
+            "url": "https://wiki.acestream.org/wiki/User:{username}",
+            "urlMain": "https://wiki.acestream.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.acestream.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Ffx",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.archlinux.org": {
+            "url": "https://wiki.archlinux.org/wiki/User:{username}",
+            "urlMain": "https://wiki.archlinux.org",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.archlinux.org/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Kolin63",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.ardkor.com": {
+            "url": "https://wiki.ardkor.com/wiki/User:{username}",
+            "urlMain": "https://wiki.ardkor.com",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.ardkor.com/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "BobArdKor",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "wiki.vorratsdatenspeicherung.de": {
+            "url": "https://wiki.vorratsdatenspeicherung.de/wiki/User:{username}",
+            "urlMain": "https://wiki.vorratsdatenspeicherung.de",
+            "engine": "MediaWikiJson",
+            "urlProbe": "https://wiki.vorratsdatenspeicherung.de/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups|gender&format=json",
+            "usernameClaimed": "Padeluun",
+            "usernameUnclaimed": "noonewouldeverusethis7"
         }
     },
     "engines": {
