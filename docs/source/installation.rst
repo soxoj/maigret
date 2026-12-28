@@ -373,7 +373,7 @@ HTML reports contain the same data and open in any browser.
 
 If pip prints warnings like::
 
-   WARNING: The script maigret is installed in
+   WARNING: The scripts maigret and update_sitesmd are installed in
    '/home/<user>/.local/bin' which is not on PATH.
 
 …and ``maigret --version`` then fails with ``command not found``, your
