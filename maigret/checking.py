@@ -13,7 +13,7 @@ import sys
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, List, Optional, Tuple
 from unittest.mock import Mock
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlparse, urlsplit
 
 # Third party imports
 import aiodns
@@ -1081,6 +1081,31 @@ def format_payload(value: Any, username: str) -> Any:
     return value
 
 
+def _username_changes_host(site: MaigretSite, username: str) -> bool:
+    """True when the username has a "/" and the site puts it in the host name.
+
+    quote_username() keeps "/" for the few usernames that hold a path. Such a
+    username can't exist on a site whose accounts are subdomains.
+    """
+    if "/" not in username:
+        return False
+
+    def host(template: str, name: str) -> str:
+        return urlsplit(
+            template.format(
+                urlMain=site.url_main,
+                urlSubpath=site.url_subpath,
+                username=quote_username(name),
+            )
+        ).netloc
+
+    return any(
+        host(template, username) != host(template, username.replace("/", ""))
+        for template in (site.url, site.url_probe)
+        if template
+    )
+
+
 def make_site_result(
     site: MaigretSite, username: str, options: Dict[str, Any], logger, *args, **kwargs
 ) -> SiteResult:
@@ -1191,6 +1216,19 @@ def make_site_result(
         results_site["http_status"] = ""
         results_site["response_text"] = ""
         # query_notify.update(results_site["status"])
+    elif _username_changes_host(site, username):
+        results_site["status"] = MaigretCheckResult(
+            username,
+            site.name,
+            url,
+            MaigretCheckStatus.ILLEGAL,
+            error=CheckError(
+                'Unsupported username format', '"/" is not allowed in a subdomain'
+            ),
+        )
+        results_site["url_user"] = ""
+        results_site["http_status"] = ""
+        results_site["response_text"] = ""
     else:
         # URL of user on site (if it exists)
         results_site["url_user"] = url
