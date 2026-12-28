@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-28. Maigret currently supports 30945 sites.
+The file was updated on 2026-12-28. Maigret currently supports 30944 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-28. Maigret currently supports 30945 sites.
 
 ### Coverage
 
-- **Enabled sites:** 29934/30945 = 96.73%
-- **Check types:** message 20272 (67.72%), status_code 9588 (32.03%), response_url 74 (0.25%)
-- **Countries:** 101 tagged, 19082 sites (61.66%) have no country tag
+- **Enabled sites:** 29933/30944 = 96.73%
+- **Check types:** message 20271 (67.72%), status_code 9588 (32.03%), response_url 74 (0.25%)
+- **Countries:** 101 tagged, 19081 sites (61.66%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13325/29934 = 44.51% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9588/29934 = 32.03% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/29934 = 12.48% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/29934 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13325/29933 = 44.52% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9588/29933 = 32.03% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3737/29933 = 12.48% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/29933 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5753
+- **Sites with probing:** 5752
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 425 (tls_fingerprint 285, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -101,7 +101,7 @@ The file was updated on 2026-12-28. Maigret currently supports 30945 sites.
 - `Mastodon`: 380/383 (99.2%)
 - `phpBB`: 239/247 (96.8%)
 - `vBulletin`: 120/215 (55.8%)
-- `MediaWikiJson/w`: 211/211 (100.0%)
+- `MediaWikiJson/w`: 210/210 (100.0%)
 - `Lemmy`: 142/144 (98.6%)
 - `BuddyPress`: 123/125 (98.4%)
 - `MediaWiki`: 92/94 (97.9%)
@@ -126,7 +126,7 @@ The file was updated on 2026-12-28. Maigret currently supports 30945 sites.
 - (2253)	`gaming`
 - (1976)	`social`
 - (1715)	`coding`
-- (1356)	`wiki`
+- (1355)	`wiki`
 - (1150)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (974)	`auto`
@@ -1016,7 +1016,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.livejasmin.com/) [Livejasmin (https://www.livejasmin.com/)](https://www.livejasmin.com/)*: top 100K, us, webcam*
 1. ![](https://www.google.com/s2/favicons?domain=https://wanelo.com/) [Wanelo (https://wanelo.com/)](https://wanelo.com/)*: top 100K, shopping*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://motherless.com/) [Motherless (https://motherless.com/)](https://motherless.com/)*: top 100K, porn*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://wikifab.org) [wikifab.org (https://wikifab.org)](https://wikifab.org)*: top 100K, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=http://fanlore.org) [Fanlore (http://fanlore.org)](http://fanlore.org)*: top 100K, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.jetpunk.com) [Jetpunk (https://www.jetpunk.com)](https://www.jetpunk.com)*: top 100K, education, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://icobench.com) [Icobench (https://icobench.com)](https://icobench.com)*: top 100K, crypto, kr, ru*

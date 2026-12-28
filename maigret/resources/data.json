@@ -57146,17 +57146,6 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "MediaWikiJson"
         },
-        "wikifab.org": {
-            "urlSubpath": "/wiki",
-            "tags": [
-                "wiki"
-            ],
-            "urlMain": "https://wikifab.org",
-            "usernameClaimed": "B.mobilier",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w",
-            "alexaRank": 56172
-        },
         "wikimediadc.org": {
             "urlSubpath": "/wiki",
             "tags": [
