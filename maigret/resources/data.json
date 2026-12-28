@@ -337847,6 +337847,1203 @@
             "tags": [
                 "social"
             ]
+        },
+        "forum.ayom.media": {
+            "urlMain": "https://forum.ayom.media",
+            "engine": "Lemmy",
+            "usernameClaimed": "felipesiles",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.pt": {
+            "urlMain": "https://lemmy.pt",
+            "engine": "Lemmy",
+            "usernameClaimed": "sparky",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.glasgow.social": {
+            "urlMain": "https://lemmy.glasgow.social",
+            "engine": "Lemmy",
+            "usernameClaimed": "seven",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.muffalings.com": {
+            "urlMain": "https://lemmy.muffalings.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "Fuchikoma_testing",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fed.dyne.org": {
+            "urlMain": "https://fed.dyne.org",
+            "engine": "Lemmy",
+            "usernameClaimed": "dyne",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.starbase80.dev": {
+            "urlMain": "https://lemmy.starbase80.dev",
+            "engine": "Lemmy",
+            "usernameClaimed": "jordan",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "tech.pr0n.pl": {
+            "urlMain": "https://tech.pr0n.pl",
+            "engine": "Lemmy",
+            "usernameClaimed": "sprae",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "sammich.es": {
+            "urlMain": "https://sammich.es",
+            "engine": "Lemmy",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.cringecollective.io": {
+            "urlMain": "https://lemmy.cringecollective.io",
+            "engine": "Lemmy",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "0xdd.org.ru": {
+            "urlMain": "https://0xdd.org.ru",
+            "engine": "Lemmy",
+            "usernameClaimed": "histrio",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.shiny-task.com": {
+            "urlMain": "https://lemmy.shiny-task.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "ShinyAdmin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.toldi.eu": {
+            "urlMain": "https://lemmy.toldi.eu",
+            "engine": "Lemmy",
+            "usernameClaimed": "bazsalanszky",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "social.sour.is": {
+            "urlMain": "https://social.sour.is",
+            "engine": "Lemmy",
+            "usernameClaimed": "root",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.mbl.social": {
+            "urlMain": "https://lemmy.mbl.social",
+            "engine": "Lemmy",
+            "usernameClaimed": "allie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.bmck.au": {
+            "urlMain": "https://lemmy.bmck.au",
+            "engine": "Lemmy",
+            "usernameClaimed": "bmck",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.conorab.com": {
+            "urlMain": "https://lemmy.conorab.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "conorab",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lem.ph3j.com": {
+            "urlMain": "https://lem.ph3j.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "sumiyaki",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fenmou.cyou": {
+            "urlMain": "https://fenmou.cyou",
+            "engine": "Lemmy",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.mods4ever.com": {
+            "urlMain": "https://lemmy.mods4ever.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "Die4Ever",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "ruby.social": {
+            "urlMain": "https://ruby.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "denis",
+            "usernameUnclaimed": "404",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.ml": {
+            "urlMain": "https://mastodon.ml",
+            "engine": "Mastodon",
+            "usernameClaimed": "sannudo",
+            "usernameUnclaimed": "404",
+            "tags": [
+                "social"
+            ]
+        },
+        "leipzig.town": {
+            "urlMain": "https://leipzig.town",
+            "engine": "Mastodon",
+            "usernameClaimed": "lz",
+            "usernameUnclaimed": "404",
+            "tags": [
+                "social"
+            ]
+        },
+        "katholisch.social": {
+            "urlMain": "https://katholisch.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "BroWoelfie",
+            "usernameUnclaimed": "404",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.be": {
+            "urlMain": "https://mastodon.be",
+            "engine": "Mastodon",
+            "usernameClaimed": "meteo",
+            "usernameUnclaimed": "404",
+            "tags": [
+                "social"
+            ]
+        },
+        "ioc.exchange": {
+            "urlMain": "https://ioc.exchange",
+            "engine": "Mastodon",
+            "usernameClaimed": "azonenberg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.ie": {
+            "urlMain": "https://mastodon.ie",
+            "engine": "Mastodon",
+            "usernameClaimed": "EugeneMcParland",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "occm.cc": {
+            "urlMain": "https://occm.cc",
+            "engine": "Mastodon",
+            "usernameClaimed": "notice",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "indieweb.social": {
+            "urlMain": "https://indieweb.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "mcl2k6",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "social.linux.pizza": {
+            "urlMain": "https://social.linux.pizza",
+            "engine": "Mastodon",
+            "usernameClaimed": "unixviking",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "socel.net": {
+            "urlMain": "https://socel.net",
+            "engine": "Mastodon",
+            "usernameClaimed": "David_A_Webcomic",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "livellosegreto.it": {
+            "urlMain": "https://livellosegreto.it",
+            "engine": "Mastodon",
+            "usernameClaimed": "oxyopes",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodontti.fi": {
+            "urlMain": "https://mastodontti.fi",
+            "engine": "Mastodon",
+            "usernameClaimed": "Matti_Vuori",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "epsilon.social": {
+            "urlMain": "https://epsilon.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "presidentielle2027",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "toot.funami.tech": {
+            "urlMain": "https://toot.funami.tech",
+            "engine": "Mastodon",
+            "usernameClaimed": "kdh8219",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "masto.pt": {
+            "urlMain": "https://masto.pt",
+            "engine": "Mastodon",
+            "usernameClaimed": "heldersimao",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "infosec.pub": {
+            "urlMain": "https://infosec.pub",
+            "engine": "Lemmy",
+            "usernameClaimed": "lemmydev2",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.berlin": {
+            "urlMain": "https://mastodon.berlin",
+            "engine": "Mastodon",
+            "usernameClaimed": "opnv_bot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "social.politicaconciencia.org": {
+            "urlMain": "https://social.politicaconciencia.org",
+            "engine": "Mastodon",
+            "usernameClaimed": "CientiBot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "graphics.social": {
+            "urlMain": "https://graphics.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "thefranke",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "disabled.social": {
+            "urlMain": "https://disabled.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "McCullohMD",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "snabelen.no": {
+            "urlMain": "https://snabelen.no",
+            "engine": "Mastodon",
+            "usernameClaimed": "Mediablikk",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "oslo.town": {
+            "urlMain": "https://oslo.town",
+            "engine": "Mastodon",
+            "usernameClaimed": "3rik",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "ani.work": {
+            "urlMain": "https://ani.work",
+            "engine": "Mastodon",
+            "usernameClaimed": "fuzzysystem",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "elekk.xyz": {
+            "urlMain": "https://elekk.xyz",
+            "engine": "Mastodon",
+            "usernameClaimed": "notimetoplay",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "qaf.men": {
+            "urlMain": "https://qaf.men",
+            "engine": "Mastodon",
+            "usernameClaimed": "gaygzguy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "privacysafe.social": {
+            "urlMain": "https://privacysafe.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "bitsontape",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "kurry.social": {
+            "urlMain": "https://kurry.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "kCQDS",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lounge.town": {
+            "urlMain": "https://lounge.town",
+            "engine": "Mastodon",
+            "usernameClaimed": "rosnovsky",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "arvr.social": {
+            "urlMain": "https://arvr.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "vrpug",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "ludosphere.fr": {
+            "urlMain": "https://ludosphere.fr",
+            "engine": "Mastodon",
+            "usernameClaimed": "francois6po",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "famichiki.jp": {
+            "urlMain": "https://famichiki.jp",
+            "engine": "Mastodon",
+            "usernameClaimed": "gullevek",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "retro.pizza": {
+            "urlMain": "https://retro.pizza",
+            "engine": "Mastodon",
+            "usernameClaimed": "xerozohar",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "h-net.social": {
+            "urlMain": "https://h-net.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "ClaireFromClare",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lemmy.ahall.se": {
+            "urlMain": "https://lemmy.ahall.se",
+            "engine": "Lemmy",
+            "usernameClaimed": "magnus",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "en.osm.town": {
+            "urlMain": "https://en.osm.town",
+            "engine": "Mastodon",
+            "usernameClaimed": "sosquqer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "stereodon.social": {
+            "urlMain": "https://stereodon.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "iyezine",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "ursal.zone": {
+            "urlMain": "https://ursal.zone",
+            "engine": "Mastodon",
+            "usernameClaimed": "Ursalzona",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "est.social": {
+            "urlMain": "https://est.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "sagi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "hoihoi.superboi.eu.org": {
+            "urlMain": "https://hoihoi.superboi.eu.org",
+            "engine": "Lemmy",
+            "usernameClaimed": "Llamadancer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "masto.yttrx.com": {
+            "urlMain": "https://masto.yttrx.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "elliot",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon-swiss.org": {
+            "urlMain": "https://mastodon-swiss.org",
+            "engine": "Mastodon",
+            "usernameClaimed": "johanskarpsvard",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "epicure.social": {
+            "urlMain": "https://epicure.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "SabrosiaVit",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "pointless.chat": {
+            "urlMain": "https://pointless.chat",
+            "engine": "Mastodon",
+            "usernameClaimed": "_",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "tooter.social": {
+            "urlMain": "https://tooter.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "pango",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "babka.social": {
+            "urlMain": "https://babka.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "littlemiao",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lewacki.space": {
+            "urlMain": "https://lewacki.space",
+            "engine": "Mastodon",
+            "usernameClaimed": "ggn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "cwb.social": {
+            "urlMain": "https://cwb.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "angelanatel",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "muri.network": {
+            "urlMain": "https://muri.network",
+            "engine": "Mastodon",
+            "usernameClaimed": "Yae",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "toot.kif.rocks": {
+            "urlMain": "https://toot.kif.rocks",
+            "engine": "Mastodon",
+            "usernameClaimed": "davebloggt",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "theatl.social": {
+            "urlMain": "https://theatl.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "michael",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "toki.social": {
+            "urlMain": "https://toki.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "tateo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "toot.si": {
+            "urlMain": "https://toot.si",
+            "engine": "Mastodon",
+            "usernameClaimed": "mitjajez",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "musician.social": {
+            "urlMain": "https://musician.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "jmsmig",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "bologna.one": {
+            "urlMain": "https://bologna.one",
+            "engine": "Mastodon",
+            "usernameClaimed": "rouge",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.wien": {
+            "urlMain": "https://mastodon.wien",
+            "engine": "Mastodon",
+            "usernameClaimed": "mbingu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mtgzone.com": {
+            "urlMain": "https://mtgzone.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "counterspell",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "paktodon.asia": {
+            "urlMain": "https://paktodon.asia",
+            "engine": "Mastodon",
+            "usernameClaimed": "SiR_GameZaloT",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "techtoots.com": {
+            "urlMain": "https://techtoots.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "aarontrevena",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.vlaanderen": {
+            "urlMain": "https://mastodon.vlaanderen",
+            "engine": "Mastodon",
+            "usernameClaimed": "keesjanb",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "library.love": {
+            "urlMain": "https://library.love",
+            "engine": "Mastodon",
+            "usernameClaimed": "toiida",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mstdn.animexx.de": {
+            "urlMain": "https://mstdn.animexx.de",
+            "engine": "Mastodon",
+            "usernameClaimed": "Norrsken",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.cr": {
+            "urlMain": "https://mastodon.cr",
+            "engine": "Mastodon",
+            "usernameClaimed": "eco_amandine",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.ee": {
+            "urlMain": "https://mastodon.ee",
+            "engine": "Mastodon",
+            "usernameClaimed": "piraadipartei",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.pnpde.social": {
+            "urlMain": "https://mastodon.pnpde.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "nachbarschaft",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "planetearth.social": {
+            "urlMain": "https://planetearth.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "aboutzoos",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "rail.chat": {
+            "urlMain": "https://rail.chat",
+            "engine": "Mastodon",
+            "usernameClaimed": "andreaswiedenhoff",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "squawk.mytransponder.com": {
+            "urlMain": "https://squawk.mytransponder.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "futurshox",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "puntarella.party": {
+            "urlMain": "https://puntarella.party",
+            "engine": "Mastodon",
+            "usernameClaimed": "leodurruti",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fairmove.net": {
+            "urlMain": "https://fairmove.net",
+            "engine": "Mastodon",
+            "usernameClaimed": "kawentzmann",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "jazztodon.com": {
+            "urlMain": "https://jazztodon.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "PSavelon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "kcmo.social": {
+            "urlMain": "https://kcmo.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "SmolSelkie",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "opencoaster.net": {
+            "urlMain": "https://opencoaster.net",
+            "engine": "Mastodon",
+            "usernameClaimed": "TDR_PR",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "nwb.social": {
+            "urlMain": "https://nwb.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "DeKleijneBrug",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "suppo.fi": {
+            "urlMain": "https://suppo.fi",
+            "engine": "Lemmy",
+            "usernameClaimed": "abc",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "synapse.cafe": {
+            "urlMain": "https://synapse.cafe",
+            "engine": "Mastodon",
+            "usernameClaimed": "philosophies",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "social.sndevs.com": {
+            "urlMain": "https://social.sndevs.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "wiz0floyd",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "silversword.online": {
+            "urlMain": "https://silversword.online",
+            "engine": "Mastodon",
+            "usernameClaimed": "darth",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "frankfurt.social": {
+            "urlMain": "https://frankfurt.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "schiermi",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.sg": {
+            "urlMain": "https://mastodon.sg",
+            "engine": "Mastodon",
+            "usernameClaimed": "checkweathersg",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fpl.social": {
+            "urlMain": "https://fpl.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "andy",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "learningdisability.social": {
+            "urlMain": "https://learningdisability.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "rintarou",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fandom.garden": {
+            "urlMain": "https://fandom.garden",
+            "engine": "Mastodon",
+            "usernameClaimed": "gardener",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "skastodon.com": {
+            "urlMain": "https://skastodon.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "arcanasphere",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "nfld.me": {
+            "urlMain": "https://nfld.me",
+            "engine": "Mastodon",
+            "usernameClaimed": "wilson",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "episcodon.net": {
+            "urlMain": "https://episcodon.net",
+            "engine": "Mastodon",
+            "usernameClaimed": "wnknisely",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "cville.online": {
+            "urlMain": "https://cville.online",
+            "engine": "Mastodon",
+            "usernameClaimed": "Lyle",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "lazysoci.al": {
+            "urlMain": "https://lazysoci.al",
+            "engine": "Lemmy",
+            "usernameClaimed": "yonderbarn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "umbracocommunity.social": {
+            "urlMain": "https://umbracocommunity.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "stvnhrlnd",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.iow.social": {
+            "urlMain": "https://mastodon.iow.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "iowct",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "23.illuminati.org": {
+            "urlMain": "https://23.illuminati.org",
+            "engine": "Mastodon",
+            "usernameClaimed": "solomon",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "devianze.city": {
+            "urlMain": "https://devianze.city",
+            "engine": "Mastodon",
+            "usernameClaimed": "Dabliu",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "civilloquy.com": {
+            "urlMain": "https://civilloquy.com",
+            "engine": "Lemmy",
+            "usernameClaimed": "Ullallulloo",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "frikiverse.zone": {
+            "urlMain": "https://frikiverse.zone",
+            "engine": "Mastodon",
+            "usernameClaimed": "Kyrylys",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "frontrange.co": {
+            "urlMain": "https://frontrange.co",
+            "engine": "Mastodon",
+            "usernameClaimed": "raineer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "retro-gaiden.com": {
+            "urlMain": "https://retro-gaiden.com",
+            "engine": "Mastodon",
+            "usernameClaimed": "oldnewgamer",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.pub.solar": {
+            "urlMain": "https://mastodon.pub.solar",
+            "engine": "Mastodon",
+            "usernameClaimed": "lechimp",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "hoosier.social": {
+            "urlMain": "https://hoosier.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "keepmunseeweird",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "bbs.9tail.net": {
+            "urlMain": "https://bbs.9tail.net",
+            "engine": "Lemmy",
+            "usernameClaimed": "aqua",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fribygda.no": {
+            "urlMain": "https://fribygda.no",
+            "engine": "Mastodon",
+            "usernameClaimed": "pangaearocks",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "toots.nu": {
+            "urlMain": "https://toots.nu",
+            "engine": "Mastodon",
+            "usernameClaimed": "solarchemist",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "toot.paris": {
+            "urlMain": "https://toot.paris",
+            "engine": "Mastodon",
+            "usernameClaimed": "pomme",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "gamerstavern.online": {
+            "urlMain": "https://gamerstavern.online",
+            "engine": "Mastodon",
+            "usernameClaimed": "alex",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "ms.maritime.social": {
+            "urlMain": "https://ms.maritime.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "chpf",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "turtleisland.social": {
+            "urlMain": "https://turtleisland.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "miyotehew",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "woodworking.group": {
+            "urlMain": "https://woodworking.group",
+            "engine": "Mastodon",
+            "usernameClaimed": "nardiservice",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "foros.fediverso.gal": {
+            "urlMain": "https://foros.fediverso.gal",
+            "engine": "Lemmy",
+            "usernameClaimed": "ghose",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "devhub.social": {
+            "urlMain": "https://devhub.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "SaschaBlock",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "kzoo.to": {
+            "urlMain": "https://kzoo.to",
+            "engine": "Mastodon",
+            "usernameClaimed": "zakatak",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "social.ferrocarril.net": {
+            "urlMain": "https://social.ferrocarril.net",
+            "engine": "Mastodon",
+            "usernameClaimed": "xoxe",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "mastodon.hosnet.fr": {
+            "urlMain": "https://mastodon.hosnet.fr",
+            "engine": "Mastodon",
+            "usernameClaimed": "icik9",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fedi.lat": {
+            "urlMain": "https://fedi.lat",
+            "engine": "Mastodon",
+            "usernameClaimed": "adra",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "blackqueer.life": {
+            "urlMain": "https://blackqueer.life",
+            "engine": "Mastodon",
+            "usernameClaimed": "mods",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
+        },
+        "fpv.social": {
+            "urlMain": "https://fpv.social",
+            "engine": "Mastodon",
+            "usernameClaimed": "circle",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "social"
+            ]
         }
     },
     "engines": {
