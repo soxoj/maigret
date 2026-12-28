@@ -336427,6 +336427,505 @@
             "absenceStrs": [
                 ">Пользователь с таким именем не найден.<"
             ]
+        },
+        "Eufy Community": {
+            "url": "https://community.security.eufy.com/u/{username}",
+            "urlMain": "https://community.security.eufy.com",
+            "checkType": "status_code",
+            "usernameClaimed": "par536",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Patient Communities": {
+            "url": "https://community.patient.info/u/{username}",
+            "urlMain": "https://community.patient.info",
+            "checkType": "status_code",
+            "usernameClaimed": "Curtis",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "DJ TechTools Forum": {
+            "url": "https://forum.djtechtools.com/u/{username}",
+            "urlMain": "https://forum.djtechtools.com",
+            "checkType": "status_code",
+            "usernameClaimed": "Galliano",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Niantic Wayfarer Community": {
+            "url": "https://community.wayfarer.nianticlabs.com/u/{username}",
+            "urlMain": "https://community.wayfarer.nianticlabs.com",
+            "checkType": "status_code",
+            "usernameClaimed": "cyndiepooh",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "InterNACHI®️ Forum": {
+            "url": "https://forum.nachi.org/u/{username}",
+            "urlMain": "https://forum.nachi.org",
+            "checkType": "status_code",
+            "usernameClaimed": "lkage",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "UV Community": {
+            "url": "https://community.vaporesso.com/u/{username}",
+            "urlMain": "https://community.vaporesso.com",
+            "checkType": "status_code",
+            "usernameClaimed": "Chaos999",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Victron Community": {
+            "url": "https://victron.discourse.group/u/{username}",
+            "urlMain": "https://victron.discourse.group",
+            "checkType": "status_code",
+            "usernameClaimed": "Jurgen_Pflug",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Jupiter Research": {
+            "url": "https://www.jupresear.ch/u/{username}",
+            "urlMain": "https://www.jupresear.ch",
+            "checkType": "status_code",
+            "usernameClaimed": "habiburrahman125",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "WorldGuessr Forum": {
+            "url": "https://forum.worldguessr.com/u/{username}",
+            "urlMain": "https://forum.worldguessr.com",
+            "checkType": "status_code",
+            "usernameClaimed": "YT_KEKSI",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Replay Poker": {
+            "url": "https://forums.replaypoker.com/u/{username}",
+            "urlMain": "https://forums.replaypoker.com",
+            "checkType": "status_code",
+            "usernameClaimed": "Younguru",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Gazebo Community": {
+            "url": "https://community.gazebosim.org/u/{username}",
+            "urlMain": "https://community.gazebosim.org",
+            "checkType": "status_code",
+            "usernameClaimed": "peci1",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Open Robotics Discourse": {
+            "url": "https://discourse.ros.org/u/{username}",
+            "urlMain": "https://discourse.ros.org",
+            "checkType": "status_code",
+            "usernameClaimed": "peci1",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Tiller Community": {
+            "url": "https://community.tillerhq.com/u/{username}",
+            "urlMain": "https://community.tillerhq.com",
+            "checkType": "status_code",
+            "usernameClaimed": "steveduncan",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Coda Maker Community": {
+            "url": "https://community.coda.io/u/{username}",
+            "urlMain": "https://community.coda.io",
+            "checkType": "status_code",
+            "usernameClaimed": "Nikola_Lajic",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "MetaMask": {
+            "url": "https://community.metamask.io/u/{username}",
+            "urlMain": "https://community.metamask.io",
+            "checkType": "status_code",
+            "usernameClaimed": "Reza1368",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Chiff & Fipple": {
+            "url": "https://forums.chiffandfipple.com/u/{username}",
+            "urlMain": "https://forums.chiffandfipple.com",
+            "checkType": "status_code",
+            "usernameClaimed": "Geoffrey_Ellis",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "IDX Community": {
+            "url": "https://community.idx.dev/u/{username}",
+            "urlMain": "https://community.idx.dev",
+            "checkType": "status_code",
+            "usernameClaimed": "Samlman_Wangnoo",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Tarnkappe.info Forum": {
+            "url": "https://tarnkappe.info/forum/u/{username}",
+            "urlMain": "https://tarnkappe.info",
+            "checkType": "status_code",
+            "usernameClaimed": "Ghandy",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "ULTRALOQ Community": {
+            "url": "https://community.u-tec.com/u/{username}",
+            "urlMain": "https://community.u-tec.com",
+            "checkType": "status_code",
+            "usernameClaimed": "RVSekhar",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Forum SOS Casino": {
+            "url": "https://forum.sos-casino.org/u/{username}",
+            "urlMain": "https://forum.sos-casino.org",
+            "checkType": "status_code",
+            "usernameClaimed": "FrenchGambling",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Fórum Jogos": {
+            "url": "https://forumjogos.com.br/u/{username}",
+            "urlMain": "https://forumjogos.com.br",
+            "checkType": "status_code",
+            "usernameClaimed": "bel",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Lido Governance": {
+            "url": "https://research.lido.fi/u/{username}",
+            "urlMain": "https://research.lido.fi",
+            "checkType": "status_code",
+            "usernameClaimed": "blockpinned",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Vortex Forum": {
+            "url": "https://forum.playvortex.io/u/{username}",
+            "urlMain": "https://forum.playvortex.io",
+            "checkType": "status_code",
+            "usernameClaimed": "Bushwhacker",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Cumulocity Tech Community": {
+            "url": "https://techcommunity.cumulocity.com/u/{username}",
+            "urlMain": "https://techcommunity.cumulocity.com",
+            "checkType": "status_code",
+            "usernameClaimed": "Sunitha_Das",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Safe Community Forum": {
+            "url": "https://forum.safe.global/u/{username}",
+            "urlMain": "https://forum.safe.global",
+            "checkType": "status_code",
+            "usernameClaimed": "square4",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "LiwaSoft Forum - SambaPOS Support": {
+            "url": "https://forum.liwasoft.com/u/{username}",
+            "urlMain": "https://forum.liwasoft.com",
+            "checkType": "status_code",
+            "usernameClaimed": "LiwaSoft",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Piwik PRO Community": {
+            "url": "https://community.piwik.pro/u/{username}",
+            "urlMain": "https://community.piwik.pro",
+            "checkType": "status_code",
+            "usernameClaimed": "jurgen.vandevelde",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Directus Community": {
+            "url": "https://community.directus.io/u/{username}",
+            "urlMain": "https://community.directus.io",
+            "checkType": "status_code",
+            "usernameClaimed": "sjaintech",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "DeepTalk - Deep Learning Community": {
+            "url": "https://deeptalk.lambdalabs.com/u/{username}",
+            "urlMain": "https://deeptalk.lambdalabs.com",
+            "checkType": "status_code",
+            "usernameClaimed": "luttscaddick37",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "The YouCanBookMe Community Forum": {
+            "url": "https://forum.youcanbook.me/u/{username}",
+            "urlMain": "https://forum.youcanbook.me",
+            "checkType": "status_code",
+            "usernameClaimed": "stupidold",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "MetMo CubeClub": {
+            "url": "https://www.metmo.club/u/{username}",
+            "urlMain": "https://www.metmo.club",
+            "checkType": "status_code",
+            "usernameClaimed": "gsnmcuvg86",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Forum Finance & Bourse pour investisseurs indépendants | Cayas": {
+            "url": "https://communaute.cayas.fr/u/{username}",
+            "urlMain": "https://communaute.cayas.fr",
+            "checkType": "status_code",
+            "usernameClaimed": "Acaata",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "0x Protocol: Governance and Research Forum": {
+            "url": "https://forum.0xprotocol.org/u/{username}",
+            "urlMain": "https://forum.0xprotocol.org",
+            "checkType": "status_code",
+            "usernameClaimed": "TonyDoughnuts",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "AishDas Discourse": {
+            "url": "https://discourse.aishdas.org/u/{username}",
+            "urlMain": "https://discourse.aishdas.org",
+            "checkType": "status_code",
+            "usernameClaimed": "mberger",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "NPSelection Forum": {
+            "url": "https://forum.yogurtathome.com/u/{username}",
+            "urlMain": "https://forum.yogurtathome.com",
+            "checkType": "status_code",
+            "usernameClaimed": "4GoodHosting",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Gladys Community (EN)": {
+            "url": "https://en-community.gladysassistant.com/u/{username}",
+            "urlMain": "https://en-community.gladysassistant.com",
+            "checkType": "status_code",
+            "usernameClaimed": "GBoulvin",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "BeraHub": {
+            "url": "https://hub.forum.berachain.com/u/{username}",
+            "urlMain": "https://hub.forum.berachain.com",
+            "checkType": "status_code",
+            "usernameClaimed": "dkhanna",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Nextstrain Discussion": {
+            "url": "https://discussion.nextstrain.org/u/{username}",
+            "urlMain": "https://discussion.nextstrain.org",
+            "checkType": "status_code",
+            "usernameClaimed": "mike_honey",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Natural Japanese": {
+            "url": "https://community.cijapanese.com/u/{username}",
+            "urlMain": "https://community.cijapanese.com",
+            "checkType": "status_code",
+            "usernameClaimed": "frutasuave",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Asciinema forum": {
+            "url": "https://discourse.asciinema.org/u/{username}",
+            "urlMain": "https://discourse.asciinema.org",
+            "checkType": "status_code",
+            "usernameClaimed": "bitplane",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Scientist Solutions": {
+            "url": "https://scientistsolutions.discourse.group/u/{username}",
+            "urlMain": "https://scientistsolutions.discourse.group",
+            "checkType": "status_code",
+            "usernameClaimed": "EdibK",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Hanami": {
+            "url": "https://discourse.hanamirb.org/u/{username}",
+            "urlMain": "https://discourse.hanamirb.org",
+            "checkType": "status_code",
+            "usernameClaimed": "hanakai-bot",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "PyMuPDF Forum": {
+            "url": "https://forum.pymupdf.com/u/{username}",
+            "urlMain": "https://forum.pymupdf.com",
+            "checkType": "status_code",
+            "usernameClaimed": "Winfried",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Dragonfly": {
+            "url": "https://dragonfly.discourse.group/u/{username}",
+            "urlMain": "https://dragonfly.discourse.group",
+            "checkType": "status_code",
+            "usernameClaimed": "aiyengar",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "LetITFly Forum": {
+            "url": "https://forum.letitfly.me/u/{username}",
+            "urlMain": "https://forum.letitfly.me",
+            "checkType": "status_code",
+            "usernameClaimed": "jason1",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Aia论坛 | 南京大学学生人工智能协会": {
+            "url": "https://forum.nju-aia.com/u/{username}",
+            "urlMain": "https://forum.nju-aia.com",
+            "checkType": "status_code",
+            "usernameClaimed": "lsamc",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Ocean Acoustics & Technology": {
+            "url": "https://discourse.ocean-acoustics.org/u/{username}",
+            "urlMain": "https://discourse.ocean-acoustics.org",
+            "checkType": "status_code",
+            "usernameClaimed": "xaviermouy",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Concave Earth Forums": {
+            "url": "https://concaveearth.net/u/{username}",
+            "urlMain": "https://concaveearth.net",
+            "checkType": "status_code",
+            "usernameClaimed": "Nocedk",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "ChinyAuto.pl": {
+            "url": "https://chinyauto.pl/u/{username}",
+            "urlMain": "https://chinyauto.pl",
+            "checkType": "status_code",
+            "usernameClaimed": "trasek",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Inventor Chat": {
+            "url": "https://inventorchat.com/u/{username}",
+            "urlMain": "https://inventorchat.com",
+            "checkType": "status_code",
+            "usernameClaimed": "BrianFried",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Eupalinos": {
+            "url": "https://eupalinos.eu/u/{username}",
+            "urlMain": "https://eupalinos.eu",
+            "checkType": "status_code",
+            "usernameClaimed": "alessandra.brn",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "J2论坛-爱尔兰华人社区": {
+            "url": "https://www.jump2eu.com/u/{username}",
+            "urlMain": "https://www.jump2eu.com",
+            "checkType": "status_code",
+            "usernameClaimed": "yangfan",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "Threadless": {
+            "url": "https://forum.threadless.com/u/{username}",
+            "urlMain": "https://forum.threadless.com",
+            "checkType": "status_code",
+            "usernameClaimed": "triagus",
+            "usernameUnclaimed": "zq7x9v3k2m8w"
+        },
+        "discourse.pushlanguage.org": {
+            "url": "https://discourse.pushlanguage.org/u/{username}",
+            "urlMain": "https://discourse.pushlanguage.org",
+            "checkType": "status_code",
+            "usernameClaimed": "lspector",
+            "usernameUnclaimed": "404"
+        },
+        "community.cwill.com": {
+            "url": "https://community.cwill.com/u/{username}",
+            "urlMain": "https://community.cwill.com",
+            "checkType": "status_code",
+            "usernameClaimed": "MarcusBennettAU",
+            "usernameUnclaimed": "404"
+        },
+        "forum.nujub.org": {
+            "url": "https://forum.nujub.org/u/{username}",
+            "urlMain": "https://forum.nujub.org",
+            "checkType": "status_code",
+            "usernameClaimed": "system",
+            "usernameUnclaimed": "404"
+        },
+        "www.nomadforums.com": {
+            "url": "https://www.nomadforums.com/u/{username}",
+            "urlMain": "https://www.nomadforums.com",
+            "checkType": "status_code",
+            "usernameClaimed": "samuelmoore",
+            "usernameUnclaimed": "404"
+        },
+        "community.stevelibrary.com": {
+            "url": "https://community.stevelibrary.com/u/{username}",
+            "urlMain": "https://community.stevelibrary.com",
+            "checkType": "status_code",
+            "usernameClaimed": "gongongon",
+            "usernameUnclaimed": "404"
+        },
+        "dontpanicten.it": {
+            "url": "https://dontpanicten.it/u/{username}",
+            "urlMain": "https://dontpanicten.it",
+            "checkType": "status_code",
+            "usernameClaimed": "Jabbafar",
+            "usernameUnclaimed": "404"
+        },
+        "www.inkspace.fr": {
+            "url": "https://www.inkspace.fr/u/{username}",
+            "urlMain": "https://www.inkspace.fr",
+            "checkType": "status_code",
+            "usernameClaimed": "Anarchosaurus",
+            "usernameUnclaimed": "404"
+        },
+        "theshutteruniverse.com": {
+            "url": "https://theshutteruniverse.com/u/{username}",
+            "urlMain": "https://theshutteruniverse.com",
+            "checkType": "status_code",
+            "usernameClaimed": "BelieveMe",
+            "usernameUnclaimed": "404"
+        },
+        "forum.pnpde.social": {
+            "url": "https://forum.pnpde.social/u/{username}",
+            "urlMain": "https://forum.pnpde.social",
+            "checkType": "status_code",
+            "usernameClaimed": "klingdev0f46",
+            "usernameUnclaimed": "404"
+        },
+        "SimplePlanes": {
+            "url": "https://www.simpleplanes.com/u/{username}",
+            "urlMain": "https://simpleplanes.com",
+            "usernameClaimed": "Jundroo",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "presenseStrs": [
+                "<h5>joined"
+            ],
+            "absenceStrs": [
+                "<title>SimplePlanes Airplanes</title>"
+            ]
+        },
+        "SoFurry": {
+            "url": "https://sofurry.com/u/{username}",
+            "urlMain": "https://sofurry.com",
+            "usernameClaimed": "Toumal",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "message",
+            "absenceStrs": [
+                "User not found"
+            ]
+        },
+        "Toph": {
+            "url": "https://toph.co/u/{username}",
+            "urlMain": "https://toph.co",
+            "usernameClaimed": "theabbie",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Computers Electronics and Technology > Computers Electronics and Technology": {
+            "url": "https://twittercommunity.com/u/{username}",
+            "urlMain": "https://twittercommunity.com",
+            "usernameClaimed": "admin",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "Wellfound": {
+            "url": "https://wellfound.com/u/{username}",
+            "urlMain": "https://wellfound.com",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "zq7x9v3k2m8w",
+            "checkType": "status_code"
+        },
+        "www.theblaze.com": {
+            "url": "https://www.theblaze.com/u/{username}",
+            "urlMain": "https://www.theblaze.com",
+            "checkType": "status_code",
+            "usernameClaimed": "cooperwilliamson",
+            "usernameUnclaimed": "noonewouldeverusethis7"
+        },
+        "humancrafted.discourse.group": {
+            "url": "https://humancrafted.discourse.group/u/{username}",
+            "urlMain": "https://humancrafted.discourse.group",
+            "checkType": "status_code",
+            "usernameClaimed": "VANTABlack",
+            "usernameUnclaimed": "404"
+        },
+        "w-make.org": {
+            "url": "https://w-make.org/u/{username}",
+            "urlMain": "https://w-make.org",
+            "checkType": "status_code",
+            "usernameClaimed": "TicketTiger",
+            "usernameUnclaimed": "404"
         }
     },
     "engines": {
