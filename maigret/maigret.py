@@ -9,7 +9,7 @@ import os
 import sys
 import platform
 import requests
-from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
@@ -831,6 +831,16 @@ async def main():
 
     arg_parser = setup_arguments_parser(settings)
     args = arg_parser.parse_args()
+    # --timeout is checked by timeout_check, but argparse only runs a type
+    # converter on a default when that default is a string. A numeric timeout
+    # from a settings file is used as it is, so a negative one makes every
+    # request fail and the run still exits 0, and null ends in a traceback.
+    try:
+        args.timeout = timeout_check(args.timeout)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
+    except TypeError:
+        arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
     if args.retries < 0:
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
