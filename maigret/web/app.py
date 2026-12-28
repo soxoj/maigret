@@ -28,7 +28,11 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
-from maigret.utils import decode_percent_username, has_dot_segment
+from maigret.utils import (
+    decode_percent_username,
+    has_dot_segment,
+    report_filename_part,
+)
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -346,8 +350,9 @@ async def search_multiple_usernames(usernames, options):
 
 def sanitize_username_for_path(username: str) -> str:
     """Remove path separators and dangerous components from username for safe file path usage."""
-    # Replace path separators and null bytes
-    sanitized = username.replace('/', '_').replace('\\', '_').replace('\0', '_')
+    # Same rule as the CLI reports: separators, control characters and the
+    # characters Windows forbids become "_", and over-long names are cut
+    sanitized = report_filename_part(username)
     # Remove . and .. components
     sanitized = sanitized.strip('.')
     # If empty after sanitization, use a fallback
@@ -414,6 +419,7 @@ def build_reports(general_results, usernames, session_key, proxy=None):
             if (
                 site_data.get('status')
                 and site_data['status'].status == MaigretCheckStatus.CLAIMED
+                and not site_data.get('is_similar')
             ):
                 claimed_profiles.append(
                     {
