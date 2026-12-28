@@ -40974,10 +40974,17 @@
             ]
         },
         "sketchfab.com": {
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"profileUrl\""
+            ],
+            "absenceStrs": [
+                "\"results\":[]"
+            ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://sketchfab.com/{username}",
+            "urlProbe": "https://sketchfab.com/i/users?username={username}",
             "tags": [
                 "3d",
                 "art",

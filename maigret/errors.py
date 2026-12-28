@@ -1,4 +1,4 @@
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Mapping, Optional, Tuple
 
 from .result import MaigretCheckResult, SiteResult
 
@@ -115,6 +115,14 @@ COMMON_ERRORS = {
     ),
 }
 
+# AWS WAF names the action it took in this header. The challenge can come as
+# HTTP 202 with an empty body, so there is no page text to match, and a
+# status_code check reads every username as claimed (sketchfab.com).
+AWS_WAF_ACTIONS = {
+    'challenge': CheckError('Bot protection', 'AWS WAF challenge'),
+    'captcha': CheckError('Captcha', 'AWS WAF'),
+}
+
 PROXY_RECOMMENDATION = (
     "it's recommended to use --cloudflare-bypass or a proxy, "
     "e.g. https://www.rapidproxy.io/?ref=soxoj"
@@ -178,6 +186,12 @@ THRESHOLD = 3  # percent — default threshold above which an error type is "imp
 ERROR_THRESHOLDS: Dict[str, float] = {
     'Connecting failure (DNS)': 10,
 }
+
+
+def detect_by_headers(headers: Mapping[str, str]) -> Optional[CheckError]:
+    """Find a bot wall that is visible only in the response headers."""
+    action = headers.get('x-amzn-waf-action') or ''
+    return AWS_WAF_ACTIONS.get(action.strip().lower())
 
 
 def threshold_for(err_type: str) -> float:

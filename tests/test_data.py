@@ -140,6 +140,38 @@ def test_wikiapiary_reload_page_is_an_error(default_db):
     assert result["status"].status == MaigretCheckStatus.UNKNOWN
 
 
+@pytest.mark.parametrize(
+    "body,expected",
+    [
+        (
+            '{"next":null,"previous":null,"results":[{"uid":"2c0192869c534be9ad1dbc0f4fdb45f4",'
+            '"username":"adam","profileUrl":"https:\\/\\/sketchfab.com\\/adam"}]}',
+            "CLAIMED",
+        ),
+        (
+            '{"results": [{"username": "adam", "profileUrl": "https://sketchfab.com/adam", '
+            '"uid": "2c0192869c534be9ad1dbc0f4fdb45f4"}]}',
+            "CLAIMED",
+        ),
+        ('{"next":null,"previous":null,"results":[]}', "AVAILABLE"),
+    ],
+)
+def test_sketchfab_reads_the_user_lookup(default_db, body, expected):
+    """Profile pages answer every username with an AWS WAF challenge, so the
+    check reads the user lookup of the site instead (#3871)."""
+    from unittest.mock import Mock
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["sketchfab.com"]
+    results_info = {
+        "username": "adam",
+        "parsing_enabled": False,
+        "url_user": site.url.replace("{username}", "adam"),
+    }
+    result = process_site_result((body, 200, None), Mock(), Mock(), results_info, site)
+    assert result["status"].status.name == expected
+
+
 def _officiating_status(default_db, body, http_status, username):
     from unittest.mock import Mock
     from maigret.checking import process_site_result
