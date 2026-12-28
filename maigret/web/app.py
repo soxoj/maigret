@@ -858,6 +858,8 @@ def download_report(filename):
 
 
 if __name__ == '__main__':
+    # see main() in maigret.py
+    os.environ['NETRC'] = os.devnull
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
