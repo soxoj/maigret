@@ -951,6 +951,15 @@ async def main():
         if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
             targets[(name, id_type)] = None
 
+    # A command-line argument or stdin that is not valid UTF-8 reaches Python
+    # with surrogate escapes (sys.argv and sys.stdin decode with
+    # surrogateescape). Such a name cannot be put in a URL: quote_username
+    # raised UnicodeEncodeError for every site, each check ended as "Request
+    # failed" and the run still exited 0.
+    for name, _ in targets:
+        if any("\ud800" <= char <= "\udfff" for char in name):
+            arg_parser.error(f"username {ascii(name)} is not valid UTF-8")
+
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
 
