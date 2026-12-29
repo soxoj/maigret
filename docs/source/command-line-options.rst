@@ -188,7 +188,11 @@ the usual check interval. Implies ``--no-autoupdate`` for the rest of
 the run after the explicit update finishes.
 
 ``--retries RETRIES`` - Count of attempts to restart temporarily failed
-requests.
+requests. A site that answered with a server error or dropped the connection
+is asked again after a short wait (two seconds, doubling on each further
+attempt and capped at ten), because those failures often clear on their own. A
+site that refused the request or answered with a real "not found" is not
+retried.
 
 ``--with-domains`` *(experimental)* - Also resolve a small set of
 ``{username}.<tld>`` patterns through DNS (A-records) in parallel with
