@@ -89,7 +89,11 @@ def test_inherited_engine_dict_round_trip_preserves_site_entries(tmp_path):
             }
         },
         'sites': {
-            'Example': {'engine': 'ExampleEngine', 'urlMain': 'https://example.test'}
+            'Example': {
+                'engine': 'ExampleEngine',
+                'urlMain': 'https://example.test',
+                'checkType': 'status_code',
+            }
         },
         'tags': [],
     }
