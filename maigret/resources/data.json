@@ -337378,7 +337378,11 @@
                     "wrap not-found-container"
                 ],
                 "checkType": "message",
-                "url": "{urlMain}/u/{username}/summary"
+                "url": "{urlMain}/u/{username}/summary",
+                "errors": {
+                    "An account is required. Please create an account or log in to continue.": "Login required",
+                    "Devi effettuare l'accesso per questo.": "Login required"
+                }
             },
             "presenseStrs": [
                 "<meta name=\"generator\" content=\"Discourse"
@@ -337593,7 +337597,11 @@
             "name": "Gitea",
             "site": {
                 "url": "{urlMain}/{username}",
-                "checkType": "status_code"
+                "checkType": "status_code",
+                "errors": {
+                    "Sign in - ": "Login required",
+                    "Sign In - ": "Login required"
+                }
             }
         },
         "bbPress": {
@@ -337728,7 +337736,12 @@
             "name": "DLE",
             "site": {
                 "checkType": "status_code",
-                "url": "{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username}"
+                "url": "{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username}",
+                "absenceStrs": [
+                    "Пользователь с таким именем не найден.",
+                    "Пользователь не найден.",
+                    "User with this name was not found."
+                ]
             },
             "presenseStrs": [
                 "DataLife Engine"
