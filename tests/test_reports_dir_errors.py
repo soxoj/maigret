@@ -51,7 +51,8 @@ async def test_a_file_in_the_way_is_named(tmp_path, monkeypatch, capsys):
 
 
 @pytest.mark.skipif(
-    os.geteuid() == 0, reason='root can write into a read-only directory'
+    not hasattr(os, 'geteuid') or os.geteuid() == 0,
+    reason='needs POSIX permissions, and root can write anyway',
 )
 @pytest.mark.asyncio
 async def test_a_read_only_directory_is_named_before_the_search(
@@ -74,7 +75,8 @@ async def test_a_read_only_directory_is_named_before_the_search(
 
 
 @pytest.mark.skipif(
-    os.geteuid() == 0, reason='root can write into a read-only directory'
+    not hasattr(os, 'geteuid') or os.geteuid() == 0,
+    reason='needs POSIX permissions, and root can write anyway',
 )
 @pytest.mark.asyncio
 async def test_stats_does_not_need_a_writable_reports_dir(
