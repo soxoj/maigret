@@ -48,6 +48,7 @@ DEFAULT_ARGS: Dict[str, Any] = {
     'reports_sorting': 'default',
     'retries': 0,
     'self_check': False,
+    'self_check_probes': 1,
     'site_list': [],
     'stats': False,
     'tags': '',
@@ -125,6 +126,19 @@ def test_args_self_check_mode(argparser):
 
     for arg in vars(args):
         assert getattr(args, arg) == want_args[arg]
+
+
+def test_args_self_check_probes(argparser):
+    args = argparser.parse_args('--self-check --self-check-probes 3'.split())
+
+    assert args.self_check is True
+    assert args.self_check_probes == 3
+
+
+def test_args_self_check_probes_default(argparser):
+    args = argparser.parse_args('--self-check'.split())
+
+    assert args.self_check_probes == 1
 
 
 def test_args_multiple_sites(argparser):

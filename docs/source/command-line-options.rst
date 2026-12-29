@@ -345,6 +345,15 @@ information for each failing site, including the check type, the list
 of issues found, and recommendations (e.g. suggesting a different
 ``checkType``).
 
+``--self-check-probes N`` - Used with ``--self-check``: check N fresh
+random usernames per site, in addition to the recorded claimed and
+unclaimed pair (default 1). A site whose check reports a profile for
+every name still passes the recorded pair whenever that unclaimed name
+is special-cased or answered from a cache; a random name catches it.
+Pass 0 to check only the recorded pair. Names the entry's
+``regexCheck`` rejects are skipped, and a probe that errors says
+nothing about the check.
+
 ``--submit URL`` - Do an automatic analysis of the given account URL or
 site main page URL to determine the site engine and methods to check
 account presence. After checking Maigret asks if you want to add the

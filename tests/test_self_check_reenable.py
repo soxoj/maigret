@@ -74,4 +74,8 @@ async def test_self_check_state_needs_conclusive_evidence(
     assert site.disabled is expected
     assert result['needs_update'] is (disabled != expected)
     if not passes:
-        assert result['results'][0]['issues']
+        # A refusal (a 429 here) is reported apart from a broken check, so a
+        # failing site shows up in one bucket or the other, never in neither.
+        assert (
+            result['results'][0]['issues'] or result['results'][0]['blocked']
+        )

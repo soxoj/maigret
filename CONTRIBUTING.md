@@ -130,6 +130,8 @@ Use fresh random usernames rather than `noonewouldeverusethis7`. That name is th
 
 Both filters need `--use-disabled-sites`, since a candidate for re-enable still has `disabled: true` in the working tree until your edit lands. If you forget the flag, both commands silently no-op.
 
+`maigret --self-check` runs the second filter for you: one fresh random username per site, on top of the recorded pair, so an entry that claims every name is reported instead of passing. Raise the count with `--self-check-probes N` or turn it off with `--self-check-probes 0`.
+
 If either probe reports `[+]`, the check is a false positive, so don't submit or enable it. This step takes seconds and is non-negotiable.
 
 ## Site naming, tags, and protection

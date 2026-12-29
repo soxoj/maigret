@@ -42,6 +42,7 @@ except ImportError:
 
 from .__version__ import __version__
 from .checking import (
+    probes_count,
     REQUESTS_TRANSPORT,
     normalize_proxy_scheme,
     timeout_check,
@@ -476,6 +477,14 @@ def setup_arguments_parser(settings: Settings):
         action="store_true",
         default=False,
         help="With --self-check: print detailed diagnosis for each failing site.",
+    )
+    modes_group.add_argument(
+        "--self-check-probes",
+        metavar='N',
+        type=probes_count,
+        default=1,
+        help="With --self-check: also check N fresh random usernames per site, "
+        "to catch a check that reports a profile for any name. 0 disables.",
     )
     modes_group.add_argument(
         "--stats",
@@ -1107,6 +1116,7 @@ async def main():
             no_progressbar=args.no_progressbar,
             cloudflare_bypass=cf_bypass_config,
             dns_resolver=args.dns_resolver,
+            probes=args.self_check_probes,
         )
 
         is_need_update = check_result.get('needs_update', False)
