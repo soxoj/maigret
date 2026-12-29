@@ -834,6 +834,9 @@ def _marker_in(marker, html_text, username):
     return marker in html_text
 
 
+_TITLE_END = re.compile(r"</title>", re.I)
+
+
 def _page_names_user(html_text: str, username: str) -> bool:
     """The username stands in the page title, or anywhere in a response that
     is not an HTML page (an API answer). A page that only echoes the request
@@ -843,9 +846,11 @@ def _page_names_user(html_text: str, username: str) -> bool:
     name = re.compile(
         r"(?<![a-z0-9])" + re.escape(username) + r"(?![a-z0-9])", re.IGNORECASE
     )
-    title = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.S | re.I)
-    if title:
-        return bool(name.search(title.group(1)))
+    # The opening and closing tags are looked up separately, once each.
+    opening = re.search(r"<title[^<>]*>", html_text, re.I)
+    closing = opening and _TITLE_END.search(html_text, opening.end())
+    if opening and closing:
+        return bool(name.search(html_text[opening.end() : closing.start()]))
     if "<html" in html_text[:2000].lower():
         return False
     return bool(name.search(html_text))

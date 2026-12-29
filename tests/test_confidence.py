@@ -1,3 +1,4 @@
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -57,3 +58,11 @@ def test_named_user_lifts_a_bare_status_code_to_medium():
     s = site("status_code")
     assert get_confidence(s, 200, False, "<title>soxoj</title>", "soxoj") == "medium"
     assert get_confidence(s, 404, False, "<title>soxoj</title>", "soxoj") == "low"
+
+
+def test_title_without_a_closing_tag():
+    started = time.perf_counter()
+    assert _page_names_user("<html>" + "<title>" * 100000, "alice") is False
+    assert _page_names_user("<html>" + "<title " * 100000, "alice") is False
+    assert time.perf_counter() - started < 1
+    assert _page_names_user("<html><TITLE lang=en>\nAlice </Title>", "alice") is True
