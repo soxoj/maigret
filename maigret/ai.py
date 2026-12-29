@@ -229,6 +229,18 @@ async def get_ai_analysis(
         async with aiohttp.ClientSession(connector=connector) as session:
             async with session.post(url, json=payload, headers=headers) as resp:
                 await _check_response(resp)
+                # A proxy, a gateway or a provider's error route answers a JSON
+                # error or an HTML page with a 200. None of it is an event
+                # stream, so streaming it produced no tokens and the run ended
+                # with an empty analysis and nothing said about it.
+                content_type = (resp.headers.get("Content-Type") or "").lower()
+                if "event-stream" not in content_type:
+                    body = await resp.text()
+                    raise RuntimeError(
+                        f"OpenAI API answered HTTP {resp.status} with "
+                        f"{content_type or 'no content type'} instead of an event "
+                        f"stream: {body[:500]}"
+                    )
                 first_token, analysis = await _stream_response(resp, spinner, first_token)
     except Exception:
         spinner.stop()
@@ -237,6 +249,12 @@ async def get_ai_analysis(
     if first_token:
         # No tokens received — stop spinner anyway
         spinner.stop()
+
+    if not analysis.strip():
+        # The stream ended without a single token: an empty analysis is a
+        # failure, not a result, and staying silent left the user waiting for a
+        # report that was never coming.
+        raise RuntimeError("OpenAI API returned no analysis")
 
     print()
     return analysis

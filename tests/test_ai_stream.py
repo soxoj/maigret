@@ -167,3 +167,65 @@ def test_ai_request_honors_proxy(proxy_url):
     with pytest.raises(ProxyConnectionError):
         asyncio.run(run())
     assert reached == []
+
+
+def _serve(monkeypatch, handler):
+    """Run one request against a local endpoint and return the call result."""
+    spinner = Mock()
+    monkeypatch.setattr(ai, "_Spinner", Mock(return_value=spinner))
+
+    async def run():
+        app = web.Application()
+        app.router.add_post("/v1/chat/completions", handler)
+        runner = web.AppRunner(app)
+        await runner.setup()
+        try:
+            site = web.TCPSite(runner, "127.0.0.1", 0)
+            await site.start()
+            port = runner.addresses[0][1]
+            return await ai.get_ai_analysis(
+                "synthetic-test-key",
+                "Synthetic report",
+                api_base_url=f"http://127.0.0.1:{port}/v1",
+            )
+        finally:
+            await runner.cleanup()
+
+    return asyncio.run(run())
+
+
+@pytest.mark.parametrize(
+    ("content_type", "body"),
+    [
+        ("application/json", b'{"error":{"message":"quota exceeded"}}'),
+        ("text/html", b"<html><body>502 Bad Gateway</body></html>"),
+    ],
+    ids=["json-error", "gateway-page"],
+)
+def test_a_reply_that_is_not_an_event_stream_is_an_error(content_type, body, monkeypatch):
+    """A proxy in front of the API answers a JSON error or a gateway page with
+    a 200. Streaming that produced no tokens, the run ended with an empty
+    analysis and no line saying so."""
+
+    async def handler(request):
+        return web.Response(body=body, headers={"Content-Type": content_type})
+
+    with pytest.raises(RuntimeError) as caught:
+        _serve(monkeypatch, handler)
+    message = str(caught.value)
+    assert content_type in message
+    assert "quota exceeded" in message or "502 Bad Gateway" in message
+
+
+def test_a_stream_with_no_tokens_is_an_error(monkeypatch):
+    """[DONE] with nothing before it: the analysis is empty, and saying nothing
+    left the user waiting for a report that never came."""
+
+    async def handler(request):
+        return web.Response(
+            body=b"data: [DONE]\n\n", headers={"Content-Type": "text/event-stream"}
+        )
+
+    with pytest.raises(RuntimeError) as caught:
+        _serve(monkeypatch, handler)
+    assert "no analysis" in str(caught.value).lower()
