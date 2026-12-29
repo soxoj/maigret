@@ -87,3 +87,29 @@ async def test_parse_does_not_search_url_username_twice(tmp_path, monkeypatch):
         {'torvalds': 'username'},
     )
     assert searched == ['torvalds']
+
+
+@pytest.mark.asyncio
+async def test_parse_facebook_profile_php_does_not_search_script_name(
+    tmp_path, monkeypatch
+):
+    # facebook.com/profile.php?id=4 names the account in the query. The
+    # Facebook pattern reads the path, so "profile.php" must not be searched.
+    searched = await run_parse(
+        monkeypatch,
+        tmp_path,
+        "https://www.facebook.com/profile.php?id=4",
+        {"emily": "username"},
+    )
+    assert "profile.php" not in searched
+    assert searched == ["emily"]
+
+
+@pytest.mark.asyncio
+async def test_parse_facebook_vanity_url_still_searches_username(
+    tmp_path, monkeypatch
+):
+    searched = await run_parse(
+        monkeypatch, tmp_path, "https://www.facebook.com/zuck", {}
+    )
+    assert "zuck" in searched

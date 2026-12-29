@@ -7,6 +7,7 @@ import importlib.util
 import logging
 import os
 import sys
+from urllib.parse import urlparse
 import platform
 import requests
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
@@ -1049,6 +1050,16 @@ async def main():
     # found during a search are read.
     if args.parse_url:
         url_ids = db.extract_ids_from_url(args.parse_url)
+        # facebook.com/profile.php?id=<n> names the account in the query, not
+        # in the path, but the Facebook pattern reads the script name as the
+        # username and would search for "profile.php".
+        parsed_url = urlparse(args.parse_url)
+        host = (parsed_url.hostname or "").lower()
+        if (
+            (host == "facebook.com" or host.endswith(".facebook.com"))
+            and parsed_url.path.rstrip("/").lower().endswith("/profile.php")
+        ):
+            url_ids.pop("profile.php", None)
         targets.update(dict.fromkeys(url_ids.items()))
 
     get_top_sites_for_id = lambda x: db.ranked_sites_dict(
