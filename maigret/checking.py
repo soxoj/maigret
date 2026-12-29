@@ -28,6 +28,7 @@ from aiohttp.client_exceptions import (
 )
 from aiohttp_socks import ProxyConnectionError, ProxyError, ProxyTimeoutError
 from socid_extractor import extract, mutate_url  # type: ignore[import-not-found]
+from yarl import URL
 
 # Local imports
 from . import errors
@@ -217,6 +218,10 @@ class CheckerBase:
         self.method = 'get'
         self.payload = None
         self.encoding = None
+        # Where a 3xx answer pointed, resolved against the requested URL.
+        # response_url checks run with redirects disabled, so this is the only
+        # place the target of the redirect survives; the verdict needs it.
+        self.redirect_url = None
 
 
 class SimpleAiohttpChecker(CheckerBase):
@@ -242,6 +247,7 @@ class SimpleAiohttpChecker(CheckerBase):
         self.method = method
         self.payload = payload
         self.encoding = encoding
+        self.redirect_url = None
         return None
 
     async def close(self):
@@ -288,6 +294,13 @@ class SimpleAiohttpChecker(CheckerBase):
             try:
                 async with request_method(**kwargs) as response:
                     status_code = response.status
+                    if 300 <= status_code < 400:
+                        location = response.headers.get("Location")
+                        if location:
+                            try:
+                                self.redirect_url = str(response.url.join(URL(location)))
+                            except Exception:
+                                self.redirect_url = str(location)
                     # A response_url check runs with redirects disabled, so any
                     # 3xx reads as "user not found". Some sites intermittently
                     # bounce a request back to the SAME url to plant a session
@@ -471,6 +484,7 @@ class CurlCffiChecker(CheckerBase):
         self.method = method
         self.payload = payload
         self.encoding = encoding
+        self.redirect_url = None
         return None
 
     async def close(self):
@@ -530,6 +544,13 @@ class CurlCffiChecker(CheckerBase):
                         response = await session.get(**kwargs)
 
                     status_code = response.status_code
+                    if 300 <= status_code < 400:
+                        location = response.headers.get('location')
+                        if location:
+                            try:
+                                self.redirect_url = str(URL(self.url).join(URL(location)))
+                            except Exception:
+                                self.redirect_url = str(location)
                     if self.encoding:
                         response.encoding = self.encoding
                     decoded_content = response.text
@@ -615,6 +636,7 @@ class CloudflareWebgateChecker(CheckerBase):
         self.method = method
         self.payload = payload
         self.encoding = encoding
+        self.redirect_url = None
         return None
 
     async def close(self):
@@ -834,6 +856,26 @@ def _marker_in(marker, html_text, username):
     return marker in html_text
 
 
+def _redirect_addresses_username(redirect_url, username) -> bool:
+    """A redirect target still points at this account.
+
+    The target has to carry the username as a whole path segment, so
+    /u/alice -> /en/u/alice/ (a locale prefix, a trailing slash) counts while
+    /u/alice -> /login, /error or / does not. Query strings do not count:
+    a search page that echoes the name is not the account.
+    """
+    if not redirect_url or not username:
+        return False
+    try:
+        path = urlparse(redirect_url).path
+    except ValueError:
+        return False
+    wanted = username.strip('/').lower()
+    if not wanted:
+        return False
+    return any(segment.lower() == wanted for segment in path.split('/') if segment)
+
+
 _TITLE_END = re.compile(r"</title>", re.I)
 
 
@@ -892,7 +934,12 @@ def get_confidence(
 
 
 def process_site_result(
-    response, query_notify, logger, results_info: SiteResult, site: MaigretSite
+    response,
+    query_notify,
+    logger,
+    results_info: SiteResult,
+    site: MaigretSite,
+    redirect_url: Optional[str] = None,
 ):
     if not response:
         return results_info
@@ -1028,12 +1075,17 @@ def process_site_result(
         else:
             result = build_result(MaigretCheckStatus.AVAILABLE)
     elif check_type == "response_url":
-        # For this detection method, we have turned off the redirect.
-        # So, there is no need to check the response URL: it will always
-        # match the request.  Instead, we will ensure that the response
-        # code indicates that the request was successful (i.e. no 404, or
-        # forward to some odd redirect).
+        # Redirects are turned off for this check type, so the answer arrives
+        # as a 3xx plus a Location. A profile served in place is a plain 2xx
+        # with a presence marker; a 3xx is a hit only when it still addresses
+        # this username, because a site that sends a missing name to /login or
+        # /error sends a real one on to the same profile path (possibly with a
+        # locale prefix or a trailing slash added).
         if 200 <= status_code < 300 and is_presense_detected:
+            result = build_result(MaigretCheckStatus.CLAIMED)
+        elif 300 <= status_code < 400 and _redirect_addresses_username(
+            redirect_url, username
+        ):
             result = build_result(MaigretCheckStatus.CLAIMED)
         else:
             result = build_result(MaigretCheckStatus.AVAILABLE)
@@ -1388,7 +1440,14 @@ async def check_site_for_username(
                 response = await checker.check()
 
     response_result = process_site_result(
-        response, query_notify, logger, default_result, site
+        response,
+        query_notify,
+        logger,
+        default_result,
+        site,
+        # response_url checks ask "did the site send this name somewhere
+        # else?", so the verdict needs the target the checker saw.
+        redirect_url=getattr(checker, "redirect_url", None),
     )
 
     # The executor may stop waiting during optional enrichment. Keep its
