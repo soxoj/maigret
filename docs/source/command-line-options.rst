@@ -140,6 +140,19 @@ a residential proxy, or any corporate gateway. No default.
 scheme to the spelling expected by the transport handling each site, so
 either one resolves hostnames **at the proxy** for the whole database.
 
+``--proxy-policy POLICY`` - How ``--proxy`` is used: ``always`` sends
+every request through the proxy, ``retry`` tries a direct connection first
+and falls back to the proxy when that attempt fails, and ``censorship``
+falls back only when the site answered with a censorship page (the case a
+different egress point actually fixes) **(default: always)**. A failed
+direct attempt is re-asked once through the proxy and the fallback is
+recorded in the results. Sites that need TLS impersonation follow the same
+policy. An entry in the site database can set its own policy with
+``proxyPolicy``, which wins over the flag, and ``proxy_policy`` in
+``settings.json`` sets the default when the flag is not given. Without a
+proxy configured the policy has nothing to fall back to and every check
+runs direct.
+
 ``--tor-proxy TOR_PROXY_URL`` - Gateway used **only** for ``.onion``
 sites in the database **(default: socks5://127.0.0.1:9050)**. Clearweb
 sites are unaffected — for them Maigret uses your direct connection or
