@@ -1,5 +1,39 @@
 {
     "sites": {
+        "Brunch": {
+            "url": "https://brunch.co.kr/@{username}",
+            "urlMain": "https://brunch.co.kr/",
+            "usernameClaimed": "brunch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "blog",
+                "kr",
+                "writing"
+            ]
+        },
+        "Baekjoon": {
+            "url": "https://acmicpc.net/user/{username}",
+            "urlMain": "https://www.acmicpc.net/",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "coding",
+                "kr"
+            ]
+        },
+        "Inflearn": {
+            "url": "https://inflearn.com/users/@{username}",
+            "urlMain": "https://www.inflearn.com/",
+            "usernameClaimed": "inflearn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "education",
+                "kr"
+            ]
+        },
         "Codédex": {
             "url": "https://www.codedex.io/@{username}",
             "urlMain": "https://www.codedex.io",
