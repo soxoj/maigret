@@ -49,10 +49,10 @@ jobs:
       artifact-id: ${{ steps.upload_unsigned.outputs.artifact-id }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
 
@@ -97,7 +97,7 @@ jobs:
         if: success()
         # The sign job fetches the binary by this id.
         id: upload_unsigned
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: maigret_standalone_win64
           path: pyinstaller/dist/maigret_standalone.exe
@@ -221,7 +221,7 @@ jobs:
       contents: read
     steps:
       - name: Submit signing request and wait for it
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        uses: signpath/github-action-submit-signing-request@v3.2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
@@ -234,7 +234,7 @@ jobs:
           output-artifact-directory: signed
 
       - name: Upload the signed binary to the workflow
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: maigret_standalone_win64_signed
           path: signed/maigret_standalone.exe

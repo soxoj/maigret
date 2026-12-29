@@ -15,6 +15,8 @@ import os
 import asyncio
 import json
 import queue
+
+import platformdirs
 import secrets
 import uuid
 from urllib.parse import urlparse
@@ -28,7 +30,11 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
-from maigret.utils import decode_percent_username, has_dot_segment
+from maigret.utils import (
+    decode_percent_username,
+    has_dot_segment,
+    report_filename_part,
+)
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -131,7 +137,14 @@ app.config["MAIGRET_DB_FILE"] = os.path.join(
 )
 app.config["COOKIES_FILE"] = "cookies.txt"
 app.config["UPLOAD_FOLDER"] = 'uploads'
-app.config["REPORTS_FOLDER"] = os.path.abspath('/tmp/maigret_reports')
+# Reports are written here and served with no authentication, so the directory
+# has to belong to this user alone: a fixed path in the shared /tmp let another
+# local user read every scan, and let them pre-create the path as a symlink.
+def default_reports_folder():
+    return os.path.join(platformdirs.user_data_dir("maigret"), "reports")
+
+
+app.config["REPORTS_FOLDER"] = default_reports_folder()
 app.config["SETTINGS_FILE"] = "web_settings.json"
 # Set by the CLI from --proxy, --tor-proxy, --i2p-proxy (or their settings) and
 # --cloudflare-bypass
@@ -344,10 +357,29 @@ async def search_multiple_usernames(usernames, options):
     return results
 
 
+def ensure_reports_folder() -> str:
+    """Create the reports directory owner-only and return its path.
+
+    The directory is created 0700 and re-tightened if it already exists with a
+    looser mode, so reports stay readable by this user alone even when an older
+    run created the path under a shared location.
+    """
+    folder = app.config["REPORTS_FOLDER"]
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    try:
+        os.chmod(folder, 0o700)
+    except OSError:
+        # Not ours to change (or a filesystem without modes): the app can still
+        # write there, it just cannot promise the mode.
+        pass
+    return folder
+
+
 def sanitize_username_for_path(username: str) -> str:
     """Remove path separators and dangerous components from username for safe file path usage."""
-    # Replace path separators and null bytes
-    sanitized = username.replace('/', '_').replace('\\', '_').replace('\0', '_')
+    # Same rule as the CLI reports: separators, control characters and the
+    # characters Windows forbids become "_", and over-long names are cut
+    sanitized = report_filename_part(username)
     # Remove . and .. components
     sanitized = sanitized.strip('.')
     # If empty after sanitization, use a fallback
@@ -360,8 +392,8 @@ def build_reports(general_results, usernames, session_key, proxy=None):
     Shared by the background /search job and the live SSE /api/scan job, so
     both flows land on the same results.html (report buttons + profile list).
     """
-    os.makedirs(app.config["REPORTS_FOLDER"], exist_ok=True)
-    session_folder = os.path.join(app.config["REPORTS_FOLDER"], f"search_{session_key}")
+    reports_root = ensure_reports_folder()
+    session_folder = os.path.join(reports_root, f"search_{session_key}")
     os.makedirs(session_folder, exist_ok=True)
 
     graph_path = os.path.join(session_folder, "combined_graph.html")
@@ -414,6 +446,7 @@ def build_reports(general_results, usernames, session_key, proxy=None):
             if (
                 site_data.get('status')
                 and site_data['status'].status == MaigretCheckStatus.CLAIMED
+                and not site_data.get('is_similar')
             ):
                 claimed_profiles.append(
                     {
@@ -840,8 +873,7 @@ def results(session_id):
 
 @app.route('/reports/<path:filename>')
 def download_report(filename):
-    reports_root = app.config["REPORTS_FOLDER"]
-    os.makedirs(reports_root, exist_ok=True)
+    reports_root = ensure_reports_folder()
     try:
         return send_from_directory(reports_root, filename)
     except NotFound:

@@ -29,6 +29,9 @@ def _requests_proxies(proxy: Optional[str]) -> Optional[Dict[str, str]]:
     return {'http': proxy, 'https': proxy}
 
 
+MAX_PROFILE_URL_LENGTH = 2048
+
+
 class MaigretEngine:
     site: Dict[str, Any] = {}
 
@@ -240,6 +243,9 @@ class MaigretSite:
             url = url.split("#", 1)[0]
         if "?" not in self.url:
             url = url.split("?", 1)[0]
+        # No profile link is this long.
+        if len(url) > MAX_PROFILE_URL_LENGTH:
+            return None
         if self.url_regexp:
             match_groups = self.url_regexp.match(url)
             if match_groups:

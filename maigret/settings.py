@@ -249,7 +249,7 @@ class Settings:
             # saying so sends the user looking in the wrong place.
             # UnicodeDecodeError is a ValueError, so it is caught first.
             try:
-                with open(filename, "r", encoding="utf-8") as file:
+                with open(filename, "r", encoding="utf-8-sig") as file:
                     data = json.load(file)
             except FileNotFoundError:
                 # treat as a normal situation
