@@ -7552,6 +7552,9 @@
                 "news",
                 "tech"
             ],
+            "errors": {
+                "You must be logged-in to do that.": "Login required"
+            },
             "engine": "XenForo",
             "alexaRank": 2509,
             "urlMain": "http://www.techspot.com/community/",
@@ -15574,6 +15577,9 @@
                 "sport"
             ],
             "engine": "XenForo",
+            "errors": {
+                "You must be logged-in to do that.": "Login required"
+            },
             "urlMain": "https://forums.golfmonthly.com",
             "usernameClaimed": "alex",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -20281,6 +20287,9 @@
                 "forum",
                 "tech"
             ],
+            "errors": {
+                "You must be logged-in to do that.": "Login required"
+            },
             "engine": "XenForo",
             "alexaRank": 126462,
             "urlMain": "http://www.droidforums.net/",
@@ -28637,6 +28646,9 @@
                 "hacking",
                 "ru"
             ],
+            "errors": {
+                "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.": "Login required"
+            },
             "engine": "XenForo",
             "urlMain": "https://xss.is",
             "usernameClaimed": "adam",
@@ -336441,22 +336453,20 @@
                     "Het gespecificeerde lid kan niet gevonden worden."
                 ],
                 "presenseStrs": [
+                    "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+                    "Для того, чтобы это сделать, нужно сначала войти на форум.",
+                    "You must be logged-in to do that.",
+                    "You must be logged in to do that.",
+                    "הינך נדרש להתחבר כדי לבצע פעולה זו.",
+                    "برای انجام این کار باید به انجمن ورود کنید",
                     "memberHeader-content",
-                    "profilePage"
+                    "profilePage",
+                    "Du musst eingeloggt sein, um das zu tun.",
+                    "Dazu muss man eingeloggt sein.",
+                    "Je moet ingelogd zijn om dat te doen."
                 ],
                 "checkType": "message",
-                "url": "{urlMain}{urlSubpath}/members/?username={username}",
-                "errors": {
-                    "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.": "Login required",
-                    "Для того, чтобы это сделать, нужно сначала войти на форум.": "Login required",
-                    "You must be logged-in to do that.": "Login required",
-                    "You must be logged in to do that.": "Login required",
-                    "הינך נדרש להתחבר כדי לבצע פעולה זו.": "Login required",
-                    "برای انجام این کار باید به انجمن ورود کنید": "Login required",
-                    "Du musst eingeloggt sein, um das zu tun.": "Login required",
-                    "Dazu muss man eingeloggt sein.": "Login required",
-                    "Je moet ingelogd zijn om dat te doen.": "Login required"
-                }
+                "url": "{urlMain}{urlSubpath}/members/?username={username}"
             },
             "presenseStrs": [
                 "XenForo"
