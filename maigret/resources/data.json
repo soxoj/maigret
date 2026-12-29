@@ -316619,7 +316619,8 @@
             "url": "https://www.young4vintage.ch/community/profil/{username}",
             "checkType": "message",
             "absenceStrs": [
-                "Bitte anmelden oder ein Konto erstellen."
+                "Bitte anmelden oder ein Konto erstellen.",
+                "Das Profil, nach dem du suchst, konnte nicht gefunden werden."
             ]
         },
         "sm-portugal.com": {
