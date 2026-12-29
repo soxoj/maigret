@@ -95,3 +95,31 @@ def test_extract_ids_from_page_sends_mutations_through_proxy(monkeypatch):
         assert call.kwargs['proxies']['https'] == 'http://127.0.0.1:8080'
         assert call.kwargs['headers']['User-Agent']
     assert get.call_args.kwargs['headers']['X-Api'] == '1'
+
+
+def test_extract_ids_from_page_uses_socid_extractor_without_proxy(monkeypatch):
+    from maigret import maigret as cli
+
+    parse = Mock(return_value=('<html></html>', 200))
+    get = Mock()
+    monkeypatch.setattr(cli, 'parse', parse)
+    monkeypatch.setattr(requests, 'get', get)
+
+    cli.extract_ids_from_page('https://example.com/alice', Mock())
+
+    assert parse.call_args_list[0].args == ('https://example.com/alice',)
+    get.assert_not_called()
+
+
+def test_proxied_fetch_sends_a_user_agent_without_socid_extractor_headers(monkeypatch):
+    from maigret import maigret as cli
+
+    get = Mock(return_value=Mock(text='<html></html>'))
+    monkeypatch.setattr(cli, 'HEADERS', {})
+    monkeypatch.setattr(requests, 'get', get)
+
+    cli.extract_ids_from_page(
+        'https://example.com/alice', Mock(), proxy='http://127.0.0.1:8080'
+    )
+
+    assert get.call_args_list[0].kwargs['headers']['User-Agent']
