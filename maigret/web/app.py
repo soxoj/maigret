@@ -12,7 +12,6 @@ from flask import (
 from werkzeug.exceptions import NotFound
 import logging
 import os
-import os.path as path
 import asyncio
 import json
 import queue

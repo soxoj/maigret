@@ -33,8 +33,14 @@ def test_reports_folder_is_not_in_the_system_temp_dir():
     assert not folder.startswith(temp_root + os.sep)
 
 
-def test_reports_folder_lives_with_the_rest_of_maigret_data():
-    from maigret.db_updater import MAIGRET_HOME
+def test_reports_folder_lives_in_the_platform_data_directory():
+    """Not the shared temp dir, and not a path this app invents either.
+
+    The web app keeps its reports in the platform's own per-user data
+    directory, so a backup or a cleanup tool finds them where it looks for
+    every other application's data.
+    """
+    import platformdirs
 
     folder = _default_reports_folder()
-    assert folder == os.path.join(os.path.abspath(MAIGRET_HOME), "reports")
+    assert folder == os.path.join(platformdirs.user_data_dir("maigret"), "reports")
