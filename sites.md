@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-29. Maigret currently supports 31034 sites.
+The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-29. Maigret currently supports 31034 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30023/31034 = 96.74%
-- **Check types:** message 20273 (67.52%), status_code 9677 (32.23%), response_url 73 (0.24%)
+- **Enabled sites:** 30022/31033 = 96.74%
+- **Check types:** message 20272 (67.52%), status_code 9677 (32.23%), response_url 73 (0.24%)
 - **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13414/30023 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9677/30023 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30023 = 12.45% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/30023 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13414/30022 = 44.68% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9677/30022 = 32.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3737/30022 = 12.45% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/30022 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5841
+- **Sites with probing:** 5840
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 425 (tls_fingerprint 285, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -66,7 +66,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31034 sites.
 - (1264)	`{urlMain}/u/{username} (Flarum)`
 - (924)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (747)	`/{username}`
+- (746)	`/{username}`
 - (741)	`/profile/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (708)	`{urlMain}/index/8-0-{username} (uCoz)`
@@ -130,7 +130,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31034 sites.
 - (1150)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (974)	`auto`
-- (896)	`video`
+- (895)	`video`
 - (872)	`education`
 - (707)	`sport`
 - (697)	`music`
@@ -2800,7 +2800,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://brunch.co.kr/) [Brunch (https://brunch.co.kr/)](https://brunch.co.kr/)*: top 100M, blog, kr, writing*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.acmicpc.net/) [Baekjoon (https://www.acmicpc.net/)](https://www.acmicpc.net/)*: top 100M, coding, kr*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.inflearn.com/) [Inflearn (https://www.inflearn.com/)](https://www.inflearn.com/)*: top 100M, education, kr*
-1. ![](https://www.google.com/s2/favicons?domain=https://chzzk.naver.com/) [Chzzk (https://chzzk.naver.com/)](https://chzzk.naver.com/)*: top 100M, kr, streaming, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://music.163.com/) [NetEase Music (https://music.163.com/)](https://music.163.com/)*: top 100M, cn, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://social.technet.microsoft.com) [MicrosoftTechNet (https://social.technet.microsoft.com)](https://social.technet.microsoft.com)*: top 100M, education, forum, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://social.msdn.microsoft.com) [social.msdn.microsoft.com (https://social.msdn.microsoft.com)](https://social.msdn.microsoft.com)*: top 100M, education, forum, tech*, search is disabled
