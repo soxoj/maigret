@@ -1,5 +1,39 @@
 {
     "sites": {
+        "Brunch": {
+            "url": "https://brunch.co.kr/@{username}",
+            "urlMain": "https://brunch.co.kr/",
+            "usernameClaimed": "brunch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "blog",
+                "kr",
+                "writing"
+            ]
+        },
+        "Baekjoon": {
+            "url": "https://acmicpc.net/user/{username}",
+            "urlMain": "https://www.acmicpc.net/",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "coding",
+                "kr"
+            ]
+        },
+        "Inflearn": {
+            "url": "https://inflearn.com/users/@{username}",
+            "urlMain": "https://www.inflearn.com/",
+            "usernameClaimed": "inflearn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "education",
+                "kr"
+            ]
+        },
         "Codédex": {
             "url": "https://www.codedex.io/@{username}",
             "urlMain": "https://www.codedex.io",
@@ -374,7 +408,10 @@
             "urlMain": "https://en.wikipedia.org/",
             "url": "https://en.wikipedia.org/wiki/User:{username}",
             "usernameClaimed": "Jimbo_Wales",
-            "usernameUnclaimed": "Neverreg2847xyzq"
+            "usernameUnclaimed": "Neverreg2847xyzq",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "Google Maps": {
             "tags": [
@@ -115401,6 +115438,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://dorisday.net/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
+            "errors": {
+                "/.well-known/sgcaptcha/": "Bot protection (SiteGround)"
+            },
             "alexaRank": 855205
         },
         "dungeon-master.com/forum": {
@@ -117145,7 +117185,10 @@
             "urlMain": "https://ar.wikinews.org",
             "usernameClaimed": "*SM*",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "ar.wikiquote.org": {
             "urlSubpath": "/wiki",
@@ -117155,7 +117198,10 @@
             "urlMain": "https://ar.wikiquote.org",
             "usernameClaimed": "CommonsDelinker",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "atlanticaforums.com": {
             "tags": [

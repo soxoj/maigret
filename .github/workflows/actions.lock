@@ -9,8 +9,8 @@ workflows:
         - 'docker/login-action@v3.7.0'
         - 'docker/metadata-action@v5.10.0'
         - 'docker/setup-buildx-action@v4.4.1'
-        - 'docker/setup-qemu-action@v3.7.0'
-        - 'peter-evans/dockerhub-description@v4.0.2'
+        - 'docker/setup-qemu-action@v4.4.0'
+        - 'peter-evans/dockerhub-description@v5.0.0'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.7'
@@ -72,9 +72,9 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'docker/setup-qemu-action@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-c7c53464625b32c7a7e944ae62b3e17d2b600130'
+    'docker/setup-qemu-action@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-99012661954931238ded8c8b007157a8430204e1'
         owner_id: 5429470
         repo_id: 288487894
     'github/codeql-action@v4.39.7':
@@ -92,9 +92,9 @@ dependencies:
         commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
-    'peter-evans/dockerhub-description@v4.0.2':
-        ref: 'v4.0.2'
-        commit: 'sha1-432a30c9e07499fd01da9f8a49f0faf9e0ca5b77'
+    'peter-evans/dockerhub-description@v5.0.0':
+        ref: 'v5.0.0'
+        commit: 'sha1-1b9a80c056b620d92cedb9d9b5a223409c68ddfa'
         owner_id: 18365890
         repo_id: 193685475
     'pypa/gh-action-pypi-publish@v1.14.3':
