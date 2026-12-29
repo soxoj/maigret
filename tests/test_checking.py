@@ -2334,6 +2334,16 @@ def test_format_payload_substitutes_username_at_any_depth():
     assert payload["pointer"]["value"] == "https://example.com/{username}"
 
 
+def test_format_payload_leaves_other_braces_alone():
+    # braces that are not the {username} placeholder must not crash the
+    # substitution or be rewritten
+    assert (
+        format_payload('{"q": "{username}", "filter": "a{1,3}"}', "alice")
+        == '{"q": "alice", "filter": "a{1,3}"}'
+    )
+    assert format_payload('{"no_placeholder": true}', "alice") == '{"no_placeholder": true}'
+
+
 class _PayloadRecordingChecker(_ProbeRecordingChecker):
     """Records the payload it was asked to send."""
 
@@ -2418,3 +2428,51 @@ def test_update_results_info_does_not_repeat_website():
         {}, {"links": "['https://a.example']", "website": "https://a.example"}, {}
     )
     assert info["ids_links"] == ["https://a.example"]
+
+
+def test_append_get_params_starts_query_when_url_has_none():
+    from maigret.checking import _append_get_params
+
+    # A probe URL without a query must get "?", or the parameters land in the
+    # path and the site never receives them.
+    assert _append_get_params("https://x.test/user/bob", {"a": "1"}) == (
+        "https://x.test/user/bob?a=1"
+    )
+
+
+def test_append_get_params_extends_existing_query():
+    from maigret.checking import _append_get_params
+
+    assert _append_get_params("https://x.test/user/bob?b=2", {"a": "1"}) == (
+        "https://x.test/user/bob?b=2&a=1"
+    )
+
+
+def test_append_get_params_no_params_keeps_url():
+    from maigret.checking import _append_get_params
+
+    assert _append_get_params("https://x.test/user/bob", {}) == "https://x.test/user/bob"
+
+
+def test_extract_ids_data_passes_request_url_when_supported(monkeypatch):
+    """Schemes that read a search API need the URL that was asked for."""
+    import maigret.checking as checking_mod
+
+    seen = {}
+
+    def extract_with_url(html, request_url=None):
+        seen['url'] = request_url
+        return {'uid': '1'}
+
+    monkeypatch.setattr(checking_mod, 'extract', extract_with_url)
+    out = extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://f.example/api/users?filter[q]=x')
+    assert out == {'uid': '1'}
+    assert seen['url'] == 'https://f.example/api/users?filter[q]=x'
+
+
+def test_extract_ids_data_without_request_url_support(monkeypatch):
+    """socid_extractor 0.1.1 has no request_url argument; it must still be called."""
+    import maigret.checking as checking_mod
+
+    monkeypatch.setattr(checking_mod, 'extract', lambda html: {'uid': '2'})
+    assert extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://x.example/') == {'uid': '2'}
