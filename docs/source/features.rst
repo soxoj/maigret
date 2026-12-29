@@ -438,6 +438,15 @@ After the end of the parsing phase, Maigret will start the search phase by :doc:
   ┗╸username: Machine42
 
 
+Rate-limited sites
+------------------
+
+Some sites answer the first request with HTTP 429 and the real page a moment
+later. Maigret re-asks such a site once, waiting for the ``Retry-After`` header
+when it names a short delay. A site that keeps answering 429 is reported as
+rate limited, and a wait longer than ten seconds is not sat in: the check gives
+up on that site instead of stalling the scan.
+
 Simple API
 ----------
 
