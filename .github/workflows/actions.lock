@@ -8,8 +8,8 @@ workflows:
         - 'docker/build-push-action@v6.19.2'
         - 'docker/login-action@v3.7.0'
         - 'docker/metadata-action@v5.10.0'
-        - 'docker/setup-buildx-action@v3.12.0'
-        - 'docker/setup-qemu-action@v3.7.0'
+        - 'docker/setup-buildx-action@v4.4.1'
+        - 'docker/setup-qemu-action@v4.4.0'
         - 'peter-evans/dockerhub-description@v4.0.2'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
@@ -30,7 +30,7 @@ workflows:
         - 'pypa/gh-action-pypi-publish@v1.14.3'
     '.github/workflows/update-site-data.yml':
         - 'actions/checkout@v7.0.1'
-        - 'peter-evans/create-pull-request@v7.0.11'
+        - 'peter-evans/create-pull-request@v8.1.4'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -67,14 +67,14 @@ dependencies:
         commit: 'sha1-c299e40c65443455700f0fdfc63efafe5b349051'
         owner_id: 5429470
         repo_id: 306769011
-    'docker/setup-buildx-action@v3.12.0':
-        ref: 'v3.12.0'
-        commit: 'sha1-8d2750c68a42422c14e847fe6c8ac0403b4cbd6f'
+    'docker/setup-buildx-action@v4.4.1':
+        ref: 'v4.4.1'
+        commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'docker/setup-qemu-action@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-c7c53464625b32c7a7e944ae62b3e17d2b600130'
+    'docker/setup-qemu-action@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-99012661954931238ded8c8b007157a8430204e1'
         owner_id: 5429470
         repo_id: 288487894
     'github/codeql-action@v4.39.7':
@@ -87,9 +87,9 @@ dependencies:
         commit: 'sha1-2c591bcc8ecdcd2db72b97d6147f871fcd833ba5'
         owner_id: 5712756
         repo_id: 204020546
-    'peter-evans/create-pull-request@v7.0.11':
-        ref: 'v7.0.11'
-        commit: 'sha1-22a9089034f40e5a961c8808d113e2c98fb63676'
+    'peter-evans/create-pull-request@v8.1.4':
+        ref: 'v8.1.4'
+        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
     'peter-evans/dockerhub-description@v4.0.2':
