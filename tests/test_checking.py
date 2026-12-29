@@ -556,6 +556,46 @@ def test_process_site_result_message_absence_only_entry_stays_claimed():
     assert out["status"].status == MaigretCheckStatus.CLAIMED
 
 
+def _phpbb_search_site(default_db):
+    """The shipped phpBB/Search engine's own marker lists, as a site uses them."""
+    engine = default_db.engines_dict["phpBB/Search"]
+    return _make_site(
+        {
+            "checkType": engine.site["checkType"],
+            "presenseStrs": engine.site["presenseStrs"],
+            "absenceStrs": engine.site["absenceStrs"],
+        }
+    )
+
+
+def test_phpbb_search_no_results_page_is_available(default_db):
+    """phpBB answers an author search that found nothing with a message panel
+    whose markup does not depend on the forum's language. Without a marker for
+    it the page matches neither list, and the family answers unknown instead of
+    "free" on every forum outside Russian and Dutch."""
+    site = _phpbb_search_site(default_db)
+    page = (
+        '<html><body><div class="panel" id="message">'
+        "<p>Keine passenden Treffer gefunden.</p></div></body></html>"
+    )
+    info = {"username": "b", "parsing_enabled": False, "url_user": "https://x/b"}
+    out = process_site_result((page, 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.AVAILABLE
+
+
+def test_phpbb_search_results_page_is_claimed(default_db):
+    """A results page carries the profile markup the engine already lists and
+    no message panel, so it stays a found account."""
+    site = _phpbb_search_site(default_db)
+    page = (
+        '<html><body><div class="post"><dl class="postprofile">'
+        '<a class="username-coloured">alex</a></dl></div></body></html>'
+    )
+    info = {"username": "alex", "parsing_enabled": False, "url_user": "https://x/alex"}
+    out = process_site_result((page, 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.CLAIMED
+
+
 def test_process_site_result_message_non_ascii_username_no_match():
     """#2633: non-ASCII (e.g. Chinese) username with empty presenseStrs and
     response that doesn't contain the username → NOT claimed (avoid false positive)."""
