@@ -630,6 +630,9 @@ async def test_radioscanner_decodes_raw_windows_1251_bytes(default_db):
             async def read(self):
                 return raw_absence_bytes
 
+            async def iter_chunked(self, n):
+                yield raw_absence_bytes
+
         content = _Content()
 
         async def __aenter__(self):
@@ -941,6 +944,13 @@ class _FakeCurlResponse:
     def __init__(self, text="ok", status_code=200):
         self.text = text
         self.status_code = status_code
+        self.encoding = "utf-8"
+
+    async def aiter_content(self):
+        yield self.text.encode()
+
+    async def aclose(self):
+        pass
 
 
 class _FakeCurlSession:
@@ -1832,6 +1842,9 @@ class _OkResponseCM:
     class _Content:
         async def read(self):
             return b'ok'
+
+        async def iter_chunked(self, n):
+            yield b'ok'
 
     content = _Content()
 
