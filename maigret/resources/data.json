@@ -51511,7 +51511,8 @@
             "absenceStrs": [
                 "User account &quot;",
                 "User account \""
-            ]
+            ],
+            "disabled": true
         },
         "nijimiss.moe": {
             "tags": [
@@ -170421,7 +170422,10 @@
             "engine": "DLE",
             "urlMain": "https://aknigimp3.net",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "errors": {
+                "<button id=\"bgc\"": "Bot check"
+            }
         },
         "ako-uko.video": {
             "engine": "PeerTube",
@@ -205361,7 +205365,10 @@
             "tags": [
                 "books",
                 "ru"
-            ]
+            ],
+            "errors": {
+                "<button id=\"bgc\"": "Bot check"
+            }
         },
         "muzstars.kz": {
             "urlMain": "https://muzstars.kz",
@@ -245266,6 +245273,9 @@
             "tags": [
                 "forum",
                 "hobby"
+            ],
+            "absenceStrs": [
+                "No suitable matches were found."
             ]
         },
         "puskis.lappalaiskoirat.fi": {
@@ -316607,7 +316617,10 @@
             "usernameClaimed": "bernhard",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.young4vintage.ch/community/profil/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "absenceStrs": [
+                "Bitte anmelden oder ein Konto erstellen."
+            ]
         },
         "sm-portugal.com": {
             "tags": [
