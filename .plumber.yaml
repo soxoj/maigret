@@ -1,0 +1,24 @@
+# Plumber settings for .github/workflows/plumber.yml: only what differs from the
+# built-in defaults (https://github.com/getplumber/plumber/blob/main/defaultConfig/.plumber.yaml).
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - ncipollo/release-action # nightly and release uploads in pyinstaller.yml
+
+    # `main` is protected, `dev` is not. Delete this block once `dev` is protected
+    # or gone, the default list covers both.
+    branchMustBeProtected:
+      namePatterns:
+        - main
+
+    # The release tags have no ruleset yet, which only a repository admin can add
+    # (Settings > Rules > Rulesets, a tag ruleset on `v*`). Once it exists, replace
+    # `enabled: false` with `namePatterns: ["v*"]`: pyinstaller.yml moves the
+    # nightly-* tags on every push, so they stay out of the ruleset.
+    tagMustBeProtected:
+      enabled: false
