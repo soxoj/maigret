@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
+The file was updated on 2026-12-29. Maigret currently supports 31032 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30021/31033 = 96.74%
-- **Check types:** message 20272 (67.53%), status_code 9675 (32.23%), response_url 74 (0.25%)
+- **Enabled sites:** 30020/31032 = 96.74%
+- **Check types:** message 20272 (67.53%), status_code 9675 (32.23%), response_url 73 (0.24%)
 - **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13412/30021 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9675/30021 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30021 = 12.45% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/30021 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13412/30020 = 44.68% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9675/30020 = 32.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3737/30020 = 12.45% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/30020 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -52,7 +52,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 - (204)	`tr`
 - (182)	`br`
 - (163)	`us`
-- (158)	`jp`
+- (157)	`jp`
 
 
 ### Top 20 profile URLs
@@ -64,7 +64,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1264)	`{urlMain}/u/{username} (Flarum)`
-- (924)	`/user/{username}`
+- (923)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (747)	`/{username}`
 - (741)	`/profile/{username}`
@@ -1247,7 +1247,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://94intr.com) [94intr.com (https://94intr.com)](https://94intr.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.me.uk) [mastodon.me.uk (https://mastodon.me.uk)](https://mastodon.me.uk)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://aersia.net) [aersia.net (https://aersia.net)](https://aersia.net)*: top 10M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.seoclerks.com) [SeoClerks (https://www.seoclerks.com)](https://www.seoclerks.com)*: top 10M, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://cash.me/) [CashMe (https://cash.me/)](https://cash.me/)*: top 10M, apps, crypto, finance, fintech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.blinker.de) [blinker.de (https://www.blinker.de)](https://www.blinker.de)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nhaccuatui.com/) [NhacCuaTui (https://www.nhaccuatui.com/)](https://www.nhaccuatui.com/)*: top 10M, music, vn*
