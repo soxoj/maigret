@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-28. Maigret currently supports 31035 sites.
+The file was updated on 2026-12-29. Maigret currently supports 31035 sites.
 
 ## Contents
 
@@ -31,7 +31,7 @@ The file was updated on 2026-12-28. Maigret currently supports 31035 sites.
 
 ### Special cases
 
-- **Sites with probing:** 5843
+- **Sites with probing:** 5842
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 425 (tls_fingerprint 285, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -62,7 +62,7 @@ The file was updated on 2026-12-28. Maigret currently supports 31035 sites.
 - (2010)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1648)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
-- (1297)	`{urlMain}/u/{username} (DiscourseJson)`
+- (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1264)	`{urlMain}/u/{username} (Flarum)`
 - (924)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
@@ -76,7 +76,7 @@ The file was updated on 2026-12-28. Maigret currently supports 31035 sites.
 - (526)	`/@{username}`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (505)	`{urlMain}/{username} (GitLab)`
-- (454)	`/u/{username}`
+- (455)	`/u/{username}`
 
 
 ### Sites by engine
@@ -86,7 +86,7 @@ The file was updated on 2026-12-28. Maigret currently supports 31035 sites.
 - `XenForo`: 1894/2010 (94.2%)
 - `SMF`: 1639/1648 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
-- `DiscourseJson`: 1272/1297 (98.1%)
+- `DiscourseJson`: 1271/1296 (98.1%)
 - `Flarum`: 1260/1264 (99.7%)
 - `DLE`: 823/829 (99.3%)
 - `Gitea`: 707/741 (95.4%)
@@ -1072,7 +1072,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.salon24.pl) [Salon24.pl (https://www.salon24.pl)](https://www.salon24.pl)*: top 100K, blog, discussion, news, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://lambdaliterary.org) [lambdaliterary.org/forums (https://lambdaliterary.org)](https://lambdaliterary.org)*: top 100K, books, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.ariva.de/) [Ariva (https://www.ariva.de/)](https://www.ariva.de/)*: top 100K, de, finance*
-1. ![](https://www.google.com/s2/favicons?domain=https://wer-weiss-was.de) [wer-weiss-was.de (https://wer-weiss-was.de)](https://wer-weiss-was.de)*: top 100K, de, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.wer-weiss-was.de) [wer-weiss-was.de (https://www.wer-weiss-was.de)](https://www.wer-weiss-was.de)*: top 100K, de, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.thesimsresource.com/) [TheSimsResource (https://www.thesimsresource.com/)](https://www.thesimsresource.com/)*: top 100K, forum, gaming, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.pokebeach.com) [pokebeach.com (https://www.pokebeach.com)](https://www.pokebeach.com)*: top 100K, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://phpc.social) [phpc.social (https://phpc.social)](https://phpc.social)*: top 100K, social*

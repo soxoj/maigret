@@ -50728,10 +50728,11 @@
                 "discussion",
                 "forum"
             ],
-            "urlMain": "https://wer-weiss-was.de",
+            "urlMain": "https://www.wer-weiss-was.de",
+            "url": "https://www.wer-weiss-was.de/u/{username}",
+            "checkType": "status_code",
             "usernameClaimed": "duck313",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson",
             "alexaRank": 64685
         },
         "hackage.haskell.org": {
