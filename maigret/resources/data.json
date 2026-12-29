@@ -24008,22 +24008,6 @@
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
-        "md": {
-            "tags": [
-                "forum",
-                "md",
-                "ru"
-            ],
-            "checkType": "message",
-            "absenceStrs": [
-                "404 - Not Found"
-            ],
-            "alexaRank": 370621,
-            "urlMain": "https://forum.md/ru/",
-            "url": "https://forum.md/ru/users/{username}",
-            "usernameClaimed": "adam",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "school2dobrinka.ru": {
             "engine": "uCoz",
             "urlMain": "http://school2dobrinka.ru",
@@ -76267,6 +76251,7 @@
         },
         "cashtalk.ir": {
             "urlSubpath": "/forum",
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum",
@@ -191587,7 +191572,10 @@
             "usernameClaimed": "Grishenko",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://rost.media/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "<b>Parse error</b>:": "Site error"
+            }
         },
         "rule34.paheal.net": {
             "urlMain": "https://rule34.paheal.net",
@@ -337762,7 +337750,10 @@
             "name": "DLE",
             "site": {
                 "checkType": "status_code",
-                "url": "{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username}"
+                "url": "{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username}",
+                "errors": {
+                    "<title>MySQL Fatal Error</title>": "Site database error"
+                }
             },
             "presenseStrs": [
                 "DataLife Engine"
