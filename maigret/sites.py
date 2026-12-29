@@ -29,6 +29,9 @@ def _requests_proxies(proxy: Optional[str]) -> Optional[Dict[str, str]]:
     return {'http': proxy, 'https': proxy}
 
 
+MAX_PROFILE_URL_LENGTH = 2048
+
+
 class MaigretEngine:
     site: Dict[str, Any] = {}
 
@@ -240,6 +243,9 @@ class MaigretSite:
             url = url.split("#", 1)[0]
         if "?" not in self.url:
             url = url.split("?", 1)[0]
+        # No profile link is this long.
+        if len(url) > MAX_PROFILE_URL_LENGTH:
+            return None
         if self.url_regexp:
             match_groups = self.url_regexp.match(url)
             if match_groups:
@@ -264,6 +270,13 @@ class MaigretSite:
         """
         _id = self.detect_username(url)
         if _id is None:
+            return None
+        # Without a regexCheck a deeper path matches as well, so a link to a
+        # post (/alice/my-track) would give the name "alice/my-track". Keep a
+        # "/" only where it can belong to a name: in a query string, or on a
+        # site that has such accounts (XShaker's "tube/lily89").
+        is_in_path = "?" not in self.url.split("{username}", 1)[0]
+        if "/" in _id and is_in_path and "/" not in self.username_claimed:
             return None
         _type = self.type
         if _type == "username":
