@@ -19,14 +19,14 @@ The file was updated on 2026-12-29. Maigret currently supports 31030 sites.
 ### Coverage
 
 - **Enabled sites:** 30019/31030 = 96.74%
-- **Check types:** message 20272 (67.53%), status_code 9674 (32.23%), response_url 73 (0.24%)
+- **Check types:** message 20273 (67.53%), status_code 9673 (32.22%), response_url 73 (0.24%)
 - **Countries:** 101 tagged, 19170 sites (61.78%) have no country tag
 
 ### Check strength
 
 - **Weak-signal checks:** 13411/30019 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9674/30019 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30019 = 12.45% (presence or absence strings, not both)
+- **Status code checks:** 9673/30019 = 32.22% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3738/30019 = 12.45% (presence or absence strings, not both)
 - **Message checks without presence markers:** 306/30019 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
