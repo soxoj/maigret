@@ -151,3 +151,48 @@ async def test_both_names_redirected_to_the_same_place_stay_distinguishable(http
 
     assert claimed["Local"]["status"].status == MaigretCheckStatus.AVAILABLE
     assert missing["Local"]["status"].status == MaigretCheckStatus.AVAILABLE
+
+
+@pytest.mark.asyncio
+async def test_a_redirect_hit_carries_medium_confidence(httpserver):
+    """The site addressed the account, so this is not a bare status code.
+
+    A redirect that still carries the username is the site's own statement
+    that the account exists, the same weight as a profile marker. Before, the
+    3xx fell through the "2xx only" branch of the confidence scale and every
+    such hit was reported as low confidence.
+    """
+
+    httpserver.expect_request("/u/alice").respond_with_data(
+        "", status=301, headers={"Location": "/en/u/alice"}
+    )
+    httpserver.expect_request("/en/u/alice").respond_with_data(
+        "<html><title>alice</title></html>", status=200
+    )
+
+    base = httpserver.url_for("/")
+    results = await _check(_response_url_site(base), "alice")
+    status = results["Local"]["status"]
+
+    assert status.status == MaigretCheckStatus.CLAIMED
+    assert status.confidence == "medium"
+
+
+@pytest.mark.asyncio
+async def test_a_plain_200_hit_keeps_its_own_confidence(httpserver):
+    """Guard for the other direction: no redirect, no upgrade.
+
+    A page that does not name the user and has no marker is low confidence,
+    and the redirect branch must not lift it.
+    """
+
+    httpserver.expect_request("/u/alice").respond_with_data(
+        "<html><title>profile</title></html>", status=200
+    )
+
+    base = httpserver.url_for("/")
+    results = await _check(_response_url_site(base), "alice")
+    status = results["Local"]["status"]
+
+    assert status.status == MaigretCheckStatus.CLAIMED
+    assert status.confidence == "low"

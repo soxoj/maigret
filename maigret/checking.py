@@ -904,6 +904,7 @@ def get_confidence(
     has_profile_data: bool,
     html_text: str = "",
     username: str = "",
+    redirected_to_username: bool = False,
 ) -> str:
     """How much evidence stands behind a claimed account.
 
@@ -917,7 +918,14 @@ def get_confidence(
     if has_profile_data:
         return "high"
     is_ok = status_code is not None and 200 <= status_code < 300
-    if not is_ok or site.similar_search:
+    if not is_ok:
+        # A response_url hit that arrived as a redirect is the site itself
+        # addressing this account: the same weight as a profile marker, and
+        # more than a bare status code.
+        if redirected_to_username and not site.similar_search:
+            return "medium"
+        return "low"
+    if site.similar_search:
         return "low"
     marker_required = site.presense_strs and site.check_type in (
         "message",
@@ -1108,7 +1116,16 @@ def process_site_result(
 
     if result.status == MaigretCheckStatus.CLAIMED:
         result.confidence = get_confidence(
-            site, status_code, bool(extracted_ids_data), html_text, username
+            site,
+            status_code,
+            bool(extracted_ids_data),
+            html_text,
+            username,
+            redirected_to_username=(
+                check_type == "response_url"
+                and 300 <= status_code < 400
+                and _redirect_addresses_username(redirect_url, username)
+            ),
         )
 
     # Save status of request
