@@ -608,38 +608,31 @@ class CurlCffiChecker(CheckerBase):
 
                     # stream=True keeps libcurl from buffering the whole body
                     # before it is handed over; the cap is applied while reading.
-                    # Streaming also drops libcurl's own total timeout, so the
-                    # request and the read share one budget here: a server that
-                    # drips bytes must not outlive the timeout the scan asked for.
+                    # The whole transfer is bounded by CURLOPT_TIMEOUT_MS above,
+                    # which is the only limit that can end a read blocked inside
+                    # libcurl, so this path needs no second bound of its own.
                     stream = self.method.lower() != 'head'
+                    if self.method.lower() == 'post':
+                        response = await session.post(stream=stream, **kwargs)
+                    elif self.method.lower() == 'head':
+                        response = await session.head(**kwargs)
+                    else:
+                        response = await session.get(stream=stream, **kwargs)
 
-                    async def _fetch():
-                        if self.method.lower() == 'post':
-                            resp = await session.post(stream=stream, **kwargs)
-                        elif self.method.lower() == 'head':
-                            resp = await session.head(**kwargs)
-                        else:
-                            resp = await session.get(stream=stream, **kwargs)
-                        code = resp.status_code
-                        if self.encoding:
-                            resp.encoding = self.encoding
-                        if not stream:
-                            return resp.text, code, False
+                    status_code = response.status_code
+                    if self.encoding:
+                        response.encoding = self.encoding
+                    if stream:
                         try:
-                            raw, cut = await _read_curl_body_limited(
-                                resp, MAX_RESPONSE_BYTES
+                            raw, truncated = await _read_curl_body_limited(
+                                response, MAX_RESPONSE_BYTES
                             )
                         finally:
-                            await resp.aclose()
-                        return _decode_curl_body(resp, raw), code, cut
-
-                    budget = self.timeout if self.timeout and self.timeout > 0 else None
-                    if budget:
-                        decoded_content, status_code, truncated = await asyncio.wait_for(
-                            _fetch(), budget
-                        )
+                            await response.aclose()
+                        decoded_content = _decode_curl_body(response, raw)
                     else:
-                        decoded_content, status_code, truncated = await _fetch()
+                        truncated = False
+                        decoded_content = response.text
 
                     if truncated:
                         # Same reasoning as the aiohttp path: a body cut at the
