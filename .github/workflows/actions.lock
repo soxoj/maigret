@@ -30,7 +30,7 @@ workflows:
         - 'pypa/gh-action-pypi-publish@v1.14.3'
     '.github/workflows/update-site-data.yml':
         - 'actions/checkout@v7.0.1'
-        - 'peter-evans/create-pull-request@v7.0.11'
+        - 'peter-evans/create-pull-request@v8.1.4'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -87,9 +87,9 @@ dependencies:
         commit: 'sha1-2c591bcc8ecdcd2db72b97d6147f871fcd833ba5'
         owner_id: 5712756
         repo_id: 204020546
-    'peter-evans/create-pull-request@v7.0.11':
-        ref: 'v7.0.11'
-        commit: 'sha1-22a9089034f40e5a961c8808d113e2c98fb63676'
+    'peter-evans/create-pull-request@v8.1.4':
+        ref: 'v8.1.4'
+        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
     'peter-evans/dockerhub-description@v4.0.2':
