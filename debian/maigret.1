@@ -1,0 +1,44 @@
+.TH MAIGRET 1 "2026-12-10" "maigret 0.6.7" "User Commands"
+.SH NAME
+maigret \- collect a dossier on a person by username from thousands of sites
+.SH SYNOPSIS
+.B maigret
+[\fIOPTIONS\fR] \fIUSERNAME\fR [\fIUSERNAME\fR ...]
+.SH DESCRIPTION
+.B maigret
+checks a username against a large number of sites and collects what they
+expose: profile URLs, ids, links and, where a site publishes them, personal
+details. It can also take a URL and pull ids out of the page, and follow the
+usernames it finds.
+.PP
+Reports are written as HTML, PDF, XMind, CSV, JSON, NDJSON or a graph, and a
+local web interface is available.
+.SH OPTIONS
+Run \fBmaigret \-\-help\fR for the full list. The options used most:
+.TP
+.B \-a, \-\-all\-sites
+Check every site in the database, not only the highest ranked.
+.TP
+.B \-\-site \fISITE\fR
+Check only this site. Repeatable.
+.TP
+.B \-J, \-\-json \fIMODE\fR
+Write a JSON report (simple, ndjson or other supported modes).
+.TP
+.B \-fo, \-\-folderoutput \fIDIR\fR
+Write reports to DIR instead of ./reports.
+.TP
+.B \-\-parse \fIURL\fR
+Extract ids from a page instead of searching a username. Requires
+python3-socid-extractor, which is not in Debian; see README.Debian.gz.
+.TP
+.B \-\-no\-progressbar
+Do not draw the progress bar. Without python3-alive-progress the search runs
+without one anyway.
+.TP
+.B \-\-version
+Print version and the versions of the libraries it uses.
+.SH SEE ALSO
+The upstream documentation: https://maigret.readthedocs.io
+.SH AUTHOR
+Soxoj <soxoj@protonmail.com>. Debian packaging draft by hakarrr.

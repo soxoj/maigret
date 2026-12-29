@@ -1,0 +1,11 @@
+# The web interface ships three assets loaded from a CDN in upstream's
+# templates: bootstrap CSS/JS, vis-network, and Google's favicon service for
+# profile icons. Pointing them at the packaged libjs-bootstrap and
+# libjs-vis-network needs the template asset paths changed upstream, and the
+# favicon service has no local equivalent. Recorded rather than silently
+# patched; tracked in debian/README.Debian.
+maigret: privacy-breach-uses-embedded-file
+maigret: privacy-breach-generic
+# Draft for the Kali request (bugs.kali.org #9841): there is no Debian ITP
+# for this package yet, so the first upload cannot close one.
+maigret: initial-upload-closes-no-bugs

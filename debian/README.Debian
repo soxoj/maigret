@@ -1,0 +1,66 @@
+maigret for Debian
+==================
+
+Five upstream runtime dependencies are not in Debian, and this package is
+built and installed without them:
+
+  alive_progress   the progress bar. Without it the search runs and prints
+                   nothing where the bar would be.
+  socid_extractor  extra ids from a profile page and the --parse feature.
+                   Without it, results keep the fields Maigret reads itself;
+                   --parse fails up front with the install line.
+  curl_cffi        TLS impersonation for sites behind a WAF. Without it those
+                   sites are reported as skipped instead of being probed with a
+                   plain client.
+  pyvis            the combined graph in the HTML report. Without it the other
+                   reports are written and the graph is left out.
+  XMind            the --xmind report format. Without it --xmind and --graph
+                   fail at argument parsing.
+
+Nothing silently pretends to work: a feature that needs one of these either
+degrades with a printed reason or refuses up front.
+
+Two version notes for Debian 13 (trixie), where this package installs:
+
+  * python3-aiohttp-socks is 0.10.1 there, and the proxy-timeout retry in the
+    checker does not happen at that version, so a proxy timeout gives up after
+    one attempt. Debian testing and Kali ship 0.12.0, which retries. The
+    upstream test that covers it is
+    test_simple_aiohttp_checker_gives_up_as_proxy_after_retry_on_proxy_timeout.
+  * The versioned Depends below are the versions Debian 13 ships, which is what
+    this package is built and tested against here. Upstream's pyproject asks for
+    newer ones in a few places, which is why debian/rules runs dh_python3 with
+    --no-guessing-deps instead of copying those bounds into ${python3:Depends}.
+
+debian/patches/0001-optional-runtime-dependencies.patch carries the source
+changes for this. It is the union of upstream PRs #3638 (XMind and curl_cffi
+optional at import time), #3640 (web reports without pyvis) and #3734 (run
+without alive_progress and socid_extractor), all open and forwarded upstream,
+and it is dropped once they are released. It is generated against the 0.6.7
+release tarball, not against upstream main, so it applies to what is packaged
+here.
+
+Upstream's 0.6.7 sdist ships maigret/maigret.py as mode 0755, and a module in
+dist-packages must not be executable; debian/rules fixes the mode in
+override_dh_fixperms, because dpkg-source applies patches with patch(1), which
+ignores a git mode change. Upstream has already fixed the mode, so that part
+goes away with the next release.
+
+The test suite is shipped in the sdist and runs offline: the "slow" marker is
+the part that contacts real sites and it is deselected in debian/rules. The
+tests that need one of the five libraries above skip themselves through
+pytest.importorskip, and one test is deselected by name in debian/rules: it
+makes a database file unreadable with chmod 000 and asserts the CLI reports
+it, which cannot happen under the root that builds a package. Upstream could
+fix that properly with a skip when os.geteuid() == 0.
+
+Packaging notes for whoever finishes this:
+
+  * The man page is hand-written in debian/maigret.1 and installed with
+    dh_installman, so the build does not need help2man.
+  * The upstream build backend is poetry-core, driven through
+    pybuild-plugin-pyproject.
+  * If a later upstream release makes any of the five libraries required
+    again, this package needs a dependency or a patch, not a silent skip.
+
+ -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Thu, 10 Dec 2026 10:55:00 +0530
