@@ -571,6 +571,18 @@ class CurlCffiChecker(CheckerBase):
         # "curl: (35) TLS connect error"). One retry on a fresh connection
         # is enough to usually land on a working exit node.
         connect_retries = 1
+        budget = self.timeout if self.timeout and self.timeout > 0 else None
+        if budget:
+            # stream=True takes libcurl's own total timeout away, and neither
+            # asyncio.wait_for nor a deadline check inside the read loop can
+            # stop a transfer blocked inside libcurl: cancelling waits for the
+            # blocking read to return. CURLOPT_TIMEOUT_MS is the limit libcurl
+            # itself enforces on the whole transfer, body included, so a server
+            # that drips bytes still ends at the scan's timeout.
+            options = dict(session_kwargs.get('curl_options') or {})
+            options[CurlOpt.TIMEOUT_MS] = int(budget * 1000)
+            session_kwargs['curl_options'] = options
+
         for attempt in range(connect_retries + 1):
             try:
                 async with CurlCffiAsyncSession(**session_kwargs) as session:
