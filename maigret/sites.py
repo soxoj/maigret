@@ -644,6 +644,15 @@ class MaigretDatabase:
 
                 engine = site_data[site_name].get("engine")
                 if engine:
+                    # A site naming an engine the database does not carry is a
+                    # reference error, not a missing attribute: saying so keeps
+                    # a hand-edited database's mistake findable.
+                    if engine not in self.engines_dict:
+                        raise ValueError(
+                            f"Problem parsing json content for site {site_name}: "
+                            f"unknown engine '{engine}'."
+                        )
+
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
                 self._sites.append(maigret_site)
