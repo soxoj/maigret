@@ -29,6 +29,11 @@ def _make_session(proxy: Optional[str] = None) -> ClientSession:
     return ClientSession(trust_env=True)
 
 
+def _json_object(payload) -> dict:
+    """The payload when it is a JSON object, else {} (a list or null has no .get)."""
+    return payload if isinstance(payload, dict) else {}
+
+
 class ParsingActivator:
     @staticmethod
     async def twitter(site, logger, cookies={}, **kwargs):
@@ -43,7 +48,12 @@ class ParsingActivator:
             ) as response:
                 logger.info(response)
                 j = await response.json(content_type=None)
-        guest_token = j[site.activation["src"]]
+        guest_token = _json_object(j).get(site.activation["src"])
+        if not guest_token:
+            logger.warning(
+                f"Twitter activation failed: no guest token in {str(j)[:120]!r}"
+            )
+            return
         site.headers[site.activation.get("dst", "x-guest-token")] = guest_token
 
     @staticmethod
@@ -59,7 +69,12 @@ class ParsingActivator:
             ) as response:
                 payload = await response.json(content_type=None)
         logger.debug(f"Vimeo viewer activation: {json.dumps(payload, indent=4)}")
-        jwt_token = payload["jwt"]
+        jwt_token = _json_object(payload).get("jwt")
+        if not jwt_token:
+            logger.warning(
+                f"Vimeo activation failed: no jwt in {str(payload)[:120]!r}"
+            )
+            return
         site.headers["Authorization"] = "jwt " + jwt_token
 
     @staticmethod
@@ -162,6 +177,7 @@ class ParsingActivator:
                 timeout=kwargs.get("timeout"),
             ) as response:
                 payload = await response.json(content_type=None)
+        payload = _json_object(payload)
         uid, token = payload.get("UID"), payload.get("AccessToken")
         if uid and token:
             site.headers["x-pm-uid"] = uid
@@ -193,7 +209,11 @@ class ParsingActivator:
                 body = await response.text()
 
         match = re.search(r"\{.*\}", body)
-        data = json.loads(match.group(0)).get("data", {}) if match else {}
+        try:
+            parsed = json.loads(match.group(0)) if match else {}
+        except ValueError:
+            parsed = {}
+        data = _json_object(_json_object(parsed).get("data"))
         sub, subp = data.get("sub"), data.get("subp")
         if sub and subp:
             site.headers["Cookie"] = f"SUB={sub}; SUBP={subp}"
@@ -289,6 +309,13 @@ def load_activation_cache(db, logger) -> Dict[str, Dict[str, str]]:
     for site in _activation_sites(db):
         cached = cache.get(site.name)
         if isinstance(cached, dict):
+            # Header values go on the wire, so only text pairs are taken: a
+            # number or list from a hand-edited file would fail the request.
+            cached = {
+                k: v
+                for k, v in cached.items()
+                if isinstance(k, str) and isinstance(v, str)
+            }
             # Assign rather than update: MaigretSite.headers defaults to a
             # mutable class attribute shared by every site that doesn't
             # declare its own, and updating it in place would leak these
