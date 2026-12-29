@@ -473,6 +473,24 @@ def test_process_site_result_message_available_by_absence():
     assert out["status"].status == MaigretCheckStatus.AVAILABLE
 
 
+def test_process_site_result_content_markers_do_not_depend_on_status():
+    """The same challenge page must not flip from UNKNOWN to AVAILABLE just
+    because the transport reported no status code."""
+    site = _make_site({"checkType": "status_code"})
+    body = "<title>Just a moment...</title>"
+
+    def run(status):
+        info = {"username": "a", "parsing_enabled": False, "url_user": "https://x/a"}
+        return process_site_result((body, status, None), Mock(), Mock(), info, site)
+
+    at_200 = run(200)
+    at_0 = run(0)
+    assert at_200["status"].status == MaigretCheckStatus.UNKNOWN
+    assert at_0["status"].status == MaigretCheckStatus.UNKNOWN
+    assert at_0["status"].error is not None
+    assert at_0["status"].error.type == at_200["status"].error.type
+
+
 def test_process_site_result_message_non_ascii_username_no_match():
     """#2633: non-ASCII (e.g. Chinese) username with empty presenseStrs and
     response that doesn't contain the username → NOT claimed (avoid false positive)."""
