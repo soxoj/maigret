@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-29. Maigret currently supports 31035 sites.
+The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 
 ## Contents
 
@@ -18,20 +18,20 @@ The file was updated on 2026-12-29. Maigret currently supports 31035 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30024/31035 = 96.74%
-- **Check types:** message 20272 (67.52%), status_code 9678 (32.23%), response_url 74 (0.25%)
-- **Countries:** 101 tagged, 19172 sites (61.78%) have no country tag
+- **Enabled sites:** 30022/31033 = 96.74%
+- **Check types:** message 20272 (67.52%), status_code 9676 (32.23%), response_url 74 (0.25%)
+- **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13415/30024 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9678/30024 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30024 = 12.45% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/30024 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13413/30022 = 44.68% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9676/30022 = 32.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3737/30022 = 12.45% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/30022 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5842
+- **Sites with probing:** 5840
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 425 (tls_fingerprint 285, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -71,7 +71,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31035 sites.
 - (741)	`{urlMain}/{username} (Gitea)`
 - (708)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (603)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
-- (593)	`{urlMain}/a/{username} (PeerTube)`
+- (591)	`{urlMain}/a/{username} (PeerTube)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (526)	`/@{username}`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -92,7 +92,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31035 sites.
 - `Gitea`: 707/741 (95.4%)
 - `uCoz`: 601/708 (84.9%)
 - `Discuz`: 598/603 (99.2%)
-- `PeerTube`: 591/593 (99.7%)
+- `PeerTube`: 589/591 (99.7%)
 - `MediaWikiJson`: 556/565 (98.4%)
 - `MyBB`: 516/516 (100.0%)
 - `GitLab`: 504/505 (99.8%)
@@ -130,7 +130,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31035 sites.
 - (1150)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (974)	`auto`
-- (897)	`video`
+- (895)	`video`
 - (871)	`education`
 - (707)	`sport`
 - (697)	`music`
@@ -31122,7 +31122,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://videos-libr.es) [videos-libr.es (https://videos-libr.es)](https://videos-libr.es)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://peertube.nomagic.uk) [peertube.nomagic.uk (https://peertube.nomagic.uk)](https://peertube.nomagic.uk)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://tube.contactsplus.live) [tube.contactsplus.live (https://tube.contactsplus.live)](https://tube.contactsplus.live)*: top 100M, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://videos.fsci.in) [videos.fsci.in (https://videos.fsci.in)](https://videos.fsci.in)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://peertube.graafschapcollege.nl) [peertube.graafschapcollege.nl (https://peertube.graafschapcollege.nl)](https://peertube.graafschapcollege.nl)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://video.lernado-base.ru) [video.lernado-base.ru (https://video.lernado-base.ru)](https://video.lernado-base.ru)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://video.lern.link) [video.lern.link (https://video.lern.link)](https://video.lern.link)*: top 100M, video*
@@ -31178,7 +31177,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://video.adullact.org) [video.adullact.org (https://video.adullact.org)](https://video.adullact.org)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://peertube.hlpnet.dk) [peertube.hlpnet.dk (https://peertube.hlpnet.dk)](https://peertube.hlpnet.dk)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://tube.sasek.tv) [tube.sasek.tv (https://tube.sasek.tv)](https://tube.sasek.tv)*: top 100M, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://peertube.zveronline.ru) [peertube.zveronline.ru (https://peertube.zveronline.ru)](https://peertube.zveronline.ru)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://cfnumerique.tv) [cfnumerique.tv (https://cfnumerique.tv)](https://cfnumerique.tv)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://film.node9.org) [film.node9.org (https://film.node9.org)](https://film.node9.org)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://peertube.marienschule.de) [peertube.marienschule.de (https://peertube.marienschule.de)](https://peertube.marienschule.de)*: top 100M, video*

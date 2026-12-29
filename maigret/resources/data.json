@@ -336708,15 +336708,6 @@
                 "video"
             ]
         },
-        "videos.fsci.in": {
-            "engine": "PeerTube",
-            "urlMain": "https://videos.fsci.in",
-            "usernameClaimed": "tanzeem",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "video"
-            ]
-        },
         "peertube.graafschapcollege.nl": {
             "engine": "PeerTube",
             "urlMain": "https://peertube.graafschapcollege.nl",
@@ -337207,15 +337198,6 @@
             "engine": "PeerTube",
             "urlMain": "https://tube.sasek.tv",
             "usernameClaimed": "sasek.tv_de",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "video"
-            ]
-        },
-        "peertube.zveronline.ru": {
-            "engine": "PeerTube",
-            "urlMain": "https://peertube.zveronline.ru",
-            "usernameClaimed": "zveronline",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "video"
