@@ -363,9 +363,16 @@ class SimpleAiohttpChecker(CheckerBase):
                         response, MAX_RESPONSE_BYTES
                     )
                     if truncated:
+                        # A cut body is not the page: the marker that decides the
+                        # answer may sit past the cap, so the result has to be
+                        # unknown rather than guessed from what arrived.
                         logger.warning(
                             f"Response body from {url} exceeded "
                             f"{MAX_RESPONSE_BYTES} bytes, truncated"
+                        )
+                        return None, status_code, CheckError(
+                            "Response truncated",
+                            f"body exceeded {MAX_RESPONSE_BYTES} bytes",
                         )
                     charset = self.encoding or response.charset or "utf-8"
                     try:
@@ -458,6 +465,11 @@ class SimpleAiohttpChecker(CheckerBase):
 
             if error and str(error) == "Invalid proxy response":
                 self.logger.debug(error, exc_info=True)
+
+            if html_text is None:
+                # No body at all is an outcome of its own (a truncation, a
+                # timeout): an empty page would let a marker decide the answer.
+                return None, status_code, error
 
             return str(html_text) if html_text else '', status_code, error
 
@@ -584,33 +596,50 @@ class CurlCffiChecker(CheckerBase):
 
                     # stream=True keeps libcurl from buffering the whole body
                     # before it is handed over; the cap is applied while reading.
+                    # Streaming also drops libcurl's own total timeout, so the
+                    # request and the read share one budget here: a server that
+                    # drips bytes must not outlive the timeout the scan asked for.
                     stream = self.method.lower() != 'head'
-                    if self.method.lower() == 'post':
-                        response = await session.post(stream=stream, **kwargs)
-                    elif self.method.lower() == 'head':
-                        response = await session.head(**kwargs)
-                    else:
-                        response = await session.get(stream=stream, **kwargs)
 
-                    status_code = response.status_code
-                    if self.encoding:
-                        response.encoding = self.encoding
-                    try:
-                        if stream:
-                            raw, truncated = await _read_curl_body_limited(
-                                response, MAX_RESPONSE_BYTES
-                            )
-                            if truncated:
-                                self.logger.warning(
-                                    f"Response body from {self.url} exceeded "
-                                    f"{MAX_RESPONSE_BYTES} bytes, truncated"
-                                )
-                            decoded_content = _decode_curl_body(response, raw)
+                    async def _fetch():
+                        if self.method.lower() == 'post':
+                            resp = await session.post(stream=stream, **kwargs)
+                        elif self.method.lower() == 'head':
+                            resp = await session.head(**kwargs)
                         else:
-                            decoded_content = response.text
-                    finally:
-                        if stream:
-                            await response.aclose()
+                            resp = await session.get(stream=stream, **kwargs)
+                        code = resp.status_code
+                        if self.encoding:
+                            resp.encoding = self.encoding
+                        if not stream:
+                            return resp.text, code, False
+                        try:
+                            raw, cut = await _read_curl_body_limited(
+                                resp, MAX_RESPONSE_BYTES
+                            )
+                        finally:
+                            await resp.aclose()
+                        return _decode_curl_body(resp, raw), code, cut
+
+                    budget = self.timeout if self.timeout and self.timeout > 0 else None
+                    if budget:
+                        decoded_content, status_code, truncated = await asyncio.wait_for(
+                            _fetch(), budget
+                        )
+                    else:
+                        decoded_content, status_code, truncated = await _fetch()
+
+                    if truncated:
+                        # Same reasoning as the aiohttp path: a body cut at the
+                        # cap cannot decide whether the account exists.
+                        self.logger.warning(
+                            f"Response body from {self.url} exceeded "
+                            f"{MAX_RESPONSE_BYTES} bytes, truncated"
+                        )
+                        return None, status_code, CheckError(
+                            "Response truncated",
+                            f"body exceeded {MAX_RESPONSE_BYTES} bytes",
+                        )
 
                     self.logger.debug(decoded_content)
 
