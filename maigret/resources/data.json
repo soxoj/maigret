@@ -78419,6 +78419,16 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "GitLab"
         },
+        "git.fsmpi.rwth-aachen.de": {
+            "tags": [
+                "coding",
+                "de"
+            ],
+            "urlMain": "https://git.fsmpi.rwth-aachen.de",
+            "usernameClaimed": "thomas",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "engine": "GitLab"
+        },
         "git.hamburg.ccc.de": {
             "tags": [
                 "coding",
@@ -282267,6 +282277,15 @@
             "engine": "Invision",
             "urlMain": "https://www.cpukforum.com",
             "usernameClaimed": "mat",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "tags": [
+                "forum"
+            ]
+        },
+        "crooked-arms.com": {
+            "engine": "Invision",
+            "urlMain": "https://crooked-arms.com",
+            "usernameClaimed": "Max",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
