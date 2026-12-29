@@ -18,16 +18,16 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30022/31033 = 96.74%
-- **Check types:** message 20272 (67.52%), status_code 9676 (32.23%), response_url 74 (0.25%)
+- **Enabled sites:** 30021/31033 = 96.74%
+- **Check types:** message 20272 (67.53%), status_code 9675 (32.23%), response_url 74 (0.25%)
 - **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13413/30022 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9676/30022 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30022 = 12.45% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/30022 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13412/30021 = 44.68% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9675/30021 = 32.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3737/30021 = 12.45% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/30021 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -5175,7 +5175,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://safernicotine.wiki) [safernicotine.wiki (https://safernicotine.wiki)](https://safernicotine.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://absurdopedia.wiki) [absurdopedia.wiki (https://absurdopedia.wiki)](https://absurdopedia.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://omori.wiki) [omori.wiki (https://omori.wiki)](https://omori.wiki)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://blaseball.wiki) [blaseball.wiki (https://blaseball.wiki)](https://blaseball.wiki)*: top 100M, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://blaseball.wiki) [blaseball.wiki (https://blaseball.wiki)](https://blaseball.wiki)*: top 100M, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://nijimiss.moe) [nijimiss.moe (https://nijimiss.moe)](https://nijimiss.moe)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://gothic.wiki) [gothic.wiki (https://gothic.wiki)](https://gothic.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://plenty.community) [plenty.community (https://plenty.community)](https://plenty.community)*: top 100M, discussion, forum*
