@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
+The file was updated on 2026-12-29. Maigret currently supports 31030 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30022/31033 = 96.74%
-- **Check types:** message 20272 (67.52%), status_code 9676 (32.23%), response_url 74 (0.25%)
-- **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
+- **Enabled sites:** 30019/31030 = 96.74%
+- **Check types:** message 20272 (67.53%), status_code 9674 (32.23%), response_url 73 (0.24%)
+- **Countries:** 101 tagged, 19170 sites (61.78%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13413/30022 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9676/30022 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30022 = 12.45% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/30022 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13411/30019 = 44.68% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9674/30019 = 32.23% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3737/30019 = 12.45% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/30019 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 
 ### Top 15 countries
 
-- (3510)	`ru`
+- (3508)	`ru`
 - (1483)	`de`
 - (872)	`fr`
 - (553)	`cn`
@@ -52,7 +52,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 - (204)	`tr`
 - (182)	`br`
 - (163)	`us`
-- (158)	`jp`
+- (157)	`jp`
 
 
 ### Top 20 profile URLs
@@ -64,9 +64,9 @@ The file was updated on 2026-12-29. Maigret currently supports 31033 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1264)	`{urlMain}/u/{username} (Flarum)`
-- (924)	`/user/{username}`
+- (923)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (747)	`/{username}`
+- (746)	`/{username}`
 - (741)	`/profile/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (708)	`{urlMain}/index/8-0-{username} (uCoz)`
@@ -763,8 +763,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wishlistr.com) [Wishlistr (https://www.wishlistr.com)](https://www.wishlistr.com)*: top 100K, apps, shopping, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.travelblog.org) [Travelblog (https://www.travelblog.org)](https://www.travelblog.org)*: top 100K, blog, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fatsecret.com) [Fatsecret (https://www.fatsecret.com)](https://www.fatsecret.com)*: top 100K, au*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by uguid) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.cosmos.so/) [Cosmos (https://www.cosmos.so/)](https://www.cosmos.so/)*: top 100K, bookmarks, design*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.play56.net) [play56.net (https://www.play56.net)](https://www.play56.net)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hardwareluxx.de) [hardwareluxx.de (https://www.hardwareluxx.de)](https://www.hardwareluxx.de)*: top 100K, forum, tech*
@@ -1247,7 +1245,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://94intr.com) [94intr.com (https://94intr.com)](https://94intr.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.me.uk) [mastodon.me.uk (https://mastodon.me.uk)](https://mastodon.me.uk)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://aersia.net) [aersia.net (https://aersia.net)](https://aersia.net)*: top 10M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.seoclerks.com) [SeoClerks (https://www.seoclerks.com)](https://www.seoclerks.com)*: top 10M, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://cash.me/) [CashMe (https://cash.me/)](https://cash.me/)*: top 10M, apps, crypto, finance, fintech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.blinker.de) [blinker.de (https://www.blinker.de)](https://www.blinker.de)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nhaccuatui.com/) [NhacCuaTui (https://www.nhaccuatui.com/)](https://www.nhaccuatui.com/)*: top 10M, music, vn*
@@ -5175,7 +5172,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://safernicotine.wiki) [safernicotine.wiki (https://safernicotine.wiki)](https://safernicotine.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://absurdopedia.wiki) [absurdopedia.wiki (https://absurdopedia.wiki)](https://absurdopedia.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://omori.wiki) [omori.wiki (https://omori.wiki)](https://omori.wiki)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://blaseball.wiki) [blaseball.wiki (https://blaseball.wiki)](https://blaseball.wiki)*: top 100M, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://blaseball.wiki) [blaseball.wiki (https://blaseball.wiki)](https://blaseball.wiki)*: top 100M, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://nijimiss.moe) [nijimiss.moe (https://nijimiss.moe)](https://nijimiss.moe)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://gothic.wiki) [gothic.wiki (https://gothic.wiki)](https://gothic.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://plenty.community) [plenty.community (https://plenty.community)](https://plenty.community)*: top 100M, discussion, forum*
