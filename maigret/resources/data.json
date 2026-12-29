@@ -374,7 +374,10 @@
             "urlMain": "https://en.wikipedia.org/",
             "url": "https://en.wikipedia.org/wiki/User:{username}",
             "usernameClaimed": "Jimbo_Wales",
-            "usernameUnclaimed": "Neverreg2847xyzq"
+            "usernameUnclaimed": "Neverreg2847xyzq",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "Google Maps": {
             "tags": [
@@ -117145,7 +117148,10 @@
             "urlMain": "https://ar.wikinews.org",
             "usernameClaimed": "*SM*",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "ar.wikiquote.org": {
             "urlSubpath": "/wiki",
@@ -117155,7 +117161,10 @@
             "urlMain": "https://ar.wikiquote.org",
             "usernameClaimed": "CommonsDelinker",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "atlanticaforums.com": {
             "tags": [
