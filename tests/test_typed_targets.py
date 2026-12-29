@@ -4,6 +4,7 @@ import asyncio
 import importlib
 import json
 import logging
+import os
 import signal
 import sys
 from unittest.mock import AsyncMock, Mock
@@ -127,7 +128,7 @@ async def test_same_type_case_insensitive_dedup_and_ordinary_filenames(
         ('Alice', 'username', ['Names']),
         ('bob', 'username', ['Names']),
     ]
-    assert [c.args[0].rsplit('/', 1)[1] for c in saved.call_args_list] == [
+    assert [os.path.basename(c.args[0]) for c in saved.call_args_list] == [
         'report_Alice.csv',
         'report_bob.csv',
     ]

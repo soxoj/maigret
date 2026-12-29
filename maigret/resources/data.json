@@ -374,7 +374,10 @@
             "urlMain": "https://en.wikipedia.org/",
             "url": "https://en.wikipedia.org/wiki/User:{username}",
             "usernameClaimed": "Jimbo_Wales",
-            "usernameUnclaimed": "Neverreg2847xyzq"
+            "usernameUnclaimed": "Neverreg2847xyzq",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "Google Maps": {
             "tags": [
@@ -15666,30 +15669,6 @@
                 "tls_fingerprint"
             ]
         },
-        "uID.me (by username)": {
-            "tags": [
-                "ru"
-            ],
-            "checkType": "status_code",
-            "urlMain": "https://uid.me/",
-            "url": "http://uid.me/{username}",
-            "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 25561,
-            "disabled": true
-        },
-        "uID.me (by uguid)": {
-            "tags": [
-                "ru"
-            ],
-            "type": "uidme_uguid",
-            "checkType": "status_code",
-            "alexaRank": 25561,
-            "urlMain": "https://uid.me/",
-            "url": "http://uid.me/uguid/{username}",
-            "usernameClaimed": "1050362129",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
         "Travelblog": {
             "tags": [
                 "blog",
@@ -19793,17 +19772,6 @@
             "urlMain": "https://gurushots.com/",
             "url": "https://gurushots.com/{username}/photos",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "SeoClerks": {
-            "tags": [
-                "jp"
-            ],
-            "checkType": "response_url",
-            "alexaRank": 106199,
-            "urlMain": "https://www.seoclerks.com",
-            "url": "https://www.seoclerks.com/user/{username}",
-            "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "E621": {
@@ -117183,7 +117151,10 @@
             "urlMain": "https://ar.wikinews.org",
             "usernameClaimed": "*SM*",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "ar.wikiquote.org": {
             "urlSubpath": "/wiki",
@@ -117193,7 +117164,10 @@
             "urlMain": "https://ar.wikiquote.org",
             "usernameClaimed": "CommonsDelinker",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "atlanticaforums.com": {
             "tags": [
