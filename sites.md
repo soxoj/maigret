@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-29. Maigret currently supports 31906 sites.
+The file was updated on 2026-12-29. Maigret currently supports 31991 sites.
 
 ## Contents
 
@@ -18,41 +18,41 @@ The file was updated on 2026-12-29. Maigret currently supports 31906 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30895/31906 = 96.83%
-- **Check types:** message 20634 (66.79%), status_code 9955 (32.22%), response_url 306 (0.99%)
-- **Countries:** 103 tagged, 19894 sites (62.35%) have no country tag
+- **Enabled sites:** 30980/31991 = 96.84%
+- **Check types:** message 20634 (66.6%), status_code 10041 (32.41%), response_url 305 (0.98%)
+- **Countries:** 101 tagged, 19989 sites (62.48%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13712/30895 = 44.38% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9955/30895 = 32.22% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3757/30895 = 12.16% (presence or absence strings, not both)
-- **Message checks without presence markers:** 320/30895 = 1.04% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13798/30980 = 44.54% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10041/30980 = 32.41% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3757/30980 = 12.13% (presence or absence strings, not both)
+- **Message checks without presence markers:** 320/30980 = 1.03% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 6248
+- **Sites with probing:** 6335
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 431 (tls_fingerprint 291, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
 
-- (3522)	`ru`
+- (3520)	`ru`
 - (1506)	`de`
 - (880)	`fr`
 - (555)	`cn`
 - (547)	`pl`
 - (444)	`nl`
 - (405)	`it`
-- (353)	`gb`
+- (360)	`gb`
 - (266)	`ua`
 - (255)	`es`
 - (252)	`cz`
 - (205)	`tr`
 - (192)	`br`
 - (163)	`us`
-- (159)	`jp`
+- (159)	`ro`
 
 
 ### Top 20 profile URLs
@@ -62,21 +62,21 @@ The file was updated on 2026-12-29. Maigret currently supports 31906 sites.
 - (2030)	`{urlMain}{urlSubpath}/members/?username={username} (XenForo)`
 - (1669)	`{urlMain}{urlSubpath}/index.php?action=profile;user={username} (SMF)`
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
-- (1297)	`{urlMain}/u/{username} (DiscourseJson)`
+- (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1264)	`{urlMain}/u/{username} (Flarum)`
 - (976)	`/profile/{username}`
-- (928)	`/user/{username}`
+- (927)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (786)	`/{username}`
+- (785)	`/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (708)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (605)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
+- (591)	`{urlMain}/a/{username} (PeerTube)`
 - (583)	`{urlMain}/@{username} (Mastodon)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (535)	`/@{username}`
-- (523)	`/u/{username}`
+- (524)	`/u/{username}`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
-- (505)	`{urlMain}/{username} (GitLab)`
 
 
 ### Sites by engine
@@ -86,17 +86,17 @@ The file was updated on 2026-12-29. Maigret currently supports 31906 sites.
 - `XenForo`: 1914/2030 (94.3%)
 - `SMF`: 1660/1669 (99.5%)
 - `Invision`: 1346/1353 (99.5%)
-- `DiscourseJson`: 1272/1297 (98.1%)
+- `DiscourseJson`: 1271/1296 (98.1%)
 - `Flarum`: 1260/1264 (99.7%)
 - `DLE`: 823/829 (99.3%)
 - `MediaWikiJson`: 817/826 (98.9%)
 - `Gitea`: 707/741 (95.4%)
 - `uCoz`: 601/708 (84.9%)
 - `Discuz`: 600/605 (99.2%)
+- `PeerTube`: 589/591 (99.7%)
 - `Mastodon`: 586/589 (99.5%)
 - `MyBB`: 516/516 (100.0%)
 - `GitLab`: 504/505 (99.8%)
-- `PeerTube`: 501/503 (99.6%)
 - `bbPress`: 395/403 (98.0%)
 - `Misskey`: 394/394 (100.0%)
 - `phpBB`: 239/247 (96.8%)
@@ -130,8 +130,8 @@ The file was updated on 2026-12-29. Maigret currently supports 31906 sites.
 - (1150)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (974)	`auto`
+- (895)	`video`
 - (871)	`education`
-- (807)	`video`
 - (707)	`sport`
 - (697)	`music`
 - (466)	`blog`
@@ -763,8 +763,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wishlistr.com) [Wishlistr (https://www.wishlistr.com)](https://www.wishlistr.com)*: top 100K, apps, shopping, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.travelblog.org) [Travelblog (https://www.travelblog.org)](https://www.travelblog.org)*: top 100K, blog, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fatsecret.com) [Fatsecret (https://www.fatsecret.com)](https://www.fatsecret.com)*: top 100K, au*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by uguid) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.cosmos.so/) [Cosmos (https://www.cosmos.so/)](https://www.cosmos.so/)*: top 100K, bookmarks, design*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.play56.net) [play56.net (https://www.play56.net)](https://www.play56.net)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hardwareluxx.de) [hardwareluxx.de (https://www.hardwareluxx.de)](https://www.hardwareluxx.de)*: top 100K, forum, tech*
@@ -1072,7 +1070,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.salon24.pl) [Salon24.pl (https://www.salon24.pl)](https://www.salon24.pl)*: top 100K, blog, discussion, news, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://lambdaliterary.org) [lambdaliterary.org/forums (https://lambdaliterary.org)](https://lambdaliterary.org)*: top 100K, books, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.ariva.de/) [Ariva (https://www.ariva.de/)](https://www.ariva.de/)*: top 100K, de, finance*
-1. ![](https://www.google.com/s2/favicons?domain=https://wer-weiss-was.de) [wer-weiss-was.de (https://wer-weiss-was.de)](https://wer-weiss-was.de)*: top 100K, de, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.wer-weiss-was.de) [wer-weiss-was.de (https://www.wer-weiss-was.de)](https://www.wer-weiss-was.de)*: top 100K, de, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.thesimsresource.com/) [TheSimsResource (https://www.thesimsresource.com/)](https://www.thesimsresource.com/)*: top 100K, forum, gaming, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.pokebeach.com) [pokebeach.com (https://www.pokebeach.com)](https://www.pokebeach.com)*: top 100K, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://phpc.social) [phpc.social (https://phpc.social)](https://phpc.social)*: top 100K, social*
@@ -1247,7 +1245,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://94intr.com) [94intr.com (https://94intr.com)](https://94intr.com)*: top 10M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mastodon.me.uk) [mastodon.me.uk (https://mastodon.me.uk)](https://mastodon.me.uk)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://aersia.net) [aersia.net (https://aersia.net)](https://aersia.net)*: top 10M, discussion, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.seoclerks.com) [SeoClerks (https://www.seoclerks.com)](https://www.seoclerks.com)*: top 10M, jp*
 1. ![](https://www.google.com/s2/favicons?domain=https://cash.me/) [CashMe (https://cash.me/)](https://cash.me/)*: top 10M, apps, crypto, finance, fintech*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.blinker.de) [blinker.de (https://www.blinker.de)](https://www.blinker.de)*: top 10M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.nhaccuatui.com/) [NhacCuaTui (https://www.nhaccuatui.com/)](https://www.nhaccuatui.com/)*: top 10M, music, vn*
@@ -5175,7 +5172,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://safernicotine.wiki) [safernicotine.wiki (https://safernicotine.wiki)](https://safernicotine.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://absurdopedia.wiki) [absurdopedia.wiki (https://absurdopedia.wiki)](https://absurdopedia.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://omori.wiki) [omori.wiki (https://omori.wiki)](https://omori.wiki)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://blaseball.wiki) [blaseball.wiki (https://blaseball.wiki)](https://blaseball.wiki)*: top 100M, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://blaseball.wiki) [blaseball.wiki (https://blaseball.wiki)](https://blaseball.wiki)*: top 100M, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://nijimiss.moe) [nijimiss.moe (https://nijimiss.moe)](https://nijimiss.moe)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://gothic.wiki) [gothic.wiki (https://gothic.wiki)](https://gothic.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://plenty.community) [plenty.community (https://plenty.community)](https://plenty.community)*: top 100M, discussion, forum*
@@ -31092,6 +31089,94 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://omnimap.co) [omnimap.co (https://omnimap.co)](https://omnimap.co)*: top 100M, maps, travel*
 1. ![](https://www.google.com/s2/favicons?domain=https://endemic.app) [endemic.app (https://endemic.app)](https://endemic.app)*: top 100M, art, nft*
 1. ![](https://www.google.com/s2/favicons?domain=https://rusoft-zone.ru) [rusoft-zone.ru (https://rusoft-zone.ru)](https://rusoft-zone.ru)*: top 100M, apps, ru, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://dangly.parts) [dangly.parts (https://dangly.parts)](https://dangly.parts)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://virtual-girls-are.definitely-for.me) [virtual-girls-are.definitely-for.me (https://virtual-girls-are.definitely-for.me)](https://virtual-girls-are.definitely-for.me)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.pavel-english.ru) [video.pavel-english.ru (https://video.pavel-english.ru)](https://video.pavel-english.ru)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.rijnijssel.nl) [video.rijnijssel.nl (https://video.rijnijssel.nl)](https://video.rijnijssel.nl)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.pcf.fr) [video.pcf.fr (https://video.pcf.fr)](https://video.pcf.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.plataformess.org) [peertube.plataformess.org (https://peertube.plataformess.org)](https://peertube.plataformess.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tv.nizika.tv) [tv.nizika.tv (https://tv.nizika.tv)](https://tv.nizika.tv)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.rs-einrich.de) [video.rs-einrich.de (https://video.rs-einrich.de)](https://video.rs-einrich.de)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://cec-ptube.mpu.edu.mo) [cec-ptube.mpu.edu.mo (https://cec-ptube.mpu.edu.mo)](https://cec-ptube.mpu.edu.mo)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videos.coletivos.org) [videos.coletivos.org (https://videos.coletivos.org)](https://videos.coletivos.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.luanti.ru) [peertube.luanti.ru (https://peertube.luanti.ru)](https://peertube.luanti.ru)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.audiovisuel-participatif.org) [video.audiovisuel-participatif.org (https://video.audiovisuel-participatif.org)](https://video.audiovisuel-participatif.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://ritatube.ritacollege.be) [ritatube.ritacollege.be (https://ritatube.ritacollege.be)](https://ritatube.ritacollege.be)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.interior.edu.uy) [tube.interior.edu.uy (https://tube.interior.edu.uy)](https://tube.interior.edu.uy)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tubulus.openlatin.org) [tubulus.openlatin.org (https://tubulus.openlatin.org)](https://tubulus.openlatin.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videos.yeswiki.net) [videos.yeswiki.net (https://videos.yeswiki.net)](https://videos.yeswiki.net)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://oetube.service.tib.eu) [oetube.service.tib.eu (https://oetube.service.tib.eu)](https://oetube.service.tib.eu)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.nogafa.org) [tube.nogafa.org (https://tube.nogafa.org)](https://tube.nogafa.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.casually.cat) [peertube.casually.cat (https://peertube.casually.cat)](https://peertube.casually.cat)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.tn) [peertube.tn (https://peertube.tn)](https://peertube.tn)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.distrilab.fr) [tube.distrilab.fr (https://tube.distrilab.fr)](https://tube.distrilab.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://watch.tacticaltech.org) [watch.tacticaltech.org (https://watch.tacticaltech.org)](https://watch.tacticaltech.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://digitalcourage.video) [digitalcourage.video (https://digitalcourage.video)](https://digitalcourage.video)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tv.undersco.re) [tv.undersco.re (https://tv.undersco.re)](https://tv.undersco.re)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://outcast.am) [outcast.am (https://outcast.am)](https://outcast.am)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.na-prostem.si) [video.na-prostem.si (https://video.na-prostem.si)](https://video.na-prostem.si)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peer.madiator.cloud) [peer.madiator.cloud (https://peer.madiator.cloud)](https://peer.madiator.cloud)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videos-libr.es) [videos-libr.es (https://videos-libr.es)](https://videos-libr.es)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.nomagic.uk) [peertube.nomagic.uk (https://peertube.nomagic.uk)](https://peertube.nomagic.uk)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.contactsplus.live) [tube.contactsplus.live (https://tube.contactsplus.live)](https://tube.contactsplus.live)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.graafschapcollege.nl) [peertube.graafschapcollege.nl (https://peertube.graafschapcollege.nl)](https://peertube.graafschapcollege.nl)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.lernado-base.ru) [video.lernado-base.ru (https://video.lernado-base.ru)](https://video.lernado-base.ru)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.lern.link) [video.lern.link (https://video.lern.link)](https://video.lern.link)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://flipboard.video) [flipboard.video (https://flipboard.video)](https://flipboard.video)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.lacambre.be) [peertube.lacambre.be (https://peertube.lacambre.be)](https://peertube.lacambre.be)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://kadras.live) [kadras.live (https://kadras.live)](https://kadras.live)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://partners.eqtube.org) [partners.eqtube.org (https://partners.eqtube.org)](https://partners.eqtube.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://merci-la-police.fr) [merci-la-police.fr (https://merci-la-police.fr)](https://merci-la-police.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.moncollege-valdoise.fr) [tube.moncollege-valdoise.fr (https://tube.moncollege-valdoise.fr)](https://tube.moncollege-valdoise.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.european-pirates.eu) [peertube.european-pirates.eu (https://peertube.european-pirates.eu)](https://peertube.european-pirates.eu)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.blueben.net) [tube.blueben.net (https://tube.blueben.net)](https://tube.blueben.net)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://francetube.infojournal.fr) [francetube.infojournal.fr (https://francetube.infojournal.fr)](https://francetube.infojournal.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.virtuelle-ph.at) [tube.virtuelle-ph.at (https://tube.virtuelle-ph.at)](https://tube.virtuelle-ph.at)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://canard.tube) [canard.tube (https://canard.tube)](https://canard.tube)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.picasoft.net) [tube.picasoft.net (https://tube.picasoft.net)](https://tube.picasoft.net)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.qlub.social) [video.qlub.social (https://video.qlub.social)](https://video.qlub.social)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.blender.org) [video.blender.org (https://video.blender.org)](https://video.blender.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.safegrow.eu) [tube.safegrow.eu (https://tube.safegrow.eu)](https://tube.safegrow.eu)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.sct.pf) [peertube.sct.pf (https://peertube.sct.pf)](https://peertube.sct.pf)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.pustule.org) [tube.pustule.org (https://tube.pustule.org)](https://tube.pustule.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.digisprong.be) [video.digisprong.be (https://video.digisprong.be)](https://video.digisprong.be)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.stwst.at) [video.stwst.at (https://video.stwst.at)](https://video.stwst.at)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://aipi.video) [aipi.video (https://aipi.video)](https://aipi.video)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.doronichi.com) [peertube.doronichi.com (https://peertube.doronichi.com)](https://peertube.doronichi.com)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.davduf.net) [video.davduf.net (https://video.davduf.net)](https://video.davduf.net)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://sfba.video) [sfba.video (https://sfba.video)](https://sfba.video)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.risedsky.ovh) [tube.risedsky.ovh (https://tube.risedsky.ovh)](https://tube.risedsky.ovh)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://media.nolog.cz) [media.nolog.cz (https://media.nolog.cz)](https://media.nolog.cz)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videos.squat.net) [videos.squat.net (https://videos.squat.net)](https://videos.squat.net)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.extinctionrebellion.fr) [tube.extinctionrebellion.fr (https://tube.extinctionrebellion.fr)](https://tube.extinctionrebellion.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://pt.bsuir.by) [pt.bsuir.by (https://pt.bsuir.by)](https://pt.bsuir.by)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videos.ijug.eu) [videos.ijug.eu (https://videos.ijug.eu)](https://videos.ijug.eu)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.azbyka.ru) [tube.azbyka.ru (https://tube.azbyka.ru)](https://tube.azbyka.ru)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://watch.ocaml.org) [watch.ocaml.org (https://watch.ocaml.org)](https://watch.ocaml.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videoteca.ibict.br) [videoteca.ibict.br (https://videoteca.ibict.br)](https://videoteca.ibict.br)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.dlearning.nl) [video.dlearning.nl (https://video.dlearning.nl)](https://video.dlearning.nl)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.dirt.social) [tube.dirt.social (https://tube.dirt.social)](https://tube.dirt.social)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.chbmeyer.de) [video.chbmeyer.de (https://video.chbmeyer.de)](https://video.chbmeyer.de)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.interhop.org) [peertube.interhop.org (https://peertube.interhop.org)](https://peertube.interhop.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://videos.supertuxkart.net) [videos.supertuxkart.net (https://videos.supertuxkart.net)](https://videos.supertuxkart.net)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.beeldengeluid.nl) [peertube.beeldengeluid.nl (https://peertube.beeldengeluid.nl)](https://peertube.beeldengeluid.nl)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.iridescent.nz) [peertube.iridescent.nz (https://peertube.iridescent.nz)](https://peertube.iridescent.nz)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://p2b.drjpdns.com) [p2b.drjpdns.com (https://p2b.drjpdns.com)](https://p2b.drjpdns.com)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://m.bbbdn.jp) [m.bbbdn.jp (https://m.bbbdn.jp)](https://m.bbbdn.jp)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.nuages.cloud) [tube.nuages.cloud (https://tube.nuages.cloud)](https://tube.nuages.cloud)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://media.inno3.eu) [media.inno3.eu (https://media.inno3.eu)](https://media.inno3.eu)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.funfacts.de) [tube.funfacts.de (https://tube.funfacts.de)](https://tube.funfacts.de)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.medienzentrum-harburg.de) [video.medienzentrum-harburg.de (https://video.medienzentrum-harburg.de)](https://video.medienzentrum-harburg.de)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://arc-a-7-cordes.fr) [arc-a-7-cordes.fr (https://arc-a-7-cordes.fr)](https://arc-a-7-cordes.fr)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.grap.coop) [tube.grap.coop (https://tube.grap.coop)](https://tube.grap.coop)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://media.zat.im) [media.zat.im (https://media.zat.im)](https://media.zat.im)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.taboulisme.com) [video.taboulisme.com (https://video.taboulisme.com)](https://video.taboulisme.com)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://video.adullact.org) [video.adullact.org (https://video.adullact.org)](https://video.adullact.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.hlpnet.dk) [peertube.hlpnet.dk (https://peertube.hlpnet.dk)](https://peertube.hlpnet.dk)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://tube.sasek.tv) [tube.sasek.tv (https://tube.sasek.tv)](https://tube.sasek.tv)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://cfnumerique.tv) [cfnumerique.tv (https://cfnumerique.tv)](https://cfnumerique.tv)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://film.node9.org) [film.node9.org (https://film.node9.org)](https://film.node9.org)*: top 100M, video*
+1. ![](https://www.google.com/s2/favicons?domain=https://peertube.marienschule.de) [peertube.marienschule.de (https://peertube.marienschule.de)](https://peertube.marienschule.de)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.security.eufy.com) [Eufy Community (https://community.security.eufy.com)](https://community.security.eufy.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://community.patient.info) [Patient Communities (https://community.patient.info)](https://community.patient.info)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.djtechtools.com) [DJ TechTools Forum (https://forum.djtechtools.com)](https://forum.djtechtools.com)*: top 100M, forum*
@@ -31142,7 +31227,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://concaveearth.net) [Concave Earth Forums (https://concaveearth.net)](https://concaveearth.net)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://chinyauto.pl) [ChinyAuto.pl (https://chinyauto.pl)](https://chinyauto.pl)*: top 100M, forum, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://inventorchat.com) [Inventor Chat (https://inventorchat.com)](https://inventorchat.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://eupalinos.eu) [Eupalinos (https://eupalinos.eu)](https://eupalinos.eu)*: top 100M, eu, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://eupalinos.eu) [Eupalinos (https://eupalinos.eu)](https://eupalinos.eu)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.jump2eu.com) [J2论坛-爱尔兰华人社区 (https://www.jump2eu.com)](https://www.jump2eu.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.threadless.com) [Threadless (https://forum.threadless.com)](https://forum.threadless.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://discourse.pushlanguage.org) [discourse.pushlanguage.org (https://discourse.pushlanguage.org)](https://discourse.pushlanguage.org)*: top 100M, forum*
@@ -31413,8 +31498,8 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://blog.cloudlunar.com) [blog.cloudlunar.com (https://blog.cloudlunar.com)](https://blog.cloudlunar.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://botnets.fr) [botnets.fr (https://botnets.fr)](https://botnets.fr)*: top 100M, fr, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://braunau-history.at) [braunau-history.at (https://braunau-history.at)](https://braunau-history.at)*: top 100M, at, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://bw.camlarp.co.uk) [bw.camlarp.co.uk (https://bw.camlarp.co.uk)](https://bw.camlarp.co.uk)*: top 100M, uk, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://camlarp.co.uk) [camlarp.co.uk (https://camlarp.co.uk)](https://camlarp.co.uk)*: top 100M, uk, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://bw.camlarp.co.uk) [bw.camlarp.co.uk (https://bw.camlarp.co.uk)](https://bw.camlarp.co.uk)*: top 100M, gb, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://camlarp.co.uk) [camlarp.co.uk (https://camlarp.co.uk)](https://camlarp.co.uk)*: top 100M, gb, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://canetrains.net) [canetrains.net (https://canetrains.net)](https://canetrains.net)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://cannon-master.nexawiki.com) [cannon-master.nexawiki.com (https://cannon-master.nexawiki.com)](https://cannon-master.nexawiki.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://cgd.zum.de) [cgd.zum.de (https://cgd.zum.de)](https://cgd.zum.de)*: top 100M, de, wiki*
@@ -31424,7 +31509,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://daap.bannerrepeater.org) [daap.bannerrepeater.org (https://daap.bannerrepeater.org)](https://daap.bannerrepeater.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://dags-ev.de) [dags-ev.de (https://dags-ev.de)](https://dags-ev.de)*: top 100M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://dalmapedia.org) [dalmapedia.org (https://dalmapedia.org)](https://dalmapedia.org)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://data.smartmobilityhubs.eu) [data.smartmobilityhubs.eu (https://data.smartmobilityhubs.eu)](https://data.smartmobilityhubs.eu)*: top 100M, eu, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://data.smartmobilityhubs.eu) [data.smartmobilityhubs.eu (https://data.smartmobilityhubs.eu)](https://data.smartmobilityhubs.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://de.prolewiki.org) [de.prolewiki.org (https://de.prolewiki.org)](https://de.prolewiki.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://decodingthedisciplines.de) [decodingthedisciplines.de (https://decodingthedisciplines.de)](https://decodingthedisciplines.de)*: top 100M, de, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://dev.eiffel.com) [dev.eiffel.com (https://dev.eiffel.com)](https://dev.eiffel.com)*: top 100M, wiki*
@@ -31449,7 +31534,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://extra-wiki.win) [extra-wiki.win (https://extra-wiki.win)](https://extra-wiki.win)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://fa.prolewiki.org) [fa.prolewiki.org (https://fa.prolewiki.org)](https://fa.prolewiki.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://fair-wiki.win) [fair-wiki.win (https://fair-wiki.win)](https://fair-wiki.win)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://fallingsky.camlarp.co.uk) [fallingsky.camlarp.co.uk (https://fallingsky.camlarp.co.uk)](https://fallingsky.camlarp.co.uk)*: top 100M, uk, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://fallingsky.camlarp.co.uk) [fallingsky.camlarp.co.uk (https://fallingsky.camlarp.co.uk)](https://fallingsky.camlarp.co.uk)*: top 100M, gb, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://falz.net) [falz.net (https://falz.net)](https://falz.net)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://faq.ninja250.org) [faq.ninja250.org (https://faq.ninja250.org)](https://faq.ninja250.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://filosofiaesteticaapplicata.it) [filosofiaesteticaapplicata.it (https://filosofiaesteticaapplicata.it)](https://filosofiaesteticaapplicata.it)*: top 100M, it, wiki*
@@ -31474,12 +31559,12 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://kamupolitikalari.org) [kamupolitikalari.org (https://kamupolitikalari.org)](https://kamupolitikalari.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://kb.swarthmore.edu) [kb.swarthmore.edu (https://kb.swarthmore.edu)](https://kb.swarthmore.edu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://keepwiki.com) [keepwiki.com (https://keepwiki.com)](https://keepwiki.com)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://lamentations.lesourd.eu) [lamentations.lesourd.eu (https://lamentations.lesourd.eu)](https://lamentations.lesourd.eu)*: top 100M, eu, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://lamentations.lesourd.eu) [lamentations.lesourd.eu (https://lamentations.lesourd.eu)](https://lamentations.lesourd.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://landrace.wiki) [landrace.wiki (https://landrace.wiki)](https://landrace.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://legacy.hylafax.org) [legacy.hylafax.org (https://legacy.hylafax.org)](https://legacy.hylafax.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://legoisland.org) [legoisland.org (https://legoisland.org)](https://legoisland.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://lexlep.univie.ac.at) [lexlep.univie.ac.at (https://lexlep.univie.ac.at)](https://lexlep.univie.ac.at)*: top 100M, at, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://lovelace.camlarp.co.uk) [lovelace.camlarp.co.uk (https://lovelace.camlarp.co.uk)](https://lovelace.camlarp.co.uk)*: top 100M, uk, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://lovelace.camlarp.co.uk) [lovelace.camlarp.co.uk (https://lovelace.camlarp.co.uk)](https://lovelace.camlarp.co.uk)*: top 100M, gb, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://machineknittingwiki.com) [machineknittingwiki.com (https://machineknittingwiki.com)](https://machineknittingwiki.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://marantwiki.tawerna-gothic.pl) [marantwiki.tawerna-gothic.pl (https://marantwiki.tawerna-gothic.pl)](https://marantwiki.tawerna-gothic.pl)*: top 100M, pl, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://mclinc-ig.beaconnet.com) [mclinc-ig.beaconnet.com (https://mclinc-ig.beaconnet.com)](https://mclinc-ig.beaconnet.com)*: top 100M, wiki*
@@ -31494,16 +31579,16 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://muntele-athos.ro) [muntele-athos.ro (https://muntele-athos.ro)](https://muntele-athos.ro)*: top 100M, ro, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://mw-master.test.jon.geek.nz) [mw-master.test.jon.geek.nz (https://mw-master.test.jon.geek.nz)](https://mw-master.test.jon.geek.nz)*: top 100M, nz, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://ndwiki.org) [ndwiki.org (https://ndwiki.org)](https://ndwiki.org)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://nfnc.camlarp.co.uk) [nfnc.camlarp.co.uk (https://nfnc.camlarp.co.uk)](https://nfnc.camlarp.co.uk)*: top 100M, uk, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://nfnc.camlarp.co.uk) [nfnc.camlarp.co.uk (https://nfnc.camlarp.co.uk)](https://nfnc.camlarp.co.uk)*: top 100M, gb, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://ninerpedia.org) [ninerpedia.org (https://ninerpedia.org)](https://ninerpedia.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://nldlab.gatech.edu) [nldlab.gatech.edu (https://nldlab.gatech.edu)](https://nldlab.gatech.edu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://norme.iccu.sbn.it) [norme.iccu.sbn.it (https://norme.iccu.sbn.it)](https://norme.iccu.sbn.it)*: top 100M, it, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://nova-wiki.win) [nova-wiki.win (https://nova-wiki.win)](https://nova-wiki.win)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://nt.withoutvowels.org) [nt.withoutvowels.org (https://nt.withoutvowels.org)](https://nt.withoutvowels.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://nuestroanciano.org) [nuestroanciano.org (https://nuestroanciano.org)](https://nuestroanciano.org)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://obscura.camlarp.co.uk) [obscura.camlarp.co.uk (https://obscura.camlarp.co.uk)](https://obscura.camlarp.co.uk)*: top 100M, uk, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://obscura.camlarp.co.uk) [obscura.camlarp.co.uk (https://obscura.camlarp.co.uk)](https://obscura.camlarp.co.uk)*: top 100M, gb, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://odysseetheater.at) [odysseetheater.at (https://odysseetheater.at)](https://odysseetheater.at)*: top 100M, at, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://onlinewiki.hochstaffl.eu) [onlinewiki.hochstaffl.eu (https://onlinewiki.hochstaffl.eu)](https://onlinewiki.hochstaffl.eu)*: top 100M, eu, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://onlinewiki.hochstaffl.eu) [onlinewiki.hochstaffl.eu (https://onlinewiki.hochstaffl.eu)](https://onlinewiki.hochstaffl.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://ooda.wiki) [ooda.wiki (https://ooda.wiki)](https://ooda.wiki)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://oscar-wiki.win) [oscar-wiki.win (https://oscar-wiki.win)](https://oscar-wiki.win)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://otwiki.moldygames.com) [otwiki.moldygames.com (https://otwiki.moldygames.com)](https://otwiki.moldygames.com)*: top 100M, wiki*
@@ -31542,7 +31627,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://tir.univie.ac.at) [tir.univie.ac.at (https://tir.univie.ac.at)](https://tir.univie.ac.at)*: top 100M, at, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://trackwiki.com) [trackwiki.com (https://trackwiki.com)](https://trackwiki.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://txwiki.com) [txwiki.com (https://txwiki.com)](https://txwiki.com)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://uh.camlarp.co.uk) [uh.camlarp.co.uk (https://uh.camlarp.co.uk)](https://uh.camlarp.co.uk)*: top 100M, uk, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://uh.camlarp.co.uk) [uh.camlarp.co.uk (https://uh.camlarp.co.uk)](https://uh.camlarp.co.uk)*: top 100M, gb, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://unicewiki.org) [unicewiki.org (https://unicewiki.org)](https://unicewiki.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://vinyasakrama.com) [vinyasakrama.com (https://vinyasakrama.com)](https://vinyasakrama.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://visualdata.idea-sketch.com) [visualdata.idea-sketch.com (https://visualdata.idea-sketch.com)](https://visualdata.idea-sketch.com)*: top 100M, wiki*
@@ -31558,7 +31643,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.asmbly.org) [wiki.asmbly.org (https://wiki.asmbly.org)](https://wiki.asmbly.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.balaswecha.in) [wiki.balaswecha.in (https://wiki.balaswecha.in)](https://wiki.balaswecha.in)*: top 100M, in, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.berlinchess.de) [wiki.berlinchess.de (https://wiki.berlinchess.de)](https://wiki.berlinchess.de)*: top 100M, de, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://wiki.chainedesterrils.eu) [wiki.chainedesterrils.eu (https://wiki.chainedesterrils.eu)](https://wiki.chainedesterrils.eu)*: top 100M, eu, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://wiki.chainedesterrils.eu) [wiki.chainedesterrils.eu (https://wiki.chainedesterrils.eu)](https://wiki.chainedesterrils.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.documentfoundation.org) [wiki.documentfoundation.org (https://wiki.documentfoundation.org)](https://wiki.documentfoundation.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.dreamhack.tocs.dk) [wiki.dreamhack.tocs.dk (https://wiki.dreamhack.tocs.dk)](https://wiki.dreamhack.tocs.dk)*: top 100M, dk, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.drs.ua) [wiki.drs.ua (https://wiki.drs.ua)](https://wiki.drs.ua)*: top 100M, ua, wiki*
@@ -31574,10 +31659,10 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.integrator.com.br) [wiki.integrator.com.br (https://wiki.integrator.com.br)](https://wiki.integrator.com.br)*: top 100M, br, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.kunix.org) [wiki.kunix.org (https://wiki.kunix.org)](https://wiki.kunix.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.latinmasssociety.online) [wiki.latinmasssociety.online (https://wiki.latinmasssociety.online)](https://wiki.latinmasssociety.online)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://wiki.magiaimiecz.eu) [wiki.magiaimiecz.eu (https://wiki.magiaimiecz.eu)](https://wiki.magiaimiecz.eu)*: top 100M, eu, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://wiki.magiaimiecz.eu) [wiki.magiaimiecz.eu (https://wiki.magiaimiecz.eu)](https://wiki.magiaimiecz.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.mainlining.org) [wiki.mainlining.org (https://wiki.mainlining.org)](https://wiki.mainlining.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.mcselec.com) [wiki.mcselec.com (https://wiki.mcselec.com)](https://wiki.mcselec.com)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://wiki.medieval-europe.eu) [wiki.medieval-europe.eu (https://wiki.medieval-europe.eu)](https://wiki.medieval-europe.eu)*: top 100M, eu, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://wiki.medieval-europe.eu) [wiki.medieval-europe.eu (https://wiki.medieval-europe.eu)](https://wiki.medieval-europe.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.menhirsfate.com) [wiki.menhirsfate.com (https://wiki.menhirsfate.com)](https://wiki.menhirsfate.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.metroidprime.run) [wiki.metroidprime.run (https://wiki.metroidprime.run)](https://wiki.metroidprime.run)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.meurisse.org) [wiki.meurisse.org (https://wiki.meurisse.org)](https://wiki.meurisse.org)*: top 100M, wiki*
