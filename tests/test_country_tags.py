@@ -50,10 +50,9 @@ def test_no_reserved_uk_or_eu(default_db):
 
 
 # Valid ISO codes that were mis-applied as country tags via domain hacks
-# (megabravo.tk -> Tokelau, induste.com -> Réunion, etc.). Keep them gone.
+# (megabravo.tk -> Tokelau, Movieforums -> Laos, etc.). Keep them gone.
 REMOVED_HACKS = [
     ("megabravo.tk", "tk"),
-    ("induste.com", "re"),
     ("Movieforums", "la"),
     ("Letsbeef", "vi"),
     ("OP.GG LoL Middle East", "me"),
