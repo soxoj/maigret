@@ -877,6 +877,13 @@ async def main():
             input_entries = read_input_file(args.input_file, SUPPORTED_IDS)
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
+        except UnicodeDecodeError as e:
+            # The file is read as UTF-8. A list saved as Latin-1 or as UTF-16
+            # (Notepad "Unicode") used to end in a crash report instead.
+            arg_parser.error(
+                f"can't read input file: {args.input_file}: {e}; "
+                "save it as UTF-8"
+            )
 
     if args.cookie_file:
         if not os.path.isfile(args.cookie_file):
