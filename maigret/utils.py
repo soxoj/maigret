@@ -160,8 +160,14 @@ class URLMatcher:
         # Maigret applies regexCheck with re.search, so "^[^0-9]" means "does
         # not start with a digit", and the rest of the username is free.
         if username_regexp and not username_regexp.endswith('$'):
-            prepared_username_regexp += r"[^/?#]*"
-        if username_regexp and not username_regexp.startswith('^'):
+            # The regexCheck goes in a lookahead, so that it doesn't overlap
+            # with the free text around it.
+            if not username_regexp.startswith('^'):
+                prepared_username_regexp = (
+                    r"[^/?#]*?(?:" + prepared_username_regexp + ")"
+                )
+            prepared_username_regexp = f"(?={prepared_username_regexp})[^/?#]*"
+        elif username_regexp and not username_regexp.startswith('^'):
             prepared_username_regexp = r"[^/?#]*" + prepared_username_regexp
 
         url_regexp = f"({prepared_username_regexp})".join(
