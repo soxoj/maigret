@@ -125,6 +125,11 @@ ERRORS_TYPES = {
     'Bot protection': 'Try to switch to another IP address',
     'Access denied': PROXY_RECOMMENDATION,
     'Rate limited': 'Try `-n 10` to lower parallelism, or repeat the search later',
+    'Unrecognized page': (
+        'The page matched neither the presenceStrs nor the absenceStrs of the site entry, '
+        'so the answer is unknown. Rerun with `--print-errors`, and if it repeats, '
+        'check the entry with `--self-check`'
+    ),
     'Login required': 'Add authorization cookies through `--cookies-jar-file` (see cookies.txt)',
     'Censorship': 'Switch to another internet service provider',
     'Request timeout': 'Try to increase timeout or to switch to another internet service provider',
@@ -162,6 +167,9 @@ TEMPORARY_ERRORS_TYPES = [
     'Interrupted',
     'Connection lost',
     'Payload',
+    # A page the entry's markers did not recognise is often a transient block
+    # or a challenge that clears on a second try, so --retries is worth it.
+    'Unrecognized page',
 ]
 
 THRESHOLD = 3  # percent — default threshold above which an error type is "important"

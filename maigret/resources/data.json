@@ -337261,7 +337261,8 @@
             "site": {
                 "absenceStrs": [
                     "Подходящих тем или сообщений не найдено.",
-                    "Er zijn geen resultaten gevonden."
+                    "Er zijn geen resultaten gevonden.",
+                    "<div class=\"panel\" id=\"message\">"
                 ],
                 "presenseStrs": [
                     "postprofile",
