@@ -14,7 +14,7 @@ import sys
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, List, Optional, Tuple
 from unittest.mock import Mock
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlparse, urlsplit
 
 # Third party imports
 import aiodns
@@ -165,13 +165,20 @@ def build_cloudflare_bypass_config(
     raw = {}
     if settings_obj is not None:
         raw = getattr(settings_obj, "cloudflare_bypass", {}) or {}
+    if not isinstance(raw, dict):
+        # settings.json is user-edited; a list or string here is a typo
+        return None
     enabled = bool(force_enable) or bool(raw.get("enabled", False))
     if not enabled:
         return None
 
     modules_raw = raw.get("modules") or []
+    if not isinstance(modules_raw, list):
+        return None
     valid_modules: List[Dict[str, Any]] = []
     for module in modules_raw:
+        if not isinstance(module, dict):
+            continue
         method = module.get("method")
         url = module.get("url")
         if method == "json_api" and url:
@@ -181,11 +188,16 @@ def build_cloudflare_bypass_config(
     if not valid_modules:
         return None
 
-    trigger = raw.get("trigger_protection") or [
-        "cf_js_challenge",
-        "cf_firewall",
-        "webgate",
-    ]
+    trigger = raw.get("trigger_protection")
+    if isinstance(trigger, str):
+        # one value written without the list brackets
+        trigger = [trigger]
+    if not isinstance(trigger, (list, tuple)) or not trigger:
+        trigger = [
+            "cf_js_challenge",
+            "cf_firewall",
+            "webgate",
+        ]
     return {
         "trigger_protection": list(trigger),
         "modules": valid_modules,
@@ -846,6 +858,7 @@ def _username_in_page(username, html_text):
         if any(needle in folded for needle in needles):
             return True
     return False
+_TITLE_END = re.compile(r"</title>", re.I)
 
 
 def _page_names_user(html_text: str, username: str) -> bool:
@@ -857,9 +870,11 @@ def _page_names_user(html_text: str, username: str) -> bool:
     name = re.compile(
         r"(?<![a-z0-9])" + re.escape(username) + r"(?![a-z0-9])", re.IGNORECASE
     )
-    title = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.S | re.I)
-    if title:
-        return bool(name.search(title.group(1)))
+    # The opening and closing tags are looked up separately, once each.
+    opening = re.search(r"<title[^<>]*>", html_text, re.I)
+    closing = opening and _TITLE_END.search(html_text, opening.end())
+    if opening and closing:
+        return bool(name.search(html_text[opening.end() : closing.start()]))
     if "<html" in html_text[:2000].lower():
         return False
     return bool(name.search(html_text))
@@ -1095,6 +1110,31 @@ def format_payload(value: Any, username: str) -> Any:
     return value
 
 
+def _username_changes_host(site: MaigretSite, username: str) -> bool:
+    """True when the username has a "/" and the site puts it in the host name.
+
+    quote_username() keeps "/" for the few usernames that hold a path. Such a
+    username can't exist on a site whose accounts are subdomains.
+    """
+    if "/" not in username:
+        return False
+
+    def host(template: str, name: str) -> str:
+        return urlsplit(
+            template.format(
+                urlMain=site.url_main,
+                urlSubpath=site.url_subpath,
+                username=quote_username(name),
+            )
+        ).netloc
+
+    return any(
+        host(template, username) != host(template, username.replace("/", ""))
+        for template in (site.url, site.url_probe)
+        if template
+    )
+
+
 def make_site_result(
     site: MaigretSite, username: str, options: Dict[str, Any], logger, *args, **kwargs
 ) -> SiteResult:
@@ -1210,6 +1250,19 @@ def make_site_result(
         results_site["http_status"] = ""
         results_site["response_text"] = ""
         # query_notify.update(results_site["status"])
+    elif _username_changes_host(site, username):
+        results_site["status"] = MaigretCheckResult(
+            username,
+            site.name,
+            url,
+            MaigretCheckStatus.ILLEGAL,
+            error=CheckError(
+                'Unsupported username format', '"/" is not allowed in a subdomain'
+            ),
+        )
+        results_site["url_user"] = ""
+        results_site["http_status"] = ""
+        results_site["response_text"] = ""
     else:
         # URL of user on site (if it exists)
         results_site["url_user"] = url

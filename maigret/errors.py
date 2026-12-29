@@ -185,6 +185,9 @@ def threshold_for(err_type: str) -> float:
 
 
 def is_important(err_data):
+    # the site's regexCheck rejected the username: an expected skip, not a failure
+    if err_data['err'] == 'Unsupported username format':
+        return False
     return err_data['perc'] >= threshold_for(err_data['err'])
 
 
