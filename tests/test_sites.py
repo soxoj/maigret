@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+import time
 
 from typing import Any, Dict
 
@@ -1131,3 +1132,28 @@ def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
         "%41%42",
         "vk_id",
     )
+
+
+@pytest.mark.parametrize(
+    "regex_check, name",
+    [
+        (r"\w+_\w+", "_a" * 200),
+        (r"\w+_\w+", "a" * 80000),
+        (r"\w{4,32}", "a" * 3000),
+        (r"[A-Za-z0-9][A-Za-z0-9_-]{0,24}", "a" * 3000),
+        (r"[a-z0-9]{4,16}", "a" * 3000),
+    ],
+)
+def test_detect_username_in_a_long_link(regex_check, name):
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/{username}",
+            "regexCheck": regex_check,
+        },
+    )
+
+    started = time.perf_counter()
+    assert site.detect_username(f"https://example.com/{name}!/posts") is None
+    assert time.perf_counter() - started < 1
