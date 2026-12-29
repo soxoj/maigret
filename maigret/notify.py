@@ -148,6 +148,32 @@ def printable_fields(items):
     return [(_printable_text(k), _printable_value(v)) for k, v in items]
 
 
+def _illegal_reason(result) -> str:
+    """Why a site was not checked.
+
+    An ILLEGAL result used to print "Illegal Username Format For This Site!"
+    for every reason: a disabled entry, an entry that takes another identifier
+    type, a site with no gateway configured, and a name the entry's regex
+    rejects. A run by email or phone lands most entries here, so the terminal
+    blamed the username for thousands of sites that were simply skipped.
+    """
+    err = getattr(result, "error", None)
+    err_type = getattr(err, "type", "") if err else ""
+    err_desc = getattr(err, "desc", "") if err else ""
+
+    if err_type == "Check is disabled":
+        return "Search is disabled for this site"
+    if err_type == "Unsupported identifier type":
+        return "Not checked: this site takes another identifier type"
+    if err_type == "Skipped":
+        return "Not checked: " + (
+            err_desc or "this site needs a gateway that is not configured"
+        )
+    if err_type and err_type != "Unsupported username format":
+        return "Not checked: " + str(err)
+    return "Illegal Username Format For This Site!"
+
+
 class QueryNotifyPrint:
     """Query Notify Print Object.
 
@@ -380,7 +406,7 @@ class QueryNotifyPrint:
                 )
         elif result.status == MaigretCheckStatus.ILLEGAL:
             if not self.print_found_only:
-                text = "Illegal Username Format For This Site!"
+                text = _illegal_reason(result)
                 notify = self.make_terminal_notify(
                     "-",
                     _printable_text(result.site_name),
