@@ -166,6 +166,20 @@ TEMPORARY_ERRORS_TYPES = [
 
 THRESHOLD = 3  # percent — default threshold above which an error type is "important"
 
+# Results that never made a request. A disabled entry, an entry that wants
+# another identifier type, a name the entry's regexCheck rejects and a site
+# with no gateway configured all end as ILLEGAL with one of these errors, and
+# none of them says anything about the network. They are left out of the
+# statistics and out of the denominator: a run with --use-disabled-sites, or
+# any run by email/phone where most entries are username-only, otherwise
+# dilutes every real error into invisibility.
+SKIPPED_ERROR_TYPES = (
+    'Check is disabled',
+    'Unsupported identifier type',
+    'Unsupported username format',
+    'Skipped',
+)
+
 # Per-error-type threshold overrides. The default 3% catches systemic issues
 # (Captcha, Bot protection) quickly, but for some classes a low percentage is
 # expected noise that does NOT mean the user has a fixable problem:
@@ -185,8 +199,9 @@ def threshold_for(err_type: str) -> float:
 
 
 def is_important(err_data):
-    # the site's regexCheck rejected the username: an expected skip, not a failure
-    if err_data['err'] == 'Unsupported username format':
+    # A skipped entry is not a failure. extract_and_group already leaves those
+    # out, so this only guards a caller that builds the count itself.
+    if err_data['err'] in SKIPPED_ERROR_TYPES:
         return False
     return err_data['perc'] >= threshold_for(err_data['err'])
 
@@ -208,6 +223,7 @@ def solution_of(err_type) -> str:
 
 def extract_and_group(search_res: Dict[str, SiteResult]) -> List[Dict[str, Any]]:
     errors_counts: Dict[str, int] = {}
+    checked = 0
     for r in search_res.values():
         if r and isinstance(r, dict) and r.get('status'):
             if not isinstance(r['status'], MaigretCheckResult):
@@ -215,22 +231,34 @@ def extract_and_group(search_res: Dict[str, SiteResult]) -> List[Dict[str, Any]]
 
             err = r['status'].error
             if not err:
+                checked += 1
                 continue
+
+            if err.type not in SKIPPED_ERROR_TYPES:
+                checked += 1
             errors_counts[err.type] = errors_counts.get(err.type, 0) + 1
 
     counts = []
+    if not checked:
+        return counts
+
+    total = len(search_res)
     for err, count in sorted(errors_counts.items(), key=lambda x: x[1], reverse=True):
+        skipped = err in SKIPPED_ERROR_TYPES
         counts.append(
             {
                 'err': err,
                 'count': count,
+                'skipped': skipped,
                 # Keep the RAW percentage. is_important() compares this value
                 # against the threshold, so rounding it here can push a
                 # sub-threshold rate up to the cutoff: e.g. 8/267 = 2.996%,
                 # but round(2.996, 2) == 3.0, which would trip the 3%
                 # "important" threshold for a rate that is below it. Rounding
                 # is display-only (see notify_about_errors).
-                'perc': count / len(search_res) * 100,
+                # Skipped entries are reported as a share of the whole run:
+                # they describe what the run was made of, not a failure rate.
+                'perc': count / (total if skipped else checked) * 100,
             }
         )
 
@@ -263,7 +291,7 @@ def notify_about_errors(
     errs = extract_and_group(search_results)
     was_errs_displayed = False
     for e in errs:
-        if not is_important(e):
+        if e.get('skipped') or not is_important(e):
             continue
         text = f'Too many errors of type "{e["err"]}" ({round(e["perc"],2)}%)'
         solution = solution_of(e['err'])
@@ -275,7 +303,9 @@ def notify_about_errors(
             results.append((text, '!'))
         was_errs_displayed = True
 
-    if show_statistics:
+    if show_statistics and errs:
+        # A header over an empty list is noise: a run where nothing was
+        # requested has no statistics to print.
         results.append(('Verbose error statistics:', '-'))
         for e in errs:
             text = f'{e["err"]}: {round(e["perc"],2)}%'
