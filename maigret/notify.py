@@ -16,7 +16,7 @@ from colorama import Fore, Style, init
 
 from .__version__ import __version__
 from .result import MaigretCheckStatus, KeywordMatchStatus
-from .utils import get_dict_ascii_tree
+from .utils import ascii_data_display, get_dict_ascii_tree
 
 
 # Set once stdout's reader has gone away (`maigret USER | head`). Every later
@@ -125,10 +125,27 @@ def _printable_value(value):
     """_printable_text() for one extracted-data field, whose value is a
     string, or a list of them when the page listed links or accounts."""
     if isinstance(value, str):
-        return _printable_text(value)
+        value = _printable_text(value)
+        # The tree parses a list given as text, and that turns an escaped
+        # control character ("\\x1b") back into the real one.
+        if value.startswith(("['", '["')):
+            data = ascii_data_display(value)
+            if isinstance(data, list):
+                return str(_printable_value(data))
+        return value
     if isinstance(value, (list, tuple)):
         return [_printable_value(item) for item in value]
     return value
+
+
+def printable_fields(items):
+    """Extracted (name, value) pairs as they are safe to print in the tree.
+
+    Both halves of a field are page-controlled, and the tree is printed as one
+    account's block of lines: a value carrying a newline or a terminal escape
+    would break out of it.
+    """
+    return [(_printable_text(k), _printable_value(v)) for k, v in items]
 
 
 class QueryNotifyPrint:
@@ -310,11 +327,7 @@ class QueryNotifyPrint:
             if not self.verbose:
                 # _extractor is metadata from socid_extractor 0.1+; hide in default view
                 items = [(k, v) for k, v in items if k != "_extractor"]
-            # Both halves of a field are page-controlled, and the tree is
-            # printed as one account's block of lines: a value carrying a
-            # newline or a terminal escape would break out of it.
-            items = [(_printable_text(k), _printable_value(v)) for k, v in items]
-            ids_data_text = get_dict_ascii_tree(items, " ")
+            ids_data_text = get_dict_ascii_tree(printable_fields(items), " ")
 
         # Output to the terminal is desired.
         if result.status == MaigretCheckStatus.CLAIMED:

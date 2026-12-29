@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+import time
 
 from typing import Any, Dict
 
@@ -1057,6 +1058,67 @@ def test_extract_id_from_url_keeps_percent_encoded_slash():
     )
 
 
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.com/alice/my-track",
+        "https://example.com/alice/my-track/",
+        "https://example.com/alice/sets/album?si=1",
+    ],
+)
+def test_extract_id_from_url_skips_links_below_a_profile(url):
+    """A link to a post or a track is not a profile, "alice/my-track" is not a name."""
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/{username}",
+            "usernameClaimed": "blue",
+        },
+    )
+
+    assert site.extract_id_from_url(url) is None
+    assert MaigretDatabase().update_site(site).extract_ids_from_url(url) == {}
+    assert site.extract_id_from_url("https://example.com/alice/") == (
+        "alice",
+        "username",
+    )
+
+
+@pytest.mark.parametrize(
+    "template, claimed, url, username",
+    [
+        # the site has accounts with a "/" in the name
+        (
+            "https://example.com/{username}.html",
+            "tube/lily89",
+            "https://example.com/tube/alice.html",
+            "tube/alice",
+        ),
+        # "/" is not a path separator in a query string
+        (
+            "https://example.com/search.php?author={username}",
+            "blue",
+            "https://example.com/search.php?author=alice/bob",
+            "alice/bob",
+        ),
+    ],
+)
+def test_extract_id_from_url_keeps_slash_that_is_part_of_a_name(
+    template, claimed, url, username
+):
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": template,
+            "usernameClaimed": claimed,
+        },
+    )
+
+    assert site.extract_id_from_url(url) == (username, "username")
+
+
 def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
     id_site = MaigretSite(
         "Example ID",
@@ -1070,3 +1132,28 @@ def test_extract_id_from_url_keeps_percent_escapes_of_other_id_types():
         "%41%42",
         "vk_id",
     )
+
+
+@pytest.mark.parametrize(
+    "regex_check, name",
+    [
+        (r"\w+_\w+", "_a" * 200),
+        (r"\w+_\w+", "a" * 80000),
+        (r"\w{4,32}", "a" * 3000),
+        (r"[A-Za-z0-9][A-Za-z0-9_-]{0,24}", "a" * 3000),
+        (r"[a-z0-9]{4,16}", "a" * 3000),
+    ],
+)
+def test_detect_username_in_a_long_link(regex_check, name):
+    site = MaigretSite(
+        "Example",
+        {
+            "urlMain": "https://example.com",
+            "url": "https://example.com/{username}",
+            "regexCheck": regex_check,
+        },
+    )
+
+    started = time.perf_counter()
+    assert site.detect_username(f"https://example.com/{name}!/posts") is None
+    assert time.perf_counter() - started < 1
