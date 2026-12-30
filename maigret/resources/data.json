@@ -1872,7 +1872,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
-                "content=\"Отзывы и оценки"
+                "\"publicId\":\""
             ],
             "absenceStrs": [
                 "Пользователь скрыл свою публичную страницу"
@@ -14063,12 +14063,18 @@
                 "ru"
             ],
             "regexCheck": "^[^\\.]+$",
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 14174,
             "urlMain": "https://www.nn.ru/",
             "url": "https://{username}.www.nn.ru/",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"user-nick-row\""
+            ],
+            "absenceStrs": [
+                "Ошибка 404"
+            ]
         },
         "Liberapay": {
             "protection": [
@@ -20433,11 +20439,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "bitpapa.com": {
-            "absenceStrs": [
-                "/static/page-crash.svg"
-            ],
             "presenseStrs": [
-                "lbcUsername"
+                "data-testid=\"user-profile-page\""
             ],
             "url": "https://bitpapa.com/ru/user/{username}",
             "urlMain": "https://bitpapa.com",
@@ -21563,19 +21566,8 @@
         },
         "oshwlab.com": {
             "checkType": "message",
-            "absenceStrs": [
-                "<body>",
-                "error-wrap",
-                "error-part",
-                "btn-blue",
-                "  <title>error</title>"
-            ],
             "presenseStrs": [
-                "profile",
-                " style=",
-                " title=",
-                "Twitter",
-                "profile-header"
+                " - EasyEDA open source hardware lab</title>"
             ],
             "url": "https://oshwlab.com/{username}",
             "urlMain": "https://oshwlab.com",
@@ -30358,7 +30350,7 @@
             ],
             "checkType": "message",
             "presenseStrs": [
-                "สมัครสมาชิกเมื่อ"
+                "class=\"freelancer-profile-page"
             ],
             "urlMain": "https://www.freelancebay.com",
             "url": "https://www.freelancebay.com/freelancer/{username}",
@@ -31588,17 +31580,17 @@
         },
         "MapMyTracks": {
             "checkType": "message",
-            "absenceStrs": [
-                "Sorry, there is nothing to see here"
-            ],
             "presenseStrs": [
-                "Daily distance this week"
+                "class=\"profile-summary\""
             ],
             "url": "https://www.mapmytracks.com/{username}",
             "usernameClaimed": "uehkon89",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "maps"
+            ],
+            "absenceStrs": [
+                "Page not found"
             ]
         },
         "Marshmallow": {
@@ -39475,7 +39467,7 @@
         },
         "bitcoin.it": {
             "checkType": "status_code",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "Theymos",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://bitcoin.it/wiki/User:{username}",
             "tags": [
@@ -41270,7 +41262,7 @@
         },
         "wiki.teamfortress.com": {
             "checkType": "status_code",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "Moussekateer",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wiki.teamfortress.com/wiki/User:{username}",
             "headers": {
@@ -41368,21 +41360,16 @@
             ]
         },
         "wikizilla.org": {
-            "checkType": "message",
-            "absenceStrs": [
-                "is not registered."
-            ],
-            "presenseStrs": [
-                "class=\"mw-socialprofile-avatar\" alt=\"avatar\"/><"
-            ],
+            "urlSubpath": "/wiki",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://wikizilla.org/wiki/User:{username}",
             "tags": [
                 "gaming",
                 "movies",
                 "wiki"
-            ]
+            ],
+            "engine": "MediaWikiJson/w",
+            "urlMain": "https://wikizilla.org"
         },
         "zeldadungeon.net": {
             "checkType": "status_code",
@@ -45799,6 +45786,7 @@
             ]
         },
         "wikireality.ru": {
+            "urlSubpath": "/wiki",
             "tags": [
                 "ru",
                 "wiki"
@@ -45806,9 +45794,8 @@
             "urlMain": "https://wikireality.ru",
             "usernameClaimed": "Дореми",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://wikireality.ru/wiki/User:{username}",
-            "checkType": "status_code",
-            "alexaRank": 84543
+            "alexaRank": 84543,
+            "engine": "MediaWikiJson/w"
         },
         "8wayrun.com": {
             "tags": [
@@ -50082,14 +50069,14 @@
             "alexaRank": 575279
         },
         "ennstalwiki.at": {
+            "urlSubpath": "/wiki/index.php",
             "tags": [
                 "wiki"
             ],
-            "urlMain": "https://ennstalwiki.at",
+            "urlMain": "https://www.ennstalwiki.at",
             "usernameClaimed": "Ewaldgabardi",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.ennstalwiki.at/wiki/index.php/User:{username}",
-            "checkType": "status_code"
+            "engine": "MediaWikiJson/w"
         },
         "de.duckipedia.org": {
             "tags": [
@@ -74070,8 +74057,7 @@
             "url": "https://gitlab.caida.org/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"user-profile\"",
-                "class=\"cover-block user-cover-block\""
+                "class=\"user-profile-content\""
             ]
         },
         "gitlab.caltech.edu": {
@@ -76675,7 +76661,13 @@
             "usernameClaimed": "Enrique",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.pasion4x4rosario.com.ar/foro/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"viewprofile\""
+            ],
+            "absenceStrs": [
+                "El Usuario requerido no existe."
+            ]
         },
         "www.pb-f.com": {
             "tags": [
@@ -98607,8 +98599,10 @@
             "url": "https://stararmy.com/roleplay-forum/members/?username={username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"message-cell message-cell--user\"",
-                "class=\"message-user\""
+                "class=\"memberHeader-content"
+            ],
+            "absenceStrs": [
+                "Notable members"
             ]
         },
         "streakgaming.com/forum": {
@@ -137518,9 +137512,15 @@
             ],
             "url": "https://habbofeeling.nl/profiel/{username}",
             "urlMain": "https://habbofeeling.nl",
-            "checkType": "status_code",
+            "checkType": "message",
             "usernameClaimed": "jerimu",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"profile-identity\""
+            ],
+            "absenceStrs": [
+                "Niet gevonden"
+            ]
         },
         "HippeMamaClub": {
             "tags": [
@@ -186756,7 +186756,13 @@
             "usernameClaimed": "tuckercarlson",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://warmlink.io/@{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "property=\"og:url\" content=\"https://warmlink.io/@"
+            ],
+            "absenceStrs": [
+                "404: NOT_FOUND"
+            ]
         },
         "warru.io": {
             "urlMain": "https://warru.io",
@@ -309164,7 +309170,13 @@
             "usernameClaimed": "alinalando",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://telodosocial.it/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"profile-name\""
+            ],
+            "absenceStrs": [
+                "ERROR 404 - Not Found!"
+            ]
         },
         "thaigolfer.com": {
             "urlMain": "https://thaigolfer.com",
@@ -337417,8 +337429,7 @@
                 "checkType": "message",
                 "url": "{urlMain}/u/{username}/summary",
                 "errors": {
-                    "An account is required. Please create an account or log in to continue.": "Login required",
-                    "Devi effettuare l'accesso per questo.": "Login required"
+                    "An account is required. Please create an account or log in to continue.": "Login required"
                 }
             },
             "presenseStrs": [
