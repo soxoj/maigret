@@ -26450,7 +26450,8 @@
             "alexaRank": 765281,
             "urlMain": "https://forumprosport.ru",
             "usernameClaimed": "green",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "crafta.ua": {
             "tags": [
@@ -27959,23 +27960,6 @@
             "engine": "XenForo",
             "urlMain": "http://0-3.ru",
             "usernameClaimed": "donna",
-            "usernameUnclaimed": "noonewouldeverusethis7"
-        },
-        "discussions.ubisoft.com": {
-            "tags": [
-                "discussion",
-                "forum",
-                "gaming"
-            ],
-            "checkType": "message",
-            "presenseStrs": [
-                "Block User"
-            ],
-            "absenceStrs": [
-                "You seem to have stumbled upon a page that does not exist. Return to the"
-            ],
-            "url": "https://discussions.ubisoft.com/user/{username}?lang=en-US",
-            "usernameClaimed": "ubi-pingu",
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "11x2": {
@@ -34286,21 +34270,6 @@
                 "video"
             ]
         },
-        "Wego.social": {
-            "checkType": "message",
-            "absenceStrs": [
-                "Sorry, page not found!"
-            ],
-            "presenseStrs": [
-                "Following</span>"
-            ],
-            "url": "https://wego.social/{username}",
-            "usernameClaimed": "Lisa_M_S",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "social"
-            ]
-        },
         "Whyislam": {
             "urlSubpath": "/forum",
             "tags": [
@@ -34565,22 +34534,6 @@
             "usernameClaimed": "ccsr",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "disabled": true
-        },
-        "Zatrybi.pl": {
-            "checkType": "message",
-            "absenceStrs": [
-                "Nie znaleziono strony"
-            ],
-            "presenseStrs": [
-                "Zarejestrowany od:"
-            ],
-            "url": "https://zatrybi.pl/user/{username}",
-            "usernameClaimed": "fenrek",
-            "usernameUnclaimed": "noonewouldusethis7",
-            "tags": [
-                "pl",
-                "social"
-            ]
         },
         "Zbiornik.com": {
             "checkType": "message",
@@ -37793,16 +37746,6 @@
             "disabled": true,
             "alexaRank": 957949
         },
-        "Protovary.style": {
-            "checkType": "response_url",
-            "urlMain": "https://protovary.style",
-            "url": "https://protovary.style/user/{username}/",
-            "usernameClaimed": "alex",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "tags": [
-                "business"
-            ]
-        },
         "forum.nemodniy.ru": {
             "disabled": true,
             "engine": "vBulletin",
@@ -39074,26 +39017,6 @@
             "tags": [
                 "tech"
             ]
-        },
-        "getmakerlog.com": {
-            "absenceStrs": [
-                "<title>Home | Makerlog</title>"
-            ],
-            "presenseStrs": [
-                "profile",
-                "first_name",
-                "username\\"
-            ],
-            "url": "https://getmakerlog.com/@{username}",
-            "urlMain": "https://getmakerlog.com",
-            "usernameClaimed": "theabbie",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "checkType": "message",
-            "tags": [
-                "blog",
-                "business"
-            ],
-            "alexaRank": 892524
         },
         "aussiehomebrewer.com": {
             "urlMain": "https://aussiehomebrewer.com",
@@ -76324,7 +76247,8 @@
             "usernameClaimed": "valekseev",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://evoclub.in.ua/forum/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "gear-freak.dk": {
             "tags": [
@@ -102340,7 +102264,8 @@
             "usernameClaimed": "aartzz",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://code.cuddles.rs/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "code.crosse.org": {
             "tags": [
@@ -206727,7 +206652,8 @@
                 "movies",
                 "porn",
                 "ru"
-            ]
+            ],
+            "disabled": true
         },
         "felmuz.net": {
             "urlMain": "https://felmuz.net",
