@@ -75175,6 +75175,10 @@
             "engine": "Gitea"
         },
         "git.vavakado.xyz": {
+            "protection": [
+                "custom_bot_protection"
+            ],
+            "disabled": true,
             "tags": [
                 "coding",
                 "global",
@@ -149194,6 +149198,7 @@
             ]
         },
         "hub.plato.so": {
+            "disabled": true,
             "engine": "Gitea",
             "urlMain": "https://hub.plato.so",
             "usernameClaimed": "30ft-shipping-container2462",
@@ -171013,6 +171018,7 @@
             ]
         },
         "hiironosora.blog": {
+            "disabled": true,
             "engine": "Misskey",
             "urlMain": "https://hiironosora.blog",
             "usernameClaimed": "hinoe_hie",
