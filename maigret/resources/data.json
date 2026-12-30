@@ -39475,7 +39475,7 @@
         },
         "bitcoin.it": {
             "checkType": "status_code",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "Theymos",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://bitcoin.it/wiki/User:{username}",
             "tags": [
@@ -41270,7 +41270,7 @@
         },
         "wiki.teamfortress.com": {
             "checkType": "status_code",
-            "usernameClaimed": "adam",
+            "usernameClaimed": "Moussekateer",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://wiki.teamfortress.com/wiki/User:{username}",
             "headers": {
@@ -41368,21 +41368,16 @@
             ]
         },
         "wikizilla.org": {
-            "checkType": "message",
-            "absenceStrs": [
-                "is not registered."
-            ],
-            "presenseStrs": [
-                "class=\"mw-socialprofile-avatar\" alt=\"avatar\"/><"
-            ],
+            "urlSubpath": "/wiki",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://wikizilla.org/wiki/User:{username}",
             "tags": [
                 "gaming",
                 "movies",
                 "wiki"
-            ]
+            ],
+            "engine": "MediaWikiJson/w",
+            "urlMain": "https://wikizilla.org"
         },
         "zeldadungeon.net": {
             "checkType": "status_code",
@@ -45799,6 +45794,7 @@
             ]
         },
         "wikireality.ru": {
+            "urlSubpath": "/wiki",
             "tags": [
                 "ru",
                 "wiki"
@@ -45806,9 +45802,8 @@
             "urlMain": "https://wikireality.ru",
             "usernameClaimed": "Дореми",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://wikireality.ru/wiki/User:{username}",
-            "checkType": "status_code",
-            "alexaRank": 84543
+            "alexaRank": 84543,
+            "engine": "MediaWikiJson/w"
         },
         "8wayrun.com": {
             "tags": [
@@ -50082,14 +50077,14 @@
             "alexaRank": 575279
         },
         "ennstalwiki.at": {
+            "urlSubpath": "/wiki/index.php",
             "tags": [
                 "wiki"
             ],
-            "urlMain": "https://ennstalwiki.at",
+            "urlMain": "https://www.ennstalwiki.at",
             "usernameClaimed": "Ewaldgabardi",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.ennstalwiki.at/wiki/index.php/User:{username}",
-            "checkType": "status_code"
+            "engine": "MediaWikiJson/w"
         },
         "de.duckipedia.org": {
             "tags": [
