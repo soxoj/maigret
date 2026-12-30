@@ -1872,7 +1872,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
-                "content=\"Отзывы и оценки"
+                "\"publicId\":\""
             ],
             "absenceStrs": [
                 "Пользователь скрыл свою публичную страницу"
@@ -183456,7 +183456,10 @@
             "usernameClaimed": "anniekate78",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.fanvue.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "\"page\":\"/[handle]\""
+            ]
         },
         "zotero.org": {
             "tags": [
