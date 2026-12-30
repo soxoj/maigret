@@ -86,7 +86,7 @@ def test_detached_job_is_cleaned_when_worker_finishes(
     async def search(*args):
         return [] if outcome == 'empty' else [('local-demo', 'username', {})]
 
-    def reports(*args):
+    def reports(*args, **kwargs):
         if outcome == 'report_error':
             raise OSError('local report error')
         return {'status': 'completed', 'session_folder': 'search_local'}
