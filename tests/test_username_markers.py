@@ -1,6 +1,9 @@
 """{username} placeholders in presenseStrs / absenceStrs."""
 
+import json
 from unittest.mock import Mock
+
+import pytest
 
 from maigret.checking import _marker_in, process_site_result
 from maigret.result import MaigretCheckStatus
@@ -54,6 +57,25 @@ def test_presence_requires_exact_name_not_prefix():
     assert _check(site, "jor", prefix_only) == MaigretCheckStatus.AVAILABLE
     assert _check(site, "jor", exact) == MaigretCheckStatus.CLAIMED
     assert _check(site, "JOR", exact) == MaigretCheckStatus.CLAIMED
+
+
+@pytest.mark.parametrize("username", ["Jürgen", "алекс", "АЛЕКС", "김철수", "fox🦊"])
+def test_username_with_json_escapes(username):
+    # json.dumps() writes \uXXXX like PHP's json_encode(), which Invision and
+    # MyBB forums answer with.
+    site = _site(presenseStrs=['"value":"{username}"'])
+
+    def answer(name):
+        return json.dumps([{"id": 1, "value": name}], separators=(",", ":"))
+
+    assert "\\u" in answer(username)
+    assert _check(site, username, answer(username)) == MaigretCheckStatus.CLAIMED
+    assert (
+        _check(site, username, answer(username.lower())) == MaigretCheckStatus.CLAIMED
+    )
+    assert (
+        _check(site, username, answer(username + "2")) == MaigretCheckStatus.AVAILABLE
+    )
 
 
 def test_absence_marker_with_username():
