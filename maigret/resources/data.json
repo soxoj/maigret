@@ -337636,8 +337636,8 @@
                 "url": "{urlMain}/{username}",
                 "checkType": "status_code",
                 "errors": {
-                    "Sign in - ": "Login required",
-                    "Sign In - ": "Login required"
+                    "<title>Sign in - ": "Login required",
+                    "<title>Sign In - ": "Login required"
                 }
             }
         },
@@ -337773,12 +337773,7 @@
             "name": "DLE",
             "site": {
                 "checkType": "status_code",
-                "url": "{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username}",
-                "absenceStrs": [
-                    "Пользователь с таким именем не найден.",
-                    "Пользователь не найден.",
-                    "User with this name was not found."
-                ]
+                "url": "{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username}"
             },
             "presenseStrs": [
                 "DataLife Engine"
