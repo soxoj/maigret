@@ -15614,7 +15614,7 @@
             ],
             "checkType": "message",
             "presenseStrs": [
-                "PUBG Player Stats"
+                "PUBG Player Stats &amp; Ranking"
             ],
             "url": "https://op.gg/pubg/user/{username}",
             "urlMain": "https://op.gg/pubg",
@@ -15622,7 +15622,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "absenceStrs": [
                 "Page Not Found | OP.GG"
-            ]
+            ],
+            "errors": {
+                "<title>PUBG Stats Tracker": "Home page instead of a profile"
+            }
         },
         "OP.GG [Valorant]": {
             "tags": [
