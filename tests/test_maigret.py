@@ -267,6 +267,19 @@ def test_extract_ids_from_results_aggregates_usernames_and_links(default_db):
     }
 
 
+def test_extract_ids_from_results_skips_links_to_posts(default_db):
+    """A link to a track must not start a search for "alice/my-track"."""
+    example: dict = {
+        'SiteA': {
+            'ids_links': [
+                'https://soundcloud.com/alice/my-track',
+                'https://soundcloud.com/bob',
+            ]
+        },
+    }
+    assert extract_ids_from_results(example, default_db) == {'bob': 'username'}
+
+
 def test_extract_ids_from_results_merges_ids_usernames_across_sites(default_db):
     """ids_usernames from every site must be merged into the result dict,
     keyed by username with the per-site id type as the value."""
@@ -349,7 +362,10 @@ def test_main_entrypoint_handles_top_level_keyboard_interrupt_cleanly():
     assert "KeyboardInterrupt" not in result.stderr
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root ignores file permissions")
+@pytest.mark.skipif(
+    not hasattr(os, "geteuid") or os.geteuid() == 0,
+    reason="needs POSIX permissions, and root ignores them",
+)
 def test_save_db_safely_returns_false_on_readonly_target(default_db, tmp_path):
     """A read-only install must not take down a run that already finished.
 
@@ -380,7 +396,7 @@ def test_save_db_safely_writes_when_target_is_writable(default_db, tmp_path):
     target = tmp_path / "data.json"
 
     assert save_db_safely(default_db, str(target), logger) is True
-    assert "sites" in json.loads(target.read_text())
+    assert "sites" in json.loads(target.read_text(encoding="utf-8"))
 
 
 def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, capsys):

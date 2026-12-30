@@ -78,7 +78,9 @@ def test_same_tick_searches_keep_results_and_reports_separate(
 
     monkeypatch.setattr(web, "maigret_search", local_search)
     # PDF is an optional dependency; all other report writers remain real.
-    monkeypatch.setattr(web.maigret.report, "save_pdf_report", lambda *args: None)
+    monkeypatch.setattr(
+        web.maigret.report, "save_pdf_report", lambda *args, **kwargs: None
+    )
     responses = [
         isolated_web.post("/search", data={"usernames": username})
         for username in ["alice", "bob"]
