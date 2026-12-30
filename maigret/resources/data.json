@@ -1872,7 +1872,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
-                "content=\"Отзывы и оценки"
+                "\"publicId\":\""
             ],
             "absenceStrs": [
                 "Пользователь скрыл свою публичную страницу"
@@ -14063,12 +14063,18 @@
                 "ru"
             ],
             "regexCheck": "^[^\\.]+$",
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 14174,
             "urlMain": "https://www.nn.ru/",
             "url": "https://{username}.www.nn.ru/",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"user-nick-row\""
+            ],
+            "absenceStrs": [
+                "Ошибка 404"
+            ]
         },
         "Liberapay": {
             "protection": [
@@ -76681,7 +76687,13 @@
             "usernameClaimed": "Enrique",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.pasion4x4rosario.com.ar/foro/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"viewprofile\""
+            ],
+            "absenceStrs": [
+                "El Usuario requerido no existe."
+            ]
         },
         "www.pb-f.com": {
             "tags": [
@@ -137527,9 +137539,15 @@
             ],
             "url": "https://habbofeeling.nl/profiel/{username}",
             "urlMain": "https://habbofeeling.nl",
-            "checkType": "status_code",
+            "checkType": "message",
             "usernameClaimed": "jerimu",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"profile-identity\""
+            ],
+            "absenceStrs": [
+                "Niet gevonden"
+            ]
         },
         "HippeMamaClub": {
             "tags": [
@@ -183450,7 +183468,10 @@
             "usernameClaimed": "anniekate78",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.fanvue.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "\"page\":\"/[handle]\""
+            ]
         },
         "zotero.org": {
             "tags": [
@@ -186765,7 +186786,13 @@
             "usernameClaimed": "tuckercarlson",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://warmlink.io/@{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "property=\"og:url\" content=\"https://warmlink.io/@"
+            ],
+            "absenceStrs": [
+                "404: NOT_FOUND"
+            ]
         },
         "warru.io": {
             "urlMain": "https://warru.io",
@@ -309173,7 +309200,13 @@
             "usernameClaimed": "alinalando",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://telodosocial.it/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"profile-name\""
+            ],
+            "absenceStrs": [
+                "ERROR 404 - Not Found!"
+            ]
         },
         "thaigolfer.com": {
             "urlMain": "https://thaigolfer.com",
