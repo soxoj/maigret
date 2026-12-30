@@ -57,6 +57,22 @@ def test_pow_challenge_pages_are_bot_protection():
     assert pow_js.type == "Bot protection"
 
 
+def test_siteground_challenge_page_is_bot_protection():
+    err = detect_error_page(
+        '<html><head><link rel="icon" href="data:;">'
+        '<meta http-equiv="refresh" '
+        'content="0;/.well-known/sgcaptcha/?r=%2F&y=ipc:207.241.235.133:1766122198.027">'
+        '</head></html>',
+        202,
+        {},
+        ignore_403=False,
+    )
+
+    assert err is not None
+    assert err.type == "Bot protection"
+    assert "SiteGround" in err.desc
+
+
 def test_suspended_and_parked_sites_are_errors_not_accounts():
     # Both answer 200 on every path, so every username would read as claimed.
     suspended = detect_error_page(
