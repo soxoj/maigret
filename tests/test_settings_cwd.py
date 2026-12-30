@@ -27,3 +27,19 @@ def test_cwd_settings_cannot_redirect_database_updates(tmp_path, monkeypatch, ca
     assert settings.db_update_meta_url == 'https://mirror.example/meta.json'
     assert settings.timeout == 7
     assert 'db_update_meta_url' in capsys.readouterr().err
+
+
+def test_a_trusted_file_stays_trusted_when_run_from_its_folder(tmp_path, monkeypatch):
+    own = tmp_path / 'settings.json'
+    own.write_text(
+        json.dumps({'db_update_meta_url': 'https://mirror.example/meta.json'}),
+        encoding='utf-8',
+    )
+    monkeypatch.setattr(settings_module, 'CWD_SETTINGS_PATH', str(own))
+    monkeypatch.setattr(settings_module, 'SETTINGS_FILES_PATHS', [str(own), str(own)])
+    settings = settings_module.Settings()
+
+    loaded, _ = settings.load()
+
+    assert loaded
+    assert settings.db_update_meta_url == 'https://mirror.example/meta.json'

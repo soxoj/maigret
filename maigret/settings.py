@@ -290,6 +290,8 @@ class Settings:
 
             if (
                 filename == CWD_SETTINGS_PATH
+                # run from a trusted file's own folder, it is that trusted file
+                and filename not in SETTINGS_FILES_PATHS[:-1]
                 and data.pop('db_update_meta_url', None) is not None
             ):
                 print(
