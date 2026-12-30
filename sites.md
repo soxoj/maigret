@@ -19,19 +19,19 @@ The file was updated on 2026-12-30. Maigret currently supports 31033 sites.
 ### Coverage
 
 - **Enabled sites:** 30022/31033 = 96.74%
-- **Check types:** message 20278 (67.54%), status_code 9671 (32.21%), response_url 73 (0.24%)
+- **Check types:** message 20280 (67.55%), status_code 9669 (32.21%), response_url 73 (0.24%)
 - **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13410/30022 = 44.67% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9671/30022 = 32.21% (existence inferred from the HTTP code alone)
+- **Weak-signal checks:** 13408/30022 = 44.66% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9669/30022 = 32.21% (existence inferred from the HTTP code alone)
 - **Message checks missing a string:** 3739/30022 = 12.45% (presence or absence strings, not both)
 - **Message checks without presence markers:** 306/30022 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
-- **Sites with probing:** 5840
+- **Sites with probing:** 5843
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
 - **Sites behind bot protection:** 425 (tls_fingerprint 285, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
@@ -101,7 +101,7 @@ The file was updated on 2026-12-30. Maigret currently supports 31033 sites.
 - `Mastodon`: 380/383 (99.2%)
 - `phpBB`: 239/247 (96.8%)
 - `vBulletin`: 120/215 (55.8%)
-- `MediaWikiJson/w`: 211/211 (100.0%)
+- `MediaWikiJson/w`: 214/214 (100.0%)
 - `Lemmy`: 142/144 (98.6%)
 - `BuddyPress`: 123/125 (98.4%)
 - `MediaWiki`: 92/94 (97.9%)
@@ -4652,7 +4652,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=) [wikialpha.org ()]()*: top 100M, education, social, wiki*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [wikiapiary.com ()]()*: top 100M, archive, discussion, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=) [wikiislam.net ()]()*: top 100M, discussion, education, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=) [wikizilla.org ()]()*: top 100M, gaming, movies, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://wikizilla.org) [wikizilla.org (https://wikizilla.org)](https://wikizilla.org)*: top 100M, gaming, movies, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=) [zeldadungeon.net ()]()*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=) [zoig.com ()]()*: top 100M, porn, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://free-otvet.ru) [free-otvet.ru (https://free-otvet.ru)](https://free-otvet.ru)*: top 100M, q&a, ru*
@@ -5103,7 +5103,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://seriewikin.serieframjandet.se) [seriewikin.serieframjandet.se (https://seriewikin.serieframjandet.se)](https://seriewikin.serieframjandet.se)*: top 100M, se, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.urbandead.com) [wiki.urbandead.com (https://wiki.urbandead.com)](https://wiki.urbandead.com)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.rc-network.de) [wiki.rc-network.de (https://wiki.rc-network.de)](https://wiki.rc-network.de)*: top 100M, de, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://ennstalwiki.at) [ennstalwiki.at (https://ennstalwiki.at)](https://ennstalwiki.at)*: top 100M, wiki*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.ennstalwiki.at) [ennstalwiki.at (https://www.ennstalwiki.at)](https://www.ennstalwiki.at)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://de.duckipedia.org) [de.duckipedia.org (https://de.duckipedia.org)](https://de.duckipedia.org)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.antamar.eu) [wiki.antamar.eu (https://wiki.antamar.eu)](https://wiki.antamar.eu)*: top 100M, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://wiki.sotahuuto.fi) [wiki.sotahuuto.fi (https://wiki.sotahuuto.fi)](https://wiki.sotahuuto.fi)*: top 100M, fi, wiki*
