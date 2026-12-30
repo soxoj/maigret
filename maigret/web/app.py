@@ -15,6 +15,7 @@ import os
 import asyncio
 import json
 import math
+from configparser import ConfigParser
 import queue
 
 import platformdirs
@@ -178,8 +179,9 @@ def _valid_saved_settings(saved, path):
     The file is plain JSON that people edit by hand or an older version wrote.
     A string timeout reached int() inside every search ("Search failed" each
     time), a string tag list was iterated character by character as tags, and
-    a stray unknown key leaked into the options. A bad entry falls back to its
-    default and is logged; the rest of the file still applies.
+    a stray unknown key leaked into the options. A value with a clear meaning
+    is converted, a bad one falls back to its default and is logged; the rest
+    of the file still applies.
     """
     def positive_int(v):
         # JSON has one number type: a hand-written 15.0 is fine, inf/nan/True are
@@ -201,7 +203,19 @@ def _valid_saved_settings(saved, path):
         return None
 
     def text_list(v):
-        return isinstance(v, list) and all(isinstance(i, str) for i in v)
+        # A comma-separated string is what the settings form takes.
+        if isinstance(v, str):
+            v = v.split(',')
+        if not isinstance(v, list):
+            return None
+        return [str(i).strip() for i in v if str(i).strip()]
+
+    def switch(v):
+        # true/false, 1/0, yes/no, on/off
+        return ConfigParser.BOOLEAN_STATES.get(str(v).lower())
+
+    def text(v):
+        return v if isinstance(v, str) else None
 
     checks = {
         'timeout': positive_int,
@@ -209,33 +223,30 @@ def _valid_saved_settings(saved, path):
         'tags': text_list,
         'excluded_tags': text_list,
         'site_list': text_list,
-        'proxy': lambda v: isinstance(v, str),
-        'tor_proxy': lambda v: isinstance(v, str),
-        'i2p_proxy': lambda v: isinstance(v, str),
-        'permute': lambda v: isinstance(v, bool),
-        'disable_recursive_search': lambda v: isinstance(v, bool),
-        'disable_extracting': lambda v: isinstance(v, bool),
-        'with_domains': lambda v: isinstance(v, bool),
+        'proxy': text,
+        'tor_proxy': text,
+        'i2p_proxy': text,
+        'permute': switch,
+        'disable_recursive_search': switch,
+        'disable_extracting': switch,
+        'with_domains': switch,
     }
+    # The default of these means "no limit" or "no proxy". Falling back to it
+    # would search more sites than asked, or search without the proxy, so an
+    # unusable value stays and the search fails the way it does without this check.
+    restrictive = ('tags', 'excluded_tags', 'site_list', 'proxy', 'tor_proxy', 'i2p_proxy')
     valid = {}
     for key, value in saved.items():
-        if key in ('proxy', 'tor_proxy', 'i2p_proxy') and value and not isinstance(value, str):
-            # Falling back to "no proxy" would send the search out directly, so
-            # the value stays and the search fails the way it does without this check.
-            logging.error(f"Setting {key!r} in {path} is not a proxy URL, searches will fail")
-            valid[key] = value
-            continue
         check = checks.get(key)
         if check is None:
             logging.error(f"Ignoring unknown setting {key!r} in {path}")
             continue
-        if key in ('timeout', 'top_sites'):
-            number = check(value)
-            if number is None:
-                logging.error(f"Ignoring setting {key!r} in {path}: unexpected value {value!r}")
-            else:
-                valid[key] = number
-        elif check(value):
+        checked = check(value)
+        if checked is not None:
+            valid[key] = checked
+        elif key in restrictive and value:
+            # No value in the message: a proxy can carry a password.
+            logging.error(f"Setting {key!r} in {path} has an unusable value")
             valid[key] = value
         else:
             logging.error(f"Ignoring setting {key!r} in {path}: unexpected value {value!r}")

@@ -30,14 +30,10 @@ def _load(settings_file, payload):
         ('top_sites', 'x'),
         ('top_sites', 0),
         ('top_sites', False),
-        ('tags', 'social'),          # would be iterated one character at a time
-        ('excluded_tags', 'nsfw'),
-        ('site_list', 'GitHub,Reddit'),
-        ('tags', ['ok', 5]),
         ('timeout', '\u00b2'),       # str.isdigit() is true, int() is not happy
         ('proxy', None),
-        ('permute', 'no'),           # a non-empty string is truthy
-        ('with_domains', 1),
+        ('tags', None),
+        ('permute', 'maybe'),
     ],
 )
 def test_wrong_typed_value_falls_back_to_the_default(settings_file, key, bad):
@@ -72,10 +68,37 @@ def test_search_options_are_usable_with_a_corrupt_file(settings_file):
     options = web_app_module.parse_search_options({})
     assert int(options['timeout']) >= 1
     assert int(options['top_sites']) >= 1
-    assert options['tags'] == []
+    assert options['tags'] == ['social']
 
 
-@pytest.mark.parametrize('key', ['proxy', 'tor_proxy', 'i2p_proxy'])
-def test_unusable_proxy_is_not_replaced_with_a_direct_connection(settings_file, key):
-    bad = ['socks5://127.0.0.1:1080']
+@pytest.mark.parametrize(
+    'key, saved, expected',
+    [
+        ('site_list', 'GitHub, Reddit', ['GitHub', 'Reddit']),
+        ('tags', 'social', ['social']),    # not one character at a time
+        ('excluded_tags', ['nsfw', 5], ['nsfw', '5']),
+        ('disable_recursive_search', 1, True),
+        ('disable_extracting', 'true', True),
+        ('with_domains', 0, False),
+        ('permute', 'no', False),          # a non-empty string is truthy
+    ],
+)
+def test_value_with_a_clear_meaning_is_converted(settings_file, key, saved, expected):
+    assert _load(settings_file, {key: saved})[key] == expected
+
+
+@pytest.mark.parametrize(
+    'key, bad',
+    [
+        ('proxy', ['socks5://user:secret@127.0.0.1:1080']),
+        ('tor_proxy', {'url': 'socks5://user:secret@127.0.0.1:9050'}),
+        ('i2p_proxy', 5),
+        ('site_list', {'GitHub': True}),
+        ('tags', 5),
+    ],
+)
+def test_unusable_restriction_is_not_lifted(settings_file, caplog, key, bad):
+    """The default would mean a direct connection or a search on every site."""
     assert _load(settings_file, {key: bad})[key] == bad
+    assert key in caplog.text
+    assert 'secret' not in caplog.text

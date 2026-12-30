@@ -1137,6 +1137,8 @@ def test_load_settings_handles_a_very_large_timeout(web_app):
 
     settings = web_app.load_settings()
     assert settings['timeout'] == int('9' * 400)
+
+
 def test_build_reports_skips_similar_name_guesses(client, web_app, monkeypatch):
     """Similar-name search pages must not be listed as claimed profiles or counted in found_count."""
     monkeypatch.setattr(maigret.report, 'save_pdf_report', lambda *a, **kw: None)
