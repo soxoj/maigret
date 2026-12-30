@@ -8,7 +8,7 @@ import logging
 import sys
 from typing import Optional, List, Dict, Any, Tuple
 
-from .utils import CaseConverter, URLMatcher, is_country_tag
+from .utils import CaseConverter, URLMatcher, decode_percent_username, is_country_tag
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +27,9 @@ def _requests_proxies(proxy: Optional[str]) -> Optional[Dict[str, str]]:
     if separator and scheme.lower() == 'socks5':
         proxy = f'socks5h://{remainder}'
     return {'http': proxy, 'https': proxy}
+
+
+MAX_PROFILE_URL_LENGTH = 2048
 
 
 class MaigretEngine:
@@ -166,7 +169,10 @@ class MaigretSite:
         return f"{self.name} ({self.url_main})"
 
     def __is_equal_by_url_or_name(self, url_or_name_str: str):
-        lower_url_or_name_str = url_or_name_str.lower()
+        lower_url_or_name_str = url_or_name_str.strip().lower()
+        if not lower_url_or_name_str:
+            # "" is a substring of every url, so it used to equal every site
+            return False
         lower_url = self.url.lower()
         lower_name = self.name.lower()
         lower_url_main = self.url_main.lower()
@@ -237,6 +243,9 @@ class MaigretSite:
             url = url.split("#", 1)[0]
         if "?" not in self.url:
             url = url.split("?", 1)[0]
+        # No profile link is this long.
+        if len(url) > MAX_PROFILE_URL_LENGTH:
+            return None
         if self.url_regexp:
             match_groups = self.url_regexp.match(url)
             if match_groups:
@@ -262,7 +271,22 @@ class MaigretSite:
         _id = self.detect_username(url)
         if _id is None:
             return None
+        # Without a regexCheck a deeper path matches as well, so a link to a
+        # post (/alice/my-track) would give the name "alice/my-track". Keep a
+        # "/" only where it can belong to a name: in a query string, or on a
+        # site that has such accounts (XShaker's "tube/lily89").
+        is_in_path = "?" not in self.url.split("{username}", 1)[0]
+        if "/" in _id and is_in_path and "/" not in self.username_claimed:
+            return None
         _type = self.type
+        if _type == "username":
+            # A link on a profile page spells a non-ASCII name percent-encoded;
+            # searched as is, it would be encoded again (#459). An escaped "/"
+            # stays escaped: quote_username() keeps "/" as a path separator, so
+            # the decoded name would lead to a different page.
+            decoded = decode_percent_username(_id)
+            if "/" not in decoded:
+                _id = decoded
 
         return _id, _type
 
@@ -473,9 +497,9 @@ class MaigretDatabase:
             dict: Dictionary of filtered and ranked sites (base top slice plus mirrors),
             with site names as keys and MaigretSite objects as values
         """
-        normalized_names = list(map(str.lower, names))
-        normalized_tags = list(map(str.lower, tags))
-        normalized_excluded_tags = list(map(str.lower, excluded_tags))
+        normalized_names = [n.strip().lower() for n in names]
+        normalized_tags = [t.strip().lower() for t in tags]
+        normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names
@@ -589,7 +613,9 @@ class MaigretDatabase:
         # not leave a truncated database behind.
         tmp_name = f"{filename}.tmp"
         try:
-            with open(tmp_name, "w", encoding="utf-8") as f:
+            # db_meta.json hashes these bytes, so the newlines must not depend
+            # on the OS: text mode would write CRLF on Windows.
+            with open(tmp_name, "w", encoding="utf-8", newline="\n") as f:
                 f.write(json_data)
             os.replace(tmp_name, filename)
         except BaseException:
@@ -618,6 +644,15 @@ class MaigretDatabase:
 
                 engine = site_data[site_name].get("engine")
                 if engine:
+                    # A site naming an engine the database does not carry is a
+                    # reference error, not a missing attribute: saying so keeps
+                    # a hand-edited database's mistake findable.
+                    if engine not in self.engines_dict:
+                        raise ValueError(
+                            f"Problem parsing json content for site {site_name}: "
+                            f"unknown engine {engine!r}."
+                        )
+
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
                 self._sites.append(maigret_site)

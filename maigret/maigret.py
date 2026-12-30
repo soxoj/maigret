@@ -3,15 +3,22 @@ Maigret main module
 """
 
 import asyncio
+import importlib.util
 import logging
 import os
 import sys
 import platform
 import requests
-from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
+from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
-from maigret.utils import extract_usernames, read_input_file
+from maigret.utils import (
+    extract_usernames,
+    get_random_user_agent,
+    read_input_file,
+    split_tag_list,
+)
 
 try:
     from socid_extractor import extract, parse
@@ -26,9 +33,17 @@ except ImportError as e:
         "    python -m maigret <username>"
     ) from e
 
+try:
+    from socid_extractor.main import HEADERS
+except ImportError:
+    # Not a documented export, a later version may move it
+    HEADERS = {}
+
 
 from .__version__ import __version__
 from .checking import (
+    REQUESTS_TRANSPORT,
+    normalize_proxy_scheme,
     timeout_check,
     SUPPORTED_IDS,
     self_check,
@@ -42,6 +57,7 @@ from .notify import (
     QueryNotifyPrint,
     print_donate_banner,
     print_intro_banner,
+    printable_fields,
 )
 from .report import (
     save_csv_report,
@@ -67,13 +83,33 @@ from .utils import (
     decode_percent_username,
     get_dict_ascii_tree,
     has_dot_segment,
+    redact_proxy_url,
     report_filename_part,
+    validate_proxy_url,
 )
 from .settings import Settings
 from .permutator import Permute
 
 
-def extract_ids_from_page(url, logger, timeout=5) -> dict:
+def _fetch_page(url, headers, timeout, proxy) -> str:
+    if not proxy:
+        page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+        return page
+
+    # socid_extractor.parse() takes no proxy, so make the same request here
+    request_headers = dict(HEADERS or {'User-Agent': get_random_user_agent()})
+    request_headers.update(headers)
+    proxy = normalize_proxy_scheme(proxy, REQUESTS_TRANSPORT)
+    response = requests.get(
+        url,
+        headers=request_headers,
+        proxies={'http': proxy, 'https': proxy},
+        timeout=timeout,
+    )
+    return response.text
+
+
+def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
     results = {}
     # url, headers
     reqs: List[Tuple[str, set]] = [(url, set())]
@@ -89,7 +125,7 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
         url, headers = req
         print(f'Scanning webpage by URL {url}...')
         try:
-            page, _ = parse(url, cookies_str='', headers=headers, timeout=timeout)
+            page = _fetch_page(url, headers, timeout, proxy)
         except requests.exceptions.RequestException as e:
             if i == 0:
                 # The page the user asked for: let the caller report it.
@@ -103,7 +139,7 @@ def extract_ids_from_page(url, logger, timeout=5) -> dict:
         if not info:
             print('Nothing extracted')
         else:
-            print(get_dict_ascii_tree(info.items(), new_line=False), ' ')
+            print(get_dict_ascii_tree(printable_fields(info.items()), new_line=False), ' ')
         for k, v in info.items():
             # keys containing "username" are owned by extract_usernames() below,
             # which validates them; adding them here would bypass that check
@@ -626,6 +662,51 @@ def setup_arguments_parser(settings: Settings):
     return parser
 
 
+def _reports_directory_problem(report_dir: str, error: OSError) -> str:
+    """Name what is actually wrong with the reports directory.
+
+    The exception text alone misleads: a path that is a regular file fails with
+    EEXIST, so the old message told the user "File exists" about a directory
+    that cannot exist.
+    """
+    if os.path.exists(report_dir) and not os.path.isdir(report_dir):
+        return 'a file with that name is in the way, not a directory'
+    if isinstance(error, PermissionError):
+        return 'permission denied'
+    return error.strerror or str(error)
+
+
+def _warn_unusable_reports_dir(query_notify, report_dir: str, problem: str) -> None:
+    query_notify.warning(
+        f'Could not use the reports directory {report_dir}: {problem}.', '!'
+    )
+    if os.environ.get('SNAP'):
+        query_notify.warning(
+            'The snap can only write under your home directory or a connected '
+            'removable drive. Run maigret from a folder under your home, '
+            'or pass -fo PATH.',
+            '!',
+        )
+    else:
+        query_notify.warning(
+            'Run maigret from a writable directory, or pass -fo PATH.', '!'
+        )
+
+
+def _reports_dir_is_writable(report_dir: str) -> bool:
+    """True when a report file can actually be created in the directory."""
+    import tempfile
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=report_dir, prefix='.maigret-write-test-', suffix='.tmp'
+        ):
+            pass
+    except OSError:
+        return False
+    return True
+
+
 def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     """Persist the sites database, tolerating a read-only installation.
 
@@ -716,6 +797,19 @@ def format_run_flags(args) -> List[str]:
     return flags
 
 
+def check_optional_report_backends(args, arg_parser):
+    """Optional report backends: fail before a long search, not after it."""
+    for flag, module, package in (
+        ("xmind", "xmind", "XMind"),
+        ("graph", "pyvis", "pyvis"),
+    ):
+        if getattr(args, flag) and importlib.util.find_spec(module) is None:
+            arg_parser.error(
+                f"--{flag} needs the optional '{package}' package "
+                f"(pip install {package})"
+            )
+
+
 async def main():
     # Logging
     log_level = logging.ERROR
@@ -737,12 +831,38 @@ async def main():
 
     arg_parser = setup_arguments_parser(settings)
     args = arg_parser.parse_args()
+    # --timeout is checked by timeout_check, but argparse only runs a type
+    # converter on a default when that default is a string. A numeric timeout
+    # from a settings file is used as it is, so a negative one makes every
+    # request fail and the run still exits 0, and null ends in a traceback.
+    try:
+        args.timeout = timeout_check(args.timeout)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
+    except TypeError:
+        arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
     if args.retries < 0:
         arg_parser.error("--retries must be zero or greater")
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
+    if args.proxy:
+        proxy_error = validate_proxy_url(args.proxy)
+        if proxy_error:
+            arg_parser.error(proxy_error)
+    # Same check for the Tor and I2P gateways. A malformed value used to
+    # surface only inside each worker, as a traceback per site, and the run
+    # still ended with exit code 0. An empty value keeps meaning "no gateway".
+    for option, gateway in (
+        ("--tor-proxy", args.tor_proxy),
+        ("--i2p-proxy", args.i2p_proxy),
+    ):
+        if gateway:
+            gateway_error = validate_proxy_url(gateway, option=option)
+            if gateway_error:
+                arg_parser.error(gateway_error)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
+    check_optional_report_backends(args, arg_parser)
     if args.permute and args.id_type == 'username':
         permute_names = {u for u in args.username if u and u != '-'}
         if len(permute_names) > Permute.MAX_ELEMENTS:
@@ -757,9 +877,26 @@ async def main():
             input_entries = read_input_file(args.input_file, SUPPORTED_IDS)
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
+        except UnicodeDecodeError as e:
+            # The file is read as UTF-8. A list saved as Latin-1 or as UTF-16
+            # (Notepad "Unicode") used to end in a crash report instead.
+            arg_parser.error(
+                f"can't read input file: {args.input_file}: {e}; "
+                "save it as UTF-8"
+            )
 
-    if args.cookie_file and not os.path.isfile(args.cookie_file):
-        arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+    if args.cookie_file:
+        if not os.path.isfile(args.cookie_file):
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}")
+        try:
+            MozillaCookieJar(args.cookie_file).load(
+                ignore_discard=True, ignore_expires=True
+            )
+        except (OSError, ValueError) as e:
+            # OSError covers LoadError for a file that is not in Netscape
+            # format; a binary file makes the parser raise UnicodeDecodeError,
+            # which is a ValueError, and used to end in a traceback.
+            arg_parser.error(f"can't read cookie file: {args.cookie_file}: {e}")
 
     # Resolve Cloudflare webgate config (CLI flag OR settings.cloudflare_bypass.enabled)
     cf_bypass_config = build_cloudflare_bypass_config(
@@ -784,9 +921,13 @@ async def main():
         log_level = logging.WARNING
     logger.setLevel(log_level)
 
-    # Usernames initial list
+    # Usernames initial list. Shell quoting leaves whitespace on a value
+    # easily (maigret "alice " or an empty variable expanded into an argument),
+    # and a value that is only whitespace is not a username: it used to be
+    # searched for like any other.
     usernames = {}
-    for u in args.username:
+    for raw in args.username:
+        u = raw.strip()
         if not u or u == '-':
             continue
         # A name pasted URL-encoded is searched as the real name (#459)
@@ -810,28 +951,50 @@ async def main():
         if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
             targets[(name, id_type)] = None
 
+    # A command-line argument or stdin that is not valid UTF-8 reaches Python
+    # with surrogate escapes (sys.argv and sys.stdin decode with
+    # surrogateescape). Such a name cannot be put in a URL: quote_username
+    # raised UnicodeEncodeError for every site, each check ended as "Request
+    # failed" and the run still exited 0.
+    for name, _ in targets:
+        if any("\ud800" <= char <= "\udfff" for char in name):
+            arg_parser.error(f"username {ascii(name)} is not valid UTF-8")
+
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
 
     # Make prompts
     if args.proxy is not None:
-        print("Using the proxy: " + args.proxy)
+        print("Using the proxy: " + redact_proxy_url(args.proxy))
+    if args.with_domains and args.proxy:
+        print(
+            "Warning: domain checks (--with-domains) are skipped: DNS lookups "
+            "cannot go through the proxy."
+        )
 
 
     if args.parse_url:
         try:
             extracted_ids = extract_ids_from_page(
-                args.parse_url, logger, timeout=args.timeout
+                args.parse_url, logger, timeout=args.timeout, proxy=args.proxy
             )
         except requests.exceptions.RequestException as error:
             arg_parser.error(f"can't parse page {args.parse_url}: {error}")
         targets.update(dict.fromkeys(extracted_ids.items()))
 
     if args.tags:
-        args.tags = list(set(str(args.tags).split(',')))
+        tags_given = args.tags
+        args.tags = split_tag_list(args.tags)
+        if not args.tags:
+            # --tags was given and nothing usable is left of it. An empty list
+            # means "no filter", so carrying on would widen the search to every
+            # site; a typo in the filter must not do that.
+            arg_parser.error(
+                f"--tags {tags_given!r} names no tag, so there are no sites to check"
+            )
 
     if args.exclude_tags:
-        args.exclude_tags = list(set(str(args.exclude_tags).split(',')))
+        args.exclude_tags = split_tag_list(args.exclude_tags)
     else:
         args.exclude_tags = []
 
@@ -985,28 +1148,48 @@ async def main():
     if args.stats:
         print(db.get_db_stats())
 
+    # The reports directory is only needed when a report is going to be
+    # written. A run that writes none (--stats, --self-check, a scan with no
+    # report flags) must not fail because the folder is unusable.
+    will_write_report = any(
+        (
+            args.xmind,
+            args.csv,
+            args.txt,
+            args.json,
+            args.html,
+            args.pdf,
+            args.md,
+            args.graph,
+            args.neo4j,
+        )
+    )
+
     report_dir = path.join(os.getcwd(), args.folderoutput)
 
-    # Make reports folder is not exists
-    try:
-        os.makedirs(report_dir, exist_ok=True)
-    except OSError as e:
-        logger.error(str(e))
-        query_notify.warning(
-            f'Could not create the reports directory {report_dir}: {e.strerror}.', '!'
-        )
-        if os.environ.get('SNAP'):
-            query_notify.warning(
-                'The snap can only write under your home directory or a connected '
-                'removable drive. Run maigret from a folder under your home, '
-                'or pass -fo PATH.',
-                '!',
+    if will_write_report:
+        # Make reports folder if it does not exist
+        try:
+            os.makedirs(report_dir, exist_ok=True)
+        except OSError as e:
+            logger.error(str(e))
+            _warn_unusable_reports_dir(
+                query_notify, report_dir, _reports_directory_problem(report_dir, e)
             )
-        else:
-            query_notify.warning(
-                'Run maigret from a writable directory, or pass -fo PATH.', '!'
+            sys.exit(2)
+
+        # An existing directory can still be unusable, and finding that out
+        # when the first report is written turns into a traceback after the
+        # whole scan has run. Check before the search starts.
+        if not os.path.isdir(report_dir):
+            _warn_unusable_reports_dir(
+                query_notify, report_dir, 'it is not a directory'
             )
-        sys.exit(2)
+            sys.exit(2)
+
+        if not _reports_dir_is_writable(report_dir):
+            _warn_unusable_reports_dir(query_notify, report_dir, 'it is not writable')
+            sys.exit(2)
 
     # Define one report filename template
     # The template goes through str.format below, so braces in the folder name
@@ -1021,9 +1204,21 @@ async def main():
         from maigret.web.app import app
 
         app.config["MAIGRET_DB_FILE"] = db_file
+        app.config["PROXY_URL"] = args.proxy
+        app.config["TOR_PROXY_URL"] = args.tor_proxy
+        app.config["I2P_PROXY_URL"] = args.i2p_proxy
+        app.config["CLOUDFLARE_BYPASS"] = args.cloudflare_bypass
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
+
+        # Out of range, the port is not refused: a negative one ends in an
+        # OverflowError traceback, and one above 65535 is taken modulo 65536,
+        # so the server comes up on a port nobody asked for.
+        if not 1 <= port <= 65535:
+            arg_parser.error(
+                f"--web port must be between 1 and 65535, got {port}"
+            )
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
@@ -1031,9 +1226,21 @@ async def main():
         return
 
     if not targets:
-        # magic params to exit after init
-        query_notify.warning('No usernames to check, exiting.')
-        sys.exit(0)
+        # Nothing to search for. Actions that only need the database (--stats,
+        # --self-check) and the '-' magic value exit quietly, as before. But
+        # when a search was asked for and nothing usable survived, exiting 0
+        # told a script that piped an empty list that the scan had succeeded.
+        asked_for_a_search = (
+            bool([u for u in args.username if u.strip() != '-'])
+            or bool(args.input_file)
+        )
+        if not asked_for_a_search:
+            query_notify.warning('No usernames to check, exiting.')
+            sys.exit(0)
+        arg_parser.error(
+            'no usernames to check: pass at least one username, or - to load '
+            'the database and exit'
+        )
 
     if len(usernames) > 1 and args.permute and args.id_type == 'username':
         query_notify.warning(
@@ -1073,7 +1280,7 @@ async def main():
             )
 
     already_checked = set()
-    general_results = []
+    general_results: List[Any] = []
     interrupted = False
 
     # Install our own SIGINT handler. asyncio.run installs a default one
@@ -1195,18 +1402,16 @@ async def main():
             results = partial_results
             partial_count = len(partial_results)
             remaining = len(targets) + 1
-            general_results.append((username, id_type, results))
-            total_so_far = sum(len(d) for _, _, d in general_results)
+            total_so_far = partial_count + sum(len(d) for _, _, d in general_results)
             query_notify.warning(
                 f'Search interrupted by user (Ctrl+C). Kept {partial_count} '
                 f'partial site result(s) for "{username}"; skipping {remaining} '
                 f'remaining target(s); generating report from '
                 f'{total_so_far} total site result(s) across '
-                f'{len(general_results)} username(s). '
+                f'{len(general_results) + 1} username(s). '
                 f'Press Ctrl+C again to exit without a report.',
                 symbol='!',
             )
-            break
         finally:
             _current_search_task[0] = None
 
@@ -1294,7 +1499,7 @@ async def main():
             file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(username=file_username, postfix='.pdf')
             try:
-                save_pdf_report(filename, report_context)
+                save_pdf_report(filename, report_context, proxy=args.proxy)
             except RuntimeError as e:
                 query_notify.warning(str(e))
             else:
@@ -1360,6 +1565,7 @@ async def main():
                     api_base_url=getattr(
                         settings, 'openai_api_base_url', 'https://api.openai.com/v1'
                     ),
+                    proxy=args.proxy,
                 )
             except Exception as e:
                 query_notify.warning(f'AI analysis failed: {e}')

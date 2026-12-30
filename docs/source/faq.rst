@@ -95,7 +95,9 @@ parallel with the normal HTTP checks. The current set is
 
 The flag is marked **experimental**: DNS-only checks can flag parking
 domains and catch-all wildcards as if the username were registered, so
-treat hits as a lead rather than confirmation.
+treat hits as a lead rather than confirmation. When ``--proxy`` is set,
+the domain checks are skipped, because DNS lookups cannot go through the
+proxy and would disclose the username to your resolver.
 
 If your task is wider DNS reconnaissance — subdomain enumeration, WHOIS
 history, typo-squatting — Maigret is the wrong tool. Established

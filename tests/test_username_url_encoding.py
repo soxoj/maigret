@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from maigret.checking import maigret
+from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretSite
 from maigret.utils import (
     decode_percent_username,
@@ -193,3 +194,35 @@ def test_cli_decodes_percent_encoded_names_from_args_and_input_file(tmp_path, mo
         pass
     assert 'Алек' in seen and 'Борис' in seen
     assert 'plain' not in seen
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"url": "http://{username}.example.com/"},
+        {
+            "url": "http://example.com/{username}",
+            "urlProbe": "http://{username}.example.com/",
+        },
+    ],
+)
+async def test_username_with_a_slash_is_not_checked_as_a_subdomain(fields, monkeypatch):
+    asked = []
+
+    async def resolve(self, host, port=0, family=0):
+        asked.append(host)
+        raise OSError("no network in tests")
+
+    monkeypatch.setattr("aiohttp.resolver.ThreadedResolver.resolve", resolve)
+    site = MaigretSite("Example", {"urlMain": "http://example.com", **fields})
+
+    results = await maigret(
+        username="some/name",
+        site_dict={"Example": site},
+        logger=logging.getLogger(__name__),
+        timeout=5,
+        dns_resolver="threaded",
+    )
+
+    assert asked == []
+    assert results["Example"]["status"].status == MaigretCheckStatus.ILLEGAL

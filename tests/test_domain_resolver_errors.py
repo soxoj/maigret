@@ -30,7 +30,7 @@ def domain_site():
     )
 
 
-async def search(retries=0, check_domains=True):
+async def search(retries=0, check_domains=True, proxy=None):
     return await checking.maigret(
         "synthetic",
         {"Domain": domain_site()},
@@ -38,6 +38,7 @@ async def search(retries=0, check_domains=True):
         query_notify=Mock(),
         no_progressbar=True,
         check_domains=check_domains,
+        proxy=proxy,
         retries=retries,
         timeout=1,
     )
@@ -126,3 +127,9 @@ def test_domain_query_advice_does_not_offer_http_only_resolver_flag():
     assert "domain" in advice
     assert "--dns-resolver" not in advice
     assert not errors.is_permanent("DNS query failed")
+
+
+async def test_proxy_skips_domain_checks_without_any_dns_lookup(resolver):
+    results = await search(proxy="http://127.0.0.1:8080")
+    assert results["Domain"]["status"].status == MaigretCheckStatus.ILLEGAL
+    resolver.query.assert_not_awaited()

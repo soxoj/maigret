@@ -8,7 +8,10 @@ rest of the line. What is printed has to be the page's text and nothing else.
 """
 
 import builtins
+import json
 import sys
+from importlib import import_module
+from unittest.mock import Mock
 
 import pytest
 
@@ -16,6 +19,9 @@ from maigret import notify as notify_module
 from maigret.errors import CheckError
 from maigret.notify import QueryNotifyPrint
 from maigret.result import MaigretCheckResult, MaigretCheckStatus
+
+# "from maigret import maigret" gives the function of the same name
+maigret_module = import_module("maigret.maigret")
 
 ESC = "\x1b"
 
@@ -129,6 +135,57 @@ def test_list_valued_field_is_sanitised_too():
 
     assert ESC not in out
     assert "http://a.example" in out and "http://b.example" in out
+
+
+def test_list_given_as_text_is_sanitised_after_it_is_parsed():
+    """socid_extractor returns lists as their repr(). The escapes in it are plain
+    text until the tree parses the list to print one item per line."""
+    links = ["http://a.example" + ESC + "[2J", "first\nsecond", "it's"]
+    out = QueryNotifyPrint(color=False).update(claimed({"links": str(links)}))
+
+    assert ESC not in out
+    assert "├─ http://a.example\n" in out
+    assert "├─ first second\n" in out
+    assert "└─ it's" in out
+
+
+def test_double_quoted_list_given_as_text_is_sanitised():
+    """Not every list text starts with ['. socid_extractor builds some with
+    json.dumps(), and repr() switches to double quotes when the first item
+    has an apostrophe in it."""
+    for text, first in [
+        (json.dumps(["http://a.example" + ESC + "[2J", "b"]), "http://a.example"),
+        (str(["O'Brien" + ESC + "[2J", "b"]), "O'Brien"),
+    ]:
+        assert text.startswith('["')
+        out = QueryNotifyPrint(color=False).update(claimed({"links": text}))
+
+        assert ESC not in out
+        assert "├─ " + first + "\n" in out
+        assert "└─ b" in out
+
+
+def test_list_text_is_sanitised_before_it_is_parsed():
+    """An escape in front of the first quote hides the list from the parser
+    until it is dropped."""
+    text = "[" + ESC + "[31m" + repr("http://a.example" + ESC + "[2J") + "]"
+    out = QueryNotifyPrint(color=False).update(claimed({"links": text}))
+
+    assert ESC not in out
+    assert "└─ http://a.example" in out
+
+
+def test_parse_output_is_sanitised(monkeypatch, capsys):
+    """--parse prints the same page-controlled fields outside the notifier."""
+    fields = {"fullname": "Bob" + ESC + "[2J", "links": str(["a" + ESC + "[2J"])}
+    monkeypatch.setattr(maigret_module, "_fetch_page", lambda *args: "page")
+    monkeypatch.setattr(maigret_module, "extract", lambda page: fields)
+    maigret_module.extract_ids_from_page("http://example.com/bob", Mock())
+
+    out = capsys.readouterr().out
+    assert ESC not in out
+    assert "fullname: Bob\n" in out
+    assert "─ a " in out
 
 
 def test_field_names_are_sanitised():
