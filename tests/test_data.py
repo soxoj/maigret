@@ -123,6 +123,44 @@ def test_cgtrader_disabled_behind_aws_waf(default_db):
     assert "aws_waf_js_challenge" in site.protection
 
 
+def test_wikiapiary_reload_page_is_an_error(default_db):
+    """While its proxy reloads, the site answers every username with HTTP 200
+    and the same waiting page (#3870)."""
+    from unittest.mock import Mock
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["wikiapiary.com"]
+    results_info = {
+        "username": "adam",
+        "parsing_enabled": False,
+        "url_user": site.url.replace("{username}", "adam"),
+    }
+    body = "<html><head><title>Applying edge configuration</title></head></html>"
+    result = process_site_result((body, 200, None), Mock(), Mock(), results_info, site)
+    assert result["status"].status == MaigretCheckStatus.UNKNOWN
+
+
+def test_dorisday_siteground_challenge_is_an_error(default_db):
+    """The host answers a client it takes for a bot with HTTP 202 and a redirect
+    to its captcha, which a status_code check reads as a found account (#3891)."""
+    from unittest.mock import Mock
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["dorisday.net/forum"]
+    results_info = {
+        "username": "embuywtibw",
+        "parsing_enabled": False,
+        "url_user": site.url.replace("{username}", "embuywtibw"),
+    }
+    body = (
+        '<html><head><link rel="icon" href="data:;"><meta http-equiv="refresh" '
+        'content="0;/.well-known/sgcaptcha/?r=%2F&y=ipc:192.0.2.1:1766122198.027">'
+        '</meta></head></html>'
+    )
+    result = process_site_result((body, 202, None), Mock(), Mock(), results_info, site)
+    assert result["status"].status == MaigretCheckStatus.UNKNOWN
+
+
 def _officiating_status(default_db, body, http_status, username):
     from unittest.mock import Mock
     from maigret.checking import process_site_result
