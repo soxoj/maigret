@@ -1622,6 +1622,69 @@ def test_get_plaintext_report_minimal():
     assert 'Interests' not in out
 
 
+def _username_results_with_ids(ids, username='alice'):
+    return [
+        (
+            username,
+            'username',
+            {'Site': {'status': copy.deepcopy(GOOD_RESULT), 'ids_usernames': ids}},
+        )
+    ]
+
+
+@pytest.mark.parametrize(
+    'found_id, shown',
+    [
+        ('bob\x1b[2J\x07', 'bob'),
+        ('b\u202eob', 'bob'),
+        ('bob\r\n[+] Fake', 'bob  [+] Fake'),
+        # an unterminated sequence must not swallow what follows the id
+        ('bob\x1b]0;title', 'bob'),
+        ('\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645', '\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645'),
+    ],
+)
+def test_text_report_ids_are_printable(found_id, shown):
+    """The ids come from profile pages, and the text report is printed."""
+    ids = {found_id: 'username', '123\x1b[31m': 'vk_id', 'carol': 'username'}
+    context = generate_report_context(_username_results_with_ids(ids))
+
+    assert get_plaintext_report(context).splitlines() == [
+        'Search by username alice returned 1 accounts.',
+        f"Found target's other IDs: {shown}, 123 (vk_id), carol.",
+        'Extended info extracted from 0 accounts.',
+    ]
+
+
+@pytest.mark.parametrize(
+    'ids, found',
+    [
+        ({'\x1b[2J': 'vk_id', '_': 'username'}, ["Found target's other IDs: _."]),
+        ({'\x1b[2J': 'vk_id', '\x07\n': 'gaia_id'}, []),
+        ({'\u200c': 'username', '\u200d \u200c': 'vk_id'}, []),
+    ],
+)
+def test_text_report_skips_ids_without_printable_text(ids, found):
+    context = generate_report_context(_username_results_with_ids(ids))
+
+    assert get_plaintext_report(context).splitlines() == [
+        'Search by username alice returned 1 accounts.',
+        *found,
+        'Extended info extracted from 0 accounts.',
+    ]
+
+
+def test_text_report_searched_username_is_printable():
+    """An id found on a page is searched next, so it gets a line of its own."""
+    context = generate_report_context(
+        _username_results_with_ids({}, username='bob\x1b]0;title')
+    )
+
+    assert get_plaintext_report(context).splitlines()[0] == (
+        'Search by username bob returned 1 accounts.'
+    )
+    assert context['username'] == 'bob\x1b]0;title'
+
+
 def _username_results_with_created_at(*created_ats):
     results = {}
     for i, created_at in enumerate(created_ats):
