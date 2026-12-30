@@ -1872,7 +1872,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
-                "content=\"Отзывы и оценки"
+                "\"publicId\":\""
             ],
             "absenceStrs": [
                 "Пользователь скрыл свою публичную страницу"
