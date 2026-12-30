@@ -584,7 +584,12 @@ class Submitter:
                     and unclaimed_status >= 400
                 )
                 site_data = {
-                    "url": url_exists.replace(supposed_username, '{username}'),
+                    "url": re.sub(
+                        re.escape(supposed_username),
+                        '{username}',
+                        url_exists,
+                        flags=re.IGNORECASE,
+                    ),
                     "urlMain": url_mainpage,
                     "usernameClaimed": supposed_username,
                     "usernameUnclaimed": non_exist_username,

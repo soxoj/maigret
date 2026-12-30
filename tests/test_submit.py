@@ -1009,3 +1009,28 @@ async def test_dialog_aborts_on_no_at_existing_site_prompt(tmp_path, monkeypatch
         await submitter.close()
 
     assert result is False
+
+
+@pytest.mark.asyncio
+async def test_dialog_templates_username_typed_in_another_case(settings):
+    from itertools import chain, repeat
+
+    db = MaigretDatabase()
+    args = Namespace(verbose=False, proxy=None, cookie_file=None, timeout=30)
+    logger = logging.getLogger("submit_case")
+    logger.setLevel(logging.ERROR)  # skips the optional header prompts
+    submitter = Submitter(db=db, settings=settings, logger=logger, args=args)
+    found = (["Welcome"], ["not found"], "Found", "zzrandomuser", 200, 404)
+    check = {"disabled": False, "issues": []}
+
+    with patch("builtins.input", side_effect=chain(["alice", "y"], repeat(""))), patch.object(
+        Submitter, "detect_known_engine", AsyncMock(return_value=([], ""))
+    ), patch.object(
+        Submitter, "check_features_manually", AsyncMock(return_value=found)
+    ), patch.object(
+        Submitter, "site_self_check", AsyncMock(return_value=check)
+    ):
+        await submitter.dialog("https://forum.example/Alice", None)
+    await submitter.close()
+
+    assert db.sites[0].url == "https://forum.example/{username}"
