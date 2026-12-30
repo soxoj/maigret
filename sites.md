@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-29. Maigret currently supports 31032 sites.
+The file was updated on 2026-12-30. Maigret currently supports 31033 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-29. Maigret currently supports 31032 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30020/31032 = 96.74%
-- **Check types:** message 20272 (67.53%), status_code 9675 (32.23%), response_url 73 (0.24%)
+- **Enabled sites:** 30022/31033 = 96.74%
+- **Check types:** message 20278 (67.54%), status_code 9671 (32.21%), response_url 73 (0.24%)
 - **Countries:** 101 tagged, 19170 sites (61.77%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13412/30020 = 44.68% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9675/30020 = 32.23% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3737/30020 = 12.45% (presence or absence strings, not both)
-- **Message checks without presence markers:** 306/30020 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13410/30022 = 44.67% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9671/30022 = 32.21% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3739/30022 = 12.45% (presence or absence strings, not both)
+- **Message checks without presence markers:** 306/30022 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-29. Maigret currently supports 31032 sites.
 
 ### Top 15 countries
 
-- (3510)	`ru`
+- (3508)	`ru`
 - (1483)	`de`
 - (872)	`fr`
 - (553)	`cn`
@@ -64,16 +64,16 @@ The file was updated on 2026-12-29. Maigret currently supports 31032 sites.
 - (1353)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1296)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1264)	`{urlMain}/u/{username} (Flarum)`
-- (923)	`/user/{username}`
+- (924)	`/user/{username}`
 - (829)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (747)	`/{username}`
+- (746)	`/{username}`
 - (741)	`/profile/{username}`
 - (741)	`{urlMain}/{username} (Gitea)`
 - (708)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (603)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (591)	`{urlMain}/a/{username} (PeerTube)`
 - (565)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
-- (526)	`/@{username}`
+- (527)	`/@{username}`
 - (516)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 - (505)	`{urlMain}/{username} (GitLab)`
 - (455)	`/u/{username}`
@@ -125,16 +125,16 @@ The file was updated on 2026-12-29. Maigret currently supports 31032 sites.
 - (3767)	`tech`
 - (2253)	`gaming`
 - (1976)	`social`
-- (1715)	`coding`
+- (1716)	`coding`
 - (1356)	`wiki`
 - (1150)	`hobby`
 - (1008)	`NO_TAGS` (non-standard)
 - (974)	`auto`
 - (895)	`video`
-- (871)	`education`
+- (872)	`education`
 - (707)	`sport`
 - (697)	`music`
-- (443)	`blog`
+- (444)	`blog`
 - (416)	`business`
 - (410)	`shopping`
 - (404)	`movies`
@@ -763,8 +763,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.wishlistr.com) [Wishlistr (https://www.wishlistr.com)](https://www.wishlistr.com)*: top 100K, apps, shopping, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.travelblog.org) [Travelblog (https://www.travelblog.org)](https://www.travelblog.org)*: top 100K, blog, travel*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.fatsecret.com) [Fatsecret (https://www.fatsecret.com)](https://www.fatsecret.com)*: top 100K, au*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by username) (https://uid.me/)](https://uid.me/)*: top 100K, ru*, search is disabled
-1. ![](https://www.google.com/s2/favicons?domain=https://uid.me/) [uID.me (by uguid) (https://uid.me/)](https://uid.me/)*: top 100K, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.cosmos.so/) [Cosmos (https://www.cosmos.so/)](https://www.cosmos.so/)*: top 100K, bookmarks, design*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.play56.net) [play56.net (https://www.play56.net)](https://www.play56.net)*: top 100K, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hardwareluxx.de) [hardwareluxx.de (https://www.hardwareluxx.de)](https://www.hardwareluxx.de)*: top 100K, forum, tech*
@@ -2799,6 +2797,9 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.parkrocker.net) [Parkrocker (https://www.parkrocker.net)](https://www.parkrocker.net)*: top 10M, de, forum*
 1. ![](https://www.google.com/s2/favicons?domain=http://dogster.ru/) [Dogster (http://dogster.ru/)](http://dogster.ru/)*: top 10M, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.dalnoboi.ru) [Dalnoboi (https://www.dalnoboi.ru)](https://www.dalnoboi.ru)*: top 10M, auto, ru*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://brunch.co.kr/) [Brunch (https://brunch.co.kr/)](https://brunch.co.kr/)*: top 100M, blog, kr, writing*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.acmicpc.net/) [Baekjoon (https://www.acmicpc.net/)](https://www.acmicpc.net/)*: top 100M, coding, kr*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.inflearn.com/) [Inflearn (https://www.inflearn.com/)](https://www.inflearn.com/)*: top 100M, education, kr*
 1. ![](https://www.google.com/s2/favicons?domain=https://music.163.com/) [NetEase Music (https://music.163.com/)](https://music.163.com/)*: top 100M, cn, music*
 1. ![](https://www.google.com/s2/favicons?domain=https://social.technet.microsoft.com) [MicrosoftTechNet (https://social.technet.microsoft.com)](https://social.technet.microsoft.com)*: top 100M, education, forum, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://social.msdn.microsoft.com) [social.msdn.microsoft.com (https://social.msdn.microsoft.com)](https://social.msdn.microsoft.com)*: top 100M, education, forum, tech*, search is disabled

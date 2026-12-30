@@ -144,7 +144,8 @@ async def test_all_modules_unreachable_actionable_error():
         ],
     }
     c = CloudflareWebgateChecker(logger=Mock(), config=config)
-    c.prepare(url="https://site/page", timeout=2)
+    # Windows retries a refused connection for about 2s before giving up
+    c.prepare(url="https://site/page", timeout=10)
     body, status, err = await c.check()
     assert err is not None
     assert err.type == "Webgate unavailable"
