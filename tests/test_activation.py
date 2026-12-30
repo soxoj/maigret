@@ -730,6 +730,7 @@ def test_activation_cache_ignores_corrupt_file(activation_db):
     assert logger.debug.called
 
 
+@pytest.mark.skipif(os.name == 'nt', reason='POSIX permissions only')
 def test_activation_cache_is_not_world_readable(activation_db):
     """The cache holds session credentials, so the umask must not decide."""
     logger = Mock()
@@ -742,7 +743,7 @@ def test_activation_cache_is_not_world_readable(activation_db):
     assert mode == 0o600, f"expected 0600, got {mode:o}"
 
 
-@pytest.mark.skipif(not hasattr(os, 'fchmod'), reason='POSIX permissions only')
+@pytest.mark.skipif(os.name == 'nt', reason='POSIX permissions only')
 def test_activation_cache_tightens_an_existing_world_readable_file(activation_db):
     logger = Mock()
     baseline = load_activation_cache(activation_db, logger)

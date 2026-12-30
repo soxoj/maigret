@@ -1,5 +1,39 @@
 {
     "sites": {
+        "Brunch": {
+            "url": "https://brunch.co.kr/@{username}",
+            "urlMain": "https://brunch.co.kr/",
+            "usernameClaimed": "brunch",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "blog",
+                "kr",
+                "writing"
+            ]
+        },
+        "Baekjoon": {
+            "url": "https://acmicpc.net/user/{username}",
+            "urlMain": "https://www.acmicpc.net/",
+            "usernameClaimed": "blue",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "coding",
+                "kr"
+            ]
+        },
+        "Inflearn": {
+            "url": "https://inflearn.com/users/@{username}",
+            "urlMain": "https://www.inflearn.com/",
+            "usernameClaimed": "inflearn",
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "status_code",
+            "tags": [
+                "education",
+                "kr"
+            ]
+        },
         "Codédex": {
             "url": "https://www.codedex.io/@{username}",
             "urlMain": "https://www.codedex.io",
@@ -374,7 +408,10 @@
             "urlMain": "https://en.wikipedia.org/",
             "url": "https://en.wikipedia.org/wiki/User:{username}",
             "usernameClaimed": "Jimbo_Wales",
-            "usernameUnclaimed": "Neverreg2847xyzq"
+            "usernameUnclaimed": "Neverreg2847xyzq",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "Google Maps": {
             "tags": [
@@ -1835,7 +1872,7 @@
             },
             "checkType": "message",
             "presenseStrs": [
-                "content=\"Отзывы и оценки"
+                "\"publicId\":\""
             ],
             "absenceStrs": [
                 "Пользователь скрыл свою публичную страницу"
@@ -14026,12 +14063,18 @@
                 "ru"
             ],
             "regexCheck": "^[^\\.]+$",
-            "checkType": "status_code",
+            "checkType": "message",
             "alexaRank": 14174,
             "urlMain": "https://www.nn.ru/",
             "url": "https://{username}.www.nn.ru/",
             "usernameClaimed": "blue",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"user-nick-row\""
+            ],
+            "absenceStrs": [
+                "Ошибка 404"
+            ]
         },
         "Liberapay": {
             "protection": [
@@ -20396,11 +20439,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "bitpapa.com": {
-            "absenceStrs": [
-                "/static/page-crash.svg"
-            ],
             "presenseStrs": [
-                "lbcUsername"
+                "data-testid=\"user-profile-page\""
             ],
             "url": "https://bitpapa.com/ru/user/{username}",
             "urlMain": "https://bitpapa.com",
@@ -21526,19 +21566,8 @@
         },
         "oshwlab.com": {
             "checkType": "message",
-            "absenceStrs": [
-                "<body>",
-                "error-wrap",
-                "error-part",
-                "btn-blue",
-                "  <title>error</title>"
-            ],
             "presenseStrs": [
-                "profile",
-                " style=",
-                " title=",
-                "Twitter",
-                "profile-header"
+                " - EasyEDA open source hardware lab</title>"
             ],
             "url": "https://oshwlab.com/{username}",
             "urlMain": "https://oshwlab.com",
@@ -30321,7 +30350,7 @@
             ],
             "checkType": "message",
             "presenseStrs": [
-                "สมัครสมาชิกเมื่อ"
+                "class=\"freelancer-profile-page"
             ],
             "urlMain": "https://www.freelancebay.com",
             "url": "https://www.freelancebay.com/freelancer/{username}",
@@ -31551,17 +31580,17 @@
         },
         "MapMyTracks": {
             "checkType": "message",
-            "absenceStrs": [
-                "Sorry, there is nothing to see here"
-            ],
             "presenseStrs": [
-                "Daily distance this week"
+                "class=\"profile-summary\""
             ],
             "url": "https://www.mapmytracks.com/{username}",
             "usernameClaimed": "uehkon89",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "maps"
+            ],
+            "absenceStrs": [
+                "Page not found"
             ]
         },
         "Marshmallow": {
@@ -74033,8 +74062,7 @@
             "url": "https://gitlab.caida.org/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"user-profile\"",
-                "class=\"cover-block user-cover-block\""
+                "class=\"user-profile-content\""
             ]
         },
         "gitlab.caltech.edu": {
@@ -76638,7 +76666,13 @@
             "usernameClaimed": "Enrique",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.pasion4x4rosario.com.ar/foro/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"viewprofile\""
+            ],
+            "absenceStrs": [
+                "El Usuario requerido no existe."
+            ]
         },
         "www.pb-f.com": {
             "tags": [
@@ -98570,8 +98604,10 @@
             "url": "https://stararmy.com/roleplay-forum/members/?username={username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"message-cell message-cell--user\"",
-                "class=\"message-user\""
+                "class=\"memberHeader-content"
+            ],
+            "absenceStrs": [
+                "Notable members"
             ]
         },
         "streakgaming.com/forum": {
@@ -115401,6 +115437,9 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://dorisday.net/forum/memberlist.php?mode=viewprofile&un={username}",
             "checkType": "status_code",
+            "errors": {
+                "/.well-known/sgcaptcha/": "Bot protection (SiteGround)"
+            },
             "alexaRank": 855205
         },
         "dungeon-master.com/forum": {
@@ -117145,7 +117184,10 @@
             "urlMain": "https://ar.wikinews.org",
             "usernameClaimed": "*SM*",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "ar.wikiquote.org": {
             "urlSubpath": "/wiki",
@@ -117155,7 +117197,10 @@
             "urlMain": "https://ar.wikiquote.org",
             "usernameClaimed": "CommonsDelinker",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "MediaWikiJson/w"
+            "engine": "MediaWikiJson/w",
+            "headers": {
+                "User-Agent": "maigret (+https://github.com/soxoj/maigret)"
+            }
         },
         "atlanticaforums.com": {
             "tags": [
@@ -137472,9 +137517,15 @@
             ],
             "url": "https://habbofeeling.nl/profiel/{username}",
             "urlMain": "https://habbofeeling.nl",
-            "checkType": "status_code",
+            "checkType": "message",
             "usernameClaimed": "jerimu",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"profile-identity\""
+            ],
+            "absenceStrs": [
+                "Niet gevonden"
+            ]
         },
         "HippeMamaClub": {
             "tags": [
@@ -183392,7 +183443,10 @@
             "usernameClaimed": "anniekate78",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.fanvue.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "\"page\":\"/[handle]\""
+            ]
         },
         "zotero.org": {
             "tags": [
@@ -186707,7 +186761,13 @@
             "usernameClaimed": "tuckercarlson",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://warmlink.io/@{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "property=\"og:url\" content=\"https://warmlink.io/@"
+            ],
+            "absenceStrs": [
+                "404: NOT_FOUND"
+            ]
         },
         "warru.io": {
             "urlMain": "https://warru.io",
@@ -309115,7 +309175,13 @@
             "usernameClaimed": "alinalando",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://telodosocial.it/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "id=\"profile-name\""
+            ],
+            "absenceStrs": [
+                "ERROR 404 - Not Found!"
+            ]
         },
         "thaigolfer.com": {
             "urlMain": "https://thaigolfer.com",
