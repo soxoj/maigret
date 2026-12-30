@@ -183438,7 +183438,10 @@
             "usernameClaimed": "anniekate78",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.fanvue.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "\"page\":\"/[handle]\""
+            ]
         },
         "zotero.org": {
             "tags": [
