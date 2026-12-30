@@ -19,7 +19,7 @@ The file was updated on 2026-12-30. Maigret currently supports 32109 sites.
 ### Coverage
 
 - **Enabled sites:** 31097/32109 = 96.85%
-- **Check types:** message 20837 (67.01%), status_code 9956 (32.02%), response_url 304 (0.98%)
+- **Check types:** message 20838 (67.01%), status_code 9956 (32.02%), response_url 303 (0.97%)
 - **Countries:** 102 tagged, 19955 sites (62.15%) have no country tag
 
 ### Check strength
@@ -65,16 +65,16 @@ The file was updated on 2026-12-30. Maigret currently supports 32109 sites.
 - (1294)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1254)	`{urlMain}/u/{username} (Flarum)`
 - (976)	`/profile/{username}`
-- (923)	`/user/{username}`
+- (922)	`/user/{username}`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (779)	`/{username}`
+- (778)	`/{username}`
 - (733)	`{urlMain}/{username} (Gitea)`
 - (702)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (600)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (590)	`{urlMain}/a/{username} (PeerTube)`
 - (564)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}/@{username} (Mastodon)`
-- (534)	`/@{username}`
+- (535)	`/@{username}`
 - (513)	`/u/{username}`
 - (511)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
 
@@ -3310,7 +3310,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=http://marchenkov.do.am) [marchenkov.do.am (http://marchenkov.do.am)](http://marchenkov.do.am)*: top 100M, business, crypto, finance*
 1. ![](https://www.google.com/s2/favicons?domain=http://fst-kolos.do.am) [fst-kolos.do.am (http://fst-kolos.do.am)](http://fst-kolos.do.am)*: top 100M, forum, hobby, social*
 1. ![](https://www.google.com/s2/favicons?domain=http://tom.do.am) [tom.do.am (http://tom.do.am)](http://tom.do.am)*: top 100M, books*
-1. ![](https://www.google.com/s2/favicons?domain=https://blogs.klerk.ru) [blogs.klerk.ru (https://blogs.klerk.ru)](https://blogs.klerk.ru)*: top 100M, blog, business, forum, ru*
+1. ![](https://www.google.com/s2/favicons?domain=https://blogsklerk.ru) [blogs.klerk.ru (https://blogsklerk.ru)](https://blogsklerk.ru)*: top 100M, blog, business, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=http://mycomputer.ks.ua) [mycomputer.ks.ua (http://mycomputer.ks.ua)](http://mycomputer.ks.ua)*: top 100M, tech, ua*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=http://andrei.moy.su) [andrei.moy.su (http://andrei.moy.su)](http://andrei.moy.su)*: top 100M, crypto, finance, ru, trading*
 1. ![](https://www.google.com/s2/favicons?domain=http://antivirus.moy.su) [antivirus.moy.su (http://antivirus.moy.su)](http://antivirus.moy.su)*: top 100M, forum, ru, tech*
@@ -3391,7 +3391,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.golfmonthly.com) [forums.golfmonthly.com (https://forums.golfmonthly.com)](https://forums.golfmonthly.com)*: top 100M, forum, gb, hobby, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.palemoon.org) [forum.palemoon.org (https://forum.palemoon.org)](https://forum.palemoon.org)*: top 100M, ca, forum*
 1. ![](https://www.google.com/s2/favicons?domain=http://forum.notebookreview.com) [NotebookReview (http://forum.notebookreview.com)](http://forum.notebookreview.com)*: top 100M, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://pubg.op.gg) [OP.GG [PUBG] (https://pubg.op.gg)](https://pubg.op.gg)*: top 100M, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://op.gg/pubg) [OP.GG [PUBG] (https://op.gg/pubg)](https://op.gg/pubg)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://valorant.op.gg) [OP.GG [Valorant] (https://valorant.op.gg)](https://valorant.op.gg)*: top 100M, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://discuss.inventables.com) [discuss.inventables.com (https://discuss.inventables.com)](https://discuss.inventables.com)*: top 100M, 3d, design, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forums.sonicretro.org) [forums.sonicretro.org (https://forums.sonicretro.org)](https://forums.sonicretro.org)*: top 100M, discussion, forum, gaming*
@@ -3723,7 +3723,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=) [8tracks.com ()]()*: top 100M, music, social, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=) [www.adultism.com ()]()*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=) [architizer.com ()]()*: top 100M, design, forum*
-1. ![](https://www.google.com/s2/favicons?domain=) [artfol.me ()]()*: top 100M, art, sharing, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://artfol.app) [artfol.me (https://artfol.app)](https://artfol.app)*: top 100M, art, sharing, social*
 1. ![](https://www.google.com/s2/favicons?domain=) [Byond ()]()*: top 100M, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://f3.cool/) [F3.cool (https://f3.cool/)](https://f3.cool/)*: top 100M, ru*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=) [Fabswingers ()]()*: top 100M, dating, social*

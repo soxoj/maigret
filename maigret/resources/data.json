@@ -12453,10 +12453,10 @@
         },
         "blogs.klerk.ru": {
             "presenseStrs": [
-                "profile-links"
+                " / Дневник</title>"
             ],
-            "url": "https://blogs.klerk.ru/users/{username}/",
-            "urlMain": "https://blogs.klerk.ru",
+            "url": "https://blogsklerk.ru/users/{username}/",
+            "urlMain": "https://blogsklerk.ru",
             "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "checkType": "message",
@@ -15614,15 +15614,18 @@
             ],
             "checkType": "message",
             "presenseStrs": [
-                "userNickname"
+                "PUBG Player Stats &amp; Ranking"
             ],
-            "absenceStrs": [
-                "notFoundPlayer"
-            ],
-            "url": "https://pubg.op.gg/user/{username}",
-            "urlMain": "https://pubg.op.gg",
+            "url": "https://op.gg/pubg/user/{username}",
+            "urlMain": "https://op.gg/pubg",
             "usernameClaimed": "Kevin_CH",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "absenceStrs": [
+                "Page Not Found | OP.GG"
+            ],
+            "errors": {
+                "<title>PUBG Stats Tracker": "Home page instead of a profile"
+            }
         },
         "OP.GG [Valorant]": {
             "tags": [
@@ -23570,12 +23573,18 @@
                 "finance",
                 "ru"
             ],
-            "checkType": "response_url",
+            "checkType": "message",
             "alexaRank": 328522,
             "urlMain": "https://donatepay.ru/",
-            "url": "https://donatepay.ru/don/{username}",
+            "url": "https://new.donatepay.ru/donate/{username}",
             "usernameClaimed": "red",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "property=\"profile:username\""
+            ],
+            "absenceStrs": [
+                "Стример не найден"
+            ]
         },
         "Voicesevas": {
             "tags": [
@@ -29635,19 +29644,20 @@
         "artfol.me": {
             "checkType": "message",
             "presenseStrs": [
-                "About"
-            ],
-            "absenceStrs": [
-                "This user does not exist"
+                " is on Artfol"
             ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://artfol.me/{username}",
+            "url": "https://artfol.app/@{username}",
             "tags": [
                 "art",
                 "sharing",
                 "social"
-            ]
+            ],
+            "absenceStrs": [
+                "User not found"
+            ],
+            "urlMain": "https://artfol.app"
         },
         "Byond": {
             "absenceStrs": [
