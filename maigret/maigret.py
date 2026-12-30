@@ -11,7 +11,7 @@ import platform
 import requests
 from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
 from http.cookiejar import MozillaCookieJar
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Set, Tuple
 import os.path as path
 from maigret.utils import (
     extract_usernames,
@@ -85,6 +85,7 @@ from .utils import (
     has_dot_segment,
     redact_proxy_url,
     report_filename_part,
+    unique_report_filename_part,
     validate_proxy_url,
 )
 from .settings import Settings
@@ -1281,6 +1282,7 @@ async def main():
 
     already_checked = set()
     general_results: List[Any] = []
+    used_report_names: Set[str] = set()
     interrupted = False
 
     # Install our own SIGINT handler. asyncio.run installs a default one
@@ -1433,30 +1435,31 @@ async def main():
             targets.update(dict.fromkeys(extracted_targets))
 
         # reporting for a one username
+        # The same value can be searched as two ID types, and different usernames
+        # can turn into the same file name: keep a report for each search.
+        file_username = unique_report_filename_part(
+            report_filename_part(username), used_report_names
+        )
         if args.xmind:
             username = username.replace('/', '_')
-            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(username=file_username, postfix='.xmind')
             save_xmind_report(filename, username, results)
             query_notify.warning(f'XMind report for {username} saved in {filename}')
 
         if args.csv:
             username = username.replace('/', '_')
-            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(username=file_username, postfix='.csv')
             save_csv_report(filename, username, results)
             query_notify.warning(f'CSV report for {username} saved in {filename}')
 
         if args.txt:
             username = username.replace('/', '_')
-            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(username=file_username, postfix='.txt')
             save_txt_report(filename, username, results)
             query_notify.warning(f'TXT report for {username} saved in {filename}')
 
         if args.json:
             username = username.replace('/', '_')
-            file_username = report_filename_part(username)
             filename = report_filepath_tpl.format(
                 username=file_username, postfix=f'_{args.json}.json'
             )

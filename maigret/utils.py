@@ -6,7 +6,7 @@ import re
 import random
 import string
 import sys
-from typing import Any, List, Optional, Tuple
+from typing import Any, List, Optional, Set, Tuple
 from urllib.parse import quote, unquote
 
 from markupsafe import Markup, escape
@@ -79,6 +79,23 @@ def report_filename_part(username: str) -> str:
     digest = hashlib.sha1(encoded).hexdigest()[:8]
     head = encoded[: _FILENAME_PART_MAX_BYTES - 9].decode("utf-8", errors="ignore")
     return f"{head}_{digest}"
+
+
+def unique_report_filename_part(filename_part: str, used: Set[str]) -> str:
+    """Add ``_2``, ``_3``... to a report file name part already used in this run.
+
+    Different results can share a name: the same value searched as two ID types,
+    or two usernames that differ only in a character replaced with ``_``. The
+    comparison ignores case, as some file systems do. The returned name is added
+    to ``used``.
+    """
+    unique = filename_part
+    suffix = 2
+    while unique.casefold() in used:
+        unique = f"{filename_part}_{suffix}"
+        suffix += 1
+    used.add(unique.casefold())
+    return unique
 
 
 DEFAULT_USER_AGENTS = [
