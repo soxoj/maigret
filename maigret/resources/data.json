@@ -20439,11 +20439,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7"
         },
         "bitpapa.com": {
-            "absenceStrs": [
-                "/static/page-crash.svg"
-            ],
             "presenseStrs": [
-                "lbcUsername"
+                "data-testid=\"user-profile-page\""
             ],
             "url": "https://bitpapa.com/ru/user/{username}",
             "urlMain": "https://bitpapa.com",
@@ -21569,19 +21566,8 @@
         },
         "oshwlab.com": {
             "checkType": "message",
-            "absenceStrs": [
-                "<body>",
-                "error-wrap",
-                "error-part",
-                "btn-blue",
-                "  <title>error</title>"
-            ],
             "presenseStrs": [
-                "profile",
-                " style=",
-                " title=",
-                "Twitter",
-                "profile-header"
+                " - EasyEDA open source hardware lab</title>"
             ],
             "url": "https://oshwlab.com/{username}",
             "urlMain": "https://oshwlab.com",
@@ -30364,7 +30350,7 @@
             ],
             "checkType": "message",
             "presenseStrs": [
-                "สมัครสมาชิกเมื่อ"
+                "class=\"freelancer-profile-page"
             ],
             "urlMain": "https://www.freelancebay.com",
             "url": "https://www.freelancebay.com/freelancer/{username}",
@@ -31594,17 +31580,17 @@
         },
         "MapMyTracks": {
             "checkType": "message",
-            "absenceStrs": [
-                "Sorry, there is nothing to see here"
-            ],
             "presenseStrs": [
-                "Daily distance this week"
+                "class=\"profile-summary\""
             ],
             "url": "https://www.mapmytracks.com/{username}",
             "usernameClaimed": "uehkon89",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "maps"
+            ],
+            "absenceStrs": [
+                "Page not found"
             ]
         },
         "Marshmallow": {
@@ -74076,8 +74062,7 @@
             "url": "https://gitlab.caida.org/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"user-profile\"",
-                "class=\"cover-block user-cover-block\""
+                "class=\"user-profile-content\""
             ]
         },
         "gitlab.caltech.edu": {
@@ -98619,8 +98604,10 @@
             "url": "https://stararmy.com/roleplay-forum/members/?username={username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"message-cell message-cell--user\"",
-                "class=\"message-user\""
+                "class=\"memberHeader-content"
+            ],
+            "absenceStrs": [
+                "Notable members"
             ]
         },
         "streakgaming.com/forum": {
