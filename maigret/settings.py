@@ -140,8 +140,16 @@ def _read_bundled_types() -> Dict[str, str]:
         value_type = _value_type(value)
         if value_type:
             types[key] = value_type
+        elif value is None and key in _NULL_DEFAULT_STRING_OPTIONS:
+            # Shipped as null, but read as a string (or left null) everywhere.
+            types[key] = "string"
     return types
 
+
+# Options whose bundled value is null, so the file gives no type to compare
+# with. Both hold a string or null; other types end the run in a traceback,
+# except cookie_jar_file: false, which switches the cookie file off.
+_NULL_DEFAULT_STRING_OPTIONS = ("proxy_url", "cookie_jar_file")
 
 BUNDLED_OPTION_TYPES: Dict[str, str] = _read_bundled_types()
 
@@ -212,6 +220,10 @@ class Settings:
                 continue
 
             if _breaks_the_run(value, expected):
+                return self._describe(filename, key, value, expected)
+            if key == "proxy_url" and value is False:
+                # false switches a string option off elsewhere, but a proxy
+                # switched off this way is printed as a proxy and crashes.
                 return self._describe(filename, key, value, expected)
 
         return None
