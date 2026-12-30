@@ -38477,7 +38477,10 @@
                 "finance",
                 "networking",
                 "social"
-            ]
+            ],
+            "errors": {
+                "<meta name=\"rynguard\"": "Bot protection"
+            }
         },
         "forum.leerlingen.com": {
             "urlSubpath": "/vbb",
@@ -44990,7 +44993,10 @@
             "presenseStrs": [
                 "\"username\":",
                 "class=\"userpoints_profile\""
-            ]
+            ],
+            "errors": {
+                "<title>BOL: Security check</title>": "Bot protection"
+            }
         },
         "forum.bmwsharkfest.org": {
             "tags": [
@@ -109967,7 +109973,10 @@
             "checkType": "message",
             "presenseStrs": [
                 "mode=viewprofile&amp;u="
-            ]
+            ],
+            "errors": {
+                "<title>Проверка браузера": "Bot protection"
+            }
         },
         "forum.inwestycje.kielce.pl": {
             "tags": [
@@ -159868,7 +159877,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "errors": {
+                "<title>IT-Connect - Security Check</title>": "Bot protection"
+            }
         },
         "ocdforums.org": {
             "engine": "Invision",
