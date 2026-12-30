@@ -76,7 +76,7 @@ from .report import (
 )
 from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
-from .sites import MaigretDatabase
+from .sites import MaigretDatabase, normalize_site_url
 from .submit import Submitter
 from .utils import (
     close_name_matches,
@@ -724,14 +724,14 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
 
 
 def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
-    """Site names and source names that ``--site`` can match."""
+    """Site names, source names, and main URLs that ``--site`` can match."""
     names: List[str] = []
     seen = set()
     for site in db.sites:
-        for value in (site.name, site.source):
+        for value in (site.name, site.source, site.url_main):
             if not value:
                 continue
-            key = value.lower()
+            key = value.strip().lower()
             if key not in seen:
                 names.append(value)
                 seen.add(key)
@@ -767,9 +767,16 @@ def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
 
 def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
     """Name unknown --site/--tags values and suggest close matches."""
-    known_lower = {item.lower() for item in known}
+    known_lower = {item.strip().lower() for item in known}
+    known_urls = (
+        {u for u in (normalize_site_url(item) for item in known) if u}
+        if kind == "site"
+        else set()
+    )
     for value in values:
-        if value.lower() in known_lower:
+        normalized = value.strip().lower()
+        normalized_url = normalize_site_url(value) if kind == "site" else ""
+        if normalized in known_lower or (normalized_url and normalized_url in known_urls):
             continue
         message = f"Unknown {kind}: {value}"
         suggestions = close_name_matches(value, known)
