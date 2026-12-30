@@ -24,7 +24,11 @@ LATIN1_NAME = b"jos\xe9"
 
 
 def run(tmp_path, args, stdin=None):
-    env = dict(os.environ, PYTHONPATH=PACKAGE_PARENT)
+    # Pin the locale: under e.g. en_US.UTF-8 stdin decodes strictly, so the
+    # invalid line fails earlier with "can't read input file". PYTHONIOENCODING
+    # would override the locale's stdin error handler, so drop it.
+    env = dict(os.environ, PYTHONPATH=PACKAGE_PARENT, LC_ALL="C.UTF-8")
+    env.pop("PYTHONIOENCODING", None)
     return subprocess.run(
         [os.fsencode(sys.executable), b"-m", b"maigret"]
         + args
