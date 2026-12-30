@@ -370,7 +370,7 @@ class SimpleAiohttpChecker(CheckerBase):
         # the same setting on both code paths.
         resolver = ThreadedResolver() if self.dns_resolver == 'threaded' else None
         if self.proxy:
-            connector = ProxyConnector.from_url(self.proxy, resolver=resolver) if resolver else ProxyConnector.from_url(self.proxy)
+            connector = ProxyConnector.from_url(self.proxy, resolver=resolver, ssl=ssl_context) if resolver else ProxyConnector.from_url(self.proxy, ssl=ssl_context)
         else:
             connector = TCPConnector(ssl=ssl_context, resolver=resolver) if resolver else TCPConnector(ssl=ssl_context)
 
@@ -514,6 +514,10 @@ class CurlCffiChecker(CheckerBase):
                         'allow_redirects': self.allow_redirects,
                         'timeout': self.timeout if self.timeout else 10,
                         'impersonate': self.browser_emulate,
+                        # #3547: tls_fingerprint sites can have invalid or
+                        # expired certificates; skip verification while
+                        # keeping the impersonated TLS handshake.
+                        'verify': False,
                     }
                     if self.payload and self.method.lower() == 'post':
                         # same body encoding as SimpleAiohttpChecker

@@ -2476,3 +2476,86 @@ def test_extract_ids_data_without_request_url_support(monkeypatch):
 
     monkeypatch.setattr(checking_mod, 'extract', lambda html: {'uid': '2'})
     assert extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://x.example/') == {'uid': '2'}
+
+
+# --- Regression for #3547: proxied aiohttp checks must reuse the CERT_NONE
+# ssl context for the target connection, and curl_cffi requests must skip
+# certificate verification.
+
+@pytest.mark.asyncio
+async def test_aiohttp_proxy_passes_cert_none_ssl_context_to_proxy_connector(monkeypatch):
+    """With --proxy, ProxyConnector.from_url must receive the same ssl
+    context (CERT_NONE) that the non-proxied path passes to TCPConnector."""
+    import ssl as ssl_module
+
+    import maigret.checking as mc
+
+    captured = {}
+
+    def fake_from_url(url, **kwargs):
+        captured.update(kwargs)
+        return Mock(name="connector")
+
+    monkeypatch.setattr("aiohttp_socks.ProxyConnector.from_url", fake_from_url)
+
+    class FakeSession:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return Mock()
+
+        async def __aexit__(self, *args):
+            return False
+
+    monkeypatch.setattr(mc, "ClientSession", FakeSession)
+
+    async def fake_make_request(self, *args, **kwargs):
+        return "", 200, None
+
+    monkeypatch.setattr(mc.SimpleAiohttpChecker, "_make_request", fake_make_request)
+
+    checker = mc.SimpleAiohttpChecker(logger=Mock(), proxy="http://proxy.example:8080")
+    checker.prepare("https://example.com/alice")
+    await checker.check()
+
+    assert "ssl" in captured
+    assert captured["ssl"].verify_mode == ssl_module.CERT_NONE
+    assert captured["ssl"].check_hostname is False
+
+
+@pytest.mark.asyncio
+async def test_curl_cffi_checker_request_disables_cert_verification(monkeypatch):
+    """curl_cffi requests must pass verify=False so tls_fingerprint sites
+    with invalid certificates are checked instead of erroring out."""
+    import maigret.checking as mc
+
+    recorded = {}
+
+    class FakeResponse:
+        status_code = 200
+
+        def text(self):
+            return "ok"
+
+    class FakeSession:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def get(self, **kwargs):
+            recorded.update(kwargs)
+            return FakeResponse()
+
+    monkeypatch.setattr(mc, "CurlCffiAsyncSession", FakeSession)
+
+    checker = mc.CurlCffiChecker(logger=Mock())
+    checker.prepare("https://example.com/alice")
+    await checker.check()
+
+    assert recorded.get("verify") is False
