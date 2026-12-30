@@ -75,6 +75,9 @@ COMMON_ERRORS = {
     # Anubis proof-of-work interstitial: serves HTTP 200 on every path, so
     # without this marker every username reads as claimed (joyreactor.cc).
     '/.within.website/x/': CheckError('Bot protection', 'Anubis challenge'),
+    # SiteGround's sg-captcha challenge redirects to this path and serves a
+    # tiny page (often with HTTP 200/202) on every profile URL.
+    '/.well-known/sgcaptcha/': CheckError('Bot protection', 'SiteGround challenge'),
     # Same shape, different vendor: HTTP 202 + a JS proof-of-work (fixya.com).
     'window.POW_CHALLENGE_DATA': CheckError('Bot protection', 'PoW challenge'),
     '<title>Vercel Security Checkpoint</title>': CheckError(
