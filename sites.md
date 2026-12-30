@@ -18,16 +18,16 @@ The file was updated on 2026-12-30. Maigret currently supports 31266 sites.
 
 ### Coverage
 
-- **Enabled sites:** 30251/31266 = 96.75%
-- **Check types:** message 20544 (67.91%), status_code 9635 (31.85%), response_url 72 (0.24%)
+- **Enabled sites:** 30250/31266 = 96.75%
+- **Check types:** message 20543 (67.91%), status_code 9635 (31.85%), response_url 72 (0.24%)
 - **Countries:** 102 tagged, 19241 sites (61.54%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13442/30251 = 44.43% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9635/30251 = 31.85% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3807/30251 = 12.58% (presence or absence strings, not both)
-- **Message checks without presence markers:** 307/30251 = 1.01% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13441/30250 = 44.43% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9635/30250 = 31.85% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3806/30250 = 12.58% (presence or absence strings, not both)
+- **Message checks without presence markers:** 307/30250 = 1.01% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -687,7 +687,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.avforums.com) [Avforums (https://www.avforums.com)](https://www.avforums.com)*: top 100K, forum, gb*
 1. ![](https://www.google.com/s2/favicons?domain=http://www.mobypicture.com) [Mobypicture (http://www.mobypicture.com)](http://www.mobypicture.com)*: top 100K, photo*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://advego.com/) [Advego (https://advego.com/)](https://advego.com/)*: top 100K, freelance, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.nkj.ru/) [Nkj (https://www.nkj.ru/)](https://www.nkj.ru/)*: top 100K, ru, science*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.nkj.ru/) [Nkj (https://www.nkj.ru/)](https://www.nkj.ru/)*: top 100K, ru, science*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.hackthebox.com/) [HackTheBox (https://www.hackthebox.com/)](https://www.hackthebox.com/)*: top 100K, education, hacking*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://dlive.tv) [DLive (https://dlive.tv)](https://dlive.tv)*: top 100K, social, streaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.trakt.tv/) [Trakt (https://www.trakt.tv/)](https://www.trakt.tv/)*: top 100K, movies, social, streaming, video*, search is disabled
