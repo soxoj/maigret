@@ -715,6 +715,9 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     root or is mounted read-only. Returns False instead of raising, so a
     run that already produced its report doesn't die on a cache write.
     """
+    # save_to_file() writes nothing for a database loaded from a URL
+    if '://' in db_file:
+        return False
     try:
         db.save_to_file(db_file)
         return True
