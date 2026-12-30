@@ -51213,7 +51213,8 @@
             "usernameClaimed": "AronZaldyPidlaoan",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.wallz.gg/u/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "osfirsttimer.wiki": {
             "tags": [
@@ -54637,7 +54638,8 @@
             "urlMain": "https://discuss.dwolla.com",
             "usernameClaimed": "shreya",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "discuss.frappe.io": {
             "tags": [
@@ -57776,7 +57778,8 @@
             "urlMain": "https://community.tradovate.com",
             "usernameClaimed": "Alexander",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "community.transifex.com": {
             "tags": [
@@ -80147,7 +80150,8 @@
             "urlMain": "https://gitea.psichedelico.com",
             "usernameClaimed": "it-audit-047549",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "Gitea"
+            "engine": "Gitea",
+            "disabled": true
         },
         "gitea.nehmer.net": {
             "tags": [
@@ -90276,7 +90280,10 @@
             "usernameClaimed": "mazzy",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://club-almera.ru/memberlist.php?mode=viewprofile&un={username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "Для просмотра профилей вы должны быть авторизованы.": "Login required"
+            }
         },
         "clubxantia.es": {
             "tags": [
@@ -101915,7 +101922,8 @@
             "usernameClaimed": "forks",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://git.nwex.de/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "git.outfoxxed.me": {
             "tags": [
@@ -106013,7 +106021,10 @@
             "usernameClaimed": "sharkisha",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://community.gaytor.rent/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "id=\"dc-login-form\"": "Login required"
+            }
         },
         "community.oldworld.app": {
             "tags": [
@@ -122046,7 +122057,10 @@
             "usernameClaimed": "dujambon",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://planete-warez.net/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "\"template\":{\"name\":\"login\"": "Login required"
+            }
         },
         "scope.flarum.cloud": {
             "tags": [
@@ -144198,7 +144212,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "errors": {
+                "data-template=\"login\"": "Login required"
+            }
         },
         "cbc9.tplinkdns.com": {
             "engine": "Discourse",
@@ -159937,7 +159954,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "errors": {
+                "Only registered members are allowed to access this section": "Login required"
+            }
         },
         "mastodon.au": {
             "engine": "Mastodon",
@@ -169260,7 +169280,8 @@
             "engine": "DLE",
             "urlMain": "https://actualites.cava.tn",
             "usernameClaimed": "cava.tn",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "advena.page": {
             "engine": "Misskey",
@@ -170814,7 +170835,8 @@
             "engine": "DLE",
             "urlMain": "https://gelisimakademisi.net",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "gfx-hub.cc": {
             "engine": "DLE",
@@ -186619,7 +186641,8 @@
             "usernameClaimed": "gerald-quiambao",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://beforeyouapply.com/user/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "beltchecker.com": {
             "urlMain": "https://beltchecker.com",
@@ -190863,7 +190886,8 @@
             "usernameClaimed": "gilberto-moreno",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://streak.club/u/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "disabled": true
         },
         "streamingfaith.app": {
             "urlMain": "https://streamingfaith.app",
@@ -195409,7 +195433,10 @@
             "usernameClaimed": "agent007",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.wyluzowany.pl/profile/{username}",
-            "checkType": "status_code"
+            "checkType": "status_code",
+            "errors": {
+                "/__nodea/verify-js": "Bot protection"
+            }
         },
         "x-memes.com": {
             "urlMain": "https://x-memes.com",
@@ -206634,7 +206661,8 @@
             "tags": [
                 "az",
                 "music"
-            ]
+            ],
+            "disabled": true
         },
         "muzfy.net": {
             "urlMain": "https://muzfy.net",
@@ -261622,7 +261650,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "errors": {
+                "Only registered members are allowed to access this section": "Login required"
+            }
         },
         "kosana.xn--12cahmf3f2dkdca5fnve5dwa4f0a3m1g.com": {
             "engine": "SMF",
@@ -298084,7 +298115,8 @@
             "tags": [
                 "forum",
                 "tech"
-            ]
+            ],
+            "disabled": true
         },
         "liuhecaishequ.com": {
             "engine": "Flarum",
@@ -305611,6 +305643,9 @@
                 "forum",
                 "medicine",
                 "ru"
+            ],
+            "presenseStrs": [
+                "Просмотр профиля"
             ]
         },
         "mafia-game.ru/forum": {
@@ -305762,7 +305797,8 @@
             "tags": [
                 "forum",
                 "photo"
-            ]
+            ],
+            "disabled": true
         },
         "womanbum.ru/forum": {
             "urlSubpath": "/forum",
@@ -348884,7 +348920,9 @@
                 "checkType": "message",
                 "url": "{urlMain}/u/{username}/summary",
                 "errors": {
-                    "An account is required. Please create an account or log in to continue.": "Login required"
+                    "An account is required. Please create an account or log in to continue.": "Login required",
+                    "login_required\\\":true": "Login required",
+                    "login_required\\&quot;:true": "Login required"
                 }
             },
             "presenseStrs": [
@@ -349162,7 +349200,8 @@
                     "Profilini görüntülemek istediğiniz üye bulunamadı.",
                     "您查询的帐号资料不存在。",
                     "العضو الذي تحاول أن مشاهد معلوماته الشخصية غير موجود.",
-                    "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।"
+                    "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।",
+                    "dessen Profil Sie anschauen möchten, existiert nicht"
                 ],
                 "errors": {
                     "Many apologies, but you can't view profiles.": "Profiles are hidden from guests"
