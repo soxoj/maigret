@@ -13,6 +13,8 @@ SETTINGS_FILES_PATHS = [
     path.expanduser('~/.maigret/settings.json'),
     path.join(os.getcwd(), 'settings.json'),
 ]
+# May come with an untrusted folder, so it cannot choose where updates come from.
+CWD_SETTINGS_PATH = SETTINGS_FILES_PATHS[-1]
 
 
 # How a value is described to the user when it has the wrong type. Derived from
@@ -284,6 +286,16 @@ class Settings:
                 return False, ValueError(
                     f"Problem with parsing json contents of "
                     f"settings file '{filename}':  Settings must be a JSON object."
+                )
+
+            if (
+                filename == CWD_SETTINGS_PATH
+                and data.pop('db_update_meta_url', None) is not None
+            ):
+                print(
+                    f"Warning: ignoring db_update_meta_url from '{filename}'; "
+                    "set it in ~/.maigret/settings.json instead.",
+                    file=sys.stderr,
                 )
 
             problem = self._type_problem(filename, data)
