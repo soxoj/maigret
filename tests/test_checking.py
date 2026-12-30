@@ -987,6 +987,18 @@ def fake_curl_cffi(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_curl_cffi_disables_certificate_verification(fake_curl_cffi):
+    """TLS-fingerprint checks keep the browser handshake but skip certificate validation."""
+    from maigret.checking import CurlCffiChecker
+
+    checker = CurlCffiChecker(logger=Mock(), browser_emulate='chrome')
+    checker.prepare(url='https://expired.badssl.com/', headers=None, method='get')
+    await checker.check()
+
+    assert fake_curl_cffi.last_init_kwargs['verify'] is False
+
+
+@pytest.mark.asyncio
 async def test_curl_cffi_strips_random_user_agent_to_let_impersonation_drive_ua(fake_curl_cffi):
     """Regression: maigret used to forward `get_random_user_agent()` (often Chrome 91)
     to curl_cffi alongside `impersonate="chrome"` (Chrome 131 TLS). Cloudflare composite
@@ -1236,6 +1248,42 @@ async def test_curl_cffi_gives_up_as_connecting_failure_after_retry(monkeypatch)
 
     assert _AlwaysRaisingCurlSession.calls == 2  # initial attempt + one retry, then gives up
     assert error.type == 'Connecting failure'
+
+
+# -----------------------------------------------------------------------------
+# Invalid-certificate proxy path
+# -----------------------------------------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_proxy_connector_receives_ssl_context_with_verification_disabled(monkeypatch):
+    from maigret import checking
+
+    captured = []
+
+    class _DummyConnector:
+        _loop = None
+        closed = False
+
+        async def close(self):
+            pass
+
+    class _ProxyConnector:
+        @classmethod
+        def from_url(cls, url, **kwargs):
+            captured.append((url, kwargs))
+            return _DummyConnector()
+
+    monkeypatch.setattr('aiohttp_socks.ProxyConnector', _ProxyConnector)
+    checker = checking.SimpleAiohttpChecker(logger=Mock(), proxy='socks5://proxy.example:1080')
+    checker.prepare(url='https://expired.badssl.com/')
+    try:
+        await checker.check()
+    except Exception:
+        pass
+
+    assert captured
+    assert captured[0][1]['ssl'].verify_mode == checking.ssl.CERT_NONE
 
 
 # -----------------------------------------------------------------------------
