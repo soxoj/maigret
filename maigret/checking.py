@@ -1440,6 +1440,13 @@ def get_failed_sites(results: Dict[str, SiteResult]) -> List[str]:
     return sites
 
 
+def _progress_bar_theme() -> str:
+    """Use an ASCII bar when stdout can't encode the default one, as with
+    redirected output on Windows."""
+    encoding = (getattr(sys.stdout, "encoding", None) or "").lower()
+    return "smooth" if encoding.startswith("utf") else "classic"
+
+
 async def maigret(
     username: str,
     site_dict: Dict[str, MaigretSite],
@@ -1642,6 +1649,7 @@ async def maigret(
         try:
             with alive_bar(
                 len(tasks_dict), title="Searching", force_tty=True,
+                theme=_progress_bar_theme(),
                 disable=no_progressbar, ctrl_c=False, enrich_print=False,
             ) as progress:
                 async for result in executor.run(list(tasks_dict.values())):  # type: ignore[arg-type]
@@ -1966,6 +1974,7 @@ async def self_check(
 
     if tasks:
         with alive_bar(len(tasks), title='Self-checking', force_tty=True,
+                       theme=_progress_bar_theme(),
                        disable=no_progressbar, ctrl_c=False, enrich_print=False) as progress:
             for site_name, f in tasks:
                 try:

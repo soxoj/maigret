@@ -2476,3 +2476,15 @@ def test_extract_ids_data_without_request_url_support(monkeypatch):
 
     monkeypatch.setattr(checking_mod, 'extract', lambda html: {'uid': '2'})
     assert extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://x.example/') == {'uid': '2'}
+
+
+def test_progress_bar_theme_follows_stdout_encoding(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from maigret.checking import _progress_bar_theme
+
+    monkeypatch.setattr(sys, "stdout", SimpleNamespace(encoding="cp1252"))
+    assert _progress_bar_theme() == "classic"
+    monkeypatch.setattr(sys, "stdout", SimpleNamespace(encoding="utf-8"))
+    assert _progress_bar_theme() == "smooth"
