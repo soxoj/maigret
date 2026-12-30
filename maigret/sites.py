@@ -29,6 +29,9 @@ def _requests_proxies(proxy: Optional[str]) -> Optional[Dict[str, str]]:
     return {'http': proxy, 'https': proxy}
 
 
+MAX_PROFILE_URL_LENGTH = 2048
+
+
 class MaigretEngine:
     site: Dict[str, Any] = {}
 
@@ -240,6 +243,9 @@ class MaigretSite:
             url = url.split("#", 1)[0]
         if "?" not in self.url:
             url = url.split("?", 1)[0]
+        # No profile link is this long.
+        if len(url) > MAX_PROFILE_URL_LENGTH:
+            return None
         if self.url_regexp:
             match_groups = self.url_regexp.match(url)
             if match_groups:
@@ -638,6 +644,15 @@ class MaigretDatabase:
 
                 engine = site_data[site_name].get("engine")
                 if engine:
+                    # A site naming an engine the database does not carry is a
+                    # reference error, not a missing attribute: saying so keeps
+                    # a hand-edited database's mistake findable.
+                    if engine not in self.engines_dict:
+                        raise ValueError(
+                            f"Problem parsing json content for site {site_name}: "
+                            f"unknown engine {engine!r}."
+                        )
+
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
                 self._sites.append(maigret_site)
