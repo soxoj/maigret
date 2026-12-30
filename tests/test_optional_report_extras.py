@@ -31,7 +31,7 @@ def run_without(module_names, script):
 
 def test_package_imports_and_cli_builds_without_report_extras():
     result = run_without(
-        ["reportlab", "html5lib", "platformdirs"],
+        ["reportlab", "html5lib"],
         """
 import maigret
 from maigret.maigret import setup_arguments_parser

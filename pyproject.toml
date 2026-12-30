@@ -86,6 +86,8 @@ pillow = [
  {version = ">=12.3.0", optional = true, python = "<3.11"},
 ]
 flask = {extras = ["async"], version = "^3.1.1"}
+# The web UI keeps its reports in the per-user data directory (maigret/web/app.py)
+platformdirs = "^4.3.8"
 curl-cffi = ">=0.16,<0.17.1"
 
 
