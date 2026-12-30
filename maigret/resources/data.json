@@ -31872,7 +31872,7 @@
                 "The page you are looking for cannot be found or is no longer available."
             ],
             "presenseStrs": [
-                "All posts by"
+                "<div class=\"Posts"
             ],
             "url": "https://naturalnews.com/author/{username}/",
             "usernameClaimed": "healthranger",
