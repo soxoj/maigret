@@ -25,6 +25,7 @@ from dateutil.parser import parse as parse_datetime_str
 from jinja2 import Template
 
 from .checking import SUPPORTED_IDS
+from .notify import _printable_text
 from .result import MaigretCheckStatus
 from .sites import MaigretDatabase
 from .utils import is_country_tag, CaseConverter, enrich_link_str, ascii_data_display
@@ -929,14 +930,23 @@ def generate_report_context(username_results: list):
                     tags[t] = tags.get(t, 0) + 1
 
         brief_text.append(
-            f"Search by {id_type} {username} returned {found_accounts} accounts."
+            f"Search by {id_type} {_printable_text(username)} "
+            f"returned {found_accounts} accounts."
         )
 
         if new_ids:
             ids_list = []
             for u, t in new_ids:
+                # Cleaned one by one: an unterminated escape sequence would
+                # take the rest of the brief with it.
+                u = _printable_text(u)
+                if not any(c.isprintable() and not c.isspace() for c in u):
+                    continue
                 ids_list.append(f"{u} ({t})" if t != "username" else u)
-            brief_text.append("Found target's other IDs: " + ", ".join(ids_list) + ".")
+            if ids_list:
+                brief_text.append(
+                    "Found target's other IDs: " + ", ".join(ids_list) + "."
+                )
 
     brief_text.append(f"Extended info extracted from {extended_info_count} accounts.")
 
