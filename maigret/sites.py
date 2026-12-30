@@ -650,7 +650,7 @@ class MaigretDatabase:
                     if engine not in self.engines_dict:
                         raise ValueError(
                             f"Problem parsing json content for site {site_name}: "
-                            f"unknown engine '{engine}'."
+                            f"unknown engine {engine!r}."
                         )
 
                     maigret_site.update_from_engine(self.engines_dict[engine])
