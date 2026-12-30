@@ -192,8 +192,11 @@ def _valid_saved_settings(saved, path):
             return v if v >= 1 else None
         if isinstance(v, float):
             return int(v) if math.isfinite(v) and v >= 1 else None
-        if isinstance(v, str) and v.strip().isdigit():
-            number = int(v.strip())
+        if isinstance(v, str):
+            try:
+                number = int(v)
+            except ValueError:
+                return None
             return number if number >= 1 else None
         return None
 
@@ -216,6 +219,12 @@ def _valid_saved_settings(saved, path):
     }
     valid = {}
     for key, value in saved.items():
+        if key in ('proxy', 'tor_proxy', 'i2p_proxy') and value and not isinstance(value, str):
+            # Falling back to "no proxy" would send the search out directly, so
+            # the value stays and the search fails the way it does without this check.
+            logging.error(f"Setting {key!r} in {path} is not a proxy URL, searches will fail")
+            valid[key] = value
+            continue
         check = checks.get(key)
         if check is None:
             logging.error(f"Ignoring unknown setting {key!r} in {path}")

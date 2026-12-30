@@ -34,8 +34,8 @@ def _load(settings_file, payload):
         ('excluded_tags', 'nsfw'),
         ('site_list', 'GitHub,Reddit'),
         ('tags', ['ok', 5]),
-        ('proxy', 5),
-        ('tor_proxy', ['socks5://x']),
+        ('timeout', '\u00b2'),       # str.isdigit() is true, int() is not happy
+        ('proxy', None),
         ('permute', 'no'),           # a non-empty string is truthy
         ('with_domains', 1),
     ],
@@ -73,3 +73,9 @@ def test_search_options_are_usable_with_a_corrupt_file(settings_file):
     assert int(options['timeout']) >= 1
     assert int(options['top_sites']) >= 1
     assert options['tags'] == []
+
+
+@pytest.mark.parametrize('key', ['proxy', 'tor_proxy', 'i2p_proxy'])
+def test_unusable_proxy_is_not_replaced_with_a_direct_connection(settings_file, key):
+    bad = ['socks5://127.0.0.1:1080']
+    assert _load(settings_file, {key: bad})[key] == bad
