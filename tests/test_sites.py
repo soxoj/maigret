@@ -1157,3 +1157,12 @@ def test_detect_username_in_a_long_link(regex_check, name):
     started = time.perf_counter()
     assert site.detect_username(f"https://example.com/{name}!/posts") is None
     assert time.perf_counter() - started < 1
+
+
+def test_ranked_sites_dict_disabled_tag_selects_disabled_sites():
+    db = MaigretDatabase()
+    db.update_site(MaigretSite('On', {'urlMain': 'https://on.example'}))
+    db.update_site(MaigretSite('Off', {'urlMain': 'https://off.example', 'disabled': True}))
+
+    assert list(db.ranked_sites_dict(tags=['disabled'])) == ['Off']
+    assert list(db.ranked_sites_dict(tags=['Disabled'])) == ['Off']
