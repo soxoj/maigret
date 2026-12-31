@@ -272,7 +272,6 @@ Rank data fetched from Majestic Million by domains.
 
         favicon = f"![](https://www.google.com/s2/favicons?domain={url_main})"
         site_file.write(f'1. {favicon} [{site}]({url_main})*: top {valid_rank}{tags}*{note}\n')
-        db.update_site(site)
 
     db.save_to_file(args.base_file)
 

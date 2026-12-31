@@ -1,3 +1,4 @@
+import json
 import sys
 
 import pytest
@@ -67,3 +68,39 @@ def test_fetch_majestic_million_uses_a_timeout(monkeypatch):
 
     assert calls.get("timeout") is not None
     assert ranks == {"example.com": 1}
+
+
+def test_main_saves_changes_made_while_writing_the_site_list(tmp_path, monkeypatch):
+    """The list loop edits the loaded sites in place; those edits must be saved."""
+    from utils import update_site_data
+
+    base_file = tmp_path / "data.json"
+    base_file.write_text(
+        json.dumps(
+            {
+                "engines": {},
+                "tags": ["blog", "ru"],
+                "sites": {
+                    "Second": {
+                        "tags": ["ru", "blog"],
+                        "alexaRank": 20,
+                        "url": "https://second.example/{username}",
+                        "urlMain": "https://second.example",
+                    },
+                    "First": {
+                        "alexaRank": 10,
+                        "url": "https://first.example/{username}",
+                        "urlMain": "https://first.example",
+                    },
+                },
+            }
+        )
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["update_site_data", "--base", str(base_file)])
+
+    update_site_data.main()
+
+    sites = json.loads(base_file.read_text())["sites"]
+    assert list(sites) == ["Second", "First"]
+    assert sites["Second"]["tags"] == ["blog", "ru"]
