@@ -1773,3 +1773,24 @@ def test_hipforums_configuration(default_db):
     )
     assert site.presense_strs == ['"username":"{username}"']
     assert site.absence_strs == ['{"results":[]}']
+
+
+def _payload_strings(value):
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [s for item in value for s in _payload_strings(item)]
+    return [value] if isinstance(value, str) else []
+
+
+def test_payload_braces_are_escaped_for_released_versions(default_db):
+    """Maigret 0.6.7 and older run payloads through str.format and download this
+    same database, so any brace other than {username} has to be doubled."""
+    broken = []
+    for site in default_db.sites:
+        for template in _payload_strings(site.request_payload):
+            try:
+                template.format(username="alice")
+            except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+                broken.append(site.name)
+    assert not broken, f"Double the braces in requestPayload: {broken}"
