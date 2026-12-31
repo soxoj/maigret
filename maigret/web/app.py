@@ -154,6 +154,7 @@ app.config["PROXY_URL"] = None
 app.config["TOR_PROXY_URL"] = None
 app.config["I2P_PROXY_URL"] = None
 app.config["CLOUDFLARE_BYPASS"] = False
+app.config["DNS_RESOLVER"] = 'async'
 
 # Search-wide defaults, editable from the Settings modal (base.html). Persisted
 # to app.config["SETTINGS_FILE"] so they survive a process restart.
@@ -421,6 +422,7 @@ async def maigret_search(username, options, query_notify=None):
             tor_proxy=options.get('tor_proxy', None),
             i2p_proxy=options.get('i2p_proxy', None),
             cloudflare_bypass=cf_bypass_config,
+            dns_resolver=app.config.get("DNS_RESOLVER", 'async'),
         )
         return results
     except Exception as e:
