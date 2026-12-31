@@ -9763,7 +9763,10 @@
                 "blog",
                 "coding",
                 "kr"
-            ]
+            ],
+            "errors": {
+                "v2 API has been retired": "API retired"
+            }
         },
         "Tinkoff Invest": {
             "tags": [
