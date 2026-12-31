@@ -101,7 +101,7 @@ This is recommended for **Docker containers**, **CI pipelines**, and **air-gappe
      - How often to check for updates (in hours)
    * - ``db_update_meta_url``
      - GitHub raw URL
-     - URL of the metadata file (for custom mirrors)
+     - URL of the metadata file (for custom mirrors). Ignored in a ``settings.json`` in the current directory.
 
 **Using a custom database** with ``--db`` always skips auto-update — you are explicitly choosing your data source.
 
