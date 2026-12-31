@@ -1444,6 +1444,13 @@ def get_failed_sites(results: Dict[str, SiteResult]) -> List[str]:
     return sites
 
 
+def _progress_bar_theme() -> str:
+    """Use an ASCII bar when stdout can't encode the default one, as with
+    redirected output on Windows."""
+    encoding = (getattr(sys.stdout, "encoding", None) or "").lower()
+    return "smooth" if encoding.startswith("utf") else "classic"
+
+
 async def maigret(
     username: str,
     site_dict: Dict[str, MaigretSite],
@@ -1646,6 +1653,7 @@ async def maigret(
         try:
             with alive_bar(
                 len(tasks_dict), title="Searching", force_tty=True,
+                theme=_progress_bar_theme(),
                 disable=no_progressbar, ctrl_c=False, enrich_print=False,
             ) as progress:
                 async for result in executor.run(list(tasks_dict.values())):  # type: ignore[arg-type]
@@ -1970,6 +1978,7 @@ async def self_check(
 
     if tasks:
         with alive_bar(len(tasks), title='Self-checking', force_tty=True,
+                       theme=_progress_bar_theme(),
                        disable=no_progressbar, ctrl_c=False, enrich_print=False) as progress:
             for site_name, f in tasks:
                 try:
@@ -2207,9 +2216,7 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
                     new_username_keys.append(k)
             results_info["ids_usernames"] = merged_usernames
 
-            extra_links = ascii_data_display(extra.get("links", "[]"))
-            if "website" in extra:
-                extra_links.append(extra["website"])
+            extra_links = _extract_links(extra)
             merged_links = list(results_info.get("ids_links") or [])
             new_links = []
             for link in extra_links:
@@ -2263,18 +2270,22 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
     return new_usernames
 
 
-def update_results_info(results_info, extracted_ids_data, new_usernames):
-    results_info["ids_usernames"] = new_usernames
+def _extract_links(extracted_ids_data: Dict) -> List[str]:
     links = ascii_data_display(extracted_ids_data.get("links", "[]"))
     if isinstance(links, (list, tuple, set)):
-        links = list(links)
+        result = list(links)
     elif isinstance(links, str) and links.strip():
         # a single link that is not a serialized list
-        links = [links.strip()]
+        result = [links.strip()]
     else:
-        links = []
+        result = []
     website = extracted_ids_data.get("website")
-    if isinstance(website, str) and website.strip() and website not in links:
-        links.append(website)
-    results_info["ids_links"] = links
+    if isinstance(website, str) and website.strip() and website not in result:
+        result.append(website)
+    return result
+
+
+def update_results_info(results_info, extracted_ids_data, new_usernames):
+    results_info["ids_usernames"] = new_usernames
+    results_info["ids_links"] = _extract_links(extracted_ids_data)
     return results_info

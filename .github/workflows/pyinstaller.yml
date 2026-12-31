@@ -133,7 +133,7 @@ jobs:
 
       - name: Create New Release and Upload PyInstaller Binary to Release
         if: success() && github.event_name == 'push'
-        uses: ncipollo/release-action@v1.14.0
+        uses: ncipollo/release-action@v1.21.0
         id: create_release
         with:
           allowUpdates: true
@@ -186,7 +186,7 @@ jobs:
       # attaches the binary and touches nothing else.
       - name: Attach the binary to the published release
         if: success() && github.event_name == 'release'
-        uses: ncipollo/release-action@v1.14.0
+        uses: ncipollo/release-action@v1.21.0
         with:
           allowUpdates: true
           omitNameDuringUpdate: true
