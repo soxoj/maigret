@@ -1012,7 +1012,17 @@ async def test_dialog_aborts_on_no_at_existing_site_prompt(tmp_path, monkeypatch
 
 
 @pytest.mark.asyncio
-async def test_dialog_templates_username_typed_in_another_case(settings):
+@pytest.mark.parametrize(
+    "typed, url, expected",
+    [
+        ("alice", "https://forum.example/Alice", "https://forum.example/{username}"),
+        ("GitHub", "https://github.com/GitHub", "https://github.com/{username}"),
+        ("alice", "https://alice.example.com", "https://{username}.example.com"),
+    ],
+)
+async def test_dialog_templates_username_typed_in_another_case(
+    settings, typed, url, expected
+):
     from itertools import chain, repeat
 
     db = MaigretDatabase()
@@ -1023,14 +1033,14 @@ async def test_dialog_templates_username_typed_in_another_case(settings):
     found = (["Welcome"], ["not found"], "Found", "zzrandomuser", 200, 404)
     check = {"disabled": False, "issues": []}
 
-    with patch("builtins.input", side_effect=chain(["alice", "y"], repeat(""))), patch.object(
+    with patch("builtins.input", side_effect=chain([typed, "y"], repeat(""))), patch.object(
         Submitter, "detect_known_engine", AsyncMock(return_value=([], ""))
     ), patch.object(
         Submitter, "check_features_manually", AsyncMock(return_value=found)
     ), patch.object(
         Submitter, "site_self_check", AsyncMock(return_value=check)
     ):
-        await submitter.dialog("https://forum.example/Alice", None)
+        await submitter.dialog(url, None)
     await submitter.close()
 
-    assert db.sites[0].url == "https://forum.example/{username}"
+    assert db.sites[0].url == expected

@@ -583,11 +583,15 @@ class Submitter:
                     and 200 <= claimed_status < 300
                     and unclaimed_status >= 400
                 )
+                # The host is replaced only on an exact match, so that typing
+                # "GitHub" does not turn github.com into {username}.com.
+                host = re.match(r"(?:[^:/]+://)?[^/?#]*", url_exists).group()
                 site_data = {
-                    "url": re.sub(
+                    "url": host.replace(supposed_username, '{username}')
+                    + re.sub(
                         re.escape(supposed_username),
                         '{username}',
-                        url_exists,
+                        url_exists[len(host) :],
                         flags=re.IGNORECASE,
                     ),
                     "urlMain": url_mainpage,
