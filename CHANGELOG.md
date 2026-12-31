@@ -1,5 +1,446 @@
 # Changelog
 
+## [0.6.8] - 2026-12-31
+
+### Highlights
+
+- **Over 31,000 live sites**, up from 10,335 in 0.6.7.
+- **Eight new engines**: MyBB, Discuz!, PeerTube, Misskey, DLE, Chevereto, Invision Community and SMF.
+- **False positives on random usernames: 0.17%**, measured on 25 December. Checks now look for something only a real profile has, dead and login-only sites are disabled, and parked domains, bot challenges and login pages no longer count as found accounts. Not comparable with the 0.6.7 figure: the database tripled and the count is stricter.
+- **New `--confidence`** labels a found account by how much the check actually proves.
+- **PDF reports are now an optional install**: `pip install 'maigret[pdf]'`. A plain install is eleven packages lighter.
+- **Every request a scan sends now goes through `--proxy`**, and scans started from the web interface follow the proxy flags too.
+- **The web interface can ask for a password: set `MAIGRET_WEB_PASSWORD`.** It's off by default.
+- **A search that checked nothing now exits with code 2** instead of 0.
+- **Ctrl+C keeps the reports** for everything checked so far.
+
+### Notes
+
+- curl-cffi is held at `>=0.16,<0.17.1`: with 0.17.1, sites checked with a TLS fingerprint get challenged more often. Distributions should keep 0.17.0 for now.
+- 500px, LeetCode, Anilist, Hey and Ybox are checked again in 0.6.7 and older, which download the same site database.
+- Usernames with a `/` are no longer checked on sites where accounts are subdomains.
+- Maigret no longer reads `~/.netrc`. If you keep your `HTTP_PROXY` password there, put it in the proxy URL instead.
+- A `settings.json` in the current folder can no longer change `db_update_meta_url` or `openai_api_base_url`. Set them in `~/.maigret/settings.json`.
+- Invalid option values, including unknown `--site` and `--tags`, a malformed proxy or a bad gateway address in `settings.json`, now stop the run at startup.
+- `--xmind`, `--graph` and PDF reports now fail before the search when their optional package is missing.
+- Reports escape untrusted text, show lists as lists, and survive long and unusual usernames (#3613, thanks @hakarrr).
+- `--submit` finishes its dialog again and finds engine-based sites by domain.
+- Web UI: saved site names in the settings modal are now rendered as text (#3768)
+- Cookies imported from a file keep their Secure and host-only flags (#3769, thanks @hakarrr)
+- PDF reports: svglib bumped to 2.5.0 and pypdf to 7.2.0 (#3856, #3857)
+- networkx 3 is now allowed (`>=2.6.3,<4`), but CI tests only 2.8.8.
+- The sdist now ships the test suite.
+
+## What's Changed
+* Bump to 0.6.7 by @soxoj in https://github.com/soxoj/maigret/pull/3479
+* Document the site count checklist and what the release artifacts are built from by @soxoj in https://github.com/soxoj/maigret/pull/3480
+* Require results list marker on Dota2 search checks by @DevCop95 in https://github.com/soxoj/maigret/pull/3486
+* Fix mau false positives with a profile marker and cp1251 decoding by @niukanen1 in https://github.com/soxoj/maigret/pull/3474
+* fix: detect Imunify360 WebShield and Stile HTTP 200 bot-protection challenges by @DevCop95 in https://github.com/soxoj/maigret/pull/3459
+* Add popular Dutch sites, fix Tweakers false positive, disable dead NL entries by @7677865466 in https://github.com/soxoj/maigret/pull/3485
+* Upgrade soupsieve to ^4.0 on Python >=3.11.5 by @DevCop95 in https://github.com/soxoj/maigret/pull/3487
+* build(deps): bump svglib from 2.2.0 to 2.3.1 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3472
+* Rewrite "Used by" as "Trusted by" with usage numbers, and host the asciicast previews in the repo by @soxoj in https://github.com/soxoj/maigret/pull/3492
+* Allow {username} in presence/absence markers; add Invision Community engine by @7677865466 in https://github.com/soxoj/maigret/pull/3491
+* Sign Windows release builds through SignPath by @soxoj in https://github.com/soxoj/maigret/pull/3497
+* Add SMF (Simple Machines Forum) engine and seven Dutch SMF forums by @7677865466 in https://github.com/soxoj/maigret/pull/3489
+* Dutch strings for the vBulletin and phpBB engines by @7677865466 in https://github.com/soxoj/maigret/pull/3490
+* Add 14 Dutch phpBB and Flarum forums by @7677865466 in https://github.com/soxoj/maigret/pull/3484
+* [LAPOINTE] Add 68 sites by @soxoj in https://github.com/soxoj/maigret/pull/3482
+* Keep manual Windows builds out of the push concurrency group by @soxoj in https://github.com/soxoj/maigret/pull/3499
+* Keep the sites database out of newline conversion so its hash survives a checkout by @soxoj in https://github.com/soxoj/maigret/pull/3496
+* [LAPOINTE] Add 12 sites by @soxoj in https://github.com/soxoj/maigret/pull/3501
+* [LAPOINTE] Add 440 sites by @soxoj in https://github.com/soxoj/maigret/pull/3495
+* Harden `/settings` redirect to prevent open redirect via referrer by @soxoj with @Copilot in https://github.com/soxoj/maigret/pull/3016
+* Disable unreliable Polymarket check by @Sushanth012 in https://github.com/soxoj/maigret/pull/3072
+* Label the nightly Windows build with its build date and point at the stable asset by @soxoj in https://github.com/soxoj/maigret/pull/3481
+* Add 4 Dutch XenForo forums and Dutch strings for the XenForo engine by @soxoj in https://github.com/soxoj/maigret/pull/3504
+* Disable the Interfaith check behind its XenForo bot guard by @niukanen1 in https://github.com/soxoj/maigret/pull/3503
+* build(deps): bump socid-extractor from 0.1.1 to 0.1.2 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3494
+* build(deps): bump certifi from 2026.10.23 to 2026.11.20 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3493
+* fix: ignore non-object activation cache roots by @hakarrr in https://github.com/soxoj/maigret/pull/3429
+* fix: finish verified database writes before replacing cache by @hakarrr in https://github.com/soxoj/maigret/pull/3431
+* fix: tolerate unusable updater state during startup by @hakarrr in https://github.com/soxoj/maigret/pull/3433
+* fix: reject worker counts that silently skip all checks by @hakarrr in https://github.com/soxoj/maigret/pull/3435
+* fix: preserve previous XMind report when regeneration fails by @hakarrr in https://github.com/soxoj/maigret/pull/3439
+* fix: reject non-object settings JSON with a clear startup error by @hakarrr in https://github.com/soxoj/maigret/pull/3441
+* fix: keep web results usable without the optional PDF backend by @hakarrr in https://github.com/soxoj/maigret/pull/3445
+* fix: keep live scans controllable after stream disconnects by @hakarrr in https://github.com/soxoj/maigret/pull/3446
+* fix: forward cookie files to TLS-impersonated profile checks by @hakarrr in https://github.com/soxoj/maigret/pull/3448
+* fix: preserve confirmed profiles when optional enrichment times out by @hakarrr in https://github.com/soxoj/maigret/pull/3447
+* fix: preserve extracted list associations in graph reports by @hakarrr in https://github.com/soxoj/maigret/pull/3453
+* fix: isolate classic web searches started in the same second by @hakarrr in https://github.com/soxoj/maigret/pull/3454
+* fix: preserve distinct identifier types throughout CLI traversal by @hakarrr in https://github.com/soxoj/maigret/pull/3449
+* fix: keep domain resolver failures unknown and retryable by @hakarrr in https://github.com/soxoj/maigret/pull/3456
+* build(deps): bump xhtml2pdf from 0.2.28 to 0.2.29 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3510
+* build(deps): bump python-dateutil from 2.9.0.post0 to 3.0.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3509
+* Disable eight sites that went behind a login or away, fix three checks by @soxoj in https://github.com/soxoj/maigret/pull/3512
+* [LAPOINTE] Add 36 sites by @soxoj in https://github.com/soxoj/maigret/pull/3511
+* Add 539 sites (Dutch communities, forums on supported engines) by @7677865466 in https://github.com/soxoj/maigret/pull/3505
+* Add 1,120 forums running supported engines by @7677865466 in https://github.com/soxoj/maigret/pull/3506
+* fix: reject negative retry budgets before starting checks by @hakarrr in https://github.com/soxoj/maigret/pull/3437
+* fix: preserve web reports for colliding sanitized usernames by @hakarrr in https://github.com/soxoj/maigret/pull/3455
+* fix: preserve AI analysis across SSE event boundaries by @hakarrr in https://github.com/soxoj/maigret/pull/3451
+* Escape braces in the report folder before formatting report file names (issue #3415) by @goranai in https://github.com/soxoj/maigret/pull/3416
+* fix(cli): report an unreadable --cookies-jar-file instead of a traceback by @qianeric-backup in https://github.com/soxoj/maigret/pull/3507
+* fix(cli): report a malformed or unreachable --parse URL instead of a traceback by @qianeric-backup in https://github.com/soxoj/maigret/pull/3508
+* Fix Discord false positives: require taken:true marker and tighten regexCheck (#3165) by @DevCop95 in https://github.com/soxoj/maigret/pull/3513
+* Add 7 sites popular in NL (ModLand, WallpaperCave, SerienStream, Aryion, AniMedia, PokeFarm, GTA5-Mods) by @7677865466 in https://github.com/soxoj/maigret/pull/3518
+* Require profile title marker on Diveforum checks (#3289) by @DevCop95 in https://github.com/soxoj/maigret/pull/3514
+* LiveLib: profile marker check over the Chrome client by @niukanen1 in https://github.com/soxoj/maigret/pull/3515
+* Disable Itfy and point webflow.com at profile pages by @soxoj in https://github.com/soxoj/maigret/pull/3533
+* Re-enable four sites with a username that still exists by @soxoj in https://github.com/soxoj/maigret/pull/3534
+* Move three forums from vBulletin to XenForo and re-enable them by @soxoj in https://github.com/soxoj/maigret/pull/3535
+* Treat the phpBB search flood page as unknown, not as not found by @soxoj in https://github.com/soxoj/maigret/pull/3536
+* Disable two sites that answer every profile with a login page by @soxoj in https://github.com/soxoj/maigret/pull/3537
+* Disable six sites that claim every username, treat qna.center's hosting check as unknown by @soxoj in https://github.com/soxoj/maigret/pull/3538
+* Mark GreasyFork, ForumKinopoisk and OP.GG as similar-name searches by @soxoj in https://github.com/soxoj/maigret/pull/3539
+* Show how to run maigret from a script or an AI agent in --help and on argument errors by @soxoj in https://github.com/soxoj/maigret/pull/3540
+* Print a short message instead of a traceback when maigret crashes by @soxoj in https://github.com/soxoj/maigret/pull/3541
+* Add 1,158 sites running supported engines or plain profile URLs by @7677865466 in https://github.com/soxoj/maigret/pull/3516
+* Add MyBB and Discuz! engines with 680 forums by @7677865466 in https://github.com/soxoj/maigret/pull/3520
+* Add PeerTube, Misskey, DLE and Chevereto engines with 1,055 sites by @7677865466 in https://github.com/soxoj/maigret/pull/3521
+* Add 405 Forgejo/Gogs/Gitea and Pleroma/Akkoma/GoToSocial instances by @7677865466 in https://github.com/soxoj/maigret/pull/3522
+* Update sponsorship section in README by @soxoj in https://github.com/soxoj/maigret/pull/3559
+* Disable two new sites that answer every profile with a login page by @soxoj in https://github.com/soxoj/maigret/pull/3560
+* Send qna.center the cookie its hosting check expects by @soxoj in https://github.com/soxoj/maigret/pull/3561
+* Give Docker Hub its own short README about running the images by @soxoj in https://github.com/soxoj/maigret/pull/3563
+* Fill in missing site ranks from Majestic Million by @soxoj in https://github.com/soxoj/maigret/pull/3568
+* Require a CSRF token on web UI POST routes by @hakarrr in https://github.com/soxoj/maigret/pull/3556
+* Keep the query and fragment out of a username detected from a profile… by @hakarrr in https://github.com/soxoj/maigret/pull/3530
+* Fall back to UTF-8 when the response charset is unknown by @hakarrr in https://github.com/soxoj/maigret/pull/3566
+* Fix or disable nine sites that would sit in the default top 500 without giving results by @soxoj in https://github.com/soxoj/maigret/pull/3569
+* fix(submit): repair never-matching numeric token pattern by @hakarrr in https://github.com/soxoj/maigret/pull/3574
+* fix(submit): accept "yes" at the save-site prompt by @hakarrr in https://github.com/soxoj/maigret/pull/3575
+* fix(submit): pass the mainpage URL to engine detection, not the profi… by @hakarrr in https://github.com/soxoj/maigret/pull/3576
+* Escape untrusted values in the Markdown report by @hakarrr in https://github.com/soxoj/maigret/pull/3531
+* Detect the country from country_code and locale values in the report by @hakarrr in https://github.com/soxoj/maigret/pull/3582
+* Let the diagnostic scripts read sites with big headers and bad charsets by @hakarrr in https://github.com/soxoj/maigret/pull/3581
+* Show a failed web search as failed, and search each username once by @hakarrr in https://github.com/soxoj/maigret/pull/3584
+* Stop a malformed links field from losing a found account by @hakarrr in https://github.com/soxoj/maigret/pull/3585
+* Detect usernames in links for sites with a prefix-style regexCheck by @hakarrr in https://github.com/soxoj/maigret/pull/3586
+* Disable the pixelexit.com check, its member profiles are gone (#3571) by @hakarrr in https://github.com/soxoj/maigret/pull/3579
+* Fix the genglobal.org check, its 202 challenge pages read as claimed (#3572) by @hakarrr in https://github.com/soxoj/maigret/pull/3580
+* build(deps): bump lxml from 6.1.3 to 6.2.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3592
+* Reject a negative `--top-sites` value instead of widening the scan by @qianeric-backup in https://github.com/soxoj/maigret/pull/3587
+* Fix false unknown id type warning for empty values by @adityajai119 in https://github.com/soxoj/maigret/pull/3578
+* Fix the Ani World check, profiles moved from /user/profil/ to /user/ (#3594) by @hakarrr in https://github.com/soxoj/maigret/pull/3596
+* Move 25 enabled sites from http:// to https:// profile URLs by @juliosuas in https://github.com/soxoj/maigret/pull/3590
+* Add Modrinth, Wokwi and Exercism by @hakarrr in https://github.com/soxoj/maigret/pull/3605
+* Add SpaceHey and the HackTheBox forum by @hakarrr in https://github.com/soxoj/maigret/pull/3608
+* Add 11 sites: Aparat, Artbreeder, Chocolatey, Coda, Neocities, Zenn, Game Jolt, Pillowfort, stats.fm, YesWeHack, eToro by @hakarrr in https://github.com/soxoj/maigret/pull/3617
+* Add Habbo regional hotels (com, de, es, fi, fr, it) and Origins (com, es) by @hakarrr in https://github.com/soxoj/maigret/pull/3618
+* Add 8 Mastodon instances by @hakarrr in https://github.com/soxoj/maigret/pull/3619
+* Add 13 sites: Bimpos, Bio Site, Cafecito, DIBIZ, Donatello, Habtium, hoo.be, Pokec, Pravda.me, solo.to, Warmerise, Topwar, Planoly by @hakarrr in https://github.com/soxoj/maigret/pull/3620
+* Add 6 sites: Brickset, Blogmarks, dot.cards, Poe, ruVoIP.net, Actors Access by @hakarrr in https://github.com/soxoj/maigret/pull/3621
+* Add 11 sites: Lemon8, Vibilagare, DateInAsia, UEFConnect, Uwumarket, Commudle, Donatty, Komi, TipeeeStream, StreamElements, Zepeto by @hakarrr in https://github.com/soxoj/maigret/pull/3630
+* Reject nan and inf for --timeout by @hakarrr in https://github.com/soxoj/maigret/pull/3609
+* Abort the submit dialog when the user answers "no" by @hakarrr in https://github.com/soxoj/maigret/pull/3627
+* Don't crash on long or unusual usernames when writing report files by @hakarrr in https://github.com/soxoj/maigret/pull/3613
+* Write the site database atomically in save_to_file by @hakarrr in https://github.com/soxoj/maigret/pull/3614
+* Reject --permute with more than 6 usernames by @hakarrr in https://github.com/soxoj/maigret/pull/3616
+* Name the program maigret in the usage line by @hakarrr in https://github.com/soxoj/maigret/pull/3643
+* build(deps): bump lxml from 6.2.0 to 6.2.1 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3653
+* Compare timezone-aware and naive dates when picking first seen by @hakarrr in https://github.com/soxoj/maigret/pull/3623
+* Ignore a web settings file that is not a JSON object by @hakarrr in https://github.com/soxoj/maigret/pull/3625
+* Allow networkx 3 and use the SPDX license id by @hakarrr in https://github.com/soxoj/maigret/pull/3639
+* Fix Giphy false negatives by using status_code check by @hakarrr in https://github.com/soxoj/maigret/pull/3669
+* Keep the previous PDF report when rendering fails by @hakarrr in https://github.com/soxoj/maigret/pull/3624
+* Reject a zero or negative timeout and site count in the web settings by @hakarrr in https://github.com/soxoj/maigret/pull/3626
+* Ship the test suite and the files it reads in the sdist by @hakarrr in https://github.com/soxoj/maigret/pull/3642
+* Disable Periscope and pikabu.monster, both dead by @hakarrr in https://github.com/soxoj/maigret/pull/3670
+* Disable the Sugoidesu check, Cloudflare challenges every request (#3519) by @hakarrr in https://github.com/soxoj/maigret/pull/3671
+* Fix Esate check and disable three broken sites by @juliosuas in https://github.com/soxoj/maigret/pull/3657
+* Fix the Metacritic check, its profile marker is gone by @Franco944796 in https://github.com/soxoj/maigret/pull/3665
+* Fix four checks whose not-found markers went stale by @Franco944796 in https://github.com/soxoj/maigret/pull/3666
+* Treat TikTok's statusCode 10221 page as not found by @hakarrr in https://github.com/soxoj/maigret/pull/3668
+* Fix the chaos.social check, the instance rejects Maigret's default headers by @Franco944796 in https://github.com/soxoj/maigret/pull/3672
+* Fix the Anilist check, use the GraphQL API by @Franco944796 in https://github.com/soxoj/maigret/pull/3673
+* Move 8 enabled sites from http:// to https:// profile URLs by @juliosuas in https://github.com/soxoj/maigret/pull/3678
+* Move 8 forum urlMain values from http:// to https:// by @juliosuas in https://github.com/soxoj/maigret/pull/3679
+* Tighten the permissions of an existing activation cache file by @hakarrr in https://github.com/soxoj/maigret/pull/3612
+* Clean up site database: remove six duplicate entries, fix probe usernames the regexCheck rejects by @hakarrr in https://github.com/soxoj/maigret/pull/3675
+* Disable 103 sites whose domain no longer exists (NXDOMAIN) by @hakarrr in https://github.com/soxoj/maigret/pull/3646
+* masto.es: detect the account marker in the lookup API response by @niukanen1 in https://github.com/soxoj/maigret/pull/3684
+* Require canonical designer marker in the Vsemayki check (#3266) by @fanjiahe in https://github.com/soxoj/maigret/pull/3685
+* Require a profile marker in the Proshkolu check (#3532) by @hakarrr in https://github.com/soxoj/maigret/pull/3664
+* Require room dossier marker on ChaturBate checks (#3267) by @DevCop95 in https://github.com/soxoj/maigret/pull/3629
+* Update sponsorship section in README by @soxoj in https://github.com/soxoj/maigret/pull/3681
+* Guard five more country zones that are spelling, not geography by @soxoj in https://github.com/soxoj/maigret/pull/3718
+* Tag 69 Latin American and Moroccan sites by country by @soxoj in https://github.com/soxoj/maigret/pull/3717
+* Disable the compcar.ru check: member pages answer 410 Gone by @niukanen1 in https://github.com/soxoj/maigret/pull/3715
+* Disable wavedream.wiki, its hosting account is suspended by @hakarrr in https://github.com/soxoj/maigret/pull/3645
+* Disable the kanzenshuu.com/forum check, its profiles need a login (#3682) by @Franco944796 in https://github.com/soxoj/maigret/pull/3690
+* Disable two sites that answer every profile with a login page by @Franco944796 in https://github.com/soxoj/maigret/pull/3691
+* Disable 3 sites that no longer serve profiles by @Franco944796 in https://github.com/soxoj/maigret/pull/3692
+* Disable Tripster: profiles are no longer addressable by username by @NovaCode37 in https://github.com/soxoj/maigret/pull/3256
+* Fix the Xing check, the og:type meta tag changed attribute order by @Franco944796 in https://github.com/soxoj/maigret/pull/3687
+* Update the test account of two sites whose recorded one is gone by @Franco944796 in https://github.com/soxoj/maigret/pull/3689
+* Fix the GitCode check, the site answers 418 to Maigret's default request by @Franco944796 in https://github.com/soxoj/maigret/pull/3688
+* Re-enable Kaggle: the check works again by @NovaCode37 in https://github.com/soxoj/maigret/pull/3257
+* Fix false positives on 5 sites via presence markers (#3287, #3285, #3277, #3221, #3164) by @hakarrr in https://github.com/soxoj/maigret/pull/3699
+* Fix Xing false negatives, consolidate merged OP.GG SEA regions by @hakarrr in https://github.com/soxoj/maigret/pull/3703
+* Fix two false-positive checks: kanzenshuu login wall, uxlthemes soft-200 by @hakarrr in https://github.com/soxoj/maigret/pull/3698
+* [LAPOINTE] Add 6 sites by @soxoj in https://github.com/soxoj/maigret/pull/3517
+* [LAPOINTE] Add 19 sites by @soxoj in https://github.com/soxoj/maigret/pull/3529
+* [LAPOINTE] Add 2 sites by @soxoj in https://github.com/soxoj/maigret/pull/3593
+* [LAPOINTE] Add 15 sites by @soxoj in https://github.com/soxoj/maigret/pull/3686
+* [LAPOINTE] Add 13 sites by @soxoj in https://github.com/soxoj/maigret/pull/3704
+* Update sponsorship section in README by @soxoj in https://github.com/soxoj/maigret/pull/3719
+* [LAPOINTE] Add 11 sites by @soxoj in https://github.com/soxoj/maigret/pull/3710
+* [LAPOINTE] Add 4 sites by @soxoj in https://github.com/soxoj/maigret/pull/3716
+* [LAPOINTE] Add 15 sites by @soxoj in https://github.com/soxoj/maigret/pull/3654
+* [LAPOINTE] Add 281 sites by @soxoj in https://github.com/soxoj/maigret/pull/3523
+* [LAPOINTE] Add 41 sites by @soxoj in https://github.com/soxoj/maigret/pull/3577
+* [LAPOINTE] Add 647 sites by @soxoj in https://github.com/soxoj/maigret/pull/3637
+* [LAPOINTE] Add 376 sites by @soxoj in https://github.com/soxoj/maigret/pull/3680
+* Fix four bugs in the --submit flow: URL case, empty list answers, session leak, query in username by @hakarrr in https://github.com/soxoj/maigret/pull/3655
+* Fix get_params landing in the probe URL path instead of its query by @hakarrr in https://github.com/soxoj/maigret/pull/3708
+* Fix two data-handling bugs: payload braces and --parse mutation failures by @hakarrr in https://github.com/soxoj/maigret/pull/3661
+* fix(cli): explain a malformed --db instead of falling back silently by @juliosuas in https://github.com/soxoj/maigret/pull/3591
+* fix(sites): preserve explicit False and 0 overrides in MaigretSite.json by @aloneangel45 in https://github.com/soxoj/maigret/pull/3551
+* Add confidence levels for found accounts and a --confidence flag by @soxoj in https://github.com/soxoj/maigret/pull/3562
+* Aryion: check the user's gallery title instead of the status code by @niukanen1 in https://github.com/soxoj/maigret/pull/3733
+* [LAPOINTE] Add 40 sites by @soxoj in https://github.com/soxoj/maigret/pull/3728
+* [LAPOINTE] Add 5 sites by @soxoj in https://github.com/soxoj/maigret/pull/3736
+* Fix three web app route defects: CSRF 500, live-scan permute, /api/sites speed by @hakarrr in https://github.com/soxoj/maigret/pull/3724
+* [LAPOINTE] Add 25 sites by @soxoj in https://github.com/soxoj/maigret/pull/3750
+* Disable the Spatial check: profile URLs return the marketing page by @niukanen1 in https://github.com/soxoj/maigret/pull/3752
+* Make report export survive real scan results by @hakarrr in https://github.com/soxoj/maigret/pull/3723
+* fix: keep the executor worker pool alive when a check is cancelled by @hakarrr in https://github.com/soxoj/maigret/pull/3727
+* Require account title marker on numer.ai checks (#3749) by @DevCop95 in https://github.com/soxoj/maigret/pull/3759
+* Require Mastodon lookup acct marker on mstdn.business checks (#3729) by @DevCop95 in https://github.com/soxoj/maigret/pull/3760
+* Sync the French and Chinese READMEs with the English one by @soxoj in https://github.com/soxoj/maigret/pull/3761
+* Unescape the GraphQL braces in four request payloads by @soxoj in https://github.com/soxoj/maigret/pull/3762
+* Store three control usernames decoded instead of percent-encoded by @soxoj in https://github.com/soxoj/maigret/pull/3763
+* Disable six dead or challenged sites, fix Redtube by @soxoj in https://github.com/soxoj/maigret/pull/3764
+* Fix Instagram, 500px and Dumpor checks, read Weedmaps' block page as unknown by @soxoj in https://github.com/soxoj/maigret/pull/3765
+* Fix Datalad and ASUSTOR, read six bot gates as unknown, disable 17 sites by @soxoj in https://github.com/soxoj/maigret/pull/3767
+* Fix Bestweapon and YaPishu, read two bot gates as unknown, disable 13 sites by @soxoj in https://github.com/soxoj/maigret/pull/3766
+* [LAPOINTE] Add 1 site by @soxoj in https://github.com/soxoj/maigret/pull/3773
+* Add 95 MyBB and Discuz! forums (depends on #3520) by @7677865466 in https://github.com/soxoj/maigret/pull/3527
+* Add 22 sites (Dutch forums and others) by @7677865466 in https://github.com/soxoj/maigret/pull/3583
+* Add 563 sites from a CrUX top-list sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3526
+* Add 642 DLE, Misskey and Chevereto sites (depends on #3521) by @7677865466 in https://github.com/soxoj/maigret/pull/3528
+* Add 213 Dutch and Flemish forums by @7677865466 in https://github.com/soxoj/maigret/pull/3771
+* Add 4,312 phpBB forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3774
+* Add 1,443 SMF forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3778
+* Add 1,323 Discourse forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3780
+* Add 1,200 Invision forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3781
+* Add 635 Flarum forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3782
+* Add 323 MyBB forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3783
+* Add 206 XenForo forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3784
+* Add 65 vBulletin forums from a Common Crawl sweep by @7677865466 in https://github.com/soxoj/maigret/pull/3785
+* Link each README to the docs in its own language and add a Trendshift badge by @soxoj in https://github.com/soxoj/maigret/pull/3786
+* build(deps): bump curl-cffi from 0.17.0 to 0.17.1 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3772
+* [LAPOINTE] Add 30 sites by @soxoj in https://github.com/soxoj/maigret/pull/3791
+* privetsochi.ru: check the Whois profile title instead of the status code by @niukanen1 in https://github.com/soxoj/maigret/pull/3788
+* [LAPOINTE] Add 1 site by @soxoj in https://github.com/soxoj/maigret/pull/3793
+* skeptikon.fr: probe the PeerTube accounts API instead of the HTML page by @niukanen1 in https://github.com/soxoj/maigret/pull/3792
+* Report me.dm maintenance page as an error instead of a found account by @lumpen-mya in https://github.com/soxoj/maigret/pull/3790
+* forex-bitcoin.com, malaysia-forex.com: send the cookie their browser check sets by @SX110903 in https://github.com/soxoj/maigret/pull/3755
+* Memrise: check profiles on community-courses.memrise.com by @SX110903 in https://github.com/soxoj/maigret/pull/3754
+* Re-enable five Russian sites that work again by @soxoj in https://github.com/soxoj/maigret/pull/3796
+* Disable four sites behind an AWS WAF challenge by @soxoj in https://github.com/soxoj/maigret/pull/3795
+* Disable twelve sites behind a login wall, a bot wall or gone by @soxoj in https://github.com/soxoj/maigret/pull/3797
+* Disable ten sites behind a login wall or gone by @soxoj in https://github.com/soxoj/maigret/pull/3798
+* dumskaya.net: anchor the check on the profile title instead of the ad banner by @niukanen1 in https://github.com/soxoj/maigret/pull/3799
+* [LAPOINTE] Add 1 site by @soxoj in https://github.com/soxoj/maigret/pull/3801
+* KharkovForum: re-enable on the XenForo member search by @niukanen1 in https://github.com/soxoj/maigret/pull/3802
+* fix(cli): name unknown --site/--tags values and suggest close matches by @juliosuas in https://github.com/soxoj/maigret/pull/3589
+* Pedsovet: anchor the check on the personal-page title by @juliosuas in https://github.com/soxoj/maigret/pull/3804
+* Radiokot: add a presence marker and treat search flood control as an error by @juliosuas in https://github.com/soxoj/maigret/pull/3805
+* submit: apply --timeout to the session --submit makes itself by @hakarrr in https://github.com/soxoj/maigret/pull/3738
+* Stop dot segments in usernames climbing the profile path; decode pasted %-encoded names (#459) by @hakarrr in https://github.com/soxoj/maigret/pull/3694
+* OpenNet: send the btime cookie and anchor on the publications section by @juliosuas in https://github.com/soxoj/maigret/pull/3803
+* [LAPOINTE] Add 106 sites by @soxoj in https://github.com/soxoj/maigret/pull/3811
+* VC.ru: check the blog page instead of the retired subsite search by @juliosuas in https://github.com/soxoj/maigret/pull/3807
+* DTF: check the blog page instead of the retired subsite search by @juliosuas in https://github.com/soxoj/maigret/pull/3808
+* RPGRussia: re-enable on the XenForo member search by @niukanen1 in https://github.com/soxoj/maigret/pull/3810
+* Fix nineteen checks that read every username as found by @soxoj in https://github.com/soxoj/maigret/pull/3814
+* curl_cffi: report a timeout as a timeout, send form payloads as form data by @hakarrr in https://github.com/soxoj/maigret/pull/3721
+* Route activation requests through the scan's proxy by @hakarrr in https://github.com/soxoj/maigret/pull/3696
+* Report suspended and parked sites as errors instead of found accounts by @hakarrr in https://github.com/soxoj/maigret/pull/3647
+* [LAPOINTE] Add 91 sites by @soxoj in https://github.com/soxoj/maigret/pull/3821
+* Medikforum: check the profile page instead of the retired forum search by @juliosuas in https://github.com/soxoj/maigret/pull/3817
+* Pogovorim: check the profile page instead of the retired forum search by @juliosuas in https://github.com/soxoj/maigret/pull/3818
+* fix(db): re-enable Hackenproof with the new /hackers/ profile URL by @Saber386 in https://github.com/soxoj/maigret/pull/3823
+* fix(checking): report a failed activation as an error by @hakarrr in https://github.com/soxoj/maigret/pull/3816
+* [LAPOINTE] Add 83 sites by @soxoj in https://github.com/soxoj/maigret/pull/3830
+* Velog: check the public GraphQL user lookup instead of the profile status (#3826) by @juliosuas in https://github.com/soxoj/maigret/pull/3829
+* Pass the request URL to socid_extractor when it accepts one by @7677865466 in https://github.com/soxoj/maigret/pull/3828
+* Fix HackMD detection and treat 407 and 451 responses as errors by @hakarrr in https://github.com/soxoj/maigret/pull/3720
+* Build the settings site tags without innerHTML by @soxoj in https://github.com/soxoj/maigret/pull/3768
+* Keep Secure and host-only flags when importing cookies by @hakarrr in https://github.com/soxoj/maigret/pull/3769
+* result: give MaigretCheckResult its own copy of tags, keywords and ids_data by @hakarrr in https://github.com/soxoj/maigret/pull/3847
+* Add TabNews site by @0x52r in https://github.com/soxoj/maigret/pull/3838
+* web: answer Stop instead of 500 once the scan's loop is closed by @hakarrr in https://github.com/soxoj/maigret/pull/3746
+* Fix three false-positive site checks: Goldroyal claimed on a 404, ivrpa and Ariva claimed for every name (#3842, #3837, #3834) by @hakarrr in https://github.com/soxoj/maigret/pull/3845
+* web: say so when a live scan's reports fail to build by @hakarrr in https://github.com/soxoj/maigret/pull/3748
+* Report output: keep bracketed profile values in graph reports, and stop control characters corrupting XMind files by @hakarrr in https://github.com/soxoj/maigret/pull/3747
+* Retry a site that answered 5xx, as TROUBLESHOOTING.md already promises by @qianeric-backup in https://github.com/soxoj/maigret/pull/3662
+* Console output: survive a closed pipe and keep page text from driving the terminal by @hakarrr in https://github.com/soxoj/maigret/pull/3844
+* Re-enable Upwork: the vanity profile page separates real accounts from made-up ones (#3813) by @hakarrr in https://github.com/soxoj/maigret/pull/3846
+* [LAPOINTE] Add 231 sites by @soxoj in https://github.com/soxoj/maigret/pull/3855
+* [LAPOINTE] Add 82 sites by @soxoj in https://github.com/soxoj/maigret/pull/3860
+* Hot UKdeals, Chollometro: replace deleted test users by @7677865466 in https://github.com/soxoj/maigret/pull/3859
+* Report Parklogic-parked domains as errors instead of found accounts by @Saber386 in https://github.com/soxoj/maigret/pull/3849
+* Add Vinted (28 country sites) via member search by @7677865466 in https://github.com/soxoj/maigret/pull/3861
+* fix(cli): name what is wrong with the reports directory by @hakarrr in https://github.com/soxoj/maigret/pull/3735
+* Remove open.net.az at the owner's request by @soxoj in https://github.com/soxoj/maigret/pull/3863
+* Skip the live Twitter test when Twitter refuses the CI runner by @soxoj in https://github.com/soxoj/maigret/pull/3862
+* cli: fail when a search was asked for and nothing was checked by @hakarrr in https://github.com/soxoj/maigret/pull/3851
+* Decode percent-encoded usernames taken from profile links (#459) by @kwy404 in https://github.com/soxoj/maigret/pull/3819
+* build(deps-dev): bump mypy from 2.4.1 to 2.5.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3827
+* Write data.json with LF newlines on every OS by @ifaizk5 in https://github.com/soxoj/maigret/pull/3553
+* Skip DNS domain checks when --proxy is set by @ezherulutas in https://github.com/soxoj/maigret/pull/3841
+* Detect usernames from links for sites with an unanchored regexCheck by @adityajai119 in https://github.com/soxoj/maigret/pull/3604
+* fix(db): remove EuroFootball by @shihu173 in https://github.com/soxoj/maigret/pull/3820
+* fix(db): remove Mama, www.marykay.ru and Astrogalaxy by @Saber386 in https://github.com/soxoj/maigret/pull/3824
+* Hipforums: check the member autocomplete; remove Tproger (#3794) by @MannXo in https://github.com/soxoj/maigret/pull/3825
+* [LAPOINTE] Add 547 sites by @soxoj in https://github.com/soxoj/maigret/pull/3883
+* Web: fix report download links on Windows by @RLalithSeeker in https://github.com/soxoj/maigret/pull/3874
+* feat(sites): Add Kompasiana by @syadsyaa in https://github.com/soxoj/maigret/pull/3881
+* Report: count Niger as Niger, not Nigeria by @mubarizmuradov in https://github.com/soxoj/maigret/pull/3875
+* Console tree: keep text that only starts like a list as text by @mubarizmuradov in https://github.com/soxoj/maigret/pull/3876
+* Banner: show the commit for checkouts on Windows or in a path with spaces by @mubarizmuradov in https://github.com/soxoj/maigret/pull/3877
+* fix(curl): keep an explicit proxy when NO_PROXY names the site by @hakarrr in https://github.com/soxoj/maigret/pull/3815
+* Name the missing module in the startup ImportError by @hakarrr in https://github.com/soxoj/maigret/pull/3734
+* Make XMind optional at import time and fail --xmind/--graph before the search by @hakarrr in https://github.com/soxoj/maigret/pull/3638
+* Add tls_fingerprint to 139 sites that only answer a browser-like TLS handshake by @soxoj in https://github.com/soxoj/maigret/pull/3879
+* Harden utils/: rank handling and argument validation in update_site_data, check_top_n, site_check and add_tags by @hakarrr in https://github.com/soxoj/maigret/pull/3658
+* Add 97 sites with public profiles, repair 3 disabled ones by @7677865466 in https://github.com/soxoj/maigret/pull/3866
+* Name the settings file and the key when its value is wrong by @hakarrr in https://github.com/soxoj/maigret/pull/3726
+* utils: make check_engines.py and import_sites.py run again by @hakarrr in https://github.com/soxoj/maigret/pull/3868
+* Fix Markdown report Last seen comparing dates as strings by @adityajai119 in https://github.com/soxoj/maigret/pull/3603
+* WikiApiary: read the waiting page as an error; disable Opelclub by @RLalithSeeker in https://github.com/soxoj/maigret/pull/3873
+* build(deps): bump svglib from 2.3.1 to 2.5.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3856
+* build(deps): bump pypdf from 6.21.4 to 7.2.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3857
+* Reports: hide _extractor, show extracted lists as lists in HTML and PDF by @7677865466 in https://github.com/soxoj/maigret/pull/3812
+* Submit: enable, rename and keep the source of an updated site by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3852
+* Pin curl-cffi away from 0.17.1, it breaks tls_fingerprint sites by @soxoj in https://github.com/soxoj/maigret/pull/3889
+* [LAPOINTE] Add 400 sites by @soxoj in https://github.com/soxoj/maigret/pull/3902
+* Graph, Neo4j, XMind: leave out _extractor by @6sLOGAN78 in https://github.com/soxoj/maigret/pull/3890
+* Add crackmes.one site by @b1trazor in https://github.com/soxoj/maigret/pull/3899
+* Submit: find engine-based sites by domain and carry the checked engine over on update by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3892
+* Harden CLI filters, the database auto-updater and settings reading against bad input by @hakarrr in https://github.com/soxoj/maigret/pull/3652
+* Fix the Markdown report: escape untrusted text, order last seen by date, render list fields as links by @hakarrr in https://github.com/soxoj/maigret/pull/3622
+* Don't count a rejected username format towards the "Too many errors" warning by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3893
+* notify: survive a reader that closes the pipe by @hakarrr in https://github.com/soxoj/maigret/pull/3850
+* Route the --ai request through --proxy by @hakarrr in https://github.com/soxoj/maigret/pull/3631
+* xgm.guru: anchor the profile check on the page title and read a 403 as not found by @juliosuas in https://github.com/soxoj/maigret/pull/3898
+* fix(cli): reject a --proxy value with no scheme or host by @juliosuas in https://github.com/soxoj/maigret/pull/3588
+* Do not fetch PDF report images directly when --proxy is set by @S-Venky-06 in https://github.com/soxoj/maigret/pull/3897
+* Remove otherkin.net at the owner's request by @soxoj in https://github.com/soxoj/maigret/pull/3903
+* Re-enable 6 sites that pass the self-check again by @hakarrr in https://github.com/soxoj/maigret/pull/3649
+* Leave similar-name guesses out of the TXT, CSV and XMind reports by @fluffydans in https://github.com/soxoj/maigret/pull/3904
+* Send the --parse page fetch through --proxy by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3895
+* Add 22 sites, mostly French by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3896
+* [LAPOINTE] Add 332 sites by @soxoj in https://github.com/soxoj/maigret/pull/3917
+* Add 100 PeerTube instances by @hakarrr in https://github.com/soxoj/maigret/pull/3919
+* Reject a malformed --tor-proxy or --i2p-proxy at startup by @juliosuas in https://github.com/soxoj/maigret/pull/3925
+* Don't take a link to a post or track for a username by @Mertbaturg in https://github.com/soxoj/maigret/pull/3912
+* Report errors sent in the middle of an --ai reply by @fluffydans in https://github.com/soxoj/maigret/pull/3931
+* Web: use the proxy and Cloudflare bypass given on the command line by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3894
+* Remove five entries whose sites no longer expose a username profile (#3794) by @hakarrr in https://github.com/soxoj/maigret/pull/3920
+* Write per-username reports after Ctrl+C by @PettingFishV in https://github.com/soxoj/maigret/pull/3913
+* Reports: show each value of a list field in XMind and Markdown by @fluffydans in https://github.com/soxoj/maigret/pull/3914
+* Keep the CLI importable if socid_extractor moves HEADERS by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3909
+* Reject a --web port outside 1-65535 instead of crashing or binding another port by @juliosuas in https://github.com/soxoj/maigret/pull/3918
+* [LAPOINTE] Add 367 sites by @soxoj in https://github.com/soxoj/maigret/pull/3947
+* Web: leave similar-name guesses out of claimed profiles and found counts by @daTuzzo in https://github.com/soxoj/maigret/pull/3945
+* Load a settings file that starts with a byte order mark by @GabrielMendesdc in https://github.com/soxoj/maigret/pull/3942
+* Web: stop sending every found profile URL to Google by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3943
+* Likee: check the public profile detail endpoint instead of the profile page by @juliosuas in https://github.com/soxoj/maigret/pull/3940
+* Escape Markdown in the summary of the Markdown report by @juliosuas in https://github.com/soxoj/maigret/pull/3938
+* Reject an invalid timeout from a settings file the way --timeout is rejected by @juliosuas in https://github.com/soxoj/maigret/pull/3937
+* BeReal: also match the preview-card og:image on profile pages by @juliosuas in https://github.com/soxoj/maigret/pull/3939
+* Give the Docker Hub and test jobs only the token they need, and record each action's commit in actions.lock by @Totara-thib in https://github.com/soxoj/maigret/pull/3806
+* Web: give report files names that Windows accepts by @GabrielMendesdc in https://github.com/soxoj/maigret/pull/3941
+* Clean extracted lists and --parse output before printing them by @fluffydans in https://github.com/soxoj/maigret/pull/3948
+* wer-weiss-was.de: check the HTML profile page instead of the Discourse JSON probe by @juliosuas in https://github.com/soxoj/maigret/pull/3968
+* Simplify how profile links and page titles are matched by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3962
+* Refuse usernames with a slash on subdomain sites by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3961
+* Report an --input-file that is not UTF-8 instead of crashing by @juliosuas in https://github.com/soxoj/maigret/pull/3966
+* Add 90 PeerTube instances by @hakarrr in https://github.com/soxoj/maigret/pull/3952
+* fix(db_updater): say why a database download failed by @hakarrr in https://github.com/soxoj/maigret/pull/3970
+* Fix five checks that read every username as found by @soxoj in https://github.com/soxoj/maigret/pull/3983
+* build(deps): bump peter-evans/create-pull-request from 7.0.11 to 8.1.4 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3958
+* Remove SeoClerks, a dead duplicate of seoclerk.com by @juliosuas in https://github.com/soxoj/maigret/pull/3900
+* build(deps): bump docker/setup-buildx-action from 3.12.0 to 4.4.1 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3959
+* fix(db): remove uID.me, which no longer serves public profiles by @Saber386 in https://github.com/soxoj/maigret/pull/3932
+* build(deps): bump docker/setup-qemu-action from 3.7.0 to 4.4.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3956
+* build(deps): bump peter-evans/dockerhub-description from 4.0.2 to 5.0.0 by @dependabot[bot] in https://github.com/soxoj/maigret/pull/3957
+* web: keep report files in a per-user directory by @hakarrr in https://github.com/soxoj/maigret/pull/3926
+* Tests: run the whole suite on Windows by @GabrielMendesdc in https://github.com/soxoj/maigret/pull/3971
+* Fix Wikipedia check rejected because of the browser User-Agent by @nirravv in https://github.com/soxoj/maigret/pull/3923
+* dorisday.net/forum: read the SiteGround bot challenge as an error by @ahmed3142 in https://github.com/soxoj/maigret/pull/3910
+* Add Korean sites: Brunch, Baekjoon, Inflearn, Chzzk by @ohhyeongeun in https://github.com/soxoj/maigret/pull/3887
+* fanvue.com: require the profile page marker instead of the status code by @juliosuas in https://github.com/soxoj/maigret/pull/3988
+* Treat SiteGround sgcaptcha challenges as bot protection errors by @qianeric-backup in https://github.com/soxoj/maigret/pull/3915
+* Install the PDF libraries only with maigret[pdf] by @soxoj in https://github.com/soxoj/maigret/pull/4005
+* YandexReviews: match embedded publicId instead of stale og:title marker by @juliosuas in https://github.com/soxoj/maigret/pull/3995
+* Name the unknown engine when a custom database doesn't load by @soxoj in https://github.com/soxoj/maigret/pull/4006
+* Speed up the coverage run on Python 3.12 by @soxoj in https://github.com/soxoj/maigret/pull/4007
+* Check for the profile itself on five sites instead of the status code by @Advait251206 in https://github.com/soxoj/maigret/pull/4001
+* Update outdated profile markers on six sites by @Advait251206 in https://github.com/soxoj/maigret/pull/4003
+* Fix five wiki checks that miss their own test account by @Advait251206 in https://github.com/soxoj/maigret/pull/4004
+* Reject an unusable proxy_url or cookie_jar_file in a settings file by @juliosuas in https://github.com/soxoj/maigret/pull/3986
+* Clean usernames and IDs before they go into the report summary by @fluffydans in https://github.com/soxoj/maigret/pull/3998
+* Discourse and Gitea: read a login page as an error, not a profile by @soxoj in https://github.com/soxoj/maigret/pull/4009
+* [LAPOINTE] Add 364 sites by @soxoj in https://github.com/soxoj/maigret/pull/4008
+* Remove 131 sites that no longer exist by @soxoj in https://github.com/soxoj/maigret/pull/4011
+* Report browser-check pages on four sites as errors by @Advait251206 in https://github.com/soxoj/maigret/pull/4000
+* Check the saved web settings instead of trusting the file by @soxoj in https://github.com/soxoj/maigret/pull/4012
+* Stop four top-500 checks from reporting every username as not found by @soxoj in https://github.com/soxoj/maigret/pull/3878
+* Add 843 sites by @soxoj in https://github.com/soxoj/maigret/pull/4013
+* Reject a username that is not valid UTF-8 instead of reporting no accounts by @juliosuas in https://github.com/soxoj/maigret/pull/3987
+* Follow four sites that moved their profile pages by @Advait251206 in https://github.com/soxoj/maigret/pull/4002
+* Read the login wall on two closed XenForo forums as an error by @soxoj in https://github.com/soxoj/maigret/pull/4042
+* Leave ~/.netrc out of Maigret's requests by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3963
+* Web: add an optional password by @Cowboy9110 in https://github.com/soxoj/maigret/pull/3964
+* Ignore db_update_meta_url from a settings.json in the current directory by @Arbab1308 in https://github.com/soxoj/maigret/pull/4018
+* Let 0.6.7 and older use the current site database by @soxoj in https://github.com/soxoj/maigret/pull/4043
+* Check for the pdf extra before the search, not after it by @soxoj in https://github.com/soxoj/maigret/pull/4044
+* Ignore openai_api_base_url from a settings.json in the current directory by @soxoj in https://github.com/soxoj/maigret/pull/4045
+
+## New Contributors
+* @goranai made their first contribution in https://github.com/soxoj/maigret/pull/3416
+* @qianeric-backup made their first contribution in https://github.com/soxoj/maigret/pull/3507
+* @adityajai119 made their first contribution in https://github.com/soxoj/maigret/pull/3578
+* @Franco944796 made their first contribution in https://github.com/soxoj/maigret/pull/3665
+* @fanjiahe made their first contribution in https://github.com/soxoj/maigret/pull/3685
+* @aloneangel45 made their first contribution in https://github.com/soxoj/maigret/pull/3551
+* @lumpen-mya made their first contribution in https://github.com/soxoj/maigret/pull/3790
+* @SX110903 made their first contribution in https://github.com/soxoj/maigret/pull/3755
+* @Saber386 made their first contribution in https://github.com/soxoj/maigret/pull/3823
+* @0x52r made their first contribution in https://github.com/soxoj/maigret/pull/3838
+* @kwy404 made their first contribution in https://github.com/soxoj/maigret/pull/3819
+* @ifaizk5 made their first contribution in https://github.com/soxoj/maigret/pull/3553
+* @ezherulutas made their first contribution in https://github.com/soxoj/maigret/pull/3841
+* @shihu173 made their first contribution in https://github.com/soxoj/maigret/pull/3820
+* @MannXo made their first contribution in https://github.com/soxoj/maigret/pull/3825
+* @RLalithSeeker made their first contribution in https://github.com/soxoj/maigret/pull/3874
+* @syadsyaa made their first contribution in https://github.com/soxoj/maigret/pull/3881
+* @mubarizmuradov made their first contribution in https://github.com/soxoj/maigret/pull/3875
+* @Cowboy9110 made their first contribution in https://github.com/soxoj/maigret/pull/3852
+* @6sLOGAN78 made their first contribution in https://github.com/soxoj/maigret/pull/3890
+* @b1trazor made their first contribution in https://github.com/soxoj/maigret/pull/3899
+* @S-Venky-06 made their first contribution in https://github.com/soxoj/maigret/pull/3897
+* @fluffydans made their first contribution in https://github.com/soxoj/maigret/pull/3904
+* @Mertbaturg made their first contribution in https://github.com/soxoj/maigret/pull/3912
+* @PettingFishV made their first contribution in https://github.com/soxoj/maigret/pull/3913
+* @daTuzzo made their first contribution in https://github.com/soxoj/maigret/pull/3945
+* @GabrielMendesdc made their first contribution in https://github.com/soxoj/maigret/pull/3942
+* @Totara-thib made their first contribution in https://github.com/soxoj/maigret/pull/3806
+* @nirravv made their first contribution in https://github.com/soxoj/maigret/pull/3923
+* @ahmed3142 made their first contribution in https://github.com/soxoj/maigret/pull/3910
+* @ohhyeongeun made their first contribution in https://github.com/soxoj/maigret/pull/3887
+* @Advait251206 made their first contribution in https://github.com/soxoj/maigret/pull/4001
+* @Arbab1308 made their first contribution in https://github.com/soxoj/maigret/pull/4018
+
+**Full Changelog**: https://github.com/soxoj/maigret/compare/v0.6.7...v0.6.8
+
 ## [0.6.7] - 2026-11-21
 
 ### Highlights

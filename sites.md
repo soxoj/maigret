@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
+The file was updated on 2026-12-31. Maigret currently supports 32779 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31768/32780 = 96.91%
-- **Check types:** message 21090 (66.39%), status_code 10375 (32.66%), response_url 303 (0.95%)
-- **Countries:** 104 tagged, 20269 sites (61.83%) have no country tag
+- **Enabled sites:** 31763/32779 = 96.9%
+- **Check types:** message 21087 (66.39%), status_code 10373 (32.66%), response_url 303 (0.95%)
+- **Countries:** 104 tagged, 20268 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14317/31768 = 45.07% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10375/31768 = 32.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3942/31768 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 318/31768 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14314/31763 = 45.07% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10373/31763 = 32.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3941/31763 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31763 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -67,7 +67,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 - (1062)	`/profile/{username}`
 - (1008)	`/user/{username}`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (778)	`/{username}`
+- (777)	`/{username}`
 - (733)	`{urlMain}/{username} (Gitea)`
 - (702)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (600)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -83,10 +83,10 @@ The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 
 - `phpBB/Search`: 5249/5276 (99.5%)
 - `Discourse`: 3404/3432 (99.2%)
-- `XenForo`: 2248/2364 (95.1%)
+- `XenForo`: 2246/2364 (95.0%)
 - `SMF`: 1656/1665 (99.5%)
 - `Invision`: 1461/1468 (99.5%)
-- `DiscourseJson`: 1286/1311 (98.1%)
+- `DiscourseJson`: 1285/1311 (98.0%)
 - `Flarum`: 1253/1257 (99.7%)
 - `DLE`: 822/828 (99.3%)
 - `MediaWikiJson`: 764/773 (98.8%)
@@ -100,7 +100,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 - `bbPress`: 447/455 (98.2%)
 - `Misskey`: 392/392 (100.0%)
 - `phpBB`: 238/246 (96.7%)
-- `vBulletin`: 130/225 (57.8%)
+- `vBulletin`: 129/225 (57.3%)
 - `MediaWikiJson/w`: 214/214 (100.0%)
 - `Lemmy`: 166/168 (98.8%)
 - `BuddyPress`: 152/154 (98.7%)
@@ -124,7 +124,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 - (6272)	`discussion`
 - (3830)	`tech`
 - (2516)	`gaming`
-- (2208)	`social`
+- (2207)	`social`
 - (1757)	`coding`
 - (1566)	`wiki`
 - (1264)	`hobby`
@@ -135,7 +135,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 - (781)	`sport`
 - (728)	`music`
 - (473)	`blog`
-- (448)	`business`
+- (447)	`business`
 - (429)	`shopping`
 - (420)	`movies`
 - (359)	`news`
@@ -161,7 +161,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://vimeo.com) [Vimeo (https://vimeo.com)](https://vimeo.com)*: top 50, sharing, social, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.tiktok.com/) [TikTok (https://www.tiktok.com/)](https://www.tiktok.com/)*: top 50, social, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://amazon.com) [Amazon (https://amazon.com)](https://amazon.com)*: top 50, shopping, us*
-1. ![](https://www.google.com/s2/favicons?domain=https://bit.ly) [Bit.ly (https://bit.ly)](https://bit.ly)*: top 50, apps, business, links, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://wordpress.com) [WordPress (https://wordpress.com)](https://wordpress.com)*: top 50, apps, blog, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://plus.google.com) [Google Plus (archived) (https://plus.google.com)](https://plus.google.com)*: top 50, archive, discussion, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://t.me/) [Telegram (https://t.me/)](https://t.me/)*: top 50, messaging, social*
@@ -5504,7 +5503,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.derivative.ca) [forum.derivative.ca (https://forum.derivative.ca)](https://forum.derivative.ca)*: top 100M, ca, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.devcon.org) [forum.devcon.org (https://forum.devcon.org)](https://forum.devcon.org)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.devtalk.com) [forum.devtalk.com (https://forum.devtalk.com)](https://forum.devtalk.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.dfinity.org) [forum.dfinity.org (https://forum.dfinity.org)](https://forum.dfinity.org)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.dfinity.org) [forum.dfinity.org (https://forum.dfinity.org)](https://forum.dfinity.org)*: top 100M, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.dhtmlx.com) [forum.dhtmlx.com (https://forum.dhtmlx.com)](https://forum.dhtmlx.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.digikey.com) [forum.digikey.com (https://forum.digikey.com)](https://forum.digikey.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.dynamobim.com) [forum.dynamobim.com (https://forum.dynamobim.com)](https://forum.dynamobim.com)*: top 100M, discussion, forum*
@@ -14636,7 +14635,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://mafiaturk.org) [mafiaturk.org (https://mafiaturk.org)](https://mafiaturk.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://worldpeacegame.org) [worldpeacegame.org/forums (https://worldpeacegame.org)](https://worldpeacegame.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://free-astro.org) [free-astro.org/index.php (https://free-astro.org)](https://free-astro.org)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.airlinecomplaints.org) [airlinecomplaints.org (https://www.airlinecomplaints.org)](https://www.airlinecomplaints.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.airlinecomplaints.org) [airlinecomplaints.org (https://www.airlinecomplaints.org)](https://www.airlinecomplaints.org)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.westvirolos.fr) [westvirolos.fr (https://www.westvirolos.fr)](https://www.westvirolos.fr)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://yaigrovoy.ru) [yaigrovoy.ru/forum (https://yaigrovoy.ru)](https://yaigrovoy.ru)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://taxilife.ru) [taxilife.ru/index.php (https://taxilife.ru)](https://taxilife.ru)*: top 100M, wiki*
@@ -18761,7 +18760,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://footfetishforum.com) [footfetishforum.com (https://footfetishforum.com)](https://footfetishforum.com)*: top 100M, erotic, forum, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumlotek.pl) [forumlotek.pl (https://forumlotek.pl)](https://forumlotek.pl)*: top 100M, forum, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumniebiescy.pl) [forumniebiescy.pl (https://forumniebiescy.pl)](https://forumniebiescy.pl)*: top 100M, forum, pl*
-1. ![](https://www.google.com/s2/favicons?domain=https://interracialsex.com) [interracialsex.com (https://interracialsex.com)](https://interracialsex.com)*: top 100M, dating, erotic, forum, porn*
+1. ![](https://www.google.com/s2/favicons?domain=https://interracialsex.com) [interracialsex.com (https://interracialsex.com)](https://interracialsex.com)*: top 100M, dating, erotic, forum, porn*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.minebbs.com) [minebbs.com (https://www.minebbs.com)](https://www.minebbs.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mtafsir.net) [mtafsir.net (https://mtafsir.net)](https://mtafsir.net)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://negrisuperdotati.net) [negrisuperdotati.net (https://negrisuperdotati.net)](https://negrisuperdotati.net)*: top 100M, erotic, forum, it, porn*
@@ -28304,7 +28303,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://atlas-club.ru) [atlas-club.ru (https://atlas-club.ru)](https://atlas-club.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://automalyar-forum.ru) [automalyar-forum.ru (https://automalyar-forum.ru)](https://automalyar-forum.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://belgee-club.ru) [belgee-club.ru (https://belgee-club.ru)](https://belgee-club.ru)*: top 100M, auto, forum, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://best-casino.icu) [best-casino.icu (https://best-casino.icu)](https://best-casino.icu)*: top 100M, bg, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://best-casino.icu) [best-casino.icu (https://best-casino.icu)](https://best-casino.icu)*: top 100M, bg, forum, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://bezumarb.com) [bezumarb.com (https://bezumarb.com)](https://bezumarb.com)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://bigbrother.co.il) [bigbrother.co.il (https://bigbrother.co.il)](https://bigbrother.co.il)*: top 100M, forum, il*
 1. ![](https://www.google.com/s2/favicons?domain=https://bleachrp.com) [bleachrp.com (https://bleachrp.com)](https://bleachrp.com)*: top 100M, forum, gaming*
