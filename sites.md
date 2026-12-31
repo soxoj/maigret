@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
+The file was updated on 2026-12-31. Maigret currently supports 32772 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31753/32773 = 96.89%
-- **Check types:** message 21082 (66.39%), status_code 10369 (32.66%), response_url 302 (0.95%)
+- **Enabled sites:** 31751/32772 = 96.88%
+- **Check types:** message 21080 (66.39%), status_code 10369 (32.66%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14310/31753 = 45.07% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10369/31753 = 32.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3941/31753 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31753 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14308/31751 = 45.06% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10369/31751 = 32.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3939/31751 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 315/31751 = 0.99% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -38,7 +38,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 ### Top 15 countries
 
-- (3619)	`ru`
+- (3618)	`ru`
 - (1547)	`de`
 - (922)	`fr`
 - (562)	`cn`
@@ -100,7 +100,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 - `bbPress`: 447/455 (98.2%)
 - `Misskey`: 392/392 (100.0%)
 - `phpBB`: 238/246 (96.7%)
-- `vBulletin`: 129/225 (57.3%)
+- `vBulletin`: 128/225 (56.9%)
 - `MediaWikiJson/w`: 214/214 (100.0%)
 - `Lemmy`: 166/168 (98.8%)
 - `BuddyPress`: 152/154 (98.7%)
@@ -120,7 +120,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 ### Top 20 tags
 
-- (20931)	`forum`
+- (20930)	`forum`
 - (6271)	`discussion`
 - (3830)	`tech`
 - (2515)	`gaming`
@@ -1917,7 +1917,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://literature.cafe) [literature.cafe (https://literature.cafe)](https://literature.cafe)*: top 10M, discussion, forum, lemmy, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://loma.ml) [loma.ml (https://loma.ml)](https://loma.ml)*: top 10M, blog, de, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://tehnoforum.com) [tehnoforum.com (https://tehnoforum.com)](https://tehnoforum.com)*: top 10M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.md/ru/) [md (https://forum.md/ru/)](https://forum.md/ru/)*: top 10M, forum, md, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://explorerplusplus.com/forum) [explorerplusplus.com/forum (https://explorerplusplus.com/forum)](https://explorerplusplus.com/forum)*: top 10M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://dissenter.com/) [Dissenter (https://dissenter.com/)](https://dissenter.com/)*: top 10M, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://lemmy.wtf) [lemmy.wtf (https://lemmy.wtf)](https://lemmy.wtf)*: top 10M, discussion, forum, lemmy, social*
@@ -7198,7 +7197,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://cs.cmu.edu) [cs.cmu.edu (https://cs.cmu.edu)](https://cs.cmu.edu)*: top 100M, education, science, us*
 1. ![](https://www.google.com/s2/favicons?domain=https://bntpal.com) [bntpal.com (https://bntpal.com)](https://bntpal.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://boryspil.in.ua) [boryspil.in.ua (https://boryspil.in.ua)](https://boryspil.in.ua)*: top 100M, discussion, forum, ua*
-1. ![](https://www.google.com/s2/favicons?domain=https://cashtalk.ir) [cashtalk.ir (https://cashtalk.ir)](https://cashtalk.ir)*: top 100M, discussion, forum, ir*
+1. ![](https://www.google.com/s2/favicons?domain=https://cashtalk.ir) [cashtalk.ir (https://cashtalk.ir)](https://cashtalk.ir)*: top 100M, discussion, forum, ir*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://cheshirecatsclan.eu) [cheshirecatsclan.eu (https://cheshirecatsclan.eu)](https://cheshirecatsclan.eu)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://corfid.com) [corfid.com (https://corfid.com)](https://corfid.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://evoclub.in.ua) [evoclub.in.ua (https://evoclub.in.ua)](https://evoclub.in.ua)*: top 100M, discussion, forum, ua*, search is disabled

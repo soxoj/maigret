@@ -1794,3 +1794,65 @@ def test_payload_braces_are_escaped_for_released_versions(default_db):
             except (AttributeError, IndexError, KeyError, TypeError, ValueError):
                 broken.append(site.name)
     assert not broken, f"Double the braces in requestPayload: {broken}"
+
+
+def _status_of(default_db, site_name, body, http_status, username):
+    from unittest.mock import Mock
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict[site_name]
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.replace("{username}", username),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_dle_database_error_page_is_an_error(default_db):
+    """A DataLife Engine site that cannot reach its database answers every URL
+    with HTTP 200 and the engine's own error page, which the status_code check
+    reads as a found account (#3973)."""
+    body = (
+        "<html><head>\n<title>MySQL Fatal Error</title></head><body>"
+        "MySQL Error! MySQL error in file: /engine/classes/mysql.php at line 52 "
+        "The Error returned was: Connection refused</body></html>"
+    )
+    assert (
+        _status_of(default_db, "acpa.kz", body, 200, "d8f0a9c3b1e2")
+        == MaigretCheckStatus.UNKNOWN
+    )
+
+
+def test_dle_status_codes_still_decide(default_db):
+    """The error marker must not change the verdict on a working site."""
+    page = "<html><head><title>DataLife Engine</title></head></html>"
+    assert (
+        _status_of(default_db, "acpa.kz", page, 200, "admin")
+        == MaigretCheckStatus.CLAIMED
+    )
+    assert (
+        _status_of(default_db, "acpa.kz", page, 404, "d8f0a9c3b1e2")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_rost_media_php_error_is_an_error(default_db):
+    """Every page of the site, the home page included, is a PHP parse error
+    served with HTTP 200 (#3981)."""
+    body = (
+        "<br />\n<b>Parse error</b>:  syntax error, unexpected '$startMemory' "
+        "(T_VARIABLE), expecting identifier (T_STRING) in <b>index.php</b> "
+        "on line <b>2</b><br />"
+    )
+    assert (
+        _status_of(default_db, "rost.media", body, 200, "d8f0a9c3b1e2")
+        == MaigretCheckStatus.UNKNOWN
+    )
+
+
+def test_cashtalk_disabled_forum_gone(default_db):
+    """The whole /forum/ path answers 404, so the vBulletin message check finds
+    none of its absence markers and reads any name as claimed (#3974)."""
+    assert default_db.sites_dict["cashtalk.ir"].disabled is True
