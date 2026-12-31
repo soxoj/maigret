@@ -1166,3 +1166,16 @@ def test_ranked_sites_dict_disabled_tag_selects_disabled_sites():
 
     assert list(db.ranked_sites_dict(tags=['disabled'])) == ['Off']
     assert list(db.ranked_sites_dict(tags=['Disabled'])) == ['Off']
+
+
+def test_ranked_sites_dict_disabled_tag_combined_with_another():
+    db = MaigretDatabase()
+    for name, tags, disabled in [
+        ('UsOn', ['us'], False),
+        ('UsOff', ['us'], True),
+        ('Off', [], True),
+    ]:
+        site = {'urlMain': f'https://{name}.example', 'tags': tags, 'disabled': disabled}
+        db.update_site(MaigretSite(name, site))
+
+    assert set(db.ranked_sites_dict(tags=['us', 'disabled'])) == {'UsOn', 'UsOff'}
