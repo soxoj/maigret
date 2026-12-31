@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-31. Maigret currently supports 32782 sites.
+The file was updated on 2026-12-31. Maigret currently supports 32780 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32782 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31770/32782 = 96.91%
-- **Check types:** message 21091 (66.39%), status_code 10376 (32.66%), response_url 303 (0.95%)
-- **Countries:** 104 tagged, 20270 sites (61.83%) have no country tag
+- **Enabled sites:** 31768/32780 = 96.91%
+- **Check types:** message 21090 (66.39%), status_code 10375 (32.66%), response_url 303 (0.95%)
+- **Countries:** 104 tagged, 20269 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14319/31770 = 45.07% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10376/31770 = 32.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3943/31770 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 318/31770 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14317/31768 = 45.07% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10375/31768 = 32.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3942/31768 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 318/31768 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -64,7 +64,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32782 sites.
 - (1468)	`{urlMain}{urlSubpath}/index.php?app=core&module=search&controller=search&type=core_members&q={username} (Invision)`
 - (1311)	`{urlMain}/u/{username} (DiscourseJson)`
 - (1257)	`{urlMain}/u/{username} (Flarum)`
-- (1063)	`/profile/{username}`
+- (1062)	`/profile/{username}`
 - (1008)	`/user/{username}`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
 - (778)	`/{username}`
@@ -120,10 +120,10 @@ The file was updated on 2026-12-31. Maigret currently supports 32782 sites.
 
 ### Top 20 tags
 
-- (20933)	`forum`
+- (20932)	`forum`
 - (6272)	`discussion`
 - (3830)	`tech`
-- (2517)	`gaming`
+- (2516)	`gaming`
 - (2208)	`social`
 - (1757)	`coding`
 - (1566)	`wiki`
@@ -132,9 +132,9 @@ The file was updated on 2026-12-31. Maigret currently supports 32782 sites.
 - (1008)	`NO_TAGS` (non-standard)
 - (917)	`video`
 - (912)	`education`
-- (782)	`sport`
+- (781)	`sport`
 - (728)	`music`
-- (474)	`blog`
+- (473)	`blog`
 - (448)	`business`
 - (429)	`shopping`
 - (420)	`movies`
@@ -32541,7 +32541,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://mithrill.cz) [mithrill.cz (https://mithrill.cz)](https://mithrill.cz)*: top 100M, cz, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://naijacraft.com) [naijacraft.com (https://naijacraft.com)](https://naijacraft.com)*: top 100M, music, ng, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://nato-taskforce.com) [nato-taskforce.com (https://nato-taskforce.com)](https://nato-taskforce.com)*: top 100M, de, forum, gaming*
-1. ![](https://www.google.com/s2/favicons?domain=https://nba2kw.com) [nba2kw.com (https://nba2kw.com)](https://nba2kw.com)*: top 100M, forum, gaming, sport*
 1. ![](https://www.google.com/s2/favicons?domain=https://polytrack.fun) [polytrack.fun (https://polytrack.fun)](https://polytrack.fun)*: top 100M, forum, gaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://propagandacs.ru) [propagandacs.ru (https://propagandacs.ru)](https://propagandacs.ru)*: top 100M, gaming, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://rejcs.ru) [rejcs.ru (https://rejcs.ru)](https://rejcs.ru)*: top 100M, gaming, ru*
@@ -32727,7 +32726,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://notd.io) [notd.io (https://notd.io)](https://notd.io)*: top 100M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://klops.ru) [klops.ru (https://klops.ru)](https://klops.ru)*: top 100M, blog, news, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://limayeux.fr) [limayeux.fr (https://limayeux.fr)](https://limayeux.fr)*: top 100M, blog, discussion, fr*
-1. ![](https://www.google.com/s2/favicons?domain=https://zulzurai.coo.mn) [zulzurai.coo.mn (https://zulzurai.coo.mn)](https://zulzurai.coo.mn)*: top 100M, blog, mn*
 1. ![](https://www.google.com/s2/favicons?domain=https://bardcanvas.com) [bardcanvas.com (https://bardcanvas.com)](https://bardcanvas.com)*: top 100M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://onepostwonder.com) [onepostwonder.com (https://onepostwonder.com)](https://onepostwonder.com)*: top 100M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://nuze.com) [nuze.com (https://nuze.com)](https://nuze.com)*: top 100M, blog, news*

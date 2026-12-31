@@ -352207,21 +352207,6 @@
             "url": "https://nato-taskforce.com/profile/{username}",
             "checkType": "status_code"
         },
-        "nba2kw.com": {
-            "tags": [
-                "forum",
-                "gaming",
-                "sport"
-            ],
-            "urlMain": "https://nba2kw.com",
-            "usernameClaimed": "brenp4ul",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://hoopsgamers.com/profile/{username}",
-            "checkType": "message",
-            "presenseStrs": [
-                "id=\"ps-profile\""
-            ]
-        },
         "polytrack.fun": {
             "tags": [
                 "forum",
@@ -354460,17 +354445,6 @@
             "usernameClaimed": "Annie18",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.limayeux.fr/blablalim/index.php/user/{username}",
-            "checkType": "status_code"
-        },
-        "zulzurai.coo.mn": {
-            "tags": [
-                "blog",
-                "mn"
-            ],
-            "urlMain": "https://zulzurai.coo.mn",
-            "usernameClaimed": "Bulgaa88",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://www.blogmn.net/profiles/{username}/",
             "checkType": "status_code"
         },
         "bardcanvas.com": {
