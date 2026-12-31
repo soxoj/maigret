@@ -6,13 +6,16 @@ downloads it if compatible, and caches it locally in ~/.maigret/.
 """
 
 import hashlib
+import ipaddress
 import json
 import os
 import os.path as path
 import re
+import socket
 import tempfile
 from datetime import datetime, timezone
 from typing import Optional
+from urllib.parse import urljoin, urlparse
 
 import requests
 from colorama import Fore, Style
@@ -135,14 +138,93 @@ def _proxies(proxy: Optional[str]) -> Optional[dict]:
     return {"http": normalized, "https": normalized}
 
 
+_MAX_REDIRECTS = 5
+_REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+
+
+def _is_public_ip(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr)
+    except ValueError:
+        return False
+    mapped = getattr(ip, "ipv4_mapped", None)
+    if mapped is not None:
+        ip = mapped
+    return ip.is_global and not ip.is_multicast and not ip.is_reserved
+
+
+def _validate_update_url(url: str) -> Optional[str]:
+    """Return an error reason if url is not a safe public HTTPS URL, else None."""
+    if not isinstance(url, str) or not url.strip():
+        return "empty URL"
+    parsed = urlparse(url.strip())
+    if parsed.scheme.lower() != "https":
+        return f"disallowed scheme {parsed.scheme!r}; only https is allowed"
+    host = parsed.hostname
+    if not host:
+        return "missing host"
+    host_lower = host.lower().rstrip(".")
+    if host_lower == "localhost" or host_lower.endswith(".localhost"):
+        return f"non-public host {host!r}"
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        try:
+            infos = socket.getaddrinfo(host, None)
+        except (socket.gaierror, UnicodeError, ValueError):
+            # Hostname did not resolve locally (e.g. offline/mocked tests or
+            # remote DNS via socks5h proxy); requests will still fail if it
+            # truly does not exist.
+            return None
+        if not infos:
+            return f"host {host!r} resolved to no addresses"
+        for info in infos:
+            if not _is_public_ip(info[4][0]):
+                return f"host {host!r} resolves to non-public address {info[4][0]}"
+        return None
+    if not _is_public_ip(host):
+        return f"non-public IP address {host}"
+    return None
+
+
+def _safe_get(
+    url: str,
+    timeout: int,
+    proxies: Optional[dict],
+) -> requests.Response:
+    """Fetch url via HTTPS only, validating the target and every redirect hop."""
+    current_url = url.strip() if isinstance(url, str) else url
+    for _ in range(_MAX_REDIRECTS + 1):
+        reason = _validate_update_url(current_url)
+        if reason is not None:
+            raise ValueError(f"Refused database update URL ({reason})")
+        response = requests.get(
+            current_url,
+            timeout=timeout,
+            proxies=proxies,
+            allow_redirects=False,
+        )
+        if response.status_code in _REDIRECT_STATUSES:
+            headers = getattr(response, "headers", None) or {}
+            location = headers.get("Location") or headers.get("location")
+            if not location:
+                return response
+            current_url = urljoin(current_url, location)
+            continue
+        return response
+    raise ValueError(f"Too many redirects (>{_MAX_REDIRECTS}) while fetching database update URL")
+
+
 def _fetch_meta(meta_url: str, timeout: int = 10, proxy: Optional[str] = None) -> Optional[dict]:
     try:
-        response = requests.get(meta_url, timeout=timeout, proxies=_proxies(proxy))
+        response = _safe_get(meta_url, timeout=timeout, proxies=_proxies(proxy))
         if response.status_code == 200:
             meta = response.json()
             # a list or string from a broken mirror has no .get()
             if isinstance(meta, dict):
                 return meta
+    except ValueError as error:
+        _print_warning(f"DB auto-update: {error}")
     except Exception:
         pass
     return None
@@ -171,10 +253,14 @@ def _download_and_verify(
     timeout: int = 60,
     proxy: Optional[str] = None,
 ) -> Optional[str]:
+    reason = _validate_update_url(data_url)
+    if reason is not None:
+        _print_warning(f"DB auto-update: Refused database update URL ({reason})")
+        return None
     _ensure_maigret_home()
     tmp_fd, tmp_path = tempfile.mkstemp(dir=MAIGRET_HOME, suffix=".json")
     try:
-        response = requests.get(data_url, timeout=timeout, proxies=_proxies(proxy))
+        response = _safe_get(data_url, timeout=timeout, proxies=_proxies(proxy))
         if response.status_code != 200:
             return None
 
