@@ -76,7 +76,7 @@ from .report import (
 )
 from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
-from .sites import MaigretDatabase
+from .sites import MaigretDatabase, normalize_site_url
 from .submit import Submitter
 from .utils import (
     close_name_matches,
@@ -715,6 +715,9 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     root or is mounted read-only. Returns False instead of raising, so a
     run that already produced its report doesn't die on a cache write.
     """
+    # save_to_file() writes nothing for a database loaded from a URL
+    if '://' in db_file:
+        return False
     try:
         db.save_to_file(db_file)
         return True
@@ -724,14 +727,14 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
 
 
 def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
-    """Site names and source names that ``--site`` can match."""
+    """Site names, source names, and main URLs that ``--site`` can match."""
     names: List[str] = []
     seen = set()
     for site in db.sites:
-        for value in (site.name, site.source):
+        for value in (site.name, site.source, site.url_main):
             if not value:
                 continue
-            key = value.lower()
+            key = value.strip().lower()
             if key not in seen:
                 names.append(value)
                 seen.add(key)
@@ -767,9 +770,16 @@ def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
 
 def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
     """Name unknown --site/--tags values and suggest close matches."""
-    known_lower = {item.lower() for item in known}
+    known_lower = {item.strip().lower() for item in known}
+    known_urls = (
+        {u for u in (normalize_site_url(item) for item in known) if u}
+        if kind == "site"
+        else set()
+    )
     for value in values:
-        if value.lower() in known_lower:
+        normalized = value.strip().lower()
+        normalized_url = normalize_site_url(value) if kind == "site" else ""
+        if normalized in known_lower or (normalized_url and normalized_url in known_urls):
             continue
         message = f"Unknown {kind}: {value}"
         suggestions = close_name_matches(value, known)
@@ -802,15 +812,19 @@ def check_optional_report_backends(args, arg_parser):
     for flag, module, package in (
         ("xmind", "xmind", "XMind"),
         ("graph", "pyvis", "pyvis"),
+        ("pdf", "xhtml2pdf", "maigret[pdf]"),
     ):
         if getattr(args, flag) and importlib.util.find_spec(module) is None:
             arg_parser.error(
                 f"--{flag} needs the optional '{package}' package "
-                f"(pip install {package})"
+                f"(pip install '{package}')"
             )
 
 
 async def main():
+    # aiohttp and requests read ~/.netrc on their own. Maigret doesn't use it.
+    os.environ['NETRC'] = os.devnull
+
     # Logging
     log_level = logging.ERROR
     logging.basicConfig(
@@ -1222,6 +1236,14 @@ async def main():
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
+        if host not in ('127.0.0.1', 'localhost', '::1') and not os.getenv(
+            'MAIGRET_WEB_PASSWORD'
+        ):
+            query_notify.warning(
+                'No password is set for the web interface. Set MAIGRET_WEB_PASSWORD, '
+                'or with Docker publish the port to this computer only '
+                f'(-p 127.0.0.1:{port}:{port}).'
+            )
         app.run(host=host, port=port)
         return
 

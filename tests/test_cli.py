@@ -1,6 +1,8 @@
 """Maigret command-line arguments parsing tests"""
 
+import asyncio
 import copy
+import json
 import logging
 import sys
 from argparse import Namespace
@@ -8,6 +10,7 @@ from typing import Dict, Any
 from unittest import mock
 
 import pytest
+from werkzeug.wrappers import Response
 
 from maigret import maigret as maigret_module
 from maigret.maigret import setup_arguments_parser
@@ -351,11 +354,13 @@ async def test_a_tags_filter_that_names_nothing_stops_the_run(
     assert 'names no tag' in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("flag,module", [("xmind", "xmind"), ("graph", "pyvis")])
+@pytest.mark.parametrize(
+    "flag,module", [("xmind", "xmind"), ("graph", "pyvis"), ("pdf", "xhtml2pdf")]
+)
 def test_optional_report_backend_missing_fails_before_the_search(
     argparser, monkeypatch, capsys, flag, module
 ):
-    """XMind and pyvis are optional: a missing one must stop the run up front."""
+    """A missing optional report package must stop the run up front."""
     import importlib.util
 
     real_find_spec = importlib.util.find_spec
@@ -376,3 +381,55 @@ def test_optional_report_backend_missing_fails_before_the_search(
 def test_optional_report_backends_present_pass_silently(argparser):
     args = argparser.parse_args(["someuser", "--xmind", "--graph"])
     maigret_module.check_optional_report_backends(args, argparser)
+
+
+def test_netrc_is_not_used(
+    httpserver, tmp_path, monkeypatch, restore_maigret_log_level
+):
+    from maigret.maigret import main
+
+    netrc = tmp_path / 'netrc'
+    netrc.write_text('default login me password secret\n', encoding='utf-8')
+    netrc.chmod(0o600)
+    monkeypatch.setenv('NETRC', str(netrc))
+    seen = []
+
+    def page(request):
+        seen.append(request.headers.get('Authorization'))
+        return Response('ok')
+
+    httpserver.expect_request('/alice').respond_with_handler(page)
+    db = tmp_path / 'db.json'
+    db.write_text(
+        json.dumps(
+            {
+                'sites': {
+                    'Example': {
+                        'urlMain': httpserver.url_for('/'),
+                        'url': httpserver.url_for('/') + '{username}',
+                        'checkType': 'status_code',
+                        'usernameClaimed': 'alice',
+                        'usernameUnclaimed': 'noonewouldeverusethis7',
+                    }
+                },
+                'engines': {},
+                'tags': [],
+            }
+        ),
+        encoding='utf-8',
+    )
+    monkeypatch.chdir(tmp_path)
+    for arguments in (
+        ['alice', '--db', str(db)],
+        ['--parse', httpserver.url_for('/alice'), '--db', str(db)],
+    ):
+        monkeypatch.setattr(
+            sys, 'argv', ['maigret', *arguments, '--no-autoupdate', '--no-progressbar']
+        )
+        try:
+            asyncio.run(main())
+        except SystemExit:
+            pass
+
+    assert len(seen) >= 2
+    assert set(seen) == {None}
