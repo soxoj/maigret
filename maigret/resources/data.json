@@ -331389,6 +331389,7 @@
             "checkType": "status_code"
         },
         "lesalonbeige.fr": {
+            "disabled": true,
             "tags": [
                 "blog",
                 "fr",
