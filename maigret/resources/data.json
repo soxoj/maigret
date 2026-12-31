@@ -33767,10 +33767,11 @@
         "Twitcasting": {
             "checkType": "message",
             "absenceStrs": [
-                "Not Found"
+                "<link rel=\"canonical\" href=\"https://en.twitcasting.tv/\"/>",
+                "<link rel=\"canonical\" href=\"https://twitcasting.tv/\"/>"
             ],
             "presenseStrs": [
-                "Live History"
+                "tw-user-nav"
             ],
             "url": "https://twitcasting.tv/{username}",
             "usernameClaimed": "2_t0_",
