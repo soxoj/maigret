@@ -351,11 +351,13 @@ async def test_a_tags_filter_that_names_nothing_stops_the_run(
     assert 'names no tag' in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("flag,module", [("xmind", "xmind"), ("graph", "pyvis")])
+@pytest.mark.parametrize(
+    "flag,module", [("xmind", "xmind"), ("graph", "pyvis"), ("pdf", "xhtml2pdf")]
+)
 def test_optional_report_backend_missing_fails_before_the_search(
     argparser, monkeypatch, capsys, flag, module
 ):
-    """XMind and pyvis are optional: a missing one must stop the run up front."""
+    """A missing optional report package must stop the run up front."""
     import importlib.util
 
     real_find_spec = importlib.util.find_spec

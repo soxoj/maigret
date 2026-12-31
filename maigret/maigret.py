@@ -802,11 +802,12 @@ def check_optional_report_backends(args, arg_parser):
     for flag, module, package in (
         ("xmind", "xmind", "XMind"),
         ("graph", "pyvis", "pyvis"),
+        ("pdf", "xhtml2pdf", "maigret[pdf]"),
     ):
         if getattr(args, flag) and importlib.util.find_spec(module) is None:
             arg_parser.error(
                 f"--{flag} needs the optional '{package}' package "
-                f"(pip install {package})"
+                f"(pip install '{package}')"
             )
 
 
