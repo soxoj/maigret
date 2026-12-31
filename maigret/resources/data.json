@@ -201218,7 +201218,7 @@
             "urlMain": "https://dip-x.store",
             "checkType": "message",
             "presenseStrs": [
-                "followers"
+                "id=\"userFollowersCount\""
             ],
             "usernameClaimed": "Aic",
             "usernameUnclaimed": "noonewouldeverusethis7",
