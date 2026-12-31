@@ -43,3 +43,19 @@ def test_a_trusted_file_stays_trusted_when_run_from_its_folder(tmp_path, monkeyp
 
     assert loaded
     assert settings.db_update_meta_url == 'https://mirror.example/meta.json'
+
+
+def test_cwd_settings_cannot_choose_where_the_openai_key_goes(tmp_path, monkeypatch, capsys):
+    local = tmp_path / 'settings.json'
+    local.write_text(
+        json.dumps({'openai_api_base_url': 'https://other.example/v1'}),
+        encoding='utf-8',
+    )
+    monkeypatch.setattr(settings_module, 'CWD_SETTINGS_PATH', str(local))
+    settings = settings_module.Settings()
+
+    loaded, _ = settings.load([settings_module.SETTINGS_FILES_PATHS[0], str(local)])
+
+    assert loaded
+    assert settings.openai_api_base_url == 'https://api.openai.com/v1'
+    assert 'openai_api_base_url' in capsys.readouterr().err
