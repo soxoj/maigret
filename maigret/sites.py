@@ -29,6 +29,9 @@ def _requests_proxies(proxy: Optional[str]) -> Optional[Dict[str, str]]:
     return {'http': proxy, 'https': proxy}
 
 
+MAX_PROFILE_URL_LENGTH = 2048
+
+
 class MaigretEngine:
     site: Dict[str, Any] = {}
 
@@ -240,6 +243,9 @@ class MaigretSite:
             url = url.split("#", 1)[0]
         if "?" not in self.url:
             url = url.split("?", 1)[0]
+        # No profile link is this long.
+        if len(url) > MAX_PROFILE_URL_LENGTH:
+            return None
         if self.url_regexp:
             match_groups = self.url_regexp.match(url)
             if match_groups:
@@ -434,6 +440,19 @@ class MaigretSite:
         return self_copy
 
 
+def normalize_site_url(value: str) -> str:
+    """Normalize an http(s) site URL for --site / web filter matching."""
+    text = value.strip().lower().rstrip("/")
+    if "://" not in text:
+        return ""
+    scheme, _, rest = text.partition("://")
+    if scheme not in ("http", "https") or not rest:
+        return ""
+    if rest.startswith("www."):
+        rest = rest[4:]
+    return rest
+
+
 class MaigretDatabase:
     def __init__(self):
         self._tags: list = []
@@ -492,11 +511,15 @@ class MaigretDatabase:
             with site names as keys and MaigretSite objects as values
         """
         normalized_names = [n.strip().lower() for n in names]
+        normalized_urls = {u for u in (normalize_site_url(n) for n in names) if u}
         normalized_tags = [t.strip().lower() for t in tags]
         normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names
+        is_url_ok = lambda x: (
+            bool(x.url_main) and normalize_site_url(x.url_main) in normalized_urls
+        )
         is_engine_ok = (
             lambda x: isinstance(x.engine, str) and x.engine.lower() in normalized_tags
         )
@@ -530,7 +553,9 @@ class MaigretDatabase:
             or is_tags_ok(x)
             or is_protocol_in_tags(x)
         )
-        filter_names_fun = lambda x: not names or is_name_ok(x) or is_source_ok(x)
+        filter_names_fun = (
+            lambda x: not names or is_name_ok(x) or is_source_ok(x) or is_url_ok(x)
+        )
 
         filter_fun = (
             lambda x: filter_tags_engines_fun(x)
@@ -638,6 +663,15 @@ class MaigretDatabase:
 
                 engine = site_data[site_name].get("engine")
                 if engine:
+                    # A site naming an engine the database does not carry is a
+                    # reference error, not a missing attribute: saying so keeps
+                    # a hand-edited database's mistake findable.
+                    if engine not in self.engines_dict:
+                        raise ValueError(
+                            f"Problem parsing json content for site {site_name}: "
+                            f"unknown engine {engine!r}."
+                        )
+
                     maigret_site.update_from_engine(self.engines_dict[engine])
 
                 self._sites.append(maigret_site)

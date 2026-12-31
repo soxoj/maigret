@@ -2344,6 +2344,28 @@ def test_format_payload_leaves_other_braces_alone():
     assert format_payload('{"no_placeholder": true}', "alice") == '{"no_placeholder": true}'
 
 
+def test_format_payload_unescapes_doubled_braces():
+    assert (
+        format_payload('{{ user(username: "{username}") {{ id }} }}', "a{b}")
+        == '{ user(username: "a{b}") { id } }'
+    )
+
+
+def test_format_payload_falls_back_per_string():
+    payload = {
+        "escaped": '{{ user(name: "{username}") }}',
+        "bare": '{"q": "{username}"}',
+        "attribute": "{username.foo} {username}",
+        "index": "{username[x]} {username}",
+    }
+    assert format_payload(payload, "{x}{0}") == {
+        "escaped": '{ user(name: "{x}{0}") }',
+        "bare": '{"q": "{x}{0}"}',
+        "attribute": "{username.foo} {x}{0}",
+        "index": "{username[x]} {x}{0}",
+    }
+
+
 class _PayloadRecordingChecker(_ProbeRecordingChecker):
     """Records the payload it was asked to send."""
 
@@ -2476,3 +2498,15 @@ def test_extract_ids_data_without_request_url_support(monkeypatch):
 
     monkeypatch.setattr(checking_mod, 'extract', lambda html: {'uid': '2'})
     assert extract_ids_data('{}', Mock(), Mock(name='Site'), 'https://x.example/') == {'uid': '2'}
+
+
+def test_progress_bar_theme_follows_stdout_encoding(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from maigret.checking import _progress_bar_theme
+
+    monkeypatch.setattr(sys, "stdout", SimpleNamespace(encoding="cp1252"))
+    assert _progress_bar_theme() == "classic"
+    monkeypatch.setattr(sys, "stdout", SimpleNamespace(encoding="utf-8"))
+    assert _progress_bar_theme() == "smooth"

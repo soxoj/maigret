@@ -13,7 +13,7 @@ import sys
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, List, Optional, Tuple
 from unittest.mock import Mock
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlparse, urlsplit
 
 # Third party imports
 import aiodns
@@ -834,6 +834,9 @@ def _marker_in(marker, html_text, username):
     return marker in html_text
 
 
+_TITLE_END = re.compile(r"</title>", re.I)
+
+
 def _page_names_user(html_text: str, username: str) -> bool:
     """The username stands in the page title, or anywhere in a response that
     is not an HTML page (an API answer). A page that only echoes the request
@@ -843,9 +846,11 @@ def _page_names_user(html_text: str, username: str) -> bool:
     name = re.compile(
         r"(?<![a-z0-9])" + re.escape(username) + r"(?![a-z0-9])", re.IGNORECASE
     )
-    title = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.S | re.I)
-    if title:
-        return bool(name.search(title.group(1)))
+    # The opening and closing tags are looked up separately, once each.
+    opening = re.search(r"<title[^<>]*>", html_text, re.I)
+    closing = opening and _TITLE_END.search(html_text, opening.end())
+    if opening and closing:
+        return bool(name.search(html_text[opening.end() : closing.start()]))
     if "<html" in html_text[:2000].lower():
         return False
     return bool(name.search(html_text))
@@ -1068,17 +1073,46 @@ def process_site_result(
 def format_payload(value: Any, username: str) -> Any:
     """Substitute {username} in request payload strings, including nested ones.
 
-    A plain replace, not str.format: a payload string can carry other braces
-    (raw JSON, a regex, a template for some other tool), and str.format would
-    raise on them and sink the site check.
+    Other braces in the database are doubled, as str.format wants them: 0.6.7
+    and older format payloads that way and download the same database. A string
+    with bare braces (raw JSON, a regex) is not a valid format string, so only
+    {username} is replaced there.
     """
     if isinstance(value, str):
-        return value.replace("{username}", username)
+        try:
+            return value.format(username=username)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            return value.replace("{username}", username)
     if isinstance(value, dict):
         return {k: format_payload(v, username) for k, v in value.items()}
     if isinstance(value, list):
         return [format_payload(v, username) for v in value]
     return value
+
+
+def _username_changes_host(site: MaigretSite, username: str) -> bool:
+    """True when the username has a "/" and the site puts it in the host name.
+
+    quote_username() keeps "/" for the few usernames that hold a path. Such a
+    username can't exist on a site whose accounts are subdomains.
+    """
+    if "/" not in username:
+        return False
+
+    def host(template: str, name: str) -> str:
+        return urlsplit(
+            template.format(
+                urlMain=site.url_main,
+                urlSubpath=site.url_subpath,
+                username=quote_username(name),
+            )
+        ).netloc
+
+    return any(
+        host(template, username) != host(template, username.replace("/", ""))
+        for template in (site.url, site.url_probe)
+        if template
+    )
 
 
 def make_site_result(
@@ -1191,6 +1225,19 @@ def make_site_result(
         results_site["http_status"] = ""
         results_site["response_text"] = ""
         # query_notify.update(results_site["status"])
+    elif _username_changes_host(site, username):
+        results_site["status"] = MaigretCheckResult(
+            username,
+            site.name,
+            url,
+            MaigretCheckStatus.ILLEGAL,
+            error=CheckError(
+                'Unsupported username format', '"/" is not allowed in a subdomain'
+            ),
+        )
+        results_site["url_user"] = ""
+        results_site["http_status"] = ""
+        results_site["response_text"] = ""
     else:
         # URL of user on site (if it exists)
         results_site["url_user"] = url
@@ -1397,6 +1444,13 @@ def get_failed_sites(results: Dict[str, SiteResult]) -> List[str]:
     return sites
 
 
+def _progress_bar_theme() -> str:
+    """Use an ASCII bar when stdout can't encode the default one, as with
+    redirected output on Windows."""
+    encoding = (getattr(sys.stdout, "encoding", None) or "").lower()
+    return "smooth" if encoding.startswith("utf") else "classic"
+
+
 async def maigret(
     username: str,
     site_dict: Dict[str, MaigretSite],
@@ -1599,6 +1653,7 @@ async def maigret(
         try:
             with alive_bar(
                 len(tasks_dict), title="Searching", force_tty=True,
+                theme=_progress_bar_theme(),
                 disable=no_progressbar, ctrl_c=False, enrich_print=False,
             ) as progress:
                 async for result in executor.run(list(tasks_dict.values())):  # type: ignore[arg-type]
@@ -1923,6 +1978,7 @@ async def self_check(
 
     if tasks:
         with alive_bar(len(tasks), title='Self-checking', force_tty=True,
+                       theme=_progress_bar_theme(),
                        disable=no_progressbar, ctrl_c=False, enrich_print=False) as progress:
             for site_name, f in tasks:
                 try:
@@ -2160,9 +2216,7 @@ async def run_url_mutations(checker, site, results_info, options, logger, query_
                     new_username_keys.append(k)
             results_info["ids_usernames"] = merged_usernames
 
-            extra_links = ascii_data_display(extra.get("links", "[]"))
-            if "website" in extra:
-                extra_links.append(extra["website"])
+            extra_links = _extract_links(extra)
             merged_links = list(results_info.get("ids_links") or [])
             new_links = []
             for link in extra_links:
@@ -2216,18 +2270,22 @@ def parse_usernames(extracted_ids_data, logger) -> Dict:
     return new_usernames
 
 
-def update_results_info(results_info, extracted_ids_data, new_usernames):
-    results_info["ids_usernames"] = new_usernames
+def _extract_links(extracted_ids_data: Dict) -> List[str]:
     links = ascii_data_display(extracted_ids_data.get("links", "[]"))
     if isinstance(links, (list, tuple, set)):
-        links = list(links)
+        result = list(links)
     elif isinstance(links, str) and links.strip():
         # a single link that is not a serialized list
-        links = [links.strip()]
+        result = [links.strip()]
     else:
-        links = []
+        result = []
     website = extracted_ids_data.get("website")
-    if isinstance(website, str) and website.strip() and website not in links:
-        links.append(website)
-    results_info["ids_links"] = links
+    if isinstance(website, str) and website.strip() and website not in result:
+        result.append(website)
+    return result
+
+
+def update_results_info(results_info, extracted_ids_data, new_usernames):
+    results_info["ids_usernames"] = new_usernames
+    results_info["ids_links"] = _extract_links(extracted_ids_data)
     return results_info

@@ -47,6 +47,10 @@ async def test_cli_reports_malformed_custom_db_and_exits(tmp_path, monkeypatch, 
     assert "Expecting" in combined or "JSON" in combined or "json" in combined
 
 
+@pytest.mark.skipif(
+    not hasattr(os, "geteuid") or os.geteuid() == 0,
+    reason="needs POSIX permissions, and root can read anyway",
+)
 @pytest.mark.asyncio
 async def test_cli_reports_unreadable_custom_db_and_exits(tmp_path, monkeypatch, capsys):
     from maigret import maigret as cli

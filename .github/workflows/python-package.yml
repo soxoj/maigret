@@ -42,6 +42,8 @@ jobs:
           python -m poetry install --with dev
 
       - name: Test with Coverage and Pytest (fail if coverage is low)
+        env:
+          COVERAGE_CORE: sysmon
         run: |
           poetry run coverage run --source=./maigret -m pytest --reruns 3 --reruns-delay 5 tests
           poetry run coverage report --fail-under=60
@@ -83,3 +85,28 @@ jobs:
 
       - name: Run tests without [pdf] extra
         run: pytest --reruns 3 --reruns-delay 5 tests
+
+      - name: Check that the latest release can use this database
+        # Released versions download data.json from main, so a format change
+        # here breaks them before the next release is out.
+        run: |
+          python -m venv "$RUNNER_TEMP/release"
+          "$RUNNER_TEMP/release/bin/pip" install maigret
+          cd "$RUNNER_TEMP"
+          release/bin/python - "$GITHUB_WORKSPACE/maigret/resources/data.json" <<'EOF'
+          import sys
+          from importlib.metadata import version
+          from maigret.checking import format_payload
+          from maigret.sites import MaigretDatabase
+
+          broken = []
+          sites = MaigretDatabase().load_from_path(sys.argv[1]).sites
+          for site in sites:
+              try:
+                  body = str(format_payload(site.request_payload, "alice"))
+                  assert "{{" not in body, "doubled braces are sent as is"
+              except Exception as e:
+                  broken.append(f"{site.name}: {e!r}")
+          print(f"maigret {version('maigret')}: {len(sites)} sites loaded")
+          sys.exit("\n".join(broken) or 0)
+          EOF
