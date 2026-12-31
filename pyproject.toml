@@ -88,7 +88,7 @@ pillow = [
 flask = {extras = ["async"], version = "^3.1.1"}
 # The web UI keeps its reports in the per-user data directory (maigret/web/app.py)
 platformdirs = "^4.3.8"
-curl-cffi = ">=0.16,<0.17.1"
+curl-cffi = ">=0.16,<0.17.2"
 
 
 [tool.poetry.extras]
