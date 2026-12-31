@@ -566,14 +566,24 @@
                 siteHiddenInput.value = Array.from(selectedSites).join(',');
             }
 
+            // Site names come from saved settings, so they are data, never markup.
+            function siteTag(site) {
+                const siteElement = document.createElement('span');
+                siteElement.className = 'selected-site';
+                siteElement.textContent = site;
+                const remove = document.createElement('span');
+                remove.className = 'remove-site';
+                remove.dataset.site = site;
+                remove.textContent = '\u00d7';
+                siteElement.appendChild(remove);
+                return siteElement;
+            }
+
             function addSite(site) {
                 if (site && !selectedSites.has(site)) {
                     selectedSites.add(site);
                     updateSiteHiddenInput();
-                    const siteElement = document.createElement('span');
-                    siteElement.className = 'selected-site';
-                    siteElement.innerHTML = `${site}<span class="remove-site" data-site="${site}">&times;</span>`;
-                    selectedSitesContainer.appendChild(siteElement);
+                    selectedSitesContainer.appendChild(siteTag(site));
                 }
             }
 
@@ -585,12 +595,7 @@
                 });
             }
 
-            initialSites.forEach(site => {
-                const siteElement = document.createElement('span');
-                siteElement.className = 'selected-site';
-                siteElement.innerHTML = `${site}<span class="remove-site" data-site="${site}">&times;</span>`;
-                selectedSitesContainer.appendChild(siteElement);
-            });
+            initialSites.forEach(site => selectedSitesContainer.appendChild(siteTag(site)));
 
             document.getElementById('settingsModal').addEventListener('show.bs.modal', function () {
                 if (sitesLoaded) return;

@@ -84,7 +84,7 @@
                     <table class="table table-striped">
                         <tbody>
                         {% for k1, v1 in v.ids_data.items() %}
-                            {% if k1 != 'image' %}
+                            {% if k1 != 'image' and not is_internal_field(k1) %}{% set v1 = as_list(v1) %}
                             <tr>
                                 <th>{{ title(k1) }}</th>
                                 <td>{% if v1 is iterable and (v1 is not string and v1 is not mapping) %}{{ v1 | join(', ') }}{% else %}{{ detect_link(v1) }}{% endif %}
