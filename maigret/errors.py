@@ -122,6 +122,13 @@ COMMON_ERRORS = {
     'router.parklogic.com/': CheckError(
         'Site-specific', 'Domain is parked (Parklogic)'
     ),
+    # PHP's own fatal error output: with display_errors on, a script that dies
+    # still answers HTTP 200, so on a broken site a status_code check reads
+    # every username as claimed (1yzy.com). A post quoting the message has the
+    # tags escaped and does not match.
+    '<b>Fatal error</b>:': CheckError(
+        'Site-specific', 'Site is broken (PHP fatal error)'
+    ),
 }
 
 PROXY_RECOMMENDATION = (
