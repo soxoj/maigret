@@ -55182,7 +55182,8 @@
             "urlMain": "https://forum.dfinity.org",
             "usernameClaimed": "rbole",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "engine": "DiscourseJson"
+            "engine": "DiscourseJson",
+            "disabled": true
         },
         "forum.dhtmlx.com": {
             "tags": [
@@ -161995,7 +161996,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "disabled": true
         },
         "westvirolos.fr": {
             "engine": "SMF",
@@ -202621,7 +202623,8 @@
                 "erotic",
                 "forum",
                 "porn"
-            ]
+            ],
+            "disabled": true
         },
         "minebbs.com": {
             "urlMain": "https://www.minebbs.com",
@@ -303213,7 +303216,8 @@
                 "bg",
                 "forum",
                 "gaming"
-            ]
+            ],
+            "disabled": true
         },
         "bezumarb.com": {
             "engine": "XenForo",
@@ -349160,7 +349164,9 @@
                     "আপনি যে ব্যবহারকারীর প্রোফাইলটি দেখতে চেষ্টা করছেন তা বিদ্যমান নেই।"
                 ],
                 "errors": {
-                    "Many apologies, but you can't view profiles.": "Profiles are hidden from guests"
+                    "Many apologies, but you can't view profiles.": "Profiles are hidden from guests",
+                    "you are banned from using this forum!<br>": "This IP is banned by the forum",
+                    "vous êtes banni de ce forum&nbsp;!<br>": "This IP is banned by the forum"
                 },
                 "url": "{urlMain}{urlSubpath}/index.php?action=profile;user={username}"
             },

@@ -191,6 +191,12 @@ def test_451_is_an_error_not_an_absence():
     assert detect_error_page("", 404, {}, ignore_403=False) is None
 
 
+def test_ua_blocklist_redirect_is_an_error_not_an_account():
+    page = '<script>window.location.href="https://blocklist.net.ua/check/";</script>'
+    err = detect_error_page(page, 200, {}, ignore_403=False)
+    assert err is not None and err.type == "Censorship"
+
+
 def test_cloudflare_challenge_any_variant_with_ignore_403():
     # namepros.com: /h/g/ variant, HTTP 403, site-branded title, XenForo ignore403
     page = (

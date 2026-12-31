@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32108 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31096/32108 = 96.85%
-- **Check types:** message 20838 (67.01%), status_code 9955 (32.01%), response_url 303 (0.97%)
+- **Enabled sites:** 31092/32108 = 96.84%
+- **Check types:** message 20835 (67.01%), status_code 9954 (32.01%), response_url 303 (0.97%)
 - **Countries:** 102 tagged, 19954 sites (62.15%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 13776/31096 = 44.3% (status code checks, plus message checks missing a string)
-- **Status code checks:** 9955/31096 = 32.01% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3821/31096 = 12.29% (presence or absence strings, not both)
-- **Message checks without presence markers:** 318/31096 = 1.02% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 13774/31092 = 44.3% (status code checks, plus message checks missing a string)
+- **Status code checks:** 9954/31092 = 32.01% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3820/31092 = 12.29% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31092 = 1.02% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -83,10 +83,10 @@ The file was updated on 2026-12-31. Maigret currently supports 32108 sites.
 
 - `phpBB/Search`: 5249/5276 (99.5%)
 - `Discourse`: 3404/3432 (99.2%)
-- `XenForo`: 2181/2297 (94.9%)
+- `XenForo`: 2179/2297 (94.9%)
 - `SMF`: 1656/1665 (99.5%)
 - `Invision`: 1421/1428 (99.5%)
-- `DiscourseJson`: 1269/1294 (98.1%)
+- `DiscourseJson`: 1268/1294 (98.0%)
 - `Flarum`: 1250/1254 (99.7%)
 - `DLE`: 822/828 (99.3%)
 - `MediaWikiJson`: 764/773 (98.8%)
@@ -100,7 +100,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32108 sites.
 - `bbPress`: 395/403 (98.0%)
 - `Misskey`: 385/385 (100.0%)
 - `phpBB`: 238/246 (96.7%)
-- `vBulletin`: 130/225 (57.8%)
+- `vBulletin`: 129/225 (57.3%)
 - `MediaWikiJson/w`: 214/214 (100.0%)
 - `Lemmy`: 165/167 (98.8%)
 - `BuddyPress`: 123/125 (98.4%)
@@ -5503,7 +5503,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.derivative.ca) [forum.derivative.ca (https://forum.derivative.ca)](https://forum.derivative.ca)*: top 100M, ca, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.devcon.org) [forum.devcon.org (https://forum.devcon.org)](https://forum.devcon.org)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.devtalk.com) [forum.devtalk.com (https://forum.devtalk.com)](https://forum.devtalk.com)*: top 100M, discussion, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://forum.dfinity.org) [forum.dfinity.org (https://forum.dfinity.org)](https://forum.dfinity.org)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://forum.dfinity.org) [forum.dfinity.org (https://forum.dfinity.org)](https://forum.dfinity.org)*: top 100M, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.dhtmlx.com) [forum.dhtmlx.com (https://forum.dhtmlx.com)](https://forum.dhtmlx.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.digikey.com) [forum.digikey.com (https://forum.digikey.com)](https://forum.digikey.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://forum.dynamobim.com) [forum.dynamobim.com (https://forum.dynamobim.com)](https://forum.dynamobim.com)*: top 100M, discussion, forum*
@@ -14635,7 +14635,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://mafiaturk.org) [mafiaturk.org (https://mafiaturk.org)](https://mafiaturk.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://worldpeacegame.org) [worldpeacegame.org/forums (https://worldpeacegame.org)](https://worldpeacegame.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://free-astro.org) [free-astro.org/index.php (https://free-astro.org)](https://free-astro.org)*: top 100M, wiki*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.airlinecomplaints.org) [airlinecomplaints.org (https://www.airlinecomplaints.org)](https://www.airlinecomplaints.org)*: top 100M, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.airlinecomplaints.org) [airlinecomplaints.org (https://www.airlinecomplaints.org)](https://www.airlinecomplaints.org)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.westvirolos.fr) [westvirolos.fr (https://www.westvirolos.fr)](https://www.westvirolos.fr)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://yaigrovoy.ru) [yaigrovoy.ru/forum (https://yaigrovoy.ru)](https://yaigrovoy.ru)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://taxilife.ru) [taxilife.ru/index.php (https://taxilife.ru)](https://taxilife.ru)*: top 100M, wiki*
@@ -18760,7 +18760,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://footfetishforum.com) [footfetishforum.com (https://footfetishforum.com)](https://footfetishforum.com)*: top 100M, erotic, forum, porn*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumlotek.pl) [forumlotek.pl (https://forumlotek.pl)](https://forumlotek.pl)*: top 100M, forum, pl*
 1. ![](https://www.google.com/s2/favicons?domain=https://forumniebiescy.pl) [forumniebiescy.pl (https://forumniebiescy.pl)](https://forumniebiescy.pl)*: top 100M, forum, pl*
-1. ![](https://www.google.com/s2/favicons?domain=https://interracialsex.com) [interracialsex.com (https://interracialsex.com)](https://interracialsex.com)*: top 100M, dating, erotic, forum, porn*
+1. ![](https://www.google.com/s2/favicons?domain=https://interracialsex.com) [interracialsex.com (https://interracialsex.com)](https://interracialsex.com)*: top 100M, dating, erotic, forum, porn*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://www.minebbs.com) [minebbs.com (https://www.minebbs.com)](https://www.minebbs.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mtafsir.net) [mtafsir.net (https://mtafsir.net)](https://mtafsir.net)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://negrisuperdotati.net) [negrisuperdotati.net (https://negrisuperdotati.net)](https://negrisuperdotati.net)*: top 100M, erotic, forum, it, porn*
@@ -28303,7 +28303,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://atlas-club.ru) [atlas-club.ru (https://atlas-club.ru)](https://atlas-club.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://automalyar-forum.ru) [automalyar-forum.ru (https://automalyar-forum.ru)](https://automalyar-forum.ru)*: top 100M, auto, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://belgee-club.ru) [belgee-club.ru (https://belgee-club.ru)](https://belgee-club.ru)*: top 100M, auto, forum, ru*
-1. ![](https://www.google.com/s2/favicons?domain=https://best-casino.icu) [best-casino.icu (https://best-casino.icu)](https://best-casino.icu)*: top 100M, bg, forum, gaming*
+1. ![](https://www.google.com/s2/favicons?domain=https://best-casino.icu) [best-casino.icu (https://best-casino.icu)](https://best-casino.icu)*: top 100M, bg, forum, gaming*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://bezumarb.com) [bezumarb.com (https://bezumarb.com)](https://bezumarb.com)*: top 100M, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://bigbrother.co.il) [bigbrother.co.il (https://bigbrother.co.il)](https://bigbrother.co.il)*: top 100M, forum, il*
 1. ![](https://www.google.com/s2/favicons?domain=https://bleachrp.com) [bleachrp.com (https://bleachrp.com)](https://bleachrp.com)*: top 100M, forum, gaming*
