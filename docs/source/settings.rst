@@ -101,7 +101,7 @@ This is recommended for **Docker containers**, **CI pipelines**, and **air-gappe
      - How often to check for updates (in hours)
    * - ``db_update_meta_url``
      - GitHub raw URL
-     - URL of the metadata file (for custom mirrors)
+     - URL of the metadata file (for custom mirrors). Ignored in a ``settings.json`` in the current directory.
 
 **Using a custom database** with ``--db`` always skips auto-update — you are explicitly choosing your data source.
 
@@ -277,7 +277,8 @@ chat completion API. Three settings control how that request is made:
      - ``https://api.openai.com/v1``
      - Base URL of the chat completion API. Point this at any
        OpenAI-compatible service (Azure OpenAI, OpenRouter, a local
-       server, …) to use it instead of OpenAI directly.
+       server, …) to use it instead of OpenAI directly. Ignored in a
+       ``settings.json`` in the current directory.
 
 Example ``~/.maigret/settings.json`` snippet using a non-OpenAI
 endpoint:

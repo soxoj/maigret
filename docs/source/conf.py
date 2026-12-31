@@ -8,7 +8,7 @@ project = 'Maigret'
 copyright = '2025, soxoj'
 author = 'soxoj'
 
-release = '0.6.7'
+release = '0.6.8'
 version = '0.6'
 
 # -- Internationalization
