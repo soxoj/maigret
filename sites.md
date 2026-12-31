@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-31. Maigret currently supports 32779 sites.
+The file was updated on 2026-12-31. Maigret currently supports 32778 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32779 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31763/32779 = 96.9%
-- **Check types:** message 21087 (66.39%), status_code 10373 (32.66%), response_url 303 (0.95%)
-- **Countries:** 104 tagged, 20268 sites (61.83%) have no country tag
+- **Enabled sites:** 31762/32778 = 96.9%
+- **Check types:** message 21087 (66.39%), status_code 10372 (32.66%), response_url 303 (0.95%)
+- **Countries:** 104 tagged, 20267 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14314/31763 = 45.07% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10373/31763 = 32.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3941/31763 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31763 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14313/31762 = 45.06% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10372/31762 = 32.66% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3941/31762 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31762 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -73,7 +73,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32779 sites.
 - (600)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
 - (590)	`{urlMain}/a/{username} (PeerTube)`
 - (579)	`/@{username}`
-- (576)	`/u/{username}`
+- (575)	`/u/{username}`
 - (564)	`{urlMain}{urlSubpath}/User:{username} (MediaWikiJson)`
 - (551)	`{urlMain}/@{username} (Mastodon)`
 - (511)	`{urlMain}{urlSubpath}/memberlist.php?username={username} (MyBB)`
@@ -32573,7 +32573,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://hivetoons.org) [hivetoons.org (https://hivetoons.org)](https://hivetoons.org)*: top 100M, anime, reading*
 1. ![](https://www.google.com/s2/favicons?domain=https://anihub.com) [anihub.com (https://anihub.com)](https://anihub.com)*: top 100M, anime*
 1. ![](https://www.google.com/s2/favicons?domain=https://dakidex.com) [dakidex.com (https://dakidex.com)](https://dakidex.com)*: top 100M, anime*
-1. ![](https://www.google.com/s2/favicons?domain=https://en.animephrases.com) [en.animephrases.com (https://en.animephrases.com)](https://en.animephrases.com)*: top 100M, anime*
 1. ![](https://www.google.com/s2/favicons?domain=https://mainchan.com) [mainchan.com (https://mainchan.com)](https://mainchan.com)*: top 100M, anime, be*
 1. ![](https://www.google.com/s2/favicons?domain=https://wibuverse.com) [wibuverse.com (https://wibuverse.com)](https://wibuverse.com)*: top 100M, anime, id*
 1. ![](https://www.google.com/s2/favicons?domain=https://weavenetwork.io) [weavenetwork.io (https://weavenetwork.io)](https://weavenetwork.io)*: top 100M, anime, reading*

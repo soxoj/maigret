@@ -352601,16 +352601,6 @@
             "url": "https://dakidex.com/u/{username}",
             "checkType": "status_code"
         },
-        "en.animephrases.com": {
-            "tags": [
-                "anime"
-            ],
-            "urlMain": "https://en.animephrases.com",
-            "usernameClaimed": "Mkyuubi",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://en.animephrases.com/u/{username}",
-            "checkType": "status_code"
-        },
         "mainchan.com": {
             "tags": [
                 "anime",
