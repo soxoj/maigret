@@ -31615,10 +31615,11 @@
         "Minecraftlist": {
             "checkType": "message",
             "absenceStrs": [
-                "0 Minecraft servers recently"
+                "has been seen on 0 Minecraft servers",
+                ">Player Not Found</h2>"
             ],
             "presenseStrs": [
-                "was seen on"
+                "has been seen on "
             ],
             "url": "https://minecraftlist.com/players/{username}",
             "usernameClaimed": "dream",
