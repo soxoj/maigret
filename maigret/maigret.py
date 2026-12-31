@@ -1137,6 +1137,7 @@ async def main():
             no_progressbar=args.no_progressbar,
             cloudflare_bypass=cf_bypass_config,
             dns_resolver=args.dns_resolver,
+            timeout=args.timeout,
         )
 
         is_need_update = check_result.get('needs_update', False)
