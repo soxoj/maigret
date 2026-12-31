@@ -190550,8 +190550,10 @@
             "url": "https://www.skipass.com/users/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profileheader\"",
-                "class=\"user-profile-meta\""
+                " sur Skipass</title>"
+            ],
+            "absenceStrs": [
+                "<title>Skipass.com - Ski et Snowboard"
             ]
         },
         "skillsworkshop.org": {
