@@ -38350,10 +38350,10 @@
         },
         "Purephoto": {
             "absenceStrs": [
-                "Not found <span"
+                "<link rel=\"canonical\" href=\"https://www.purephoto.com/404\">"
             ],
             "presenseStrs": [
-                "profile_sidebar"
+                "<link rel=\"canonical\" href=\"https://www.purephoto.com/pages/"
             ],
             "url": "https://www.purephoto.com/{username}",
             "urlMain": "https://www.purephoto.com",
