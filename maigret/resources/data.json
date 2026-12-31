@@ -39579,10 +39579,10 @@
         "exploretalent.com": {
             "checkType": "message",
             "presenseStrs": [
-                "userNode\":{\"id\""
+                "\\\"talentnum\\\":"
             ],
             "absenceStrs": [
-                "userNode\":{}"
+                "\\\"httpStatus\\\":404"
             ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
