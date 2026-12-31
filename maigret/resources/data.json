@@ -34256,12 +34256,12 @@
         "Zmarsa.com": {
             "checkType": "message",
             "absenceStrs": [
-                "Błąd na stronie"
+                "<title>Error 404 - zMarsa.com</title>"
             ],
             "presenseStrs": [
-                "Galeria użytkownika"
+                "<title>Użytkownik "
             ],
-            "url": "https://zmarsa.com/uzytkownik/{username}/glowna/",
+            "url": "https://zmarsa.com/uzytkownik/{username}",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldusethis7",
             "tags": [
