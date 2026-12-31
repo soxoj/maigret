@@ -202070,10 +202070,11 @@
             "urlMain": "https://prog-top.net",
             "checkType": "message",
             "presenseStrs": [
-                "Gravatar"
+                "<link rel=\"canonical\" href=\"https://prog-top.net/user/"
             ],
             "absenceStrs": [
-                "Внимание! Обнаружена ошибка"
+                "<title>Страница не найдена — Prog-Top.net</title>",
+                "<link rel=\"canonical\" href=\"https://prog-top.net/\" />"
             ],
             "usernameClaimed": "filin17",
             "usernameUnclaimed": "noonewouldeverusethis7",
