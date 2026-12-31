@@ -811,6 +811,9 @@ def check_optional_report_backends(args, arg_parser):
 
 
 async def main():
+    # aiohttp and requests read ~/.netrc on their own. Maigret doesn't use it.
+    os.environ['NETRC'] = os.devnull
+
     # Logging
     log_level = logging.ERROR
     logging.basicConfig(
