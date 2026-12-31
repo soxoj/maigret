@@ -60706,10 +60706,12 @@
             "url": "https://www.nodeloc.com/u/{username}/summary",
             "checkType": "message",
             "presenseStrs": [
-                "/u/35a633/",
-                "class=\"user-crawler\""
+                "<link rel=\"canonical\" href=\"https://www.nodeloc.com/u/"
             ],
-            "alexaRank": 487041
+            "alexaRank": 487041,
+            "absenceStrs": [
+                "<title>This user doesn&#39;t exist - NodeLoc</title>"
+            ]
         },
         "www.patreondevelopers.com": {
             "tags": [
