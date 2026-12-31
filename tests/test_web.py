@@ -227,6 +227,21 @@ def test_results_page_sends_no_profile_url_to_another_site(client, web_app):
     assert 'href="https://example.com/soxoj"' in body
 
 
+def test_password_protects_every_page(raw_client, web_app, monkeypatch):
+    monkeypatch.setenv('MAIGRET_WEB_PASSWORD', 'sésame')
+
+    for path in ('/', '/history', '/results/search_x', '/reports/x.csv', '/api/sites'):
+        assert raw_client.get(path).status_code == 401
+        assert raw_client.get(path, auth=('me', 'wrong')).status_code == 401
+    assert raw_client.post('/settings', data={'proxy': 'http://x'}).status_code == 401
+    assert raw_client.get('/', auth=('me', 'sésame')).status_code == 200
+
+
+def test_no_password_by_default(raw_client, monkeypatch):
+    monkeypatch.delenv('MAIGRET_WEB_PASSWORD', raising=False)
+    assert raw_client.get('/').status_code == 200
+
+
 def test_failed_task_redirects_to_index(client, web_app, monkeypatch):
     def failing_task(usernames, options, timestamp):
         web_app.job_results[timestamp] = {'status': 'failed', 'error': 'boom'}
@@ -1117,6 +1132,26 @@ def test_live_page_sends_token_header_on_stop(client, web_app, monkeypatch):
     monkeypatch.setitem(web_app.live_jobs, 'job1', {'queue': None})
     page = client.get('/live/job1').get_data(as_text=True)
     assert "'X-CSRF-Token': \"test-token\"" in page
+
+
+def test_load_settings_coerces_numeric_strings(web_app):
+    """A settings file written with numeric strings works on main and must keep
+    working: they are coerced, not dropped for their defaults."""
+    with open(web_app.app.config['SETTINGS_FILE'], 'w', encoding='utf-8') as f:
+        json.dump({'timeout': '30', 'top_sites': '50'}, f)
+
+    settings = web_app.load_settings()
+    assert settings['timeout'] == 30
+    assert settings['top_sites'] == 50
+
+
+def test_load_settings_handles_a_very_large_timeout(web_app):
+    """A 400-digit integer loads on main; it must not raise OverflowError here."""
+    with open(web_app.app.config['SETTINGS_FILE'], 'w', encoding='utf-8') as f:
+        f.write('{"timeout": ' + '9' * 400 + '}')
+
+    settings = web_app.load_settings()
+    assert settings['timeout'] == int('9' * 400)
 
 
 def test_build_reports_skips_similar_name_guesses(client, web_app, monkeypatch):

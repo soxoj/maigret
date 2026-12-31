@@ -57,6 +57,7 @@ from .notify import (
     QueryNotifyPrint,
     print_donate_banner,
     print_intro_banner,
+    printable_fields,
 )
 from .report import (
     save_csv_report,
@@ -138,7 +139,7 @@ def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
         if not info:
             print('Nothing extracted')
         else:
-            print(get_dict_ascii_tree(info.items(), new_line=False), ' ')
+            print(get_dict_ascii_tree(printable_fields(info.items()), new_line=False), ' ')
         for k, v in info.items():
             # keys containing "username" are owned by extract_usernames() below,
             # which validates them; adding them here would bypass that check
@@ -801,15 +802,19 @@ def check_optional_report_backends(args, arg_parser):
     for flag, module, package in (
         ("xmind", "xmind", "XMind"),
         ("graph", "pyvis", "pyvis"),
+        ("pdf", "xhtml2pdf", "maigret[pdf]"),
     ):
         if getattr(args, flag) and importlib.util.find_spec(module) is None:
             arg_parser.error(
                 f"--{flag} needs the optional '{package}' package "
-                f"(pip install {package})"
+                f"(pip install '{package}')"
             )
 
 
 async def main():
+    # aiohttp and requests read ~/.netrc on their own. Maigret doesn't use it.
+    os.environ['NETRC'] = os.devnull
+
     # Logging
     log_level = logging.ERROR
     logging.basicConfig(
@@ -876,6 +881,13 @@ async def main():
             input_entries = read_input_file(args.input_file, SUPPORTED_IDS)
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
+        except UnicodeDecodeError as e:
+            # The file is read as UTF-8. A list saved as Latin-1 or as UTF-16
+            # (Notepad "Unicode") used to end in a crash report instead.
+            arg_parser.error(
+                f"can't read input file: {args.input_file}: {e}; "
+                "save it as UTF-8"
+            )
 
     if args.cookie_file:
         if not os.path.isfile(args.cookie_file):
@@ -942,6 +954,15 @@ async def main():
         name = decode_percent_username(value) if id_type == 'username' else value
         if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
             targets[(name, id_type)] = None
+
+    # A command-line argument or stdin that is not valid UTF-8 reaches Python
+    # with surrogate escapes (sys.argv and sys.stdin decode with
+    # surrogateescape). Such a name cannot be put in a URL: quote_username
+    # raised UnicodeEncodeError for every site, each check ended as "Request
+    # failed" and the run still exited 0.
+    for name, _ in targets:
+        if any("\ud800" <= char <= "\udfff" for char in name):
+            arg_parser.error(f"username {ascii(name)} is not valid UTF-8")
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
@@ -1205,6 +1226,14 @@ async def main():
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
+        if host not in ('127.0.0.1', 'localhost', '::1') and not os.getenv(
+            'MAIGRET_WEB_PASSWORD'
+        ):
+            query_notify.warning(
+                'No password is set for the web interface. Set MAIGRET_WEB_PASSWORD, '
+                'or with Docker publish the port to this computer only '
+                f'(-p 127.0.0.1:{port}:{port}).'
+            )
         app.run(host=host, port=port)
         return
 
