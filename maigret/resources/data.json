@@ -1192,7 +1192,8 @@
             "urlProbe": "https://calendly.com/api/booking/profiles/{username}",
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7",
-            "alexaRank": 145
+            "alexaRank": 145,
+            "regexCheck": "^[^.]+$"
         },
         "Etsy": {
             "disabled": true,
@@ -7432,7 +7433,8 @@
             "url": "https://jsfiddle.net/u/{username}/",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "john",
-            "alexaRank": 2472
+            "alexaRank": 2472,
+            "regexCheck": "^[^.]+$"
         },
         "OnlyFans": {
             "protection": [
@@ -151470,7 +151472,8 @@
             "tags": [
                 "gaming"
             ],
-            "alexaRank": 7537
+            "alexaRank": 7537,
+            "regexCheck": "^[^.]+$"
         },
         "cppreference.com": {
             "engine": "MediaWikiJson",
