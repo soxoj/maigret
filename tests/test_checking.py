@@ -2344,6 +2344,28 @@ def test_format_payload_leaves_other_braces_alone():
     assert format_payload('{"no_placeholder": true}', "alice") == '{"no_placeholder": true}'
 
 
+def test_format_payload_unescapes_doubled_braces():
+    assert (
+        format_payload('{{ user(username: "{username}") {{ id }} }}', "a{b}")
+        == '{ user(username: "a{b}") { id } }'
+    )
+
+
+def test_format_payload_falls_back_per_string():
+    payload = {
+        "escaped": '{{ user(name: "{username}") }}',
+        "bare": '{"q": "{username}"}',
+        "attribute": "{username.foo} {username}",
+        "index": "{username[x]} {username}",
+    }
+    assert format_payload(payload, "{x}{0}") == {
+        "escaped": '{ user(name: "{x}{0}") }',
+        "bare": '{"q": "{x}{0}"}',
+        "attribute": "{username.foo} {x}{0}",
+        "index": "{username[x]} {x}{0}",
+    }
+
+
 class _PayloadRecordingChecker(_ProbeRecordingChecker):
     """Records the payload it was asked to send."""
 

@@ -33,6 +33,12 @@ Instructions:
 
 3. Wait a bit for the search to complete and view the graph with results, the table with all accounts found, and download reports of all formats.
 
+The page is only reachable from your own computer. If you open it to others with
+``FLASK_HOST=0.0.0.0``, or by publishing the port of the Docker image, set
+``MAIGRET_WEB_PASSWORD`` to ask for a password. Any username works. The password
+travels unencrypted over plain HTTP, so put the page behind HTTPS outside a trusted
+network.
+
 .. _telegram-bot:
 
 Telegram bot
