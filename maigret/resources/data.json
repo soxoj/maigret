@@ -32323,10 +32323,10 @@
         "PornhubPornstars": {
             "checkType": "message",
             "absenceStrs": [
-                "Error Page Not Found"
+                "<link rel=\"canonical\" href=\"https://www.pornhub.com/pornstars\" />"
             ],
             "presenseStrs": [
-                "Pornstar Rank"
+                "<link rel=\"canonical\" href=\"https://www.pornhub.com/pornstar/"
             ],
             "url": "https://www.pornhub.com/pornstar/{username}",
             "usernameClaimed": "riley-reid",
