@@ -154,6 +154,7 @@ def test_streaming_an_international_reply_finishes(monkeypatch):
     ended the analysis mid-sentence, with the earlier tokens left on screen.
     """
     import asyncio
+    from unittest.mock import MagicMock
 
     class FakeContent:
         def __aiter__(self):
@@ -182,3 +183,20 @@ def test_streaming_an_international_reply_finishes(monkeypatch):
     # copy is degraded to what the codepage can show.
     assert analysis == "Найден профиль 完了"
     assert "?" in read_back(stream)
+
+
+@pytest.mark.asyncio
+async def test_spinner_stops_when_cancelled(monkeypatch):
+    import asyncio
+    from unittest.mock import MagicMock
+
+    from maigret import ai
+
+    spinner = MagicMock()
+    monkeypatch.setattr(ai, "_Spinner", lambda *a: spinner)
+    monkeypatch.setattr(
+        ai.aiohttp, "ClientSession", MagicMock(side_effect=asyncio.CancelledError)
+    )
+    with pytest.raises(asyncio.CancelledError):
+        await ai.get_ai_analysis("key", "report", "model")
+    spinner.stop.assert_called_once()
