@@ -3468,7 +3468,7 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{ getUser(username: \"{username}\") { id username displayName about location followersCount } }"
+                "query": "{{ getUser(username: \"{username}\") {{ id username displayName about location followersCount }} }}"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -8089,7 +8089,7 @@
             "checkType": "message",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{ matchedUser(username: \"{username}\") { username profile { realName aboutMe userAvatar countryName company school ranking } } }"
+                "query": "{{ matchedUser(username: \"{username}\") {{ username profile {{ realName aboutMe userAvatar countryName company school ranking }} }} }}"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -9745,7 +9745,7 @@
             "checkType": "message",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{ user(username: \"{username}\") { id username } }"
+                "query": "{{ user(username: \"{username}\") {{ id username }} }}"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -33706,7 +33706,7 @@
             "checkType": "message",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "query { User(name: \"{username}\") { id name } }"
+                "query": "query {{ User(name: \"{username}\") {{ id name }} }}"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -42767,7 +42767,7 @@
             "urlProbe": "https://api.lens.xyz/graphql",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{ account(request: { username: { localName: \"{username}\" } }) { address username { localName namespace } metadata { name bio picture coverPicture attributes { key value } } createdAt } }"
+                "query": "{{ account(request: {{ username: {{ localName: \"{username}\" }} }}) {{ address username {{ localName namespace }} metadata {{ name bio picture coverPicture attributes {{ key value }} }} createdAt }} }}"
             },
             "headers": {
                 "Content-Type": "application/json"
@@ -43099,7 +43099,7 @@
             "urlProbe": "https://api.ybox.vn/graphql",
             "requestMethod": "POST",
             "requestPayload": {
-                "query": "{ user(username: \"{username}\") { username fullName } }"
+                "query": "{{ user(username: \"{username}\") {{ username fullName }} }}"
             },
             "headers": {
                 "Content-Type": "application/json"

@@ -1073,12 +1073,16 @@ def process_site_result(
 def format_payload(value: Any, username: str) -> Any:
     """Substitute {username} in request payload strings, including nested ones.
 
-    A plain replace, not str.format: a payload string can carry other braces
-    (raw JSON, a regex, a template for some other tool), and str.format would
-    raise on them and sink the site check.
+    Other braces in the database are doubled, as str.format wants them: 0.6.7
+    and older format payloads that way and download the same database. A string
+    with bare braces (raw JSON, a regex) is not a valid format string, so only
+    {username} is replaced there.
     """
     if isinstance(value, str):
-        return value.replace("{username}", username)
+        try:
+            return value.format(username=username)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            return value.replace("{username}", username)
     if isinstance(value, dict):
         return {k: format_payload(v, username) for k, v in value.items()}
     if isinstance(value, list):
