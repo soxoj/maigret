@@ -1225,6 +1225,14 @@ async def main():
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
+        if host not in ('127.0.0.1', 'localhost', '::1') and not os.getenv(
+            'MAIGRET_WEB_PASSWORD'
+        ):
+            query_notify.warning(
+                'No password is set for the web interface. Set MAIGRET_WEB_PASSWORD, '
+                'or with Docker publish the port to this computer only '
+                f'(-p 127.0.0.1:{port}:{port}).'
+            )
         app.run(host=host, port=port)
         return
 
