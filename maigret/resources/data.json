@@ -305311,7 +305311,10 @@
             "tags": [
                 "forum",
                 "ru"
-            ]
+            ],
+            "headers": {
+                "Cookie": "beget=begetok"
+            }
         },
         "elektroclub.ru/forum": {
             "urlSubpath": "/forum",
