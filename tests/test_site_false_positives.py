@@ -79,3 +79,11 @@ def test_lobsters_requires_profile_class():
     site = _sites()["Lobsters"]
     assert site["checkType"] == "message"
     assert 'class="profile"' in site["presenseStrs"]
+
+
+def test_lesalonbeige_disabled_while_site_closed():
+    """The site is closed and answers every member URL with the same
+    HTTP 200 fundraising page, claimed username or not, so no profile
+    check is possible until it reopens."""
+    site = _sites()["lesalonbeige.fr"]
+    assert site["disabled"] is True
