@@ -1,6 +1,6 @@
 # Maigret
 
-Maigret collects a dossier on a person **by username only**, checking for accounts on 10,000+ sites and gathering all the available information from web pages. No API keys required.
+Maigret collects a dossier on a person **by username only**, checking for accounts on 30,000+ sites and gathering all the available information from web pages. No API keys required.
 
 Source code, documentation and issues: [github.com/soxoj/maigret](https://github.com/soxoj/maigret)
 
