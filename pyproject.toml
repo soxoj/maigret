@@ -93,12 +93,10 @@ curl-cffi = ">=0.16,<0.17.1"
 
 [tool.poetry.extras]
 # Install PDF support with: pip install 'maigret[pdf]'
-# Skipped by default because the underlying `pycairo` has no Linux/macOS
-# wheels on PyPI and requires system libcairo + pkg-config to build.
-# arabic-reshaper and python-bidi are pulled in too — they're only used
-# by xhtml2pdf (RTL text shaping in PDFs), nothing in maigret core touches
-# them, and python-bidi v0.5+ is a Rust binding that can need cargo on
-# niche platforms.
+# Skipped by default because only PDF reports need these packages and the
+# ones they pull in. arabic-reshaper and python-bidi are used by xhtml2pdf
+# (RTL text shaping in PDFs), nothing in maigret core touches them, and
+# python-bidi v0.5+ is a Rust binding that can need cargo on niche platforms.
 pdf = ["xhtml2pdf", "arabic-reshaper", "python-bidi", "reportlab", "html5lib", "pillow"]
 
 
