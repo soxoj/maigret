@@ -28145,10 +28145,10 @@
             "url": "https://community.appian.com/members/{username}",
             "checkType": "message",
             "absenceStrs": [
-                "<head><title>Working...</title></head><body><form method='POST' name='hiddenform'"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/\" />"
             ],
             "presenseStrs": [
-                "User Profile"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/members/"
             ],
             "usernameClaimed": "uheak0001",
             "usernameUnclaimed": "noonewouldeverusethis7",
