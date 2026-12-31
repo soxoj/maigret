@@ -10508,7 +10508,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://costaspain.net) [costaspain.net (https://costaspain.net)](https://costaspain.net)*: top 100M, auto, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://cusid.ca/community) [cusid.ca/community (https://cusid.ca/community)](https://cusid.ca/community)*: top 100M, ca, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://discourse.imfreedom.org) [discourse.imfreedom.org (https://discourse.imfreedom.org)](https://discourse.imfreedom.org)*: top 100M, discussion, education, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://do4a.com) [do4a.com (https://do4a.com)](https://do4a.com)*: top 100M, discussion, forum, sport*
+1. ![](https://www.google.com/s2/favicons?domain=https://do4a.com) [do4a.com (https://do4a.com)](https://do4a.com)*: top 100M, discussion, forum, sport*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://dungeon-master.com/forum) [dungeon-master.com/forum (https://dungeon-master.com/forum)](https://dungeon-master.com/forum)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://fialka.tomsk.ru/forum) [fialka.tomsk.ru/forum (https://fialka.tomsk.ru/forum)](https://fialka.tomsk.ru/forum)*: top 100M, discussion, forum, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://hakkaonline.com) [hakkaonline.com (https://hakkaonline.com)](https://hakkaonline.com)*: top 100M, discussion, forum*
@@ -28959,7 +28959,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://latranchee.com) [latranchee.com (https://latranchee.com)](https://latranchee.com)*: top 100M, business, fr*
 1. ![](https://www.google.com/s2/favicons?domain=https://koncpekt.ru) [koncpekt.ru (https://koncpekt.ru)](https://koncpekt.ru)*: top 100M, education, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://limilabs.com) [limilabs.com (https://limilabs.com)](https://limilabs.com)*: top 100M, q&a, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://kijijiforums.com) [kijijiforums.com (https://kijijiforums.com)](https://kijijiforums.com)*: top 100M, discussion, forum*
+1. ![](https://www.google.com/s2/favicons?domain=https://kijijiforums.com) [kijijiforums.com (https://kijijiforums.com)](https://kijijiforums.com)*: top 100M, discussion, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://lucidowners.com) [lucidowners.com (https://lucidowners.com)](https://lucidowners.com)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://mekatronik.org) [mekatronik.org (https://mekatronik.org)](https://mekatronik.org)*: top 100M, discussion, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://maritimemustang.com) [maritimemustang.com (https://maritimemustang.com)](https://maritimemustang.com)*: top 100M, discussion, forum*

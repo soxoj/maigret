@@ -114578,6 +114578,7 @@
             "engine": "Discourse"
         },
         "do4a.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum",
@@ -309893,6 +309894,7 @@
             "checkType": "status_code"
         },
         "kijijiforums.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum"
