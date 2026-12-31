@@ -97930,7 +97930,10 @@
             "usernameClaimed": "rosiemac",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "engine": "XenForo",
-            "alexaRank": 115762
+            "alexaRank": 115762,
+            "errors": {
+                "You must be logged in to do that.": "Login required"
+            }
         },
         "thelaw.com": {
             "tags": [
@@ -149790,7 +149793,10 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
                 "forum"
-            ]
+            ],
+            "errors": {
+                "You must be logged-in to do that.": "Login required"
+            }
         },
         "mzawf.org": {
             "engine": "phpBB/Search",
