@@ -136114,10 +136114,10 @@
             "urlMain": "https://www.nederlanders.fr",
             "checkType": "message",
             "presenseStrs": [
-                "De pagina van"
+                "<title>Lid · Nederlanders.fr</title>"
             ],
             "absenceStrs": [
-                "Word lid van Nederlanders.fr"
+                "<title>Profiel niet gevonden</title>"
             ],
             "usernameClaimed": "YvonneWildschut",
             "usernameUnclaimed": "noonewouldeverusethis7"
