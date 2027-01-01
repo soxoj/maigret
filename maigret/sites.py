@@ -528,7 +528,7 @@ class MaigretDatabase:
         )
         is_protocol_in_tags = lambda x: x.protocol and x.protocol in normalized_tags
         is_disabled_needed = lambda x: not x.disabled or (
-            "disabled" in tags or disabled
+            "disabled" in normalized_tags or disabled
         )
         is_id_type_ok = lambda x: x.type == id_type
 
@@ -552,6 +552,9 @@ class MaigretDatabase:
             or is_engine_ok(x)
             or is_tags_ok(x)
             or is_protocol_in_tags(x)
+            # "disabled" is a state, not a tag a site carries; next to other
+            # tags it only lets their disabled sites through
+            or (x.disabled and set(normalized_tags) == {"disabled"})
         )
         filter_names_fun = (
             lambda x: not names or is_name_ok(x) or is_source_ok(x) or is_url_ok(x)
