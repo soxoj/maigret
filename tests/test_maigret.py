@@ -425,3 +425,7 @@ def test_extract_ids_from_page_keeps_ids_when_a_mutation_fails(monkeypatch, caps
     )
 
     assert results == {"42": "steam_id"}
+
+
+def test_save_db_safely_returns_false_for_url(default_db):
+    assert save_db_safely(default_db, "https://example.com/data.json", Mock()) is False

@@ -440,6 +440,19 @@ class MaigretSite:
         return self_copy
 
 
+def normalize_site_url(value: str) -> str:
+    """Normalize an http(s) site URL for --site / web filter matching."""
+    text = value.strip().lower().rstrip("/")
+    if "://" not in text:
+        return ""
+    scheme, _, rest = text.partition("://")
+    if scheme not in ("http", "https") or not rest:
+        return ""
+    if rest.startswith("www."):
+        rest = rest[4:]
+    return rest
+
+
 class MaigretDatabase:
     def __init__(self):
         self._tags: list = []
@@ -498,11 +511,15 @@ class MaigretDatabase:
             with site names as keys and MaigretSite objects as values
         """
         normalized_names = [n.strip().lower() for n in names]
+        normalized_urls = {u for u in (normalize_site_url(n) for n in names) if u}
         normalized_tags = [t.strip().lower() for t in tags]
         normalized_excluded_tags = [t.strip().lower() for t in excluded_tags]
 
         is_name_ok = lambda x: x.name.lower() in normalized_names
         is_source_ok = lambda x: x.source and x.source.lower() in normalized_names
+        is_url_ok = lambda x: (
+            bool(x.url_main) and normalize_site_url(x.url_main) in normalized_urls
+        )
         is_engine_ok = (
             lambda x: isinstance(x.engine, str) and x.engine.lower() in normalized_tags
         )
@@ -539,7 +556,9 @@ class MaigretDatabase:
             # tags it only lets their disabled sites through
             or (x.disabled and set(normalized_tags) == {"disabled"})
         )
-        filter_names_fun = lambda x: not names or is_name_ok(x) or is_source_ok(x)
+        filter_names_fun = (
+            lambda x: not names or is_name_ok(x) or is_source_ok(x) or is_url_ok(x)
+        )
 
         filter_fun = (
             lambda x: filter_tags_engines_fun(x)

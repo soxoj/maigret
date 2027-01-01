@@ -230,7 +230,7 @@ async def get_ai_analysis(
             async with session.post(url, json=payload, headers=headers) as resp:
                 await _check_response(resp)
                 first_token, analysis = await _stream_response(resp, spinner, first_token)
-    except Exception:
+    except BaseException:  # also CancelledError from Ctrl+C
         spinner.stop()
         raise
 

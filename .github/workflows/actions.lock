@@ -18,7 +18,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'ncipollo/release-action@v1.14.0'
+        - 'ncipollo/release-action@v1.21.0'
         - 'signpath/github-action-submit-signing-request@v3.2'
     '.github/workflows/python-package.yml':
         - 'actions/checkout@v7.0.1'
@@ -82,9 +82,9 @@ dependencies:
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'ncipollo/release-action@v1.14.0':
-        ref: 'v1.14.0'
-        commit: 'sha1-2c591bcc8ecdcd2db72b97d6147f871fcd833ba5'
+    'ncipollo/release-action@v1.21.0':
+        ref: 'v1.21.0'
+        commit: 'sha1-339a81892b84b4eeb0f6e744e4574d79d0d9b8dd'
         owner_id: 5712756
         repo_id: 204020546
     'peter-evans/create-pull-request@v8.1.4':
