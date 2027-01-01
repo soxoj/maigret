@@ -58,7 +58,7 @@ jobs:
       -
         name: Build and push (Web UI)
         id: docker_build_web
-        uses: docker/build-push-action@v6.19.2
+        uses: docker/build-push-action@v7.4.0
         with:
           push: true
           target: web
@@ -70,7 +70,7 @@ jobs:
       -
         name: Build and push (CLI, default)
         id: docker_build_cli
-        uses: docker/build-push-action@v6.19.2
+        uses: docker/build-push-action@v7.4.0
         with:
           push: true
           target: cli
