@@ -18,16 +18,16 @@ The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31751/32773 = 96.88%
-- **Check types:** message 21081 (66.39%), status_code 10368 (32.65%), response_url 302 (0.95%)
+- **Enabled sites:** 31748/32773 = 96.87%
+- **Check types:** message 21081 (66.4%), status_code 10365 (32.65%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14302/31751 = 45.04% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10368/31751 = 32.65% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3934/31751 = 12.39% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31751 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14299/31748 = 45.04% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10365/31748 = 32.65% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3934/31748 = 12.39% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31748 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -90,7 +90,7 @@ The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 - `Flarum`: 1253/1257 (99.7%)
 - `DLE`: 821/828 (99.2%)
 - `MediaWikiJson`: 764/773 (98.8%)
-- `Gitea`: 699/733 (95.4%)
+- `Gitea`: 697/733 (95.1%)
 - `uCoz`: 595/702 (84.8%)
 - `Discuz`: 595/600 (99.2%)
 - `PeerTube`: 588/590 (99.7%)
@@ -98,7 +98,7 @@ The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 - `MyBB`: 511/511 (100.0%)
 - `GitLab`: 502/503 (99.8%)
 - `bbPress`: 447/455 (98.2%)
-- `Misskey`: 392/392 (100.0%)
+- `Misskey`: 391/392 (99.7%)
 - `phpBB`: 238/246 (96.7%)
 - `vBulletin`: 129/225 (57.3%)
 - `MediaWikiJson/w`: 214/214 (100.0%)
@@ -7157,7 +7157,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://git.sdf.org) [git.sdf.org (https://git.sdf.org)](https://git.sdf.org)*: top 100M, coding, global, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.slonk.ing) [git.slonk.ing (https://git.slonk.ing)](https://git.slonk.ing)*: top 100M, coding, global, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://git.urbach.dev) [git.urbach.dev (https://git.urbach.dev)](https://git.urbach.dev)*: top 100M, coding, global, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://git.vavakado.xyz) [git.vavakado.xyz (https://git.vavakado.xyz)](https://git.vavakado.xyz)*: top 100M, coding, global, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://git.vavakado.xyz) [git.vavakado.xyz (https://git.vavakado.xyz)](https://git.vavakado.xyz)*: top 100M, coding, global, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://git.wiseless.xyz) [git.wiseless.xyz (https://git.wiseless.xyz)](https://git.wiseless.xyz)*: top 100M, coding, global, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://git.zoai.re) [git.zoai.re (https://git.zoai.re)](https://git.zoai.re)*: top 100M, coding, global, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://gitbio.ens-lyon.fr) [gitbio.ens-lyon.fr (https://gitbio.ens-lyon.fr)](https://gitbio.ens-lyon.fr)*: top 100M, coding, fr, tech*
@@ -13640,7 +13640,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://holographyforum.org) [holographyforum.org (https://holographyforum.org)](https://holographyforum.org)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://homeracingworld.us) [homeracingworld.us (https://homeracingworld.us)](https://homeracingworld.us)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://huanmosiyouxi.com) [huanmosiyouxi.com (https://huanmosiyouxi.com)](https://huanmosiyouxi.com)*: top 100M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://hub.plato.so) [hub.plato.so (https://hub.plato.so)](https://hub.plato.so)*: top 100M, coding*
+1. ![](https://www.google.com/s2/favicons?domain=https://hub.plato.so) [hub.plato.so (https://hub.plato.so)](https://hub.plato.so)*: top 100M, coding*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://humanoid-robot.fun) [humanoid-robot.fun (https://humanoid-robot.fun)](https://humanoid-robot.fun)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://ideologycentral.com) [ideologycentral.com (https://ideologycentral.com)](https://ideologycentral.com)*: top 100M, forum*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://ikuwa.top) [ikuwa.top (https://ikuwa.top)](https://ikuwa.top)*: top 100M, forum*
@@ -15516,7 +15516,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://hellfirehackingclub.tube) [hellfirehackingclub.tube (https://hellfirehackingclub.tube)](https://hellfirehackingclub.tube)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://hexatube.net) [hexatube.net (https://hexatube.net)](https://hexatube.net)*: top 100M, video*
 1. ![](https://www.google.com/s2/favicons?domain=https://highlandlivestream.com) [highlandlivestream.com (https://highlandlivestream.com)](https://highlandlivestream.com)*: top 100M, video*
-1. ![](https://www.google.com/s2/favicons?domain=https://hiironosora.blog) [hiironosora.blog (https://hiironosora.blog)](https://hiironosora.blog)*: top 100M, social*
+1. ![](https://www.google.com/s2/favicons?domain=https://hiironosora.blog) [hiironosora.blog (https://hiironosora.blog)](https://hiironosora.blog)*: top 100M, social*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://hiruuki.com) [hiruuki.com (https://hiruuki.com)](https://hiruuki.com)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://hitmuz.kz) [hitmuz.kz (https://hitmuz.kz)](https://hitmuz.kz)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://hive-tube.f5.htw-berlin.de) [hive-tube.f5.htw-berlin.de (https://hive-tube.f5.htw-berlin.de)](https://hive-tube.f5.htw-berlin.de)*: top 100M, video*
