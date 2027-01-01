@@ -815,6 +815,15 @@ def generate_report_template(is_pdf: bool):
 
 COUNTRY_FIELDS = ("country", "country_code", "locale")
 
+# Sites such as Mixcloud still send these names, but pycountry only knows the
+# current ones (Türkiye, Eswatini).
+FORMER_COUNTRY_NAMES = {
+    "cape verde": "CV",
+    "macedonia, republic of": "MK",
+    "swaziland": "SZ",
+    "turkey": "TR",
+}
+
 
 def _country_tag(pycountry, value) -> Optional[str]:
     """Lowercase ISO 3166 alpha-2 code for an extracted country-like value.
@@ -832,6 +841,7 @@ def _country_tag(pycountry, value) -> Optional[str]:
         locale_match = re.fullmatch(r"[a-zA-Z]{2,3}[_-]([a-zA-Z]{2})", value)
         if locale_match:
             value = locale_match.group(1)
+        value = FORMER_COUNTRY_NAMES.get(value.lower(), value)
         if is_country_tag(value):
             country = pycountry.countries.get(alpha_2=value)
         else:
