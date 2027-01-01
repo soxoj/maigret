@@ -855,8 +855,15 @@ async def main():
         arg_parser.error(str(e))
     except TypeError:
         arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
+    def _require_int(option: str, value: Any) -> int:
+        if isinstance(value, bool) or not isinstance(value, int):
+            arg_parser.error(f"{option} must be an integer, got {value!r}")
+        return value
+
+    args.retries = _require_int("--retries", args.retries)
     if args.retries < 0:
         arg_parser.error("--retries must be zero or greater")
+    args.connections = _require_int("--max-connections", args.connections)
     if args.connections <= 0:
         arg_parser.error("--max-connections must be greater than zero")
     if args.proxy:
@@ -874,6 +881,7 @@ async def main():
             gateway_error = validate_proxy_url(gateway, option=option)
             if gateway_error:
                 arg_parser.error(gateway_error)
+    args.top_sites = _require_int("--top-sites", args.top_sites)
     if args.top_sites < 0:
         arg_parser.error("--top-sites must be zero or greater")
     check_optional_report_backends(args, arg_parser)
@@ -1225,6 +1233,7 @@ async def main():
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
+        port = _require_int("--web port", port)
 
         # Out of range, the port is not refused: a negative one ends in an
         # OverflowError traceback, and one above 65535 is taken modulo 65536,

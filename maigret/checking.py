@@ -1515,6 +1515,8 @@ async def maigret(
                        there was an HTTP error when checking for existence.
     """
 
+    if isinstance(retries, bool) or not isinstance(retries, int):
+        raise ValueError("Retries must be an integer")
     if retries < 0:
         raise ValueError("Retries must be zero or greater")
 
