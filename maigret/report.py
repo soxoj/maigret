@@ -25,6 +25,7 @@ from dateutil.parser import parse as parse_datetime_str
 from jinja2 import Template
 
 from .checking import SUPPORTED_IDS
+from .notify import _printable_text
 from .result import MaigretCheckStatus
 from .sites import MaigretDatabase
 from .utils import is_country_tag, CaseConverter, enrich_link_str, ascii_data_display
@@ -696,7 +697,7 @@ def generate_markdown_report(context: dict, run_info: dict = None) -> str:
 
     # Summary
     lines.append("## Summary\n")
-    lines.append(f"{' '.join(str(brief).split())}\n")
+    lines.append(f"{_md_plain(brief)}\n")
 
     if all_fields:
         lines.append("**Information extracted from accounts:**\n")
@@ -814,6 +815,15 @@ def generate_report_template(is_pdf: bool):
 
 COUNTRY_FIELDS = ("country", "country_code", "locale")
 
+# Sites such as Mixcloud still send these names, but pycountry only knows the
+# current ones (Türkiye, Eswatini).
+FORMER_COUNTRY_NAMES = {
+    "cape verde": "CV",
+    "macedonia, republic of": "MK",
+    "swaziland": "SZ",
+    "turkey": "TR",
+}
+
 
 def _country_tag(pycountry, value) -> Optional[str]:
     """Lowercase ISO 3166 alpha-2 code for an extracted country-like value.
@@ -831,6 +841,7 @@ def _country_tag(pycountry, value) -> Optional[str]:
         locale_match = re.fullmatch(r"[a-zA-Z]{2,3}[_-]([a-zA-Z]{2})", value)
         if locale_match:
             value = locale_match.group(1)
+        value = FORMER_COUNTRY_NAMES.get(value.lower(), value)
         if is_country_tag(value):
             country = pycountry.countries.get(alpha_2=value)
         else:
@@ -929,14 +940,23 @@ def generate_report_context(username_results: list):
                     tags[t] = tags.get(t, 0) + 1
 
         brief_text.append(
-            f"Search by {id_type} {username} returned {found_accounts} accounts."
+            f"Search by {id_type} {_printable_text(username)} "
+            f"returned {found_accounts} accounts."
         )
 
         if new_ids:
             ids_list = []
             for u, t in new_ids:
+                # Cleaned one by one: an unterminated escape sequence would
+                # take the rest of the brief with it.
+                u = _printable_text(u)
+                if not any(c.isprintable() and not c.isspace() for c in u):
+                    continue
                 ids_list.append(f"{u} ({t})" if t != "username" else u)
-            brief_text.append("Found target's other IDs: " + ", ".join(ids_list) + ".")
+            if ids_list:
+                brief_text.append(
+                    "Found target's other IDs: " + ", ".join(ids_list) + "."
+                )
 
     brief_text.append(f"Extended info extracted from {extended_info_count} accounts.")
 

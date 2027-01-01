@@ -14,7 +14,11 @@ import logging
 import os
 import asyncio
 import json
+import math
+from configparser import ConfigParser
 import queue
+
+import platformdirs
 import secrets
 import uuid
 from urllib.parse import urlparse
@@ -28,7 +32,11 @@ from maigret.result import MaigretCheckStatus
 from maigret.sites import MaigretDatabase
 from maigret.report import generate_report_context
 from maigret.permutator import Permute
-from maigret.utils import decode_percent_username, has_dot_segment
+from maigret.utils import (
+    decode_percent_username,
+    has_dot_segment,
+    report_filename_part,
+)
 
 app = Flask(__name__)
 # Use environment variable for secret key, generate random one if not set
@@ -131,7 +139,14 @@ app.config["MAIGRET_DB_FILE"] = os.path.join(
 )
 app.config["COOKIES_FILE"] = "cookies.txt"
 app.config["UPLOAD_FOLDER"] = 'uploads'
-app.config["REPORTS_FOLDER"] = os.path.abspath('/tmp/maigret_reports')
+# Reports are written here and served with no authentication, so the directory
+# has to belong to this user alone: a fixed path in the shared /tmp let another
+# local user read every scan, and let them pre-create the path as a symlink.
+def default_reports_folder():
+    return os.path.join(platformdirs.user_data_dir("maigret"), "reports")
+
+
+app.config["REPORTS_FOLDER"] = default_reports_folder()
 app.config["SETTINGS_FILE"] = "web_settings.json"
 # Set by the CLI from --proxy, --tor-proxy, --i2p-proxy (or their settings) and
 # --cloudflare-bypass
@@ -158,6 +173,86 @@ DEFAULT_SETTINGS = {
 }
 
 
+def _valid_saved_settings(saved, path):
+    """Keep only the saved values that have the type the search code expects.
+
+    The file is plain JSON that people edit by hand or an older version wrote.
+    A string timeout reached int() inside every search ("Search failed" each
+    time), a string tag list was iterated character by character as tags, and
+    a stray unknown key leaked into the options. A value with a clear meaning
+    is converted, a bad one falls back to its default and is logged; the rest
+    of the file still applies.
+    """
+    def positive_int(v):
+        # JSON has one number type: a hand-written 15.0 is fine, inf/nan/True are
+        # not. A numeric string is what an older settings file wrote and main
+        # accepted, so it is coerced rather than dropped. An int is checked as an
+        # int: math.isfinite on a 400-digit value raises OverflowError.
+        if isinstance(v, bool):
+            return None
+        if isinstance(v, int):
+            return v if v >= 1 else None
+        if isinstance(v, float):
+            return int(v) if math.isfinite(v) and v >= 1 else None
+        if isinstance(v, str):
+            try:
+                number = int(v)
+            except ValueError:
+                return None
+            return number if number >= 1 else None
+        return None
+
+    def text_list(v):
+        # A comma-separated string is what the settings form takes.
+        if isinstance(v, str):
+            v = v.split(',')
+        if not isinstance(v, list):
+            return None
+        return [str(i).strip() for i in v if str(i).strip()]
+
+    def switch(v):
+        # true/false, 1/0, yes/no, on/off
+        return ConfigParser.BOOLEAN_STATES.get(str(v).lower())
+
+    def text(v):
+        return v if isinstance(v, str) else None
+
+    checks = {
+        'timeout': positive_int,
+        'top_sites': positive_int,
+        'tags': text_list,
+        'excluded_tags': text_list,
+        'site_list': text_list,
+        'proxy': text,
+        'tor_proxy': text,
+        'i2p_proxy': text,
+        'permute': switch,
+        'disable_recursive_search': switch,
+        'disable_extracting': switch,
+        'with_domains': switch,
+    }
+    # The default of these means "no limit" or "no proxy". Falling back to it
+    # would search more sites than asked, or search without the proxy, so an
+    # unusable value stays and the search fails the way it does without this check.
+    restrictive = ('tags', 'excluded_tags', 'site_list', 'proxy', 'tor_proxy', 'i2p_proxy')
+    valid = {}
+    for key, value in saved.items():
+        check = checks.get(key)
+        if check is None:
+            logging.error(f"Ignoring unknown setting {key!r} in {path}")
+            continue
+        checked = check(value)
+        if checked is not None:
+            valid[key] = checked
+        elif key in restrictive and value:
+            # No value in the message: a proxy can carry a password.
+            logging.error(f"Setting {key!r} in {path} has an unusable value")
+            valid[key] = value
+        else:
+            logging.error(f"Ignoring setting {key!r} in {path}: unexpected value {value!r}")
+    return valid
+
+
 def load_settings():
     settings = dict(DEFAULT_SETTINGS)
     path = app.config["SETTINGS_FILE"]
@@ -166,7 +261,7 @@ def load_settings():
             with open(path, encoding='utf-8') as f:
                 saved = json.load(f)
             if isinstance(saved, dict):
-                settings.update(saved)
+                settings.update(_valid_saved_settings(saved, path))
             else:
                 logging.error(f"Ignoring settings in {path}: expected a JSON object")
         except (json.JSONDecodeError, OSError) as e:
@@ -217,6 +312,22 @@ def get_csrf_token():
         token = secrets.token_urlsafe(32)
         session['csrf_token'] = token
     return token
+
+
+@app.before_request
+def check_password():
+    """Ask for MAIGRET_WEB_PASSWORD, when it is set, on every page."""
+    password = os.getenv('MAIGRET_WEB_PASSWORD')
+    if not password:
+        return None
+    sent = request.authorization.password if request.authorization else None
+    if sent and secrets.compare_digest(sent.encode(), password.encode()):
+        return None
+    return Response(
+        'Password required',
+        401,
+        {'WWW-Authenticate': 'Basic realm="Maigret", charset="UTF-8"'},
+    )
 
 
 @app.before_request
@@ -344,10 +455,29 @@ async def search_multiple_usernames(usernames, options):
     return results
 
 
+def ensure_reports_folder() -> str:
+    """Create the reports directory owner-only and return its path.
+
+    The directory is created 0700 and re-tightened if it already exists with a
+    looser mode, so reports stay readable by this user alone even when an older
+    run created the path under a shared location.
+    """
+    folder = app.config["REPORTS_FOLDER"]
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    try:
+        os.chmod(folder, 0o700)
+    except OSError:
+        # Not ours to change (or a filesystem without modes): the app can still
+        # write there, it just cannot promise the mode.
+        pass
+    return folder
+
+
 def sanitize_username_for_path(username: str) -> str:
     """Remove path separators and dangerous components from username for safe file path usage."""
-    # Replace path separators and null bytes
-    sanitized = username.replace('/', '_').replace('\\', '_').replace('\0', '_')
+    # Same rule as the CLI reports: separators, control characters and the
+    # characters Windows forbids become "_", and over-long names are cut
+    sanitized = report_filename_part(username)
     # Remove . and .. components
     sanitized = sanitized.strip('.')
     # If empty after sanitization, use a fallback
@@ -360,8 +490,8 @@ def build_reports(general_results, usernames, session_key, proxy=None):
     Shared by the background /search job and the live SSE /api/scan job, so
     both flows land on the same results.html (report buttons + profile list).
     """
-    os.makedirs(app.config["REPORTS_FOLDER"], exist_ok=True)
-    session_folder = os.path.join(app.config["REPORTS_FOLDER"], f"search_{session_key}")
+    reports_root = ensure_reports_folder()
+    session_folder = os.path.join(reports_root, f"search_{session_key}")
     os.makedirs(session_folder, exist_ok=True)
 
     graph_path = os.path.join(session_folder, "combined_graph.html")
@@ -414,6 +544,7 @@ def build_reports(general_results, usernames, session_key, proxy=None):
             if (
                 site_data.get('status')
                 and site_data['status'].status == MaigretCheckStatus.CLAIMED
+                and not site_data.get('is_similar')
             ):
                 claimed_profiles.append(
                     {
@@ -840,8 +971,7 @@ def results(session_id):
 
 @app.route('/reports/<path:filename>')
 def download_report(filename):
-    reports_root = app.config["REPORTS_FOLDER"]
-    os.makedirs(reports_root, exist_ok=True)
+    reports_root = ensure_reports_folder()
     try:
         return send_from_directory(reports_root, filename)
     except NotFound:
@@ -852,6 +982,8 @@ def download_report(filename):
 
 
 if __name__ == '__main__':
+    # see main() in maigret.py
+    os.environ['NETRC'] = os.devnull
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',

@@ -209,7 +209,8 @@ def test_valid_values_still_load(tmp_path):
 
 
 @pytest.mark.skipif(
-    os.geteuid() == 0, reason='root can read a file with no permission bits'
+    not hasattr(os, 'geteuid') or os.geteuid() == 0,
+    reason='needs POSIX permissions, and root can read anyway',
 )
 def test_unreadable_file_is_not_reported_as_broken_json(tmp_path):
     filename = write(tmp_path, {'timeout': 42})

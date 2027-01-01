@@ -13,6 +13,10 @@ SETTINGS_FILES_PATHS = [
     path.expanduser('~/.maigret/settings.json'),
     path.join(os.getcwd(), 'settings.json'),
 ]
+# May come with an untrusted folder, so it cannot choose where updates come from
+# or where the OpenAI key is sent.
+CWD_SETTINGS_PATH = SETTINGS_FILES_PATHS[-1]
+CWD_IGNORED_SETTINGS = ('db_update_meta_url', 'openai_api_base_url')
 
 
 # How a value is described to the user when it has the wrong type. Derived from
@@ -140,8 +144,16 @@ def _read_bundled_types() -> Dict[str, str]:
         value_type = _value_type(value)
         if value_type:
             types[key] = value_type
+        elif value is None and key in _NULL_DEFAULT_STRING_OPTIONS:
+            # Shipped as null, but read as a string (or left null) everywhere.
+            types[key] = "string"
     return types
 
+
+# Options whose bundled value is null, so the file gives no type to compare
+# with. Both hold a string or null; other types end the run in a traceback,
+# except cookie_jar_file: false, which switches the cookie file off.
+_NULL_DEFAULT_STRING_OPTIONS = ("proxy_url", "cookie_jar_file")
 
 BUNDLED_OPTION_TYPES: Dict[str, str] = _read_bundled_types()
 
@@ -213,6 +225,10 @@ class Settings:
 
             if _breaks_the_run(value, expected):
                 return self._describe(filename, key, value, expected)
+            if key == "proxy_url" and value is False:
+                # false switches a string option off elsewhere, but a proxy
+                # switched off this way is printed as a proxy and crashes.
+                return self._describe(filename, key, value, expected)
 
         return None
 
@@ -249,7 +265,7 @@ class Settings:
             # saying so sends the user looking in the wrong place.
             # UnicodeDecodeError is a ValueError, so it is caught first.
             try:
-                with open(filename, "r", encoding="utf-8") as file:
+                with open(filename, "r", encoding="utf-8-sig") as file:
                     data = json.load(file)
             except FileNotFoundError:
                 # treat as a normal situation
@@ -273,6 +289,19 @@ class Settings:
                     f"Problem with parsing json contents of "
                     f"settings file '{filename}':  Settings must be a JSON object."
                 )
+
+            if (
+                filename == CWD_SETTINGS_PATH
+                # run from a trusted file's own folder, it is that trusted file
+                and filename not in SETTINGS_FILES_PATHS[:-1]
+            ):
+                for key in CWD_IGNORED_SETTINGS:
+                    if data.pop(key, None) is not None:
+                        print(
+                            f"Warning: ignoring {key} from '{filename}'; "
+                            "set it in ~/.maigret/settings.json instead.",
+                            file=sys.stderr,
+                        )
 
             problem = self._type_problem(filename, data)
             if problem:

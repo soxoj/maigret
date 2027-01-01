@@ -10,7 +10,7 @@ import sys
 from urllib.parse import urlparse
 import platform
 import requests
-from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
 from http.cookiejar import MozillaCookieJar
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 import os.path as path
@@ -58,6 +58,7 @@ from .notify import (
     QueryNotifyPrint,
     print_donate_banner,
     print_intro_banner,
+    printable_fields,
 )
 from .report import (
     save_csv_report,
@@ -76,7 +77,7 @@ from .report import (
 )
 from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
-from .sites import MaigretDatabase
+from .sites import MaigretDatabase, normalize_site_url
 from .submit import Submitter
 from .utils import (
     close_name_matches,
@@ -139,7 +140,7 @@ def extract_ids_from_page(url, logger, timeout=5, proxy=None) -> dict:
         if not info:
             print('Nothing extracted')
         else:
-            print(get_dict_ascii_tree(info.items(), new_line=False), ' ')
+            print(get_dict_ascii_tree(printable_fields(info.items()), new_line=False), ' ')
         for k, v in info.items():
             # keys containing "username" are owned by extract_usernames() below,
             # which validates them; adding them here would bypass that check
@@ -715,6 +716,9 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     root or is mounted read-only. Returns False instead of raising, so a
     run that already produced its report doesn't die on a cache write.
     """
+    # save_to_file() writes nothing for a database loaded from a URL
+    if '://' in db_file:
+        return False
     try:
         db.save_to_file(db_file)
         return True
@@ -724,14 +728,14 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
 
 
 def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
-    """Site names and source names that ``--site`` can match."""
+    """Site names, source names, and main URLs that ``--site`` can match."""
     names: List[str] = []
     seen = set()
     for site in db.sites:
-        for value in (site.name, site.source):
+        for value in (site.name, site.source, site.url_main):
             if not value:
                 continue
-            key = value.lower()
+            key = value.strip().lower()
             if key not in seen:
                 names.append(value)
                 seen.add(key)
@@ -767,9 +771,16 @@ def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
 
 def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
     """Name unknown --site/--tags values and suggest close matches."""
-    known_lower = {item.lower() for item in known}
+    known_lower = {item.strip().lower() for item in known}
+    known_urls = (
+        {u for u in (normalize_site_url(item) for item in known) if u}
+        if kind == "site"
+        else set()
+    )
     for value in values:
-        if value.lower() in known_lower:
+        normalized = value.strip().lower()
+        normalized_url = normalize_site_url(value) if kind == "site" else ""
+        if normalized in known_lower or (normalized_url and normalized_url in known_urls):
             continue
         message = f"Unknown {kind}: {value}"
         suggestions = close_name_matches(value, known)
@@ -797,20 +808,46 @@ def format_run_flags(args) -> List[str]:
     return flags
 
 
+def _check_int_option(
+    value,
+    option: str,
+    *,
+    min_value: int,
+    max_value: Optional[int] = None,
+) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ArgumentTypeError(f"{option} must be an integer, got {value!r}")
+    if max_value is not None and not (min_value <= value <= max_value):
+        raise ArgumentTypeError(
+            f"{option} must be between {min_value} and {max_value}, got {value}"
+        )
+    if value < min_value:
+        if min_value == 0:
+            raise ArgumentTypeError(f"{option} must be zero or greater")
+        if min_value == 1:
+            raise ArgumentTypeError(f"{option} must be greater than zero")
+        raise ArgumentTypeError(f"{option} must be at least {min_value}, got {value}")
+    return value
+
+
 def check_optional_report_backends(args, arg_parser):
     """Optional report backends: fail before a long search, not after it."""
     for flag, module, package in (
         ("xmind", "xmind", "XMind"),
         ("graph", "pyvis", "pyvis"),
+        ("pdf", "xhtml2pdf", "maigret[pdf]"),
     ):
         if getattr(args, flag) and importlib.util.find_spec(module) is None:
             arg_parser.error(
                 f"--{flag} needs the optional '{package}' package "
-                f"(pip install {package})"
+                f"(pip install '{package}')"
             )
 
 
 async def main():
+    # aiohttp and requests read ~/.netrc on their own. Maigret doesn't use it.
+    os.environ['NETRC'] = os.devnull
+
     # Logging
     log_level = logging.ERROR
     logging.basicConfig(
@@ -831,10 +868,23 @@ async def main():
 
     arg_parser = setup_arguments_parser(settings)
     args = arg_parser.parse_args()
-    if args.retries < 0:
-        arg_parser.error("--retries must be zero or greater")
-    if args.connections <= 0:
-        arg_parser.error("--max-connections must be greater than zero")
+    # --timeout is checked by timeout_check, but argparse only runs a type
+    # converter on a default when that default is a string. A numeric timeout
+    # from a settings file is used as it is, so a negative one makes every
+    # request fail and the run still exits 0, and null ends in a traceback.
+    try:
+        args.timeout = timeout_check(args.timeout)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
+    except TypeError:
+        arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
+    try:
+        args.retries = _check_int_option(args.retries, "--retries", min_value=0)
+        args.connections = _check_int_option(
+            args.connections, "--max-connections", min_value=1
+        )
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
     if args.proxy:
         proxy_error = validate_proxy_url(args.proxy)
         if proxy_error:
@@ -850,8 +900,10 @@ async def main():
             gateway_error = validate_proxy_url(gateway, option=option)
             if gateway_error:
                 arg_parser.error(gateway_error)
-    if args.top_sites < 0:
-        arg_parser.error("--top-sites must be zero or greater")
+    try:
+        args.top_sites = _check_int_option(args.top_sites, "--top-sites", min_value=0)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
     check_optional_report_backends(args, arg_parser)
     if args.permute and args.id_type == 'username':
         permute_names = {u for u in args.username if u and u != '-'}
@@ -867,6 +919,13 @@ async def main():
             input_entries = read_input_file(args.input_file, SUPPORTED_IDS)
         except OSError as e:
             arg_parser.error(f"can't read input file: {e}")
+        except UnicodeDecodeError as e:
+            # The file is read as UTF-8. A list saved as Latin-1 or as UTF-16
+            # (Notepad "Unicode") used to end in a crash report instead.
+            arg_parser.error(
+                f"can't read input file: {args.input_file}: {e}; "
+                "save it as UTF-8"
+            )
 
     if args.cookie_file:
         if not os.path.isfile(args.cookie_file):
@@ -933,6 +992,15 @@ async def main():
         name = decode_percent_username(value) if id_type == 'username' else value
         if value not in args.ignore_ids_list and name not in args.ignore_ids_list:
             targets[(name, id_type)] = None
+
+    # A command-line argument or stdin that is not valid UTF-8 reaches Python
+    # with surrogate escapes (sys.argv and sys.stdin decode with
+    # surrogateescape). Such a name cannot be put in a URL: quote_username
+    # raised UnicodeEncodeError for every site, each check ended as "Request
+    # failed" and the run still exited 0.
+    for name, _ in targets:
+        if any("\ud800" <= char <= "\udfff" for char in name):
+            arg_parser.error(f"username {ascii(name)} is not valid UTF-8")
 
     parsing_enabled = not args.disable_extracting
     recursive_search_enabled = not args.disable_recursive_search
@@ -1116,6 +1184,7 @@ async def main():
             no_progressbar=args.no_progressbar,
             cloudflare_bypass=cf_bypass_config,
             dns_resolver=args.dns_resolver,
+            timeout=args.timeout,
         )
 
         is_need_update = check_result.get('needs_update', False)
@@ -1208,13 +1277,23 @@ async def main():
         # Out of range, the port is not refused: a negative one ends in an
         # OverflowError traceback, and one above 65535 is taken modulo 65536,
         # so the server comes up on a port nobody asked for.
-        if not 1 <= port <= 65535:
-            arg_parser.error(
-                f"--web port must be between 1 and 65535, got {port}"
+        try:
+            port = _check_int_option(
+                port, "--web port", min_value=1, max_value=65535
             )
+        except ArgumentTypeError as e:
+            arg_parser.error(str(e))
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
+        if host not in ('127.0.0.1', 'localhost', '::1') and not os.getenv(
+            'MAIGRET_WEB_PASSWORD'
+        ):
+            query_notify.warning(
+                'No password is set for the web interface. Set MAIGRET_WEB_PASSWORD, '
+                'or with Docker publish the port to this computer only '
+                f'(-p 127.0.0.1:{port}:{port}).'
+            )
         app.run(host=host, port=port)
         return
 

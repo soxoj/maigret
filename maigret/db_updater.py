@@ -200,7 +200,14 @@ def _download_and_verify(
         tmp_fd = None
         os.replace(tmp_path, CACHED_DB_PATH)
         return CACHED_DB_PATH
-    except Exception:
+    except Exception as error:
+        # The caller prints one generic "download failed" line for any None, so
+        # the reason has to be said here or it is lost: a dropped connection, a
+        # read-only MAIGRET_HOME and a full disk all looked the same, and the
+        # user's only evidence was a database that never updated.
+        _print_warning(
+            f"DB auto-update: download failed: {type(error).__name__}: {error}"
+        )
         return None
     finally:
         if tmp_fd is not None:

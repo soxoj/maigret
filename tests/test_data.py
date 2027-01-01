@@ -140,6 +140,27 @@ def test_wikiapiary_reload_page_is_an_error(default_db):
     assert result["status"].status == MaigretCheckStatus.UNKNOWN
 
 
+def test_dorisday_siteground_challenge_is_an_error(default_db):
+    """The host answers a client it takes for a bot with HTTP 202 and a redirect
+    to its captcha, which a status_code check reads as a found account (#3891)."""
+    from unittest.mock import Mock
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["dorisday.net/forum"]
+    results_info = {
+        "username": "embuywtibw",
+        "parsing_enabled": False,
+        "url_user": site.url.replace("{username}", "embuywtibw"),
+    }
+    body = (
+        '<html><head><link rel="icon" href="data:;"><meta http-equiv="refresh" '
+        'content="0;/.well-known/sgcaptcha/?r=%2F&y=ipc:192.0.2.1:1766122198.027">'
+        '</meta></head></html>'
+    )
+    result = process_site_result((body, 202, None), Mock(), Mock(), results_info, site)
+    assert result["status"].status == MaigretCheckStatus.UNKNOWN
+
+
 def _officiating_status(default_db, body, http_status, username):
     from unittest.mock import Mock
     from maigret.checking import process_site_result
@@ -1752,3 +1773,24 @@ def test_hipforums_configuration(default_db):
     )
     assert site.presense_strs == ['"username":"{username}"']
     assert site.absence_strs == ['{"results":[]}']
+
+
+def _payload_strings(value):
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [s for item in value for s in _payload_strings(item)]
+    return [value] if isinstance(value, str) else []
+
+
+def test_payload_braces_are_escaped_for_released_versions(default_db):
+    """Maigret 0.6.7 and older run payloads through str.format and download this
+    same database, so any brace other than {username} has to be doubled."""
+    broken = []
+    for site in default_db.sites:
+        for template in _payload_strings(site.request_payload):
+            try:
+                template.format(username="alice")
+            except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+                broken.append(site.name)
+    assert not broken, f"Double the braces in requestPayload: {broken}"
