@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
+The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31753/32773 = 96.89%
-- **Check types:** message 21082 (66.39%), status_code 10369 (32.66%), response_url 302 (0.95%)
+- **Enabled sites:** 31751/32773 = 96.88%
+- **Check types:** message 21081 (66.39%), status_code 10368 (32.65%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14310/31753 = 45.07% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10369/31753 = 32.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3941/31753 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31753 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14309/31751 = 45.07% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10368/31751 = 32.65% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3941/31751 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31751 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -83,7 +83,7 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 - `phpBB/Search`: 5249/5276 (99.5%)
 - `Discourse`: 3404/3432 (99.2%)
-- `XenForo`: 2245/2364 (95.0%)
+- `XenForo`: 2244/2364 (94.9%)
 - `SMF`: 1656/1665 (99.5%)
 - `Invision`: 1461/1468 (99.5%)
 - `DiscourseJson`: 1285/1311 (98.0%)
