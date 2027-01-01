@@ -28145,10 +28145,10 @@
             "url": "https://community.appian.com/members/{username}",
             "checkType": "message",
             "absenceStrs": [
-                "<head><title>Working...</title></head><body><form method='POST' name='hiddenform'"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/\" />"
             ],
             "presenseStrs": [
-                "User Profile"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/members/"
             ],
             "usernameClaimed": "uheak0001",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -34256,12 +34256,12 @@
         "Zmarsa.com": {
             "checkType": "message",
             "absenceStrs": [
-                "Błąd na stronie"
+                "<title>Error 404 - zMarsa.com</title>"
             ],
             "presenseStrs": [
-                "Galeria użytkownika"
+                "<title>Użytkownik "
             ],
-            "url": "https://zmarsa.com/uzytkownik/{username}/glowna/",
+            "url": "https://zmarsa.com/uzytkownik/{username}",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldusethis7",
             "tags": [
@@ -39579,10 +39579,10 @@
         "exploretalent.com": {
             "checkType": "message",
             "presenseStrs": [
-                "userNode\":{\"id\""
+                "\\\"talentnum\\\":"
             ],
             "absenceStrs": [
-                "userNode\":{}"
+                "\\\"httpStatus\\\":404"
             ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -114581,6 +114581,7 @@
             "engine": "Discourse"
         },
         "do4a.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum",
@@ -136116,10 +136117,10 @@
             "urlMain": "https://www.nederlanders.fr",
             "checkType": "message",
             "presenseStrs": [
-                "De pagina van"
+                "<title>Lid · Nederlanders.fr</title>"
             ],
             "absenceStrs": [
-                "Word lid van Nederlanders.fr"
+                "<title>Profiel niet gevonden</title>"
             ],
             "usernameClaimed": "YvonneWildschut",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -201147,7 +201148,7 @@
             "urlMain": "https://dip-x.store",
             "checkType": "message",
             "presenseStrs": [
-                "followers"
+                "id=\"userFollowersCount\""
             ],
             "usernameClaimed": "Aic",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -305241,7 +305242,10 @@
             "tags": [
                 "forum",
                 "ru"
-            ]
+            ],
+            "headers": {
+                "Cookie": "beget=begetok"
+            }
         },
         "elektroclub.ru/forum": {
             "urlSubpath": "/forum",
@@ -309896,6 +309900,7 @@
             "checkType": "status_code"
         },
         "kijijiforums.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum"
