@@ -23,11 +23,22 @@ CWD_IGNORED_SETTINGS = ('db_update_meta_url', 'openai_api_base_url')
 # the bundled settings file, so a new option is covered without editing a table.
 _TYPE_REQUIREMENTS = {
     'boolean': 'true or false',
+    'integer': 'an integer',
     'number': 'a number',
     'string': 'a string',
     'list': 'a list',
     'object': 'a JSON object',
 }
+
+# Options that must be whole integers (not floats, booleans, strings, or null).
+# Keeping this explicit lets `timeout` stay a float-capable 'number'.
+_INTEGER_OPTIONS = (
+    'retries_count',
+    'max_connections',
+    'top_sites_count',
+    'web_interface_port',
+    'autoupdate_check_interval_hours',
+)
 
 
 def _value_type(value: Any) -> Optional[str]:
@@ -55,6 +66,8 @@ def _reads_as(value: Any, expected: str) -> bool:
     number option set to "abc" — is reported.
     """
     value_type = _value_type(value)
+    if expected == 'integer':
+        return isinstance(value, int) and not isinstance(value, bool)
     if value_type == expected:
         return True
     if value is None and expected == 'string':
@@ -84,6 +97,11 @@ def _breaks_the_run(value: Any, expected: str) -> bool:
     is passed through to the same code that handled it before this check
     existed, with a warning.
     """
+    if expected == 'integer':
+        # bool is a subclass of int, and null/float/str either crash with
+        # TypeError in argparse/comparisons/slices or loop forever on retries.
+        return not (isinstance(value, int) and not isinstance(value, bool))
+
     if value is None:
         # Every option may hold null: the code that reads it already does.
         return False
@@ -143,7 +161,11 @@ def _read_bundled_types() -> Dict[str, str]:
     for key, value in bundled.items():
         value_type = _value_type(value)
         if value_type:
-            types[key] = value_type
+            types[key] = (
+                'integer'
+                if value_type == 'number' and key in _INTEGER_OPTIONS
+                else value_type
+            )
         elif value is None and key in _NULL_DEFAULT_STRING_OPTIONS:
             # Shipped as null, but read as a string (or left null) everywhere.
             types[key] = "string"
