@@ -28145,10 +28145,10 @@
             "url": "https://community.appian.com/members/{username}",
             "checkType": "message",
             "absenceStrs": [
-                "<head><title>Working...</title></head><body><form method='POST' name='hiddenform'"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/\" />"
             ],
             "presenseStrs": [
-                "User Profile"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/members/"
             ],
             "usernameClaimed": "uheak0001",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -29526,7 +29526,7 @@
                 "<strong>Profile not found.</strong>"
             ],
             "presenseStrs": [
-                "Dashboard"
+                "<link rel=\"canonical\" href=\"https://www.eporner.com/profile/"
             ],
             "url": "https://www.eporner.com/profile/{username}/",
             "usernameClaimed": "adam",
@@ -32323,10 +32323,10 @@
         "PornhubPornstars": {
             "checkType": "message",
             "absenceStrs": [
-                "Error Page Not Found"
+                "<link rel=\"canonical\" href=\"https://www.pornhub.com/pornstars\" />"
             ],
             "presenseStrs": [
-                "Pornstar Rank"
+                "<link rel=\"canonical\" href=\"https://www.pornhub.com/pornstar/"
             ],
             "url": "https://www.pornhub.com/pornstar/{username}",
             "usernameClaimed": "riley-reid",
@@ -33767,10 +33767,11 @@
         "Twitcasting": {
             "checkType": "message",
             "absenceStrs": [
-                "Not Found"
+                "<link rel=\"canonical\" href=\"https://en.twitcasting.tv/\"/>",
+                "<link rel=\"canonical\" href=\"https://twitcasting.tv/\"/>"
             ],
             "presenseStrs": [
-                "Live History"
+                "tw-user-nav"
             ],
             "url": "https://twitcasting.tv/{username}",
             "usernameClaimed": "2_t0_",
@@ -34256,12 +34257,12 @@
         "Zmarsa.com": {
             "checkType": "message",
             "absenceStrs": [
-                "Błąd na stronie"
+                "<title>Error 404 - zMarsa.com</title>"
             ],
             "presenseStrs": [
-                "Galeria użytkownika"
+                "<title>Użytkownik "
             ],
-            "url": "https://zmarsa.com/uzytkownik/{username}/glowna/",
+            "url": "https://zmarsa.com/uzytkownik/{username}",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldusethis7",
             "tags": [
@@ -39579,10 +39580,10 @@
         "exploretalent.com": {
             "checkType": "message",
             "presenseStrs": [
-                "userNode\":{\"id\""
+                "\\\"talentnum\\\":"
             ],
             "absenceStrs": [
-                "userNode\":{}"
+                "\\\"httpStatus\\\":404"
             ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -50410,9 +50411,12 @@
             "url": "https://emoji.gg/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"card profile-about\""
+                "<link rel=\"canonical\" href=\"https://emoji.gg/user/"
             ],
-            "alexaRank": 308582
+            "alexaRank": 308582,
+            "absenceStrs": [
+                "<link rel=\"canonical\" href=\"https://emoji.gg\">"
+            ]
         },
         "gbf.wiki": {
             "tags": [
@@ -60706,10 +60710,12 @@
             "url": "https://www.nodeloc.com/u/{username}/summary",
             "checkType": "message",
             "presenseStrs": [
-                "/u/35a633/",
-                "class=\"user-crawler\""
+                "<link rel=\"canonical\" href=\"https://www.nodeloc.com/u/"
             ],
-            "alexaRank": 487041
+            "alexaRank": 487041,
+            "absenceStrs": [
+                "<title>This user doesn&#39;t exist - NodeLoc</title>"
+            ]
         },
         "www.patreondevelopers.com": {
             "tags": [
@@ -114578,6 +114584,7 @@
             "engine": "Discourse"
         },
         "do4a.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum",
@@ -136113,10 +136120,10 @@
             "urlMain": "https://www.nederlanders.fr",
             "checkType": "message",
             "presenseStrs": [
-                "De pagina van"
+                "<title>Lid · Nederlanders.fr</title>"
             ],
             "absenceStrs": [
-                "Word lid van Nederlanders.fr"
+                "<title>Profiel niet gevonden</title>"
             ],
             "usernameClaimed": "YvonneWildschut",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -201144,7 +201151,7 @@
             "urlMain": "https://dip-x.store",
             "checkType": "message",
             "presenseStrs": [
-                "followers"
+                "id=\"userFollowersCount\""
             ],
             "usernameClaimed": "Aic",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -305239,7 +305246,10 @@
             "tags": [
                 "forum",
                 "ru"
-            ]
+            ],
+            "headers": {
+                "Cookie": "beget=begetok"
+            }
         },
         "elektroclub.ru/forum": {
             "urlSubpath": "/forum",
@@ -309894,6 +309904,7 @@
             "checkType": "status_code"
         },
         "kijijiforums.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum"
@@ -326277,8 +326288,10 @@
             "url": "https://www.goldlegend.com/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profile-cover\"",
-                "class=\"profile-avatar\""
+                "<meta property=\"og:type\" content=\"profile\">"
+            ],
+            "absenceStrs": [
+                "<title>找不到這位會員 | 黃金價格資訊站</title>"
             ]
         },
         "grix.it": {

@@ -43,6 +43,11 @@ def _context(**ids_data):
         ("country", "Curaçao", [("cw", 1)]),
         # not an exact ISO name, still found by the fuzzy search
         ("country", "Russia", [("ru", 1)]),
+        # former names that sites such as Mixcloud still send
+        ("country", "Turkey", [("tr", 1)]),
+        ("country", "Cape Verde", [("cv", 1)]),
+        ("country", "Swaziland", [("sz", 1)]),
+        ("country", "Macedonia, Republic of", [("mk", 1)]),
         # extractors such as chess.com or the Bunq.me one fill country_code
         ("country_code", "US", [("us", 1)]),
         ("country_code", "gb", [("gb", 1)]),
