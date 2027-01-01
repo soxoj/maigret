@@ -190263,7 +190263,10 @@
             "url": "https://www.rgbstock.com/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profilepage\""
+                ") | RGBStock</title>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found | RGBStock</title>"
             ]
         },
         "reviewessays.com": {
@@ -190560,8 +190563,10 @@
             "url": "https://www.skipass.com/users/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profileheader\"",
-                "class=\"user-profile-meta\""
+                " sur Skipass</title>"
+            ],
+            "absenceStrs": [
+                "<title>Skipass.com - Ski et Snowboard"
             ]
         },
         "skillsworkshop.org": {
@@ -307883,8 +307888,10 @@
             "url": "https://worship.com.ng/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "/user/worship\"",
-                "class=\"avatar user-image\""
+                "<meta property=\"og:type\" content=\"profile\"/>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found · Worship NG</title>"
             ]
         },
         "yousticker.com": {
