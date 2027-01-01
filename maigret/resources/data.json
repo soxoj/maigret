@@ -34256,12 +34256,12 @@
         "Zmarsa.com": {
             "checkType": "message",
             "absenceStrs": [
-                "Błąd na stronie"
+                "<title>Error 404 - zMarsa.com</title>"
             ],
             "presenseStrs": [
-                "Galeria użytkownika"
+                "<title>Użytkownik "
             ],
-            "url": "https://zmarsa.com/uzytkownik/{username}/glowna/",
+            "url": "https://zmarsa.com/uzytkownik/{username}",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldusethis7",
             "tags": [
@@ -39579,10 +39579,10 @@
         "exploretalent.com": {
             "checkType": "message",
             "presenseStrs": [
-                "userNode\":{\"id\""
+                "\\\"talentnum\\\":"
             ],
             "absenceStrs": [
-                "userNode\":{}"
+                "\\\"httpStatus\\\":404"
             ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -114578,6 +114578,7 @@
             "engine": "Discourse"
         },
         "do4a.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum",
@@ -201144,7 +201145,7 @@
             "urlMain": "https://dip-x.store",
             "checkType": "message",
             "presenseStrs": [
-                "followers"
+                "id=\"userFollowersCount\""
             ],
             "usernameClaimed": "Aic",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -305238,7 +305239,10 @@
             "tags": [
                 "forum",
                 "ru"
-            ]
+            ],
+            "headers": {
+                "Cookie": "beget=begetok"
+            }
         },
         "elektroclub.ru/forum": {
             "urlSubpath": "/forum",
@@ -309893,6 +309897,7 @@
             "checkType": "status_code"
         },
         "kijijiforums.com": {
+            "disabled": true,
             "tags": [
                 "discussion",
                 "forum"

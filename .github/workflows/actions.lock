@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v6.19.2'
         - 'docker/login-action@v3.7.0'
-        - 'docker/metadata-action@v5.10.0'
+        - 'docker/metadata-action@v6.2.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'docker/setup-qemu-action@v4.4.0'
         - 'peter-evans/dockerhub-description@v5.0.0'
@@ -62,9 +62,9 @@ dependencies:
         commit: 'sha1-c94ce9fb468520275223c153574b00df6fe4bcc9'
         owner_id: 5429470
         repo_id: 287743349
-    'docker/metadata-action@v5.10.0':
-        ref: 'v5.10.0'
-        commit: 'sha1-c299e40c65443455700f0fdfc63efafe5b349051'
+    'docker/metadata-action@v6.2.0':
+        ref: 'v6.2.0'
+        commit: 'sha1-dc802804100637a589fabce1cb79ff13a1411302'
         owner_id: 5429470
         repo_id: 306769011
     'docker/setup-buildx-action@v4.4.1':
