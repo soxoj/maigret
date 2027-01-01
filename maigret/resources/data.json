@@ -21340,7 +21340,10 @@
                 "cz",
                 "shopping"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "profil prodejce - Sbazar.cz</title>"
+            ],
             "alexaRank": 194304,
             "urlMain": "https://www.sbazar.cz/",
             "url": "https://www.sbazar.cz/{username}",
