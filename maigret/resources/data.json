@@ -9128,7 +9128,13 @@
                 "news",
                 "writing"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"title\": \"Profil "
+            ],
+            "absenceStrs": [
+                "Kompasianer Not Found 404"
+            ],
             "urlMain": "https://www.kompasiana.com/",
             "url": "https://www.kompasiana.com/{username}",
             "usernameClaimed": "kompasiananews",
@@ -75098,6 +75104,10 @@
             "engine": "Gitea"
         },
         "git.vavakado.xyz": {
+            "protection": [
+                "custom_bot_protection"
+            ],
+            "disabled": true,
             "tags": [
                 "coding",
                 "global",
@@ -149123,6 +149133,7 @@
             ]
         },
         "hub.plato.so": {
+            "disabled": true,
             "engine": "Gitea",
             "urlMain": "https://hub.plato.so",
             "usernameClaimed": "30ft-shipping-container2462",
@@ -170946,6 +170957,7 @@
             ]
         },
         "hiironosora.blog": {
+            "disabled": true,
             "engine": "Misskey",
             "urlMain": "https://hiironosora.blog",
             "usernameClaimed": "hinoe_hie",
@@ -307379,7 +307391,16 @@
             "usernameClaimed": "gogname",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.lifelineon.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "data-ajax=\"?link1=timeline&u="
+            ],
+            "absenceStrs": [
+                "<title>Sorry, page not found!</title>"
+            ],
+            "errors": {
+                "Failed to connect to MySQL": "Site error"
+            }
         },
         "lesla.com": {
             "urlMain": "https://lesla.com",
