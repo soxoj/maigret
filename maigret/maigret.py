@@ -7,6 +7,7 @@ import importlib.util
 import logging
 import os
 import sys
+from urllib.parse import urlparse
 import platform
 import requests
 from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
@@ -1109,6 +1110,25 @@ async def main():
             raise
 
     activation_baseline = load_activation_cache(db, logger)
+
+    # --parse only searches the IDs found in the page. The GitHub API, which
+    # socid_extractor reads for a GitHub profile, does not return the login,
+    # so --parse https://github.com/<name> ended with "No usernames to check".
+    # The URL itself names the account, so read it the same way profile links
+    # found during a search are read.
+    if args.parse_url:
+        url_ids = db.extract_ids_from_url(args.parse_url)
+        # facebook.com/profile.php?id=<n> names the account in the query, not
+        # in the path, but the Facebook pattern reads the script name as the
+        # username and would search for "profile.php".
+        parsed_url = urlparse(args.parse_url)
+        host = (parsed_url.hostname or "").lower()
+        if (
+            (host == "facebook.com" or host.endswith(".facebook.com"))
+            and parsed_url.path.rstrip("/").lower().endswith("/profile.php")
+        ):
+            url_ids.pop("profile.php", None)
+        targets.update(dict.fromkeys(url_ids.items()))
 
     get_top_sites_for_id = lambda x: db.ranked_sites_dict(
         top=args.top_sites,
