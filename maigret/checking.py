@@ -1739,6 +1739,7 @@ async def site_self_check(
     diagnose=False,
     cloudflare_bypass: Optional[Dict[str, Any]] = None,
     dns_resolver: str = 'async',
+    timeout: int = 30,
 ):
     """
     Self-check a site configuration.
@@ -1771,7 +1772,7 @@ async def site_self_check(
                     username=username,
                     site_dict={site.name: site},
                     logger=logger,
-                    timeout=30,
+                    timeout=timeout,
                     id_type=site.type,
                     forced=True,
                     no_progressbar=True,
@@ -1939,6 +1940,7 @@ async def self_check(
     no_progressbar=False,
     cloudflare_bypass: Optional[Dict[str, Any]] = None,
     dns_resolver: str = 'async',
+    timeout: int = 30,
 ) -> dict:
     """
     Run self-check on sites.
@@ -1972,6 +1974,7 @@ async def self_check(
             diagnose=diagnose,
             cloudflare_bypass=cloudflare_bypass,
             dns_resolver=dns_resolver,
+            timeout=timeout,
         )
         future = asyncio.ensure_future(check_coro)
         tasks.append((site.name, future))
