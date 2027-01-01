@@ -1794,3 +1794,76 @@ def test_payload_braces_are_escaped_for_released_versions(default_db):
             except (AttributeError, IndexError, KeyError, TypeError, ValueError):
                 broken.append(site.name)
     assert not broken, f"Double the braces in requestPayload: {broken}"
+
+
+def _anekdotdom_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["anekdotdom.ru"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_anekdotdom_uses_message_markers(default_db):
+    """anekdotdom.ru overrides DLE's status_code check with body markers so a
+    soft-200 response cannot be reported as a claimed account (#4089)."""
+    site = default_db.sites_dict["anekdotdom.ru"]
+    assert not site.disabled
+    assert site.check_type == "message"
+    assert "Данные пользователя" in site.presense_strs
+    assert "Пользователь с таким именем не найден." in site.absence_strs
+
+
+def test_anekdotdom_existing_user_is_claimed(default_db):
+    body = '<a href="#profile"><i class="fa fa-user"></i> Данные пользователя</a>'
+    assert _anekdotdom_status(default_db, body, 200, "admin") == MaigretCheckStatus.CLAIMED
+
+
+def test_anekdotdom_missing_user_is_available(default_db):
+    body = "<b>Внимание! Обнаружена ошибка</b><br><br>Пользователь с таким именем не найден."
+    assert (
+        _anekdotdom_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_anekdotdom_soft_200_without_marker_is_not_claimed(default_db):
+    body = "<html><body>Access check</body></html>"
+    assert (
+        _anekdotdom_status(default_db, body, 200, "noonewouldeverusethis7")
+        != MaigretCheckStatus.CLAIMED
+    )
+
+
+def test_codesaya_disabled_static_archive(default_db):
+    """codesaya.com serves an identical HTTP 200 static shell for every /u/ URL
+    and resolves profiles client-side via FNV-1a sharded JSON files (#4075)."""
+    site = default_db.sites_dict["codesaya.com"]
+    assert site.disabled is True
+
+
+def test_kinopchel_disabled_repurposed_domain(default_db):
+    """kinopchel.lol no longer hosts a DLE site; every URL returns the same
+    HTTP 200 SPA shell (#4074)."""
+    site = default_db.sites_dict["kinopchel.lol"]
+    assert site.disabled is True
+
+
+def test_erpstuff_disabled_behind_cloudflare(default_db):
+    """erpstuff.com answers with an HTTP 403 Cloudflare browser challenge, so
+    its English phpBB markers cannot be verified directly (#4073)."""
+    site = default_db.sites_dict["erpstuff.com"]
+    assert site.disabled is True
+    assert "cf_js_challenge" in site.protection

@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
+The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31753/32773 = 96.89%
-- **Check types:** message 21082 (66.39%), status_code 10369 (32.66%), response_url 302 (0.95%)
+- **Enabled sites:** 31750/32773 = 96.88%
+- **Check types:** message 21082 (66.4%), status_code 10366 (32.65%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14310/31753 = 45.07% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10369/31753 = 32.66% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3941/31753 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31753 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14307/31750 = 45.06% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10366/31750 = 32.65% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3941/31750 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31750 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -81,14 +81,14 @@ The file was updated on 2026-12-31. Maigret currently supports 32773 sites.
 
 ### Sites by engine
 
-- `phpBB/Search`: 5249/5276 (99.5%)
+- `phpBB/Search`: 5248/5276 (99.5%)
 - `Discourse`: 3404/3432 (99.2%)
 - `XenForo`: 2245/2364 (95.0%)
 - `SMF`: 1656/1665 (99.5%)
 - `Invision`: 1461/1468 (99.5%)
 - `DiscourseJson`: 1285/1311 (98.0%)
 - `Flarum`: 1253/1257 (99.7%)
-- `DLE`: 821/828 (99.2%)
+- `DLE`: 820/828 (99.0%)
 - `MediaWikiJson`: 764/773 (98.8%)
 - `Gitea`: 699/733 (95.4%)
 - `uCoz`: 595/702 (84.8%)
@@ -1827,7 +1827,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.preisjaeger.at/) [Preisjaeger (https://www.preisjaeger.at/)](https://www.preisjaeger.at/)*: top 10M, at, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://theapplewiki.com) [theapplewiki.com (https://theapplewiki.com)](https://theapplewiki.com)*: top 10M, hacking, tech, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.shiachat.com) [shiachat.com (https://www.shiachat.com)](https://www.shiachat.com)*: top 10M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://codesaya.com) [codesaya.com (https://codesaya.com)](https://codesaya.com)*: top 10M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://codesaya.com) [codesaya.com (https://codesaya.com)](https://codesaya.com)*: top 10M, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://tunnel.ru) [tunnel.ru (https://tunnel.ru)](https://tunnel.ru)*: top 10M, discussion, forum, military, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://feddit.online) [feddit.online (https://feddit.online)](https://feddit.online)*: top 10M, discussion, forum, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://ifish.net) [ifish.net (https://ifish.net)](https://ifish.net)*: top 10M, forum, us*
@@ -15586,7 +15586,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo-ua.ink) [kinogo-ua.ink (https://kinogo-ua.ink)](https://kinogo-ua.ink)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo.md) [kinogo.md (https://kinogo.md)](https://kinogo.md)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogooo.club) [kinogooo.club (https://kinogooo.club)](https://kinogooo.club)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://kinopchel.lol) [kinopchel.lol (https://kinopchel.lol)](https://kinopchel.lol)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://kinopchel.lol) [kinopchel.lol (https://kinopchel.lol)](https://kinopchel.lol)*: top 100M*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://kinovir.com) [kinovir.com (https://kinovir.com)](https://kinovir.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kitsune.moe) [kitsune.moe (https://kitsune.moe)](https://kitsune.moe)*: top 100M, erotic, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://knightclub.0am.jp) [knightclub.0am.jp (https://knightclub.0am.jp)](https://knightclub.0am.jp)*: top 100M, social*
@@ -20385,7 +20385,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://epoqu-audio.com) [epoqu-audio.com/forum (https://epoqu-audio.com)](https://epoqu-audio.com)*: top 100M, auto, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://eqwalkers.com) [eqwalkers.com (https://eqwalkers.com)](https://eqwalkers.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.eraonline.net) [eraonline.net/forum (https://www.eraonline.net)](https://www.eraonline.net)*: top 100M, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.erpstuff.com) [erpstuff.com (https://www.erpstuff.com)](https://www.erpstuff.com)*: top 100M, forum, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://www.erpstuff.com) [erpstuff.com (https://www.erpstuff.com)](https://www.erpstuff.com)*: top 100M, forum, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://es-ll.e-sfk.com) [es-ll.e-sfk.com (https://es-ll.e-sfk.com)](https://es-ll.e-sfk.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://escande.ru) [escande.ru/forum (https://escande.ru)](https://escande.ru)*: top 100M, forum, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.escortingforum.com) [escortingforum.com (https://www.escortingforum.com)](https://www.escortingforum.com)*: top 100M, erotic, forum*
