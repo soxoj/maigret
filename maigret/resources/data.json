@@ -50410,9 +50410,12 @@
             "url": "https://emoji.gg/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"card profile-about\""
+                "<link rel=\"canonical\" href=\"https://emoji.gg/user/"
             ],
-            "alexaRank": 308582
+            "alexaRank": 308582,
+            "absenceStrs": [
+                "<link rel=\"canonical\" href=\"https://emoji.gg\">"
+            ]
         },
         "gbf.wiki": {
             "tags": [
