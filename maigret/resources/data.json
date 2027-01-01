@@ -9128,7 +9128,13 @@
                 "news",
                 "writing"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"title\": \"Profil "
+            ],
+            "absenceStrs": [
+                "Kompasianer Not Found 404"
+            ],
             "urlMain": "https://www.kompasiana.com/",
             "url": "https://www.kompasiana.com/{username}",
             "usernameClaimed": "kompasiananews",
