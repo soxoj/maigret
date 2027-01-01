@@ -307364,7 +307364,13 @@
             "usernameClaimed": "gogname",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.lifelineon.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "data-ajax=\"?link1=timeline&u="
+            ],
+            "absenceStrs": [
+                "<title>Sorry, page not found!</title>"
+            ]
         },
         "lesla.com": {
             "urlMain": "https://lesla.com",
