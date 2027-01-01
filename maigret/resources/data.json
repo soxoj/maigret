@@ -334828,7 +334828,10 @@
             "url": "https://maimai.shiftpsh.com/en/profile/{username}/home",
             "checkType": "message",
             "presenseStrs": [
-                ">Profile link<"
+                "&#x27;s maimai DX profile\"/>"
+            ],
+            "absenceStrs": [
+                "<meta property=\"og:description\"/>"
             ]
         },
         "jambagrad.com": {
