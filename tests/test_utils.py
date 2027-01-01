@@ -75,10 +75,23 @@ def test_is_country_tag_field_names_are_not_country_codes():
 
 def test_enrich_link_str():
     assert enrich_link_str('test') == 'test'
+    # A www. value needs a scheme in the href, or the browser resolves it
+    # against the report file and looks for a local path named after the host.
     assert (
         enrich_link_str(' www.flickr.com/photos/alexaimephotography/')
-        == '<a class="auto-link" href="www.flickr.com/photos/alexaimephotography/">www.flickr.com/photos/alexaimephotography/</a>'
+        == '<a class="auto-link" href="https://www.flickr.com/photos/alexaimephotography/">www.flickr.com/photos/alexaimephotography/</a>'
     )
+    # Schemes and hosts are case-insensitive, so these are links too.
+    assert (
+        enrich_link_str('WWW.Example.com/Alice')
+        == '<a class="auto-link" href="https://WWW.Example.com/Alice">WWW.Example.com/Alice</a>'
+    )
+    assert (
+        enrich_link_str('HTTPS://example.com/Alice')
+        == '<a class="auto-link" href="HTTPS://example.com/Alice">HTTPS://example.com/Alice</a>'
+    )
+    # Merely starting with the letters http does not make a value a link.
+    assert enrich_link_str('httpfoo//example.com') == 'httpfoo//example.com'
 
 
 def test_enrich_link_str_escapes_payload():
