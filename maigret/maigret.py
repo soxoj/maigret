@@ -1250,6 +1250,9 @@ async def main():
         app.config["TOR_PROXY_URL"] = args.tor_proxy
         app.config["I2P_PROXY_URL"] = args.i2p_proxy
         app.config["CLOUDFLARE_BYPASS"] = args.cloudflare_bypass
+        app.config["DNS_RESOLVER"] = args.dns_resolver
+        if args.cookie_file:
+            app.config["COOKIES_FILE"] = args.cookie_file
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
