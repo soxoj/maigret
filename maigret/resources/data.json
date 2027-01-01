@@ -307883,8 +307883,10 @@
             "url": "https://worship.com.ng/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "/user/worship\"",
-                "class=\"avatar user-image\""
+                "<meta property=\"og:type\" content=\"profile\"/>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found · Worship NG</title>"
             ]
         },
         "yousticker.com": {
