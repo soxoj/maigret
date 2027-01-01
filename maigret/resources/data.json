@@ -307370,7 +307370,10 @@
             ],
             "absenceStrs": [
                 "<title>Sorry, page not found!</title>"
-            ]
+            ],
+            "errors": {
+                "Failed to connect to MySQL": "Site error"
+            }
         },
         "lesla.com": {
             "urlMain": "https://lesla.com",
