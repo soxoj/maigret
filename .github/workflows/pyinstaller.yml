@@ -221,7 +221,7 @@ jobs:
       contents: read
     steps:
       - name: Submit signing request and wait for it
-        uses: signpath/github-action-submit-signing-request@v3.2
+        uses: signpath/github-action-submit-signing-request@v3.3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}

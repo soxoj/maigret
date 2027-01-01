@@ -19,7 +19,7 @@ workflows:
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'ncipollo/release-action@v1.21.0'
-        - 'signpath/github-action-submit-signing-request@v3.2'
+        - 'signpath/github-action-submit-signing-request@v3.3'
     '.github/workflows/python-package.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
@@ -104,8 +104,8 @@ dependencies:
         repo_id: 178055147
         uses:
             - 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405'
-    'signpath/github-action-submit-signing-request@v3.2':
-        ref: 'v3.2'
-        commit: 'sha1-a2c5b60d9c75f073142b653c354b632eedce097b'
+    'signpath/github-action-submit-signing-request@v3.3':
+        ref: 'v3.3'
+        commit: 'sha1-f6fab66967157cd0cb21458b70a4dcf0d0c273eb'
         owner_id: 34448643
         repo_id: 784627273
