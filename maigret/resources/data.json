@@ -1189,6 +1189,7 @@
             ],
             "urlMain": "https://calendly.com",
             "url": "https://calendly.com/{username}",
+            "regexCheck": "^[^\\.]+$",
             "urlProbe": "https://calendly.com/api/booking/profiles/{username}",
             "usernameClaimed": "john",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -3743,6 +3744,7 @@
             "alexaRank": 1087,
             "urlMain": "https://codepen.io/",
             "url": "https://codepen.io/{username}",
+            "regexCheck": "^[^\\.]+$",
             "usernameClaimed": "blue",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "protection": [
@@ -7430,6 +7432,7 @@
             "engine": "engine404",
             "urlMain": "https://jsfiddle.net",
             "url": "https://jsfiddle.net/u/{username}/",
+            "regexCheck": "^[^\\.]+$",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "usernameClaimed": "john",
             "alexaRank": 2472
@@ -151383,6 +151386,7 @@
         },
         "GTA5-Mods": {
             "url": "https://www.gta5-mods.com/users/{username}",
+            "regexCheck": "^[^\\.]+$",
             "urlMain": "https://www.gta5-mods.com",
             "checkType": "message",
             "presenseStrs": [
