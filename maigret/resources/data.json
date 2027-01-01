@@ -326287,8 +326287,10 @@
             "url": "https://www.goldlegend.com/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profile-cover\"",
-                "class=\"profile-avatar\""
+                "<meta property=\"og:type\" content=\"profile\">"
+            ],
+            "absenceStrs": [
+                "<title>找不到這位會員 | 黃金價格資訊站</title>"
             ]
         },
         "grix.it": {
