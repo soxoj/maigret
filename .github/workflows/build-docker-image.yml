@@ -33,7 +33,7 @@ jobs:
       -
         name: Extract metadata (CLI)
         id: meta_cli
-        uses: docker/metadata-action@v5.10.0
+        uses: docker/metadata-action@v6.2.0
         with:
           images: ${{ secrets.DOCKER_HUB_USERNAME }}/maigret
           # Order matters: last-listed tag is pushed last by buildx and shows
@@ -45,7 +45,7 @@ jobs:
       -
         name: Extract metadata (Web UI)
         id: meta_web
-        uses: docker/metadata-action@v5.10.0
+        uses: docker/metadata-action@v6.2.0
         with:
           images: ${{ secrets.DOCKER_HUB_USERNAME }}/maigret
           # Same ordering trick as above: `web` should rank above its siblings.
