@@ -1018,6 +1018,11 @@ async def test_dialog_aborts_on_no_at_existing_site_prompt(tmp_path, monkeypatch
         ("alice", "https://forum.example/Alice", "https://forum.example/{username}"),
         ("GitHub", "https://github.com/GitHub", "https://github.com/{username}"),
         ("alice", "https://alice.example.com", "https://{username}.example.com"),
+        (
+            "art",
+            "https://forum.example/Artists/art",
+            "https://forum.example/Artists/{username}",
+        ),
     ],
 )
 async def test_dialog_templates_username_typed_in_another_case(

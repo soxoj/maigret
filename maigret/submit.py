@@ -585,14 +585,15 @@ class Submitter:
                 )
                 # The host is replaced only on an exact match, so that typing
                 # "GitHub" does not turn github.com into {username}.com.
+                # The case is ignored only when the path does not contain the name
+                # as typed, so that "art" does not also match /Artists/.
                 host = re.match(r"(?:[^:/]+://)?[^/?#]*", url_exists).group()
+                path = url_exists[len(host) :]
+                flags = 0 if supposed_username in path else re.IGNORECASE
                 site_data = {
                     "url": host.replace(supposed_username, '{username}')
                     + re.sub(
-                        re.escape(supposed_username),
-                        '{username}',
-                        url_exists[len(host) :],
-                        flags=re.IGNORECASE,
+                        re.escape(supposed_username), '{username}', path, flags=flags
                     ),
                     "urlMain": url_mainpage,
                     "usernameClaimed": supposed_username,
