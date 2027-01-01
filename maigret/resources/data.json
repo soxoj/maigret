@@ -190260,7 +190260,10 @@
             "url": "https://www.rgbstock.com/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profilepage\""
+                ") | RGBStock</title>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found | RGBStock</title>"
             ]
         },
         "reviewessays.com": {
