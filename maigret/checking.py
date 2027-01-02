@@ -2,6 +2,7 @@
 import ast
 import asyncio
 import functools
+import html
 import inspect
 import logging
 import math
@@ -951,8 +952,10 @@ def process_site_result(
             # #2633: When searching non-ASCII usernames (e.g. Chinese),
             # a response that doesn't contain the username at all is likely
             # a generic error/default page, not a valid profile hit.
+            # The page may spell the name its own way: "Иван" for "иван",
+            # "J&uuml;rgen" for "Jürgen".
             if any(ord(c) > 127 for c in username):
-                if username not in html_text:
+                if username.lower() not in html.unescape(html_text).lower():
                     logger.debug(
                         "Site %s returned page without non-ASCII username '%s'; "
                         "marking as not detected to avoid false positive.",

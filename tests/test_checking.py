@@ -506,6 +506,25 @@ def test_process_site_result_message_non_ascii_username_with_match():
     assert out["status"].status == MaigretCheckStatus.CLAIMED
 
 
+@pytest.mark.parametrize(
+    "username,body",
+    [
+        # the forum answers with the spelling the account was registered with
+        ("иван", "<title>Профиль: Иван</title>"),
+        # PHP's htmlentities() writes accented letters as references
+        ("Jürgen", "<title>Profile of J&uuml;rgen</title>"),
+        ("jürgen", "<title>Profile of J&#252;rgen</title>"),
+    ],
+)
+def test_process_site_result_non_ascii_username_in_the_spelling_of_the_page(
+    username, body
+):
+    site = _make_site({"checkType": "message", "absenceStrs": ["not found"]})
+    info = {"username": username, "parsing_enabled": False, "url_user": "https://x/a"}
+    out = process_site_result((body, 200, None), Mock(), Mock(), info, site)
+    assert out["status"].status == MaigretCheckStatus.CLAIMED
+
+
 def _process_default_site(site, body, status_code=200, username="random"):
     info = {
         "username": username,
