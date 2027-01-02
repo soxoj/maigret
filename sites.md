@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2027-01-02. Maigret currently supports 32773 sites.
+The file was updated on 2027-01-02. Maigret currently supports 32772 sites.
 
 ## Contents
 
@@ -18,16 +18,16 @@ The file was updated on 2027-01-02. Maigret currently supports 32773 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31748/32773 = 96.87%
-- **Check types:** message 21085 (66.41%), status_code 10361 (32.64%), response_url 302 (0.95%)
-- **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
+- **Enabled sites:** 31747/32772 = 96.87%
+- **Check types:** message 21085 (66.42%), status_code 10360 (32.63%), response_url 302 (0.95%)
+- **Countries:** 104 tagged, 20262 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14296/31748 = 45.03% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10361/31748 = 32.64% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3935/31748 = 12.39% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31748 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14295/31747 = 45.03% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10360/31747 = 32.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3935/31747 = 12.39% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31747 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -67,7 +67,7 @@ The file was updated on 2027-01-02. Maigret currently supports 32773 sites.
 - (1062)	`/profile/{username}`
 - (1006)	`/user/{username}`
 - (828)	`{urlMain}{urlSubpath}/index.php?subaction=userinfo&user={username} (DLE)`
-- (776)	`/{username}`
+- (775)	`/{username}`
 - (733)	`{urlMain}/{username} (Gitea)`
 - (702)	`{urlMain}/index/8-0-{username} (uCoz)`
 - (600)	`{urlMain}{urlSubpath}/home.php?mod=space&username={username} (Discuz)`
@@ -131,7 +131,7 @@ The file was updated on 2027-01-02. Maigret currently supports 32773 sites.
 - (1048)	`auto`
 - (1008)	`NO_TAGS` (non-standard)
 - (917)	`video`
-- (912)	`education`
+- (911)	`education`
 - (781)	`sport`
 - (728)	`music`
 - (472)	`blog`
@@ -29150,7 +29150,6 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://longbets.org) [longbets.org (https://longbets.org)](https://longbets.org)*: top 100M, hobby*
 1. ![](https://www.google.com/s2/favicons?domain=https://nicheless.blog) [nicheless.blog (https://nicheless.blog)](https://nicheless.blog)*: top 100M, blog*
 1. ![](https://www.google.com/s2/favicons?domain=https://pearltrees.com) [pearltrees.com (https://pearltrees.com)](https://pearltrees.com)*: top 100M, bookmarks, sharing*
-1. ![](https://www.google.com/s2/favicons?domain=https://portfolium.com) [portfolium.com (https://portfolium.com)](https://portfolium.com)*: top 100M, career, education*
 1. ![](https://www.google.com/s2/favicons?domain=https://scener.com) [scener.com (https://scener.com)](https://scener.com)*: top 100M, movies, streaming*
 1. ![](https://www.google.com/s2/favicons?domain=https://socialmobie.com) [socialmobie.com (https://socialmobie.com)](https://socialmobie.com)*: top 100M, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://spinninrecords.com) [spinninrecords.com (https://spinninrecords.com)](https://spinninrecords.com)*: top 100M, music, nl*

@@ -312072,17 +312072,6 @@
                 "itemtype=\"http://schema.org/Person\""
             ]
         },
-        "portfolium.com": {
-            "tags": [
-                "career",
-                "education"
-            ],
-            "urlMain": "https://portfolium.com",
-            "usernameClaimed": "GlennaPaine",
-            "usernameUnclaimed": "noonewouldeverusethis7",
-            "url": "https://portfolium.com/{username}",
-            "checkType": "status_code"
-        },
         "scener.com": {
             "tags": [
                 "movies",
