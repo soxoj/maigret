@@ -813,7 +813,9 @@ def scan_stop(job_id):
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    # Without the file a search that asks for cookies fails, so do not offer it
+    has_cookies_file = os.path.isfile(app.config["COOKIES_FILE"])
+    return render_template('index.html', has_cookies_file=has_cookies_file)
 
 
 @app.route('/api/sites')

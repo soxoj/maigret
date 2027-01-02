@@ -37,6 +37,13 @@
                 <input type="radio" class="btn-check" name="mode" id="mode-full" value="full">
                 <label class="btn btn-outline-secondary" for="mode-full">Full check</label>
             </div>
+
+            {% if has_cookies_file %}
+            <div class="form-check mt-3">
+                <input type="checkbox" class="form-check-input" id="use_cookies" name="use_cookies">
+                <label class="form-check-label" for="use_cookies">Use cookies file</label>
+            </div>
+            {% endif %}
         </div>
 
         <p class="text-muted">
