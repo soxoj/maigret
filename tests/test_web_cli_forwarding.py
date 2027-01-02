@@ -133,3 +133,33 @@ async def test_web_maigret_search_passes_configured_dns_resolver(tmp_path, monke
             web_app.app.config.pop("DNS_RESOLVER", None)
         else:
             web_app.app.config["DNS_RESOLVER"] = old_dns
+
+
+@pytest.mark.parametrize("ticked", [True, False])
+def test_web_form_offers_the_cookies_file(tmp_path, monkeypatch, ticked):
+    """The start page must have the field that turns the cookies file on, or
+    --cookies-jar-file never reaches a web search."""
+    import maigret.web.app as web_app
+
+    cookie_file = tmp_path / "cookies.txt"
+    cookie_file.write_text("# Netscape HTTP Cookie File\n")
+    monkeypatch.setitem(web_app.app.config, "COOKIES_FILE", str(cookie_file))
+    monkeypatch.setitem(web_app.app.config, "SETTINGS_FILE", str(tmp_path / "web.json"))
+
+    page = web_app.app.test_client().get("/").get_data(as_text=True)
+    assert 'name="use_cookies"' in page
+
+    form = {"usernames": "soxoj", **({"use_cookies": "on"} if ticked else {})}
+    assert web_app.parse_search_options(form)["use_cookies"] is ticked
+
+
+def test_web_form_hides_the_cookies_option_without_a_file(tmp_path, monkeypatch):
+    import maigret.web.app as web_app
+
+    monkeypatch.setitem(
+        web_app.app.config, "COOKIES_FILE", str(tmp_path / "missing.txt")
+    )
+    monkeypatch.setitem(web_app.app.config, "SETTINGS_FILE", str(tmp_path / "web.json"))
+
+    page = web_app.app.test_client().get("/").get_data(as_text=True)
+    assert 'name="use_cookies"' not in page
