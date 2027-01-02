@@ -399,16 +399,22 @@ def redact_proxy_url(proxy: str) -> str:
         return proxy
     if "://" in proxy:
         scheme, _, rest = proxy.partition("://")
-        if "@" not in rest:
-            return proxy
-        userinfo, _, hostport = rest.rpartition("@")
-        redacted = "***:***@" if ":" in userinfo else "***@"
-        return f"{scheme}://{redacted}{hostport}"
-    if "@" not in proxy:
+        prefix = f"{scheme}://"
+    else:
+        prefix = ""
+        rest = proxy
+    # RFC 3986 §3.2: authority ends at the first '/', '?', or '#'.
+    authority_end = len(rest)
+    for sep in ("/", "?", "#"):
+        idx = rest.find(sep)
+        if idx != -1 and idx < authority_end:
+            authority_end = idx
+    authority, suffix = rest[:authority_end], rest[authority_end:]
+    if "@" not in authority:
         return proxy
-    userinfo, _, hostport = proxy.rpartition("@")
+    userinfo, _, hostport = authority.rpartition("@")
     redacted = "***:***@" if ":" in userinfo else "***@"
-    return f"{redacted}{hostport}"
+    return f"{prefix}{redacted}{hostport}{suffix}"
 
 
 def validate_proxy_url(proxy: str, option: str = "--proxy") -> Optional[str]:
