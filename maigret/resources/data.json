@@ -112,7 +112,7 @@
         "QQ": {
             "type": "qq_id",
             "encoding": "gbk",
-            "regexCheck": "^[1-9][0-9]{4,8}$|^[1-3][0-9]{9}$",
+            "regexCheck": "^(?:[1-9][0-9]{4,8}|[1-3][0-9]{9})$",
             "checkType": "message",
             "presenseStrs": [
                 "portraitCallBack("
