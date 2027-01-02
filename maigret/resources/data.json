@@ -308824,6 +308824,9 @@
                 "discussion",
                 "q&a"
             ],
+            "errors": {
+                "Could not establish database connection": "Site error"
+            },
             "urlMain": "https://answers.guidedtrack.com",
             "usernameClaimed": "Whitrr",
             "usernameUnclaimed": "noonewouldeverusethis7",
