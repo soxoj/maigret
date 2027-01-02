@@ -18,11 +18,44 @@ from maigret.utils import redact_proxy_url, validate_proxy_url
         ("socks5://alice@127.0.0.1:1080", "socks5://***@127.0.0.1:1080"),
         ("notaurl", "notaurl"),
         ("user:s3cret@host", "***:***@host"),
+        (
+            "http://proxy.example.com:8080/path@v2",
+            "http://proxy.example.com:8080/path@v2",
+        ),
+        (
+            "http://proxy.example.com:8080?user=a@b",
+            "http://proxy.example.com:8080?user=a@b",
+        ),
+        (
+            "http://proxy.example.com:8080#tag@v2",
+            "http://proxy.example.com:8080#tag@v2",
+        ),
+        (
+            "http://user:s3cret@proxy.example.com:8080/a@b?k=x@y#f@z",
+            "http://***:***@proxy.example.com:8080/a@b?k=x@y#f@z",
+        ),
+        (
+            "http://user:p@ss@proxy.example.com:8080/path@v2",
+            "http://***:***@proxy.example.com:8080/path@v2",
+        ),
+        (
+            "http://user:s3cret@[::1]:8080/path@v2",
+            "http://***:***@[::1]:8080/path@v2",
+        ),
+        (
+            "proxy.example.com:8080/path@v2",
+            "proxy.example.com:8080/path@v2",
+        ),
+        (
+            "user:s3cret@proxy.example.com:8080/path@v2",
+            "***:***@proxy.example.com:8080/path@v2",
+        ),
     ],
 )
 def test_redact_proxy_url_hides_userinfo(proxy, expected):
     assert redact_proxy_url(proxy) == expected
     assert "s3cret" not in redact_proxy_url(proxy)
+    assert "p@ss" not in redact_proxy_url(proxy)
     assert "alice" not in redact_proxy_url("socks5://alice@127.0.0.1:1080")
 
 
@@ -199,3 +232,17 @@ def test_validate_proxy_url_rejects_malformed_ipv6():
 def test_validate_proxy_url_accepts_bracketed_ipv6_with_port():
     assert validate_proxy_url("http://[::1]:8080") is None
     assert validate_proxy_url("socks5://[::1]:1080") is None
+
+
+def test_validate_proxy_url_keeps_host_when_path_contains_at_sign():
+    no_port = validate_proxy_url("http://proxy.example.com/path@v2")
+    assert no_port is not None
+    assert "'http://proxy.example.com/path@v2'" in no_port
+    assert "***" not in no_port
+
+    bad_scheme = validate_proxy_url(
+        "ftp://user:s3cret@proxy.example.com:8080/a@b?k=x@y"
+    )
+    assert bad_scheme is not None
+    assert "'ftp://***:***@proxy.example.com:8080/a@b?k=x@y'" in bad_scheme
+    assert "s3cret" not in bad_scheme
