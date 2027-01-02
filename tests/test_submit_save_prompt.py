@@ -55,6 +55,7 @@ async def test_save_prompt_accepts_yes(settings):
     result, submitter = await run_dialog(settings, 'yes')
     assert result is True
     assert len(submitter.db.sites) == 1
+    assert submitter.added_site.name == submitter.db.sites[0].name
     await submitter.close()
 
 

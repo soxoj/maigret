@@ -1040,7 +1040,12 @@ async def main():
     else:
         args.exclude_tags = []
 
-    from .db_updater import resolve_db_path, force_update, BUNDLED_DB_PATH
+    from .db_updater import (
+        BUNDLED_DB_PATH,
+        force_update,
+        remember_local_site,
+        resolve_db_path,
+    )
 
     if args.force_update:
         force_update(
@@ -1157,6 +1162,11 @@ async def main():
             query_notify.warning(
                 f'The new site was not saved: {db_file} is not writable'
             )
+        elif is_submitted and args.db_file == "resources/data.json":
+            # the next database update replaces the file it was saved to
+            site = submitter.added_site
+            if site:
+                remember_local_site(site.name, site.strip_engine_data().json)
         await submitter.close()
 
     # Database self-checking

@@ -439,3 +439,46 @@ def test_download_still_rejects_a_wrong_sha256(mock_get, tmp_path):
         "maigret.db_updater.CACHED_DB_PATH", str(tmp_path / "data.json")
     ):
         assert _download_and_verify("https://example.com/data.json", "0" * 64) is None
+
+
+@pytest.mark.parametrize("update", ["resolve", "force"])
+def test_update_keeps_sites_added_with_submit(update, tmp_path, monkeypatch):
+    """--submit saves into the file that the next update replaces."""
+    import maigret.db_updater as updater
+
+    monkeypatch.setattr(updater, "MAIGRET_HOME", str(tmp_path))
+    monkeypatch.setattr(updater, "CACHED_DB_PATH", str(tmp_path / "data.json"))
+    monkeypatch.setattr(updater, "STATE_PATH", str(tmp_path / "state.json"))
+    monkeypatch.setattr(updater, "LOCAL_SITES_PATH", str(tmp_path / "local.json"))
+    own = {"url": "https://own.example/{username}", "urlMain": "https://own.example"}
+    updater.remember_local_site("Own", own)
+    updater.remember_local_site("Accepted", {**own, "tags": ["old"]})
+    updater.remember_local_site("Orphan", {**own, "engine": "Dropped"})
+    updater.remember_local_site("Broken", "not an entry")
+
+    upstream = {"sites": {"Accepted": {**own, "tags": ["new"]}}, "engines": {}, "tags": []}
+    content = json.dumps(upstream).encode()
+    meta = {
+        "updated_at": "2030-01-01T00:00:00Z",
+        "data_url": "https://db.example/data.json",
+        "data_sha256": hashlib.sha256(content).hexdigest(),
+    }
+
+    def get(url, **kwargs):
+        response = MagicMock(status_code=200, content=content)
+        response.json.return_value = meta
+        return response
+
+    for date in ("2030-01-01T00:00:00Z", "2030-01-02T00:00:00Z"):
+        meta["updated_at"] = date
+        with patch("maigret.db_updater.requests.get", side_effect=get):
+            if update == "force":
+                assert updater.force_update() is True
+            else:
+                state = updater._load_state()
+                state.pop("last_check_at", None)
+                updater._save_state(state)
+                updater.resolve_db_path("resources/data.json")
+
+        sites = json.loads((tmp_path / "data.json").read_text(encoding="utf-8"))["sites"]
+        assert sites == {"Own": own, "Accepted": {**own, "tags": ["new"]}}
