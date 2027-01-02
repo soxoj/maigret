@@ -9128,7 +9128,13 @@
                 "news",
                 "writing"
             ],
-            "checkType": "status_code",
+            "checkType": "message",
+            "presenseStrs": [
+                "\"title\": \"Profil "
+            ],
+            "absenceStrs": [
+                "Kompasianer Not Found 404"
+            ],
             "urlMain": "https://www.kompasiana.com/",
             "url": "https://www.kompasiana.com/{username}",
             "usernameClaimed": "kompasiananews",
@@ -28145,10 +28151,10 @@
             "url": "https://community.appian.com/members/{username}",
             "checkType": "message",
             "absenceStrs": [
-                "<head><title>Working...</title></head><body><form method='POST' name='hiddenform'"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/\" />"
             ],
             "presenseStrs": [
-                "User Profile"
+                "<link rel=\"canonical\" href=\"https://community.appian.com/members/"
             ],
             "usernameClaimed": "uheak0001",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -29526,7 +29532,7 @@
                 "<strong>Profile not found.</strong>"
             ],
             "presenseStrs": [
-                "Dashboard"
+                "<link rel=\"canonical\" href=\"https://www.eporner.com/profile/"
             ],
             "url": "https://www.eporner.com/profile/{username}/",
             "usernameClaimed": "adam",
@@ -32323,10 +32329,10 @@
         "PornhubPornstars": {
             "checkType": "message",
             "absenceStrs": [
-                "Error Page Not Found"
+                "<link rel=\"canonical\" href=\"https://www.pornhub.com/pornstars\" />"
             ],
             "presenseStrs": [
-                "Pornstar Rank"
+                "<link rel=\"canonical\" href=\"https://www.pornhub.com/pornstar/"
             ],
             "url": "https://www.pornhub.com/pornstar/{username}",
             "usernameClaimed": "riley-reid",
@@ -33767,10 +33773,11 @@
         "Twitcasting": {
             "checkType": "message",
             "absenceStrs": [
-                "Not Found"
+                "<link rel=\"canonical\" href=\"https://en.twitcasting.tv/\"/>",
+                "<link rel=\"canonical\" href=\"https://twitcasting.tv/\"/>"
             ],
             "presenseStrs": [
-                "Live History"
+                "tw-user-nav"
             ],
             "url": "https://twitcasting.tv/{username}",
             "usernameClaimed": "2_t0_",
@@ -34256,12 +34263,12 @@
         "Zmarsa.com": {
             "checkType": "message",
             "absenceStrs": [
-                "Błąd na stronie"
+                "<title>Error 404 - zMarsa.com</title>"
             ],
             "presenseStrs": [
-                "Galeria użytkownika"
+                "<title>Użytkownik "
             ],
-            "url": "https://zmarsa.com/uzytkownik/{username}/glowna/",
+            "url": "https://zmarsa.com/uzytkownik/{username}",
             "usernameClaimed": "test",
             "usernameUnclaimed": "noonewouldusethis7",
             "tags": [
@@ -39579,10 +39586,10 @@
         "exploretalent.com": {
             "checkType": "message",
             "presenseStrs": [
-                "userNode\":{\"id\""
+                "\\\"talentnum\\\":"
             ],
             "absenceStrs": [
-                "userNode\":{}"
+                "\\\"httpStatus\\\":404"
             ],
             "usernameClaimed": "adam",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -50410,9 +50417,12 @@
             "url": "https://emoji.gg/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"card profile-about\""
+                "<link rel=\"canonical\" href=\"https://emoji.gg/user/"
             ],
-            "alexaRank": 308582
+            "alexaRank": 308582,
+            "absenceStrs": [
+                "<link rel=\"canonical\" href=\"https://emoji.gg\">"
+            ]
         },
         "gbf.wiki": {
             "tags": [
@@ -60706,10 +60716,12 @@
             "url": "https://www.nodeloc.com/u/{username}/summary",
             "checkType": "message",
             "presenseStrs": [
-                "/u/35a633/",
-                "class=\"user-crawler\""
+                "<link rel=\"canonical\" href=\"https://www.nodeloc.com/u/"
             ],
-            "alexaRank": 487041
+            "alexaRank": 487041,
+            "absenceStrs": [
+                "<title>This user doesn&#39;t exist - NodeLoc</title>"
+            ]
         },
         "www.patreondevelopers.com": {
             "tags": [
@@ -75089,6 +75101,10 @@
             "engine": "Gitea"
         },
         "git.vavakado.xyz": {
+            "protection": [
+                "custom_bot_protection"
+            ],
+            "disabled": true,
             "tags": [
                 "coding",
                 "global",
@@ -136114,10 +136130,10 @@
             "urlMain": "https://www.nederlanders.fr",
             "checkType": "message",
             "presenseStrs": [
-                "De pagina van"
+                "<title>Lid · Nederlanders.fr</title>"
             ],
             "absenceStrs": [
-                "Word lid van Nederlanders.fr"
+                "<title>Profiel niet gevonden</title>"
             ],
             "usernameClaimed": "YvonneWildschut",
             "usernameUnclaimed": "noonewouldeverusethis7"
@@ -149114,6 +149130,7 @@
             ]
         },
         "hub.plato.so": {
+            "disabled": true,
             "engine": "Gitea",
             "urlMain": "https://hub.plato.so",
             "usernameClaimed": "30ft-shipping-container2462",
@@ -170937,6 +170954,7 @@
             ]
         },
         "hiironosora.blog": {
+            "disabled": true,
             "engine": "Misskey",
             "urlMain": "https://hiironosora.blog",
             "usernameClaimed": "hinoe_hie",
@@ -190254,7 +190272,10 @@
             "url": "https://www.rgbstock.com/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profilepage\""
+                ") | RGBStock</title>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found | RGBStock</title>"
             ]
         },
         "reviewessays.com": {
@@ -190551,8 +190572,10 @@
             "url": "https://www.skipass.com/users/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profileheader\"",
-                "class=\"user-profile-meta\""
+                " sur Skipass</title>"
+            ],
+            "absenceStrs": [
+                "<title>Skipass.com - Ski et Snowboard"
             ]
         },
         "skillsworkshop.org": {
@@ -202071,10 +202094,11 @@
             "urlMain": "https://prog-top.net",
             "checkType": "message",
             "presenseStrs": [
-                "Gravatar"
+                "<link rel=\"canonical\" href=\"https://prog-top.net/user/"
             ],
             "absenceStrs": [
-                "Внимание! Обнаружена ошибка"
+                "<title>Страница не найдена — Prog-Top.net</title>",
+                "<link rel=\"canonical\" href=\"https://prog-top.net/\" />"
             ],
             "usernameClaimed": "filin17",
             "usernameUnclaimed": "noonewouldeverusethis7",
@@ -307364,7 +307388,16 @@
             "usernameClaimed": "gogname",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://www.lifelineon.com/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                "data-ajax=\"?link1=timeline&u="
+            ],
+            "absenceStrs": [
+                "<title>Sorry, page not found!</title>"
+            ],
+            "errors": {
+                "Failed to connect to MySQL": "Site error"
+            }
         },
         "lesla.com": {
             "urlMain": "https://lesla.com",
@@ -307873,8 +307906,10 @@
             "url": "https://worship.com.ng/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "/user/worship\"",
-                "class=\"avatar user-image\""
+                "<meta property=\"og:type\" content=\"profile\"/>"
+            ],
+            "absenceStrs": [
+                "<title>Page not found · Worship NG</title>"
             ]
         },
         "yousticker.com": {
@@ -326270,8 +326305,10 @@
             "url": "https://www.goldlegend.com/user/{username}",
             "checkType": "message",
             "presenseStrs": [
-                "class=\"profile-cover\"",
-                "class=\"profile-avatar\""
+                "<meta property=\"og:type\" content=\"profile\">"
+            ],
+            "absenceStrs": [
+                "<title>找不到這位會員 | 黃金價格資訊站</title>"
             ]
         },
         "grix.it": {
@@ -334808,7 +334845,10 @@
             "url": "https://maimai.shiftpsh.com/en/profile/{username}/home",
             "checkType": "message",
             "presenseStrs": [
-                ">Profile link<"
+                "&#x27;s maimai DX profile\"/>"
+            ],
+            "absenceStrs": [
+                "<meta property=\"og:description\"/>"
             ]
         },
         "jambagrad.com": {
