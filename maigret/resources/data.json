@@ -116559,7 +116559,8 @@
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://codesaya.com/u/{username}/",
             "checkType": "status_code",
-            "alexaRank": 329444
+            "alexaRank": 329444,
+            "disabled": true
         },
         "cometbbs.com": {
             "tags": [
@@ -169406,7 +169407,14 @@
             "engine": "DLE",
             "urlMain": "https://anekdotdom.ru",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "checkType": "message",
+            "presenseStrs": [
+                "Данные пользователя"
+            ],
+            "absenceStrs": [
+                "Пользователь с таким именем не найден."
+            ]
         },
         "anfvault.com": {
             "engine": "Chevereto",
@@ -171553,7 +171561,8 @@
             "engine": "DLE",
             "urlMain": "https://kinopchel.lol",
             "usernameClaimed": "admin",
-            "usernameUnclaimed": "noonewouldeverusethis7"
+            "usernameUnclaimed": "noonewouldeverusethis7",
+            "disabled": true
         },
         "kinovir.com": {
             "engine": "DLE",
@@ -219963,8 +219972,14 @@
         "erpstuff.com": {
             "engine": "phpBB/Search",
             "urlMain": "https://www.erpstuff.com",
-            "usernameClaimed": "hannahthompson",
+            "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"postprofile\""
+            ],
+            "absenceStrs": [
+                "No suitable matches were found."
+            ],
             "tags": [
                 "forum",
                 "tech"

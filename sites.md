@@ -18,16 +18,16 @@ The file was updated on 2027-01-02. Maigret currently supports 32772 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31747/32772 = 96.87%
-- **Check types:** message 21085 (66.42%), status_code 10360 (32.63%), response_url 302 (0.95%)
+- **Enabled sites:** 31745/32772 = 96.87%
+- **Check types:** message 21086 (66.42%), status_code 10357 (32.63%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20262 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14295/31747 = 45.03% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10360/31747 = 32.63% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3935/31747 = 12.39% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31747 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14292/31745 = 45.02% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10357/31745 = 32.63% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3935/31745 = 12.4% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31745 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
@@ -88,7 +88,7 @@ The file was updated on 2027-01-02. Maigret currently supports 32772 sites.
 - `Invision`: 1461/1468 (99.5%)
 - `DiscourseJson`: 1285/1311 (98.0%)
 - `Flarum`: 1253/1257 (99.7%)
-- `DLE`: 821/828 (99.2%)
+- `DLE`: 820/828 (99.0%)
 - `MediaWikiJson`: 764/773 (98.8%)
 - `Gitea`: 697/733 (95.1%)
 - `uCoz`: 595/702 (84.8%)
@@ -1827,7 +1827,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://www.preisjaeger.at/) [Preisjaeger (https://www.preisjaeger.at/)](https://www.preisjaeger.at/)*: top 10M, at, shopping*
 1. ![](https://www.google.com/s2/favicons?domain=https://theapplewiki.com) [theapplewiki.com (https://theapplewiki.com)](https://theapplewiki.com)*: top 10M, hacking, tech, wiki*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.shiachat.com) [shiachat.com (https://www.shiachat.com)](https://www.shiachat.com)*: top 10M, forum*
-1. ![](https://www.google.com/s2/favicons?domain=https://codesaya.com) [codesaya.com (https://codesaya.com)](https://codesaya.com)*: top 10M, tech*
+1. ![](https://www.google.com/s2/favicons?domain=https://codesaya.com) [codesaya.com (https://codesaya.com)](https://codesaya.com)*: top 10M, tech*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://tunnel.ru) [tunnel.ru (https://tunnel.ru)](https://tunnel.ru)*: top 10M, discussion, forum, military, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://feddit.online) [feddit.online (https://feddit.online)](https://feddit.online)*: top 10M, discussion, forum, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://ifish.net) [ifish.net (https://ifish.net)](https://ifish.net)*: top 10M, forum, us*
@@ -15586,7 +15586,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo-ua.ink) [kinogo-ua.ink (https://kinogo-ua.ink)](https://kinogo-ua.ink)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogo.md) [kinogo.md (https://kinogo.md)](https://kinogo.md)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kinogooo.club) [kinogooo.club (https://kinogooo.club)](https://kinogooo.club)*: top 100M*
-1. ![](https://www.google.com/s2/favicons?domain=https://kinopchel.lol) [kinopchel.lol (https://kinopchel.lol)](https://kinopchel.lol)*: top 100M*
+1. ![](https://www.google.com/s2/favicons?domain=https://kinopchel.lol) [kinopchel.lol (https://kinopchel.lol)](https://kinopchel.lol)*: top 100M*, search is disabled
 1. ![](https://www.google.com/s2/favicons?domain=https://kinovir.com) [kinovir.com (https://kinovir.com)](https://kinovir.com)*: top 100M*
 1. ![](https://www.google.com/s2/favicons?domain=https://kitsune.moe) [kitsune.moe (https://kitsune.moe)](https://kitsune.moe)*: top 100M, erotic, social*
 1. ![](https://www.google.com/s2/favicons?domain=https://knightclub.0am.jp) [knightclub.0am.jp (https://knightclub.0am.jp)](https://knightclub.0am.jp)*: top 100M, social*
