@@ -5,13 +5,17 @@ import importlib
 import json
 import logging
 import os
+import re
 import signal
 import sys
+import zipfile
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 
+from maigret.result import MaigretCheckResult, MaigretCheckStatus
 from maigret.settings import SETTINGS_FILES_PATHS, Settings
+from maigret.sites import MaigretSite
 
 module = importlib.import_module('maigret.maigret')
 
@@ -238,6 +242,104 @@ async def test_slash_writer_labels_keep_legacy_sanitization_without_changing_tar
         ('group/alice', 'username'),
         ('group/alice', 'vk_id'),
     ]
+
+
+def found_as(username, id_type):
+    url = f'http://127.0.0.1/{id_type}/{username}'
+    status = MaigretCheckResult(username, 'Synthetic', url, MaigretCheckStatus.CLAIMED)
+    site = MaigretSite('Synthetic', {'url': 'http://127.0.0.1/{username}'})
+    return {
+        'Synthetic': {
+            'site': site,
+            'url_main': 'http://127.0.0.1',
+            'url_user': url,
+            'status': status,
+            'http_status': 200,
+        }
+    }
+
+
+def saved_reports(folder, postfix):
+    """Map each report file name to the profile URLs it holds."""
+    reports = {}
+    for file in folder.glob(f'report_*{postfix}'):
+        if file.suffix == '.xmind':
+            with zipfile.ZipFile(file) as archive:
+                text = archive.read('content.xml').decode()
+        else:
+            text = file.read_text()
+        reports[file.name] = set(re.findall(r'http://127\.0\.0\.1/\w+/[\w/]+', text))
+    return reports
+
+
+@pytest.mark.parametrize(
+    'flags, postfix',
+    [
+        (['--txt'], '.txt'),
+        (['--csv'], '.csv'),
+        (['--json', 'simple'], '_simple.json'),
+        (['--json', 'ndjson'], '_ndjson.json'),
+        (['--xmind'], '.xmind'),
+    ],
+)
+@pytest.mark.parametrize(
+    'entries, expected',
+    [
+        (
+            'username:12345\nvk_id:12345\n',
+            {'12345': 'username/12345', '12345_2': 'vk_id/12345'},
+        ),
+        (
+            'username:a/b\nusername:a_b\nusername:a_b_2\n',
+            {
+                'a_b': 'username/a/b',
+                'a_b_2': 'username/a_b',
+                'a_b_2_2': 'username/a_b_2',
+            },
+        ),
+        (
+            'username:Alice\nvk_id:alice\n',
+            {'Alice': 'username/Alice', 'alice_2': 'vk_id/alice'},
+        ),
+        (
+            'username:alice\nvk_id:12345\n',
+            {'alice': 'username/alice', '12345': 'vk_id/12345'},
+        ),
+    ],
+)
+async def test_each_search_keeps_its_own_reports(
+    cli, tmp_path, flags, postfix, entries, expected
+):
+    run, search, _ = cli
+    search.side_effect = lambda **kw: found_as(kw['username'], kw['id_type'])
+
+    await run(flags, entries)
+
+    assert saved_reports(tmp_path, postfix) == {
+        f'report_{name}{postfix}': {f'http://127.0.0.1/{account}'}
+        for name, account in expected.items()
+    }
+
+
+async def test_id_found_during_the_search_does_not_replace_the_first_report(
+    cli, tmp_path
+):
+    run, search, _ = cli
+
+    def results(**kw):
+        found = found_as(kw['username'], kw['id_type'])
+        if kw['id_type'] == 'username':
+            found['Synthetic']['ids_usernames'] = {'12345': 'vk_id'}
+        return found
+
+    search.side_effect = results
+
+    await run(['--txt', '12345'])
+
+    assert saved_reports(tmp_path, '.txt') == {
+        'report_12345.txt': {'http://127.0.0.1/username/12345'},
+        'report_12345_2.txt': {'http://127.0.0.1/vk_id/12345'},
+    }
 
 
 async def test_long_and_unsafe_usernames_still_get_reports(cli, tmp_path):

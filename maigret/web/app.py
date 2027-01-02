@@ -24,7 +24,7 @@ import uuid
 from urllib.parse import urlparse
 from datetime import datetime
 from threading import Thread
-from typing import Any, Dict
+from typing import Any, Dict, Set
 import maigret
 import maigret.settings
 from maigret.checking import build_cloudflare_bypass_config
@@ -36,6 +36,7 @@ from maigret.utils import (
     decode_percent_username,
     has_dot_segment,
     report_filename_part,
+    unique_report_filename_part,
 )
 
 app = Flask(__name__)
@@ -505,17 +506,12 @@ def build_reports(general_results, usernames, session_key, proxy=None):
 
     individual_reports = []
     found_count = 0
-    used_filenames = set()
+    used_filenames: Set[str] = set()
     for username, id_type, results in general_results:
         safe_username = sanitize_username_for_path(username)
         # Sanitization is not injective. Keep every result downloadable, even
         # on case-insensitive filesystems, rather than overwriting earlier files.
-        filename_stem = safe_username
-        suffix = 2
-        while filename_stem.casefold() in used_filenames:
-            filename_stem = f"{safe_username}_{suffix}"
-            suffix += 1
-        used_filenames.add(filename_stem.casefold())
+        filename_stem = unique_report_filename_part(safe_username, used_filenames)
         report_base = os.path.join(session_folder, f"report_{filename_stem}")
 
         csv_path = f"{report_base}.csv"
