@@ -3,6 +3,7 @@ import ast
 import asyncio
 import functools
 import inspect
+import json
 import logging
 import math
 import os
@@ -817,20 +818,32 @@ def debug_response_logging(url, html_text, status_code, check_error):
             f.write(f"code: {status}\nresponse: {str(html_text)}\n")
 
 
+_JSON_UNICODE_ESCAPES = re.compile(r"(?:\\u[0-9a-fA-F]{4})+")
+
+
+def _decode_json_escapes(text: str) -> str:
+    r"""Turn the \uXXXX escapes in a JSON response into the characters."""
+    return _JSON_UNICODE_ESCAPES.sub(lambda m: json.loads(f'"{m.group()}"'), text)
+
+
 def _marker_in(marker, html_text, username):
-    """Substring match of a presence/absence marker against the page.
+    r"""Substring match of a presence/absence marker against the page.
 
     A marker may contain {username}, filled in with a plain replace (not
     str.format: markers often hold literal JSON braces). That lets an entry
     require the exact name, e.g. '"value":"{username}"' against an
     autocomplete endpoint that matches by prefix. Such markers compare
     case-insensitively, because sites return the account's canonical
-    spelling ("jori") whatever case was searched ("Jori"). Markers without
-    the placeholder keep exact matching.
+    spelling ("jori") whatever case was searched ("Jori"). They also match a
+    name with \uXXXX escapes, which is how PHP's json_encode() writes "ü" or
+    "и" by default (Invision, MyBB). Markers without the placeholder keep
+    exact matching.
     """
     if username and "{username}" in marker:
-        filled = marker.replace("{username}", username)
-        return filled.lower() in html_text.lower()
+        filled = marker.replace("{username}", username).lower()
+        return filled in html_text.lower() or (
+            "\\u" in html_text and filled in _decode_json_escapes(html_text).lower()
+        )
     return marker in html_text
 
 
