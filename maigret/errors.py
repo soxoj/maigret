@@ -75,6 +75,9 @@ COMMON_ERRORS = {
         'Just a moment: bot redirect challenge', 'Cloudflare'
     ),
     'SlardarWAF': CheckError('Bot protection', 'WAF challenge'),
+    # Ukrainian ISP blocklist: a 92-byte 200 page that redirects there, so a
+    # status_code site reads every username as claimed (molbuk.ua).
+    'blocklist.net.ua/check': CheckError('Censorship', 'blocklist.net.ua'),
     # Anubis proof-of-work interstitial: serves HTTP 200 on every path, so
     # without this marker every username reads as claimed (joyreactor.cc).
     '/.within.website/x/': CheckError('Bot protection', 'Anubis challenge'),
@@ -118,6 +121,13 @@ COMMON_ERRORS = {
     # domain lapses (realbitcoin.cash).
     'router.parklogic.com/': CheckError(
         'Site-specific', 'Domain is parked (Parklogic)'
+    ),
+    # PHP's own fatal error output: with display_errors on, a script that dies
+    # still answers HTTP 200, so on a broken site a status_code check reads
+    # every username as claimed (1yzy.com). A post quoting the message has the
+    # tags escaped and does not match.
+    '<b>Fatal error</b>:': CheckError(
+        'Site-specific', 'Site is broken (PHP fatal error)'
     ),
 }
 

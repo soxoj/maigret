@@ -132,12 +132,19 @@ def enrich_link_str(link) -> str:
     if not isinstance(link, str):
         link = str(link)
     link = link.strip()
-    if link.startswith("www.") or (link.startswith("http") and "//" in link):
-        # escape the link to avoid XSS; Markup keeps the <a> tag itself intact
-        # under the template's autoescaping.
-        safe = escape(link)
-        return Markup(f'<a class="auto-link" href="{safe}">{safe}</a>')
-    return link
+    lowered = link.lower()
+    if lowered.startswith("www."):
+        # Without a scheme the href is a relative path, so a browser opening
+        # the report from disk looks for a local file named after the host
+        # instead of going to the site. The visible text stays as extracted.
+        href = "https://" + link
+    elif lowered.startswith(("http://", "https://")):
+        href = link
+    else:
+        return link
+    # escape the link to avoid XSS; Markup keeps the <a> tag itself intact
+    # under the template's autoescaping.
+    return Markup(f'<a class="auto-link" href="{escape(href)}">{escape(link)}</a>')
 
 
 class URLMatcher:

@@ -103,6 +103,28 @@ def test_parklogic_parked_domain_is_an_error_not_an_account():
     assert "parked" in err.desc
 
 
+def test_php_fatal_error_page_is_an_error_not_an_account():
+    # 1yzy.com answers every path with HTTP 200 and this page.
+    err = detect_error_page(
+        "<br />\n<b>Fatal error</b>:  Failed opening required "
+        "'/www/wwwroot/1yzy.com/sg_pre.php' (include_path='.:') "
+        "in <b>Unknown</b> on line <b>0</b><br />",
+        200,
+        {},
+        ignore_403=False,
+    )
+
+    assert err is not None
+    assert err.type == "Site-specific"
+    assert "PHP" in err.desc
+
+
+def test_php_error_quoted_in_a_post_is_not_an_error_page():
+    html = "<p>I get &lt;b&gt;Fatal error&lt;/b&gt;: or just Fatal error: on my forum</p>"
+
+    assert detect_error_page(html, 200, {}, ignore_403=False) is None
+
+
 def test_linkedin_999_is_an_error_not_an_absence():
     # LinkedIn serves 999 to blocked clients for existing and non-existing
     # profiles alike. Passing it through to the status_code branch reported
@@ -189,6 +211,12 @@ def test_451_is_an_error_not_an_absence():
     # ignore403 is about 403 only
     assert detect_error_page("", 451, {}, ignore_403=True) is not None
     assert detect_error_page("", 404, {}, ignore_403=False) is None
+
+
+def test_ua_blocklist_redirect_is_an_error_not_an_account():
+    page = '<script>window.location.href="https://blocklist.net.ua/check/";</script>'
+    err = detect_error_page(page, 200, {}, ignore_403=False)
+    assert err is not None and err.type == "Censorship"
 
 
 def test_cloudflare_challenge_any_variant_with_ignore_403():

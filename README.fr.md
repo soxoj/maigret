@@ -1,6 +1,11 @@
 # Maigret
 
 <div align="center">
+  <p>
+    <a href="https://maigret.app/readme-topfr">
+        <img alt="Essayer Maigret sur Telegram, sans installation" src="https://img.shields.io/badge/Telegram-essayer_sans_installer-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" />
+    </a>
+  </p>
   <div>
     <a href="https://pypi.org/project/maigret/">
         <img alt="Version PyPI de Maigret" src="https://img.shields.io/pypi/v/maigret?style=flat-square" />
@@ -120,7 +125,7 @@ pip install maigret
 maigret VOTRE_NOM_DUTILISATEUR
 ```
 
-Rien à installer ? Essayez le [bot Telegram communautaire](https://maigret.app/readme-en) ou un [shell cloud](#cloud-shells).
+Rien à installer ? Essayez le [bot Telegram communautaire](https://maigret.app/readme-fr) ou un [shell cloud](#cloud-shells).
 
 Vous préférez une interface web ? Voir [comment la lancer](#web-interface).
 
@@ -129,7 +134,7 @@ Vous préférez une interface web ? Voir [comment la lancer](#web-interface).
 <a id="main-features"></a>
 ## Principales fonctionnalités
 
-- Prend en charge plus de 10 000 sites ([voir la liste complète](https://github.com/soxoj/maigret/blob/main/sites.md)). Une exécution par défaut vérifie les 500 sites les mieux classés par trafic ; passez `-a` pour tout parcourir, ou `--tags` pour restreindre par catégorie ou par pays.
+- Prend en charge plus de 30 000 sites ([voir la liste complète](https://github.com/soxoj/maigret/blob/main/sites.md)). Une exécution par défaut vérifie les 500 sites les mieux classés par trafic ; passez `-a` pour tout parcourir, ou `--tags` pour restreindre par catégorie ou par pays.
 - Intégrable dans vos projets Python : importez `maigret` et lancez des recherches depuis votre code (voir l'[utilisation en tant que bibliothèque](https://maigret.readthedocs.io/en/latest/library-usage.html)).
 - [Extrait](https://github.com/soxoj/socid_extractor) toutes les informations disponibles sur le titulaire du compte depuis les pages de profil et les API des sites, y compris les liens vers d'autres comptes.
 - Effectue une recherche récursive à partir des noms d'utilisateur et des identifiants découverts.
@@ -179,7 +184,7 @@ Maigret est un outil en ligne de commande que l'on peut lancer à la main, mais 
 
 Vous avez déjà suivi les étapes [En une minute](#one-minute) ? C'est tout bon. Voici les autres méthodes possibles.
 
-Vous ne voulez rien installer ? Utilisez le [bot Telegram communautaire](https://maigret.app/readme-en).
+Vous ne voulez rien installer ? Utilisez le [bot Telegram communautaire](https://maigret.app/readme-fr).
 
 ### Windows
 
@@ -259,10 +264,10 @@ docker pull soxoj/maigret
 docker run -v /mydir:/app/reports soxoj/maigret:latest nomdutilisateur --html
 
 # interface web (ouvrir http://localhost:5000)
-docker run -p 5000:5000 soxoj/maigret:web
+docker run -p 127.0.0.1:5000:5000 soxoj/maigret:web
 
 # interface web sur un autre port
-docker run -e PORT=8080 -p 8080:8080 soxoj/maigret:web
+docker run -e PORT=8080 -p 127.0.0.1:8080:8080 soxoj/maigret:web
 
 # construction manuelle
 docker build -t maigret .                  # image CLI (cible par défaut)
@@ -323,7 +328,7 @@ Vous ne voulez pas l'héberger vous-même ? Déployez l'image Docker publiée `s
 
 <a href="https://render.com/deploy?repo=https://github.com/soxoj/maigret&path=utils/render.yaml"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Déployer sur Render" height="40"></a>
 
-Fonctionne sur l'offre gratuite de Render (mise en veille après 15 minutes d'inactivité, redémarrage à la requête suivante). Aucune authentification n'est configurée sur l'instance : toute personne disposant de l'URL peut l'utiliser.
+Fonctionne sur l'offre gratuite de Render (mise en veille après 15 minutes d'inactivité, redémarrage à la requête suivante). Un mot de passe est généré pour l'instance : copiez `MAIGRET_WEB_PASSWORD` depuis l'onglet Environment du tableau de bord Render. N'importe quel nom d'utilisateur convient.
 
 <details>
 <summary>Captures d'écran de l'interface web</summary>

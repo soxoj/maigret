@@ -7,6 +7,7 @@ import importlib.util
 import logging
 import os
 import sys
+from urllib.parse import urlparse
 import platform
 import requests
 from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
@@ -76,7 +77,7 @@ from .report import (
 )
 from .result import SiteResult
 from .activation import load_activation_cache, save_activation_cache
-from .sites import MaigretDatabase
+from .sites import MaigretDatabase, normalize_site_url
 from .submit import Submitter
 from .utils import (
     close_name_matches,
@@ -715,6 +716,9 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
     root or is mounted read-only. Returns False instead of raising, so a
     run that already produced its report doesn't die on a cache write.
     """
+    # save_to_file() writes nothing for a database loaded from a URL
+    if '://' in db_file:
+        return False
     try:
         db.save_to_file(db_file)
         return True
@@ -724,14 +728,14 @@ def save_db_safely(db: MaigretDatabase, db_file: str, logger) -> bool:
 
 
 def _known_site_identifiers(db: MaigretDatabase) -> List[str]:
-    """Site names and source names that ``--site`` can match."""
+    """Site names, source names, and main URLs that ``--site`` can match."""
     names: List[str] = []
     seen = set()
     for site in db.sites:
-        for value in (site.name, site.source):
+        for value in (site.name, site.source, site.url_main):
             if not value:
                 continue
-            key = value.lower()
+            key = value.strip().lower()
             if key not in seen:
                 names.append(value)
                 seen.add(key)
@@ -767,9 +771,16 @@ def _known_tag_identifiers(db: MaigretDatabase) -> List[str]:
 
 def _warn_unknown_filters(query_notify, kind: str, values: List[str], known: List[str]) -> None:
     """Name unknown --site/--tags values and suggest close matches."""
-    known_lower = {item.lower() for item in known}
+    known_lower = {item.strip().lower() for item in known}
+    known_urls = (
+        {u for u in (normalize_site_url(item) for item in known) if u}
+        if kind == "site"
+        else set()
+    )
     for value in values:
-        if value.lower() in known_lower:
+        normalized = value.strip().lower()
+        normalized_url = normalize_site_url(value) if kind == "site" else ""
+        if normalized in known_lower or (normalized_url and normalized_url in known_urls):
             continue
         message = f"Unknown {kind}: {value}"
         suggestions = close_name_matches(value, known)
@@ -797,20 +808,46 @@ def format_run_flags(args) -> List[str]:
     return flags
 
 
+def _check_int_option(
+    value,
+    option: str,
+    *,
+    min_value: int,
+    max_value: Optional[int] = None,
+) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ArgumentTypeError(f"{option} must be an integer, got {value!r}")
+    if max_value is not None and not (min_value <= value <= max_value):
+        raise ArgumentTypeError(
+            f"{option} must be between {min_value} and {max_value}, got {value}"
+        )
+    if value < min_value:
+        if min_value == 0:
+            raise ArgumentTypeError(f"{option} must be zero or greater")
+        if min_value == 1:
+            raise ArgumentTypeError(f"{option} must be greater than zero")
+        raise ArgumentTypeError(f"{option} must be at least {min_value}, got {value}")
+    return value
+
+
 def check_optional_report_backends(args, arg_parser):
     """Optional report backends: fail before a long search, not after it."""
     for flag, module, package in (
         ("xmind", "xmind", "XMind"),
         ("graph", "pyvis", "pyvis"),
+        ("pdf", "xhtml2pdf", "maigret[pdf]"),
     ):
         if getattr(args, flag) and importlib.util.find_spec(module) is None:
             arg_parser.error(
                 f"--{flag} needs the optional '{package}' package "
-                f"(pip install {package})"
+                f"(pip install '{package}')"
             )
 
 
 async def main():
+    # aiohttp and requests read ~/.netrc on their own. Maigret doesn't use it.
+    os.environ['NETRC'] = os.devnull
+
     # Logging
     log_level = logging.ERROR
     logging.basicConfig(
@@ -841,10 +878,13 @@ async def main():
         arg_parser.error(str(e))
     except TypeError:
         arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
-    if args.retries < 0:
-        arg_parser.error("--retries must be zero or greater")
-    if args.connections <= 0:
-        arg_parser.error("--max-connections must be greater than zero")
+    try:
+        args.retries = _check_int_option(args.retries, "--retries", min_value=0)
+        args.connections = _check_int_option(
+            args.connections, "--max-connections", min_value=1
+        )
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
     if args.proxy:
         proxy_error = validate_proxy_url(args.proxy)
         if proxy_error:
@@ -860,8 +900,10 @@ async def main():
             gateway_error = validate_proxy_url(gateway, option=option)
             if gateway_error:
                 arg_parser.error(gateway_error)
-    if args.top_sites < 0:
-        arg_parser.error("--top-sites must be zero or greater")
+    try:
+        args.top_sites = _check_int_option(args.top_sites, "--top-sites", min_value=0)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
     check_optional_report_backends(args, arg_parser)
     if args.permute and args.id_type == 'username':
         permute_names = {u for u in args.username if u and u != '-'}
@@ -1069,6 +1111,25 @@ async def main():
 
     activation_baseline = load_activation_cache(db, logger)
 
+    # --parse only searches the IDs found in the page. The GitHub API, which
+    # socid_extractor reads for a GitHub profile, does not return the login,
+    # so --parse https://github.com/<name> ended with "No usernames to check".
+    # The URL itself names the account, so read it the same way profile links
+    # found during a search are read.
+    if args.parse_url:
+        url_ids = db.extract_ids_from_url(args.parse_url)
+        # facebook.com/profile.php?id=<n> names the account in the query, not
+        # in the path, but the Facebook pattern reads the script name as the
+        # username and would search for "profile.php".
+        parsed_url = urlparse(args.parse_url)
+        host = (parsed_url.hostname or "").lower()
+        if (
+            (host == "facebook.com" or host.endswith(".facebook.com"))
+            and parsed_url.path.rstrip("/").lower().endswith("/profile.php")
+        ):
+            url_ids.pop("profile.php", None)
+        targets.update(dict.fromkeys(url_ids.items()))
+
     get_top_sites_for_id = lambda x: db.ranked_sites_dict(
         top=args.top_sites,
         tags=args.tags,
@@ -1123,6 +1184,7 @@ async def main():
             no_progressbar=args.no_progressbar,
             cloudflare_bypass=cf_bypass_config,
             dns_resolver=args.dns_resolver,
+            timeout=args.timeout,
         )
 
         is_need_update = check_result.get('needs_update', False)
@@ -1208,6 +1270,9 @@ async def main():
         app.config["TOR_PROXY_URL"] = args.tor_proxy
         app.config["I2P_PROXY_URL"] = args.i2p_proxy
         app.config["CLOUDFLARE_BYPASS"] = args.cloudflare_bypass
+        app.config["DNS_RESOLVER"] = args.dns_resolver
+        if args.cookie_file:
+            app.config["COOKIES_FILE"] = args.cookie_file
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
@@ -1215,13 +1280,23 @@ async def main():
         # Out of range, the port is not refused: a negative one ends in an
         # OverflowError traceback, and one above 65535 is taken modulo 65536,
         # so the server comes up on a port nobody asked for.
-        if not 1 <= port <= 65535:
-            arg_parser.error(
-                f"--web port must be between 1 and 65535, got {port}"
+        try:
+            port = _check_int_option(
+                port, "--web port", min_value=1, max_value=65535
             )
+        except ArgumentTypeError as e:
+            arg_parser.error(str(e))
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
+        if host not in ('127.0.0.1', 'localhost', '::1') and not os.getenv(
+            'MAIGRET_WEB_PASSWORD'
+        ):
+            query_notify.warning(
+                'No password is set for the web interface. Set MAIGRET_WEB_PASSWORD, '
+                'or with Docker publish the port to this computer only '
+                f'(-p 127.0.0.1:{port}:{port}).'
+            )
         app.run(host=host, port=port)
         return
 

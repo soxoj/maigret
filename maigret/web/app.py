@@ -154,6 +154,7 @@ app.config["PROXY_URL"] = None
 app.config["TOR_PROXY_URL"] = None
 app.config["I2P_PROXY_URL"] = None
 app.config["CLOUDFLARE_BYPASS"] = False
+app.config["DNS_RESOLVER"] = 'async'
 
 # Search-wide defaults, editable from the Settings modal (base.html). Persisted
 # to app.config["SETTINGS_FILE"] so they survive a process restart.
@@ -315,6 +316,22 @@ def get_csrf_token():
 
 
 @app.before_request
+def check_password():
+    """Ask for MAIGRET_WEB_PASSWORD, when it is set, on every page."""
+    password = os.getenv('MAIGRET_WEB_PASSWORD')
+    if not password:
+        return None
+    sent = request.authorization.password if request.authorization else None
+    if sent and secrets.compare_digest(sent.encode(), password.encode()):
+        return None
+    return Response(
+        'Password required',
+        401,
+        {'WWW-Authenticate': 'Basic realm="Maigret", charset="UTF-8"'},
+    )
+
+
+@app.before_request
 def check_csrf_token():
     if request.method != 'POST':
         return None
@@ -405,6 +422,7 @@ async def maigret_search(username, options, query_notify=None):
             tor_proxy=options.get('tor_proxy', None),
             i2p_proxy=options.get('i2p_proxy', None),
             cloudflare_bypass=cf_bypass_config,
+            dns_resolver=app.config.get("DNS_RESOLVER", 'async'),
         )
         return results
     except Exception as e:
@@ -966,6 +984,8 @@ def download_report(filename):
 
 
 if __name__ == '__main__':
+    # see main() in maigret.py
+    os.environ['NETRC'] = os.devnull
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',

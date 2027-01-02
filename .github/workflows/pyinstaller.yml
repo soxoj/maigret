@@ -133,7 +133,7 @@ jobs:
 
       - name: Create New Release and Upload PyInstaller Binary to Release
         if: success() && github.event_name == 'push'
-        uses: ncipollo/release-action@v1.14.0
+        uses: ncipollo/release-action@v1.21.0
         id: create_release
         with:
           allowUpdates: true
@@ -186,7 +186,7 @@ jobs:
       # attaches the binary and touches nothing else.
       - name: Attach the binary to the published release
         if: success() && github.event_name == 'release'
-        uses: ncipollo/release-action@v1.14.0
+        uses: ncipollo/release-action@v1.21.0
         with:
           allowUpdates: true
           omitNameDuringUpdate: true
@@ -221,7 +221,7 @@ jobs:
       contents: read
     steps:
       - name: Submit signing request and wait for it
-        uses: signpath/github-action-submit-signing-request@v3.2
+        uses: signpath/github-action-submit-signing-request@v3.3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
