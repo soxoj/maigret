@@ -1862,14 +1862,12 @@ def test_kinopchel_disabled_repurposed_domain(default_db):
 
 
 def test_erpstuff_configuration(default_db):
-    """erpstuff.com uses English phpBB search markers and claimed user admin
-    while documenting its Cloudflare protection (#4073)."""
+    """erpstuff.com uses English phpBB search markers and claimed user admin (#4073)."""
     site = default_db.sites_dict["erpstuff.com"]
     assert not site.disabled
     assert site.username_claimed == "admin"
     assert 'class="postprofile"' in site.presense_strs
     assert "No suitable matches were found." in site.absence_strs
-    assert "cf_js_challenge" in site.protection
 
 
 def _erpstuff_status(default_db, body, http_status, username):
