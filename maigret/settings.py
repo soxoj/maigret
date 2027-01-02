@@ -225,6 +225,11 @@ class Settings:
 
             if _breaks_the_run(value, expected):
                 return self._describe(filename, key, value, expected)
+            if key == "reports_path" and value is False:
+                # false switches some string options off, but the reports
+                # folder is joined with the current directory, which ends in a
+                # TypeError traceback.
+                return self._describe(filename, key, value, expected)
             if key == "proxy_url" and value is False:
                 # false switches a string option off elsewhere, but a proxy
                 # switched off this way is printed as a proxy and crashes.
