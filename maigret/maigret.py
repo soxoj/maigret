@@ -7,6 +7,7 @@ import importlib.util
 import logging
 import os
 import sys
+from urllib.parse import urlparse
 import platform
 import requests
 from argparse import ArgumentParser, ArgumentTypeError, RawDescriptionHelpFormatter
@@ -807,6 +808,28 @@ def format_run_flags(args) -> List[str]:
     return flags
 
 
+def _check_int_option(
+    value,
+    option: str,
+    *,
+    min_value: int,
+    max_value: Optional[int] = None,
+) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ArgumentTypeError(f"{option} must be an integer, got {value!r}")
+    if max_value is not None and not (min_value <= value <= max_value):
+        raise ArgumentTypeError(
+            f"{option} must be between {min_value} and {max_value}, got {value}"
+        )
+    if value < min_value:
+        if min_value == 0:
+            raise ArgumentTypeError(f"{option} must be zero or greater")
+        if min_value == 1:
+            raise ArgumentTypeError(f"{option} must be greater than zero")
+        raise ArgumentTypeError(f"{option} must be at least {min_value}, got {value}")
+    return value
+
+
 def check_optional_report_backends(args, arg_parser):
     """Optional report backends: fail before a long search, not after it."""
     for flag, module, package in (
@@ -855,10 +878,13 @@ async def main():
         arg_parser.error(str(e))
     except TypeError:
         arg_parser.error(f"Timeout '{args.timeout}' must be a number.")
-    if args.retries < 0:
-        arg_parser.error("--retries must be zero or greater")
-    if args.connections <= 0:
-        arg_parser.error("--max-connections must be greater than zero")
+    try:
+        args.retries = _check_int_option(args.retries, "--retries", min_value=0)
+        args.connections = _check_int_option(
+            args.connections, "--max-connections", min_value=1
+        )
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
     if args.proxy:
         proxy_error = validate_proxy_url(args.proxy)
         if proxy_error:
@@ -874,8 +900,10 @@ async def main():
             gateway_error = validate_proxy_url(gateway, option=option)
             if gateway_error:
                 arg_parser.error(gateway_error)
-    if args.top_sites < 0:
-        arg_parser.error("--top-sites must be zero or greater")
+    try:
+        args.top_sites = _check_int_option(args.top_sites, "--top-sites", min_value=0)
+    except ArgumentTypeError as e:
+        arg_parser.error(str(e))
     check_optional_report_backends(args, arg_parser)
     if args.permute and args.id_type == 'username':
         permute_names = {u for u in args.username if u and u != '-'}
@@ -1083,6 +1111,25 @@ async def main():
 
     activation_baseline = load_activation_cache(db, logger)
 
+    # --parse only searches the IDs found in the page. The GitHub API, which
+    # socid_extractor reads for a GitHub profile, does not return the login,
+    # so --parse https://github.com/<name> ended with "No usernames to check".
+    # The URL itself names the account, so read it the same way profile links
+    # found during a search are read.
+    if args.parse_url:
+        url_ids = db.extract_ids_from_url(args.parse_url)
+        # facebook.com/profile.php?id=<n> names the account in the query, not
+        # in the path, but the Facebook pattern reads the script name as the
+        # username and would search for "profile.php".
+        parsed_url = urlparse(args.parse_url)
+        host = (parsed_url.hostname or "").lower()
+        if (
+            (host == "facebook.com" or host.endswith(".facebook.com"))
+            and parsed_url.path.rstrip("/").lower().endswith("/profile.php")
+        ):
+            url_ids.pop("profile.php", None)
+        targets.update(dict.fromkeys(url_ids.items()))
+
     get_top_sites_for_id = lambda x: db.ranked_sites_dict(
         top=args.top_sites,
         tags=args.tags,
@@ -1137,6 +1184,7 @@ async def main():
             no_progressbar=args.no_progressbar,
             cloudflare_bypass=cf_bypass_config,
             dns_resolver=args.dns_resolver,
+            timeout=args.timeout,
         )
 
         is_need_update = check_result.get('needs_update', False)
@@ -1222,6 +1270,9 @@ async def main():
         app.config["TOR_PROXY_URL"] = args.tor_proxy
         app.config["I2P_PROXY_URL"] = args.i2p_proxy
         app.config["CLOUDFLARE_BYPASS"] = args.cloudflare_bypass
+        app.config["DNS_RESOLVER"] = args.dns_resolver
+        if args.cookie_file:
+            app.config["COOKIES_FILE"] = args.cookie_file
 
         # args.web is either the specified port or web_interface_port from settings
         port = args.web if args.web else settings.web_interface_port
@@ -1229,10 +1280,12 @@ async def main():
         # Out of range, the port is not refused: a negative one ends in an
         # OverflowError traceback, and one above 65535 is taken modulo 65536,
         # so the server comes up on a port nobody asked for.
-        if not 1 <= port <= 65535:
-            arg_parser.error(
-                f"--web port must be between 1 and 65535, got {port}"
+        try:
+            port = _check_int_option(
+                port, "--web port", min_value=1, max_value=65535
             )
+        except ArgumentTypeError as e:
+            arg_parser.error(str(e))
 
         # Host configuration: secure by default, but allow override via environment
         host = os.getenv('FLASK_HOST', '127.0.0.1')
