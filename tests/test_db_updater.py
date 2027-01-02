@@ -110,8 +110,53 @@ def test_save_and_load_state(tmp_path):
 def test_best_local_with_valid_cache(tmp_path):
     cache = tmp_path / "data.json"
     cache.write_text('{"sites": {}, "engines": {}, "tags": []}')
-    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)):
+    with patch("maigret.db_updater.CACHED_DB_PATH", str(cache)), \
+            patch("maigret.db_updater.STATE_PATH", str(tmp_path / "missing.json")):
         assert _best_local() == str(cache)
+
+
+def _cache_and_state(tmp_path, cached_date, bundled_date):
+    cache = tmp_path / "data.json"
+    cache.write_text('{"sites": {}, "engines": {}, "tags": []}')
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"last_meta": {"updated_at": cached_date}}))
+    meta = tmp_path / "db_meta.json"
+    meta.write_text(json.dumps({"updated_at": bundled_date}))
+    return patch("maigret.db_updater.CACHED_DB_PATH", str(cache)), \
+        patch("maigret.db_updater.STATE_PATH", str(state)), \
+        patch("maigret.db_updater.BUNDLED_META_PATH", str(meta))
+
+
+def test_best_local_prefers_newer_bundled_db(tmp_path):
+    p1, p2, p3 = _cache_and_state(tmp_path, "2026-01-01T00:00:00Z", "2026-12-01T00:00:00Z")
+    with p1, p2, p3:
+        assert _best_local() == BUNDLED_DB_PATH
+
+
+def test_best_local_keeps_a_locally_edited_cache(tmp_path):
+    p1, p2, p3 = _cache_and_state(tmp_path, "2026-01-01T00:00:00Z", "2026-12-01T00:00:00Z")
+    state = tmp_path / "state.json"
+    downloaded = hashlib.sha256(b'{"sites": {"Old": {}}, "engines": {}, "tags": []}').hexdigest()
+    state.write_text(json.dumps({"last_meta": {"updated_at": "2026-01-01T00:00:00Z"},
+                                 "cached_db_sha256": downloaded}))
+    with p1, p2, p3:
+        assert _best_local() == str(tmp_path / "data.json")
+
+
+def test_best_local_drops_an_untouched_old_cache(tmp_path):
+    p1, p2, p3 = _cache_and_state(tmp_path, "2026-01-01T00:00:00Z", "2026-12-01T00:00:00Z")
+    state = tmp_path / "state.json"
+    untouched = hashlib.sha256((tmp_path / "data.json").read_bytes()).hexdigest()
+    state.write_text(json.dumps({"last_meta": {"updated_at": "2026-01-01T00:00:00Z"},
+                                 "cached_db_sha256": untouched}))
+    with p1, p2, p3:
+        assert _best_local() == BUNDLED_DB_PATH
+
+
+def test_best_local_keeps_newer_cache(tmp_path):
+    p1, p2, p3 = _cache_and_state(tmp_path, "2026-12-01T00:00:00Z", "2026-01-01T00:00:00Z")
+    with p1, p2, p3:
+        assert _best_local() == str(tmp_path / "data.json")
 
 
 def test_best_local_with_corrupt_cache(tmp_path):

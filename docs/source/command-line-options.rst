@@ -181,7 +181,8 @@ JSON file. See :ref:`custom-database` below.
 
 ``--no-autoupdate`` - Disable the automatic database update check that
 runs at startup. The currently cached (or bundled) database is used
-as-is.
+as-is, except that a newer bundled database wins over an old cache you
+have not edited (see :ref:`database-auto-update`).
 
 ``--force-update`` - Force a database update check at startup, ignoring
 the usual check interval. Implies ``--no-autoupdate`` for the rest of

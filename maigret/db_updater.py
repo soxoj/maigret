@@ -47,6 +47,7 @@ MAIGRET_HOME = path.expanduser("~/.maigret")
 CACHED_DB_PATH = path.join(MAIGRET_HOME, "data.json")
 STATE_PATH = path.join(MAIGRET_HOME, "autoupdate_state.json")
 BUNDLED_DB_PATH = path.join(path.dirname(path.realpath(__file__)), "resources", "data.json")
+BUNDLED_META_PATH = path.join(path.dirname(path.realpath(__file__)), "resources", "db_meta.json")
 
 
 def _parse_version(version_str: str) -> tuple:
@@ -224,11 +225,39 @@ def _best_local() -> str:
         try:
             with open(CACHED_DB_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            if isinstance(data, dict) and "sites" in data:
+            if isinstance(data, dict) and "sites" in data and not _bundled_is_newer():
                 return CACHED_DB_PATH
         except (json.JSONDecodeError, UnicodeDecodeError, OSError):
             pass
     return BUNDLED_DB_PATH
+
+
+def _bundled_is_newer() -> bool:
+    """True when the database shipped with this install is newer than the cache.
+
+    A cache downloaded months ago would otherwise shadow a freshly installed
+    maigret, re-enabling checks that have since been disabled.
+    """
+    state = _load_state()
+    last_meta = state.get("last_meta")
+    cached_date = last_meta.get("updated_at", "") if isinstance(last_meta, dict) else ""
+    try:
+        with open(BUNDLED_META_PATH, "r", encoding="utf-8") as f:
+            bundled_date = json.load(f).get("updated_at", "")
+    except (OSError, ValueError, AttributeError):
+        return False
+    if not cached_date or bundled_date <= cached_date:
+        return False
+    # --self-check and --submit save their changes into the cache. A cache that
+    # no longer matches what was downloaded holds local edits, so it still wins.
+    saved_sha = state.get("cached_db_sha256")
+    if saved_sha:
+        try:
+            with open(CACHED_DB_PATH, "rb") as f:
+                return hashlib.sha256(f.read()).hexdigest() == saved_sha
+        except OSError:
+            return False
+    return True
 
 
 def _now_iso() -> str:
