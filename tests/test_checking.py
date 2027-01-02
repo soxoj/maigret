@@ -2510,3 +2510,72 @@ def test_progress_bar_theme_follows_stdout_encoding(monkeypatch):
     assert _progress_bar_theme() == "classic"
     monkeypatch.setattr(sys, "stdout", SimpleNamespace(encoding="utf-8"))
     assert _progress_bar_theme() == "smooth"
+
+
+@pytest.mark.asyncio
+async def test_simple_checker_uses_unverified_ssl_context_for_proxy(monkeypatch):
+    import ssl
+    import maigret.checking as checking
+
+    connector_args = {}
+
+    class FakeConnector:
+        @classmethod
+        def from_url(cls, proxy, **kwargs):
+            connector_args.update(proxy=proxy, **kwargs)
+            return object()
+
+    class FakeSession:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+    monkeypatch.setattr("aiohttp_socks.ProxyConnector", FakeConnector)
+    monkeypatch.setattr(checking, "ClientSession", lambda **kwargs: FakeSession())
+
+    checker = checking.SimpleAiohttpChecker(proxy="socks5://localhost:1080")
+    checker.prepare("https://expired.example")
+
+    async def fake_request(*args, **kwargs):
+        return "ok", 200, None
+
+    monkeypatch.setattr(checker, "_make_request", fake_request)
+    await checker.check()
+
+    context = connector_args["ssl"]
+    assert isinstance(context, ssl.SSLContext)
+    assert context.check_hostname is False
+    assert context.verify_mode == ssl.CERT_NONE
+
+
+@pytest.mark.asyncio
+async def test_curl_checker_disables_certificate_verification_and_keeps_impersonation(monkeypatch):
+    import maigret.checking as checking
+
+    seen = {}
+
+    class FakeResponse:
+        status_code = 200
+        text = "ok"
+
+    class FakeSession:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def get(self, **kwargs):
+            seen.update(kwargs)
+            return FakeResponse()
+
+    monkeypatch.setattr(checking, "CurlCffiAsyncSession", lambda **kwargs: FakeSession())
+
+    checker = checking.CurlCffiChecker(browser_emulate="chrome")
+    checker.prepare("https://expired.example")
+    await checker.check()
+
+    assert seen["verify"] is False
+    assert seen["impersonate"] == "chrome"
