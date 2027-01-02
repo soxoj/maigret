@@ -1,6 +1,11 @@
 # Maigret
 
 <div align="center">
+  <p>
+    <a href="https://maigret.app/readme-topcn">
+        <img alt="在 Telegram 中试用 Maigret，无需安装" src="https://img.shields.io/badge/Telegram-%E5%85%8D%E5%AE%89%E8%A3%85%E8%AF%95%E7%94%A8-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" />
+    </a>
+  </p>
   <div>
     <a href="https://pypi.org/project/maigret/">
         <img alt="Maigret 的 PyPI 版本" src="https://img.shields.io/pypi/v/maigret?style=flat-square" />

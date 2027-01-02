@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
+The file was updated on 2027-01-02. Maigret currently supports 32773 sites.
 
 ## Contents
 
@@ -19,14 +19,14 @@ The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 ### Coverage
 
 - **Enabled sites:** 31748/32773 = 96.87%
-- **Check types:** message 21084 (66.41%), status_code 10362 (32.64%), response_url 302 (0.95%)
+- **Check types:** message 21085 (66.41%), status_code 10361 (32.64%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
 
 ### Check strength
 
 - **Weak-signal checks:** 14296/31748 = 45.03% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10362/31748 = 32.64% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3934/31748 = 12.39% (presence or absence strings, not both)
+- **Status code checks:** 10361/31748 = 32.64% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3935/31748 = 12.39% (presence or absence strings, not both)
 - **Message checks without presence markers:** 317/31748 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
