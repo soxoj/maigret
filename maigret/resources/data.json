@@ -205460,6 +205460,17 @@
         "fb2-epub.com": {
             "urlMain": "https://fb2-epub.com",
             "engine": "DLE",
+            "checkType": "message",
+            "presenseStrs": [
+                "class=\"us-prof\""
+            ],
+            "absenceStrs": [
+                "Пользователь с таким именем не найден."
+            ],
+            "errors": {
+                "aw_token": "Bot check",
+                "<button id=\"bgc\"": "Bot check"
+            },
             "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "tags": [
