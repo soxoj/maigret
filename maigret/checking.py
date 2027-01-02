@@ -370,7 +370,11 @@ class SimpleAiohttpChecker(CheckerBase):
         # the same setting on both code paths.
         resolver = ThreadedResolver() if self.dns_resolver == 'threaded' else None
         if self.proxy:
-            connector = ProxyConnector.from_url(self.proxy, resolver=resolver) if resolver else ProxyConnector.from_url(self.proxy)
+            connector = (
+                ProxyConnector.from_url(self.proxy, ssl=ssl_context, resolver=resolver)
+                if resolver
+                else ProxyConnector.from_url(self.proxy, ssl=ssl_context)
+            )
         else:
             connector = TCPConnector(ssl=ssl_context, resolver=resolver) if resolver else TCPConnector(ssl=ssl_context)
 
@@ -482,6 +486,9 @@ class CurlCffiChecker(CheckerBase):
             # Let libcurl enforce domain/path/secure rules, including redirects.
             # A flat Cookie header would bypass those restrictions.
             session_kwargs['cookies'] = self.cookie_jar
+        # Keep browser impersonation while accepting intentionally invalid or
+        # expired certificates, matching the aiohttp checker policy.
+        session_kwargs['verify'] = False
         if self.proxy:
             session_kwargs['proxies'] = {'http': self.proxy, 'https': self.proxy}
             # An explicit proxy is the route the scan was started with, so it
