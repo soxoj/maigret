@@ -583,8 +583,18 @@ class Submitter:
                     and 200 <= claimed_status < 300
                     and unclaimed_status >= 400
                 )
+                # The host is replaced only on an exact match, so that typing
+                # "GitHub" does not turn github.com into {username}.com.
+                # The case is ignored only when the path does not contain the name
+                # as typed, so that "art" does not also match /Artists/.
+                host = re.match(r"(?:[^:/]+://)?[^/?#]*", url_exists).group()
+                path = url_exists[len(host) :]
+                flags = 0 if supposed_username in path else re.IGNORECASE
                 site_data = {
-                    "url": url_exists.replace(supposed_username, '{username}'),
+                    "url": host.replace(supposed_username, '{username}')
+                    + re.sub(
+                        re.escape(supposed_username), '{username}', path, flags=flags
+                    ),
                     "urlMain": url_mainpage,
                     "usernameClaimed": supposed_username,
                     "usernameUnclaimed": non_exist_username,

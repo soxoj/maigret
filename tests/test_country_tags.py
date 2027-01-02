@@ -6,8 +6,12 @@ code, the reserved 'uk'/'eu' must not sneak in (use 'gb' / a real country), and
 a handful of domain-hack mistags stay removed.
 """
 
+from pathlib import Path
+import re
+
 import pytest
 
+import maigret
 from maigret.utils import is_country_tag
 
 # Officially assigned ISO 3166-1 alpha-2 codes. Deliberately excludes the
@@ -47,6 +51,17 @@ def test_no_reserved_uk_or_eu(default_db):
         s.name: s.tags for s in default_db.sites if "uk" in s.tags or "eu" in s.tags
     }
     assert not offenders, "use 'gb' not 'uk', and drop 'eu': " + str(offenders)
+
+
+def test_web_country_picker_offers_only_iso_codes():
+    """A code the DB never uses, such as 'uk', would filter out every site."""
+    template = Path(maigret.__file__).parent / "web" / "templates" / "base.html"
+    codes = re.findall(
+        r'<option value="(\w+)" data-group="country">',
+        template.read_text(encoding="utf-8"),
+    )
+    assert "gb" in codes
+    assert set(codes) - ISO_ALPHA2 == {"global"}
 
 
 # Valid ISO codes that were mis-applied as country tags via domain hacks
