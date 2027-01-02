@@ -1,6 +1,11 @@
 # Maigret
 
 <div align="center">
+  <p>
+    <a href="https://maigret.app/readme-topfr">
+        <img alt="Essayer Maigret sur Telegram, sans installation" src="https://img.shields.io/badge/Telegram-essayer_sans_installer-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" />
+    </a>
+  </p>
   <div>
     <a href="https://pypi.org/project/maigret/">
         <img alt="Version PyPI de Maigret" src="https://img.shields.io/pypi/v/maigret?style=flat-square" />
@@ -120,7 +125,7 @@ pip install maigret
 maigret VOTRE_NOM_DUTILISATEUR
 ```
 
-Rien à installer ? Essayez le [bot Telegram communautaire](https://maigret.app/readme-en) ou un [shell cloud](#cloud-shells).
+Rien à installer ? Essayez le [bot Telegram communautaire](https://maigret.app/readme-fr) ou un [shell cloud](#cloud-shells).
 
 Vous préférez une interface web ? Voir [comment la lancer](#web-interface).
 
@@ -179,7 +184,7 @@ Maigret est un outil en ligne de commande que l'on peut lancer à la main, mais 
 
 Vous avez déjà suivi les étapes [En une minute](#one-minute) ? C'est tout bon. Voici les autres méthodes possibles.
 
-Vous ne voulez rien installer ? Utilisez le [bot Telegram communautaire](https://maigret.app/readme-en).
+Vous ne voulez rien installer ? Utilisez le [bot Telegram communautaire](https://maigret.app/readme-fr).
 
 ### Windows
 
