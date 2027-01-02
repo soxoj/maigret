@@ -3663,4 +3663,4 @@ pdf = ["arabic-reshaper", "html5lib", "pillow", "pillow", "python-bidi", "report
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "2c31b73a2007c0ee3ec0b6139444f6c65743ac853623f8ca293ce2df46b28af7"
+content-hash = "fe6757dd7329cd585379392f9ea83ae152d19fdc43cc78d19edd7339d8c31989"
