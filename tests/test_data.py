@@ -1861,9 +1861,53 @@ def test_kinopchel_disabled_repurposed_domain(default_db):
     assert site.disabled is True
 
 
-def test_erpstuff_disabled_behind_cloudflare(default_db):
-    """erpstuff.com answers with an HTTP 403 Cloudflare browser challenge, so
-    its English phpBB markers cannot be verified directly (#4073)."""
+def test_erpstuff_configuration(default_db):
+    """erpstuff.com uses English phpBB search markers and claimed user admin
+    while documenting its Cloudflare protection (#4073)."""
     site = default_db.sites_dict["erpstuff.com"]
-    assert site.disabled is True
+    assert not site.disabled
+    assert site.username_claimed == "admin"
+    assert 'class="postprofile"' in site.presense_strs
+    assert "No suitable matches were found." in site.absence_strs
     assert "cf_js_challenge" in site.protection
+
+
+def _erpstuff_status(default_db, body, http_status, username):
+    from unittest.mock import Mock
+
+    from maigret.checking import process_site_result
+
+    site = default_db.sites_dict["erpstuff.com"]
+    fields = dict(
+        urlMain=site.url_main,
+        urlSubpath=site.url_subpath,
+        username=username,
+    )
+    info = {
+        "username": username,
+        "parsing_enabled": False,
+        "url_user": site.url.format(**fields),
+    }
+    out = process_site_result((body, http_status, None), Mock(), Mock(), info, site)
+    return out["status"].status
+
+
+def test_erpstuff_existing_user_is_claimed(default_db):
+    body = '<dl class="postprofile"><dt><a href="./memberlist.php?mode=viewprofile">admin</a></dt></dl>'
+    assert _erpstuff_status(default_db, body, 200, "admin") == MaigretCheckStatus.CLAIMED
+
+
+def test_erpstuff_missing_user_is_available(default_db):
+    body = '<div class="panel"><p>No suitable matches were found.</p></div>'
+    assert (
+        _erpstuff_status(default_db, body, 200, "noonewouldeverusethis7")
+        == MaigretCheckStatus.AVAILABLE
+    )
+
+
+def test_erpstuff_soft_200_without_marker_is_not_claimed(default_db):
+    body = "<html><body>Checking your browser before accessing.</body></html>"
+    assert (
+        _erpstuff_status(default_db, body, 200, "noonewouldeverusethis7")
+        != MaigretCheckStatus.CLAIMED
+    )

@@ -219944,16 +219944,21 @@
         "erpstuff.com": {
             "engine": "phpBB/Search",
             "urlMain": "https://www.erpstuff.com",
-            "usernameClaimed": "hannahthompson",
+            "usernameClaimed": "admin",
             "usernameUnclaimed": "noonewouldeverusethis7",
+            "presenseStrs": [
+                "class=\"postprofile\""
+            ],
+            "absenceStrs": [
+                "No suitable matches were found."
+            ],
             "tags": [
                 "forum",
                 "tech"
             ],
             "protection": [
                 "cf_js_challenge"
-            ],
-            "disabled": true
+            ]
         },
         "es-ll.e-sfk.com": {
             "engine": "phpBB/Search",

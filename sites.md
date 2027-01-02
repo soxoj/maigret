@@ -1,6 +1,6 @@
 # Maigret database
 
-The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
+The file was updated on 2027-01-02. Maigret currently supports 32773 sites.
 
 ## Contents
 
@@ -18,22 +18,22 @@ The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 
 ### Coverage
 
-- **Enabled sites:** 31750/32773 = 96.88%
-- **Check types:** message 21082 (66.4%), status_code 10366 (32.65%), response_url 302 (0.95%)
+- **Enabled sites:** 31751/32773 = 96.88%
+- **Check types:** message 21083 (66.4%), status_code 10366 (32.65%), response_url 302 (0.95%)
 - **Countries:** 104 tagged, 20263 sites (61.83%) have no country tag
 
 ### Check strength
 
-- **Weak-signal checks:** 14307/31750 = 45.06% (status code checks, plus message checks missing a string)
-- **Status code checks:** 10366/31750 = 32.65% (existence inferred from the HTTP code alone)
-- **Message checks missing a string:** 3941/31750 = 12.41% (presence or absence strings, not both)
-- **Message checks without presence markers:** 317/31750 = 1.0% (subset of the line above, absence strings are the only signal)
+- **Weak-signal checks:** 14307/31751 = 45.06% (status code checks, plus message checks missing a string)
+- **Status code checks:** 10366/31751 = 32.65% (existence inferred from the HTTP code alone)
+- **Message checks missing a string:** 3941/31751 = 12.41% (presence or absence strings, not both)
+- **Message checks without presence markers:** 317/31751 = 1.0% (subset of the line above, absence strings are the only signal)
 
 ### Special cases
 
 - **Sites with probing:** 6371
 - **Sites with activation:** OnlyFans, ProtonMail (disabled), Twitter, Vimeo, Weibo, WikimapiaSearch
-- **Sites behind bot protection:** 428 (tls_fingerprint 288, cf_js_challenge 58, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
+- **Sites behind bot protection:** 429 (tls_fingerprint 288, cf_js_challenge 59, ip_reputation 44, custom_bot_protection 23, cf_firewall 14, ddos_guard_challenge 1)
 - **Sites with unreadable fields:** 24 (errorUrl x22, caseSentitive x2)
 
 ### Top 15 countries
@@ -81,7 +81,7 @@ The file was updated on 2027-01-01. Maigret currently supports 32773 sites.
 
 ### Sites by engine
 
-- `phpBB/Search`: 5248/5276 (99.5%)
+- `phpBB/Search`: 5249/5276 (99.5%)
 - `Discourse`: 3404/3432 (99.2%)
 - `XenForo`: 2245/2364 (95.0%)
 - `SMF`: 1656/1665 (99.5%)
@@ -20385,7 +20385,7 @@ Rank data fetched from Majestic Million by domains.
 1. ![](https://www.google.com/s2/favicons?domain=https://epoqu-audio.com) [epoqu-audio.com/forum (https://epoqu-audio.com)](https://epoqu-audio.com)*: top 100M, auto, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://eqwalkers.com) [eqwalkers.com (https://eqwalkers.com)](https://eqwalkers.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.eraonline.net) [eraonline.net/forum (https://www.eraonline.net)](https://www.eraonline.net)*: top 100M, forum, tech*
-1. ![](https://www.google.com/s2/favicons?domain=https://www.erpstuff.com) [erpstuff.com (https://www.erpstuff.com)](https://www.erpstuff.com)*: top 100M, forum, tech*, search is disabled
+1. ![](https://www.google.com/s2/favicons?domain=https://www.erpstuff.com) [erpstuff.com (https://www.erpstuff.com)](https://www.erpstuff.com)*: top 100M, forum, tech*
 1. ![](https://www.google.com/s2/favicons?domain=https://es-ll.e-sfk.com) [es-ll.e-sfk.com (https://es-ll.e-sfk.com)](https://es-ll.e-sfk.com)*: top 100M, forum*
 1. ![](https://www.google.com/s2/favicons?domain=https://escande.ru) [escande.ru/forum (https://escande.ru)](https://escande.ru)*: top 100M, forum, hobby, ru*
 1. ![](https://www.google.com/s2/favicons?domain=https://www.escortingforum.com) [escortingforum.com (https://www.escortingforum.com)](https://www.escortingforum.com)*: top 100M, erotic, forum*
