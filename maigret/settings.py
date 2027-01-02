@@ -225,6 +225,20 @@ class Settings:
 
             if _breaks_the_run(value, expected):
                 return self._describe(filename, key, value, expected)
+            if key == "scan_sites_list" and isinstance(value, (str, dict)):
+                # --site uses this list as its default, and argparse appends to
+                # that default, so a string or an object ends in an
+                # AttributeError traceback before any site is checked.
+                return self._describe(filename, key, value, expected)
+            if (
+                key == "scan_sites_list"
+                and isinstance(value, list)
+                and not all(isinstance(item, str) for item in value)
+            ):
+                return (
+                    f"Settings file '{filename}' sets '{key}' to "
+                    f"{json.dumps(value)}; {key} must be a list of strings."
+                )
             if key == "proxy_url" and value is False:
                 # false switches a string option off elsewhere, but a proxy
                 # switched off this way is printed as a proxy and crashes.
