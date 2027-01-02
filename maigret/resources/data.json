@@ -349384,7 +349384,13 @@
             "usernameClaimed": "apirrone",
             "usernameUnclaimed": "noonewouldeverusethis7",
             "url": "https://flomotion.app/u/{username}",
-            "checkType": "status_code"
+            "checkType": "message",
+            "presenseStrs": [
+                " – FloMotion</title>"
+            ],
+            "absenceStrs": [
+                "<title>Create your profile – FloMotion</title>"
+            ]
         },
         "pccloob.ir": {
             "tags": [
